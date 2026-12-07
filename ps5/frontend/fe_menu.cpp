@@ -239,6 +239,7 @@ enum SettingRow
 	S_SHADER,
 	S_SCALE,
 	S_ASPECT,
+	S_TATE, // 2.5 (fbneo-ps5#7)
 	S_SMOOTH,
 	S_SCANLINES,
 	S_FPS,
@@ -371,6 +372,7 @@ Row SettingRowFor(int s)
 		case S_SHADER: return {"Shader", ps5crt::Name(ps5crt::Shader(c.shader))};
 		case S_SCALE: return {"Screen size", ps5video::ScaleName(ps5video::Scale(c.scale))};
 		case S_ASPECT: return {"Aspect ratio", emu::kAspects[c.aspect % emu::kAspectCount].name};
+		case S_TATE: return {"TATE mode (screen on its side)", emu::kTate[c.tate % emu::kTateCount].name};
 		case S_SMOOTH: return {"Smooth picture", c.shader ? "(shader)" : OnOff(c.smooth), c.shader == 0};
 		case S_SCANLINES: return {"Scanlines (CRT effect)", c.shader ? "(shader)" : OnOff(c.scanlines), c.shader == 0};
 		case S_FPS: return {"Show FPS", OnOff(c.show_fps)};
@@ -489,6 +491,7 @@ void ChangeSetting(int s, int dir)
 		case S_SHADER: c.shader = Cycle(c.shader, dir, int(ps5crt::Shader::Count)); break;
 		case S_SCALE: c.scale = Cycle(c.scale, dir, int(ps5video::Scale::Count)); break;
 		case S_ASPECT: c.aspect = Cycle(c.aspect, dir, emu::kAspectCount); break;
+		case S_TATE: c.tate = Cycle(c.tate, dir, emu::kTateCount); break;
 		case S_SMOOTH: c.smooth = !c.smooth; break;
 		case S_SCANLINES: c.scanlines = !c.scanlines; break;
 		case S_FPS: c.show_fps = !c.show_fps; break;
@@ -663,6 +666,15 @@ void SettingsScreen(bool over_game)
 		}
 		else if (sel == S_UPDATES && !g_upd.helper)
 			DrawText(80, H - 130, T("Updates are downloaded by the helper: send the payload, then open Settings again."), 2, kDim);
+		else if (sel == S_TATE)
+		{
+			// 2.5: what the choices mean (two lines at most, as the update's reason above)
+			const std::vector<std::string> lines = WrapText(T("For a TV or monitor turned on its side: right is clockwise (its "
+				"top edge on the right). The menus stay as they are."), 2, W - 160, 2);
+			ps5video::FillRect(0, H - 148, W, 68, kBg);
+			for (size_t i = 0; i < lines.size(); i++)
+				DrawText(80, H - 142 + int(i) * 30, lines[i].c_str(), 2, kDim);
+		}
 		if (!over_game)
 			Footer(std::string(icon::Cross) + " " + T("Change") + "     " + icon::DpadLeftRight + " " + T("Adjust") + "     " + icon::Circle + " " + T("Back"));
 		Present();

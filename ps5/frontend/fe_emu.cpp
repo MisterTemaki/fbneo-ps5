@@ -105,6 +105,16 @@ const Choice kAspects[] = {
 };
 const int kAspectCount = int(sizeof(kAspects) / sizeof(kAspects[0]));
 
+const Choice kTate[] = {
+	{"Off", ""},
+	{"Vertical games, screen turned right", ""},
+	{"Vertical games, screen turned left", ""},
+	{"Every game, screen turned right", ""},
+	{"Every game, screen turned left", ""},
+};
+const int kTateCount = int(sizeof(kTate) / sizeof(kTate[0]));
+static_assert(sizeof(kTate) / sizeof(kTate[0]) == burn::kTateChoices, "TATE's choices: fe_burn.h");
+
 const Choice kLayouts[] = {
 	{"Auto", ""},
 	{"Classic", ""},
@@ -815,6 +825,19 @@ void TakePicture()
 	g.new_frame = true;
 }
 
+// 2.5 (fbneo-ps5#7): what TATE mode does to the running game, in the log
+void LogTate()
+{
+	const int tate = fe::Config().tate;
+	const int turns = burn::TateTurnsNow();
+	if (turns)
+		OrbisLog("[emu] TATE mode (%s): the picture turned a quarter turn %s", emu::kTate[tate].name,
+			turns == 1 ? "counter-clockwise" : "clockwise");
+	else
+		OrbisLog("[emu] TATE mode %s: the picture as it is%s", tate ? "on" : "off",
+			tate ? " (for the vertical games: this one is horizontal)" : "");
+}
+
 // What the overlays show (taken on the game's thread; drawn by whichever thread draws the picture)
 struct Overlay
 {
@@ -1420,6 +1443,17 @@ void ApplySettings()
 {
 	const fe::Settings& s = fe::Config();
 	burn::SetHiscores(s.hiscores && !g_netplay_armed && !g_netplay_restore_failed);
+	// 2.5 (fbneo-ps5#7): TATE mode. Changed in the pause menu: the paused game's last frame is turned at once (the
+	// picture behind the menu, and the one the game goes on from)
+	if (burn::SetTate(s.tate) && g.loaded)
+	{
+		LogTate();
+		if (burn::RemakePicture())
+		{
+			PictureIdle(); // (the picture's thread is done with the frame it had before g.frame changes)
+			TakePicture();
+		}
+	}
 	if (g.loaded)
 		ApplyLayout();
 }
@@ -1523,6 +1557,8 @@ bool LoadGame(const std::string& path, std::string* error)
 	netfs_set_realtime(true);
 	OrbisLog("[emu] running %s \"%s\" (%s), %.3f fps (%s), aspect %.4f, %d button(s)", g.set.c_str(), g.title.c_str(),
 		g.board.c_str(), g.fps, g.vsynced ? "at 60 Hz, vsync" : "paced by the sound", burn::Aspect(), burn::ButtonCount());
+	if (fe::Config().tate)
+		LogTate();
 	ReportDisks();
 	return true;
 }

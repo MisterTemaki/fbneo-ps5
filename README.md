@@ -1,10 +1,14 @@
 # FBNeo PS5
 
+> **New in 2.5 — TATE mode** (thanks to chanksworld, fbneo-ps5#7): turn your TV or monitor on its side and the vertical
+> games fill it, the way they were made to be seen. **Settings, VIDEO, TATE mode (screen on its side):** for the vertical
+> games or for every game, with the screen turned right or left. See [TATE mode](#tate-mode-a-screen-on-its-side).
+
 > **New in 2.4 — experimental netplay:** two-console Host/Join and rollback are available from the pause menu. See [netplay setup and limits](ps5/NETPLAY.md). Hardware testing on two PS5 consoles is still required.
 
 > **New in 2.4 — GPU output:** Vulkan/RADV now handles game texture scaling, 11 CRT filters and final presentation. The FBNeo core still generates the source frame on the CPU. Software output remains available. Initial PS5 logs confirm 3840x2160 output and the Easymode style GPU filter in four games; see [validation and limits](ps5/VALIDATION-2.4.md) and [GPU build and settings](ps5/GPU.md).
 
-The installer for 2.4 is **`FBNeoPS5-v2.4.elf`**, produced by `make dist` in `ps5/`. It embeds the complete app and updates the existing 2.3 installation under the same title ID. `fbneo-pie.elf` and `fbneo-gpu-pie.elf` are intermediate development files; they do not install the app. The supplied PS5 logs confirm the update from 2.3 to 2.4 and initial GPU operation. Two-console netplay and extended hardware testing are still pending. See the [2.4 release notes](ps5/RELEASE-2.4.md).
+The installer for 2.5 is **`FBNeoPS5-v2.5.elf`**, produced by `make dist` in `ps5/`. It embeds the complete app and updates an existing installation (2.4 or earlier) under the same title ID. `fbneo-pie.elf` and `fbneo-gpu-pie.elf` are intermediate development files; they do not install the app. The supplied PS5 logs confirm the update from 2.3 to 2.4 and initial GPU operation. Two-console netplay and extended hardware testing are still pending. See the [2.4 release notes](ps5/RELEASE-2.4.md).
 
 > **The title ID is now PPSA99924** (it was PPSA99012 up to 1.8, which another app in the homebrew catalog uses). From 1.9 on the app installs in `/data/homebrew/PPSA99924/`; our old version under `/data/homebrew/PPSA99012/` stays as a separate icon until you delete it (check that the folder is ours first), and your games, saves and settings are kept. Replace the old ELF in your autoload. See [New title ID](#new-title-id-ppsa99924).
 
@@ -102,9 +106,19 @@ next to Snes9x PS5 (PPSA99922, helper port 9089), Mesen2 PS5 (PPSA99923, port 90
 
 ## Versions
 
-Every release carries its version in the file name: `FBNeoPS5-v2.3.elf` (`make dist`). When updating, replace the
+Every release carries its version in the file name: `FBNeoPS5-v2.5.elf` (`make dist`). When updating, replace the
 old ELF with the new one in your autoload or Payload Manager. In this README, "`FBNeoPS5.elf`" always means the
 current release's ELF.
+
+**2.5:** **TATE mode** (thanks to chanksworld, fbneo-ps5#7). A vertical game (a shoot'em up such as Mushihime-sama
+Futari, DoDonPachi, 1942 or Pac-Man) was made for a monitor standing on its side; on a TV lying flat it is shown upright
+in a narrow column in the middle. With the TV or monitor turned on its side and **Settings, VIDEO, TATE mode** set, the
+game's picture is turned a quarter turn so that it fills the screen from top to bottom. The choices: **Off** (as
+before), **Vertical games, screen turned right** or **left** (the horizontal games stay as they are), **Every game,
+screen turned right** or **left**. Changed in the pause menu, the paused picture behind it turns at once. Kept in
+`fbneo-ps5.ini` (`tate=0` to `4`). See [TATE mode](#tate-mode-a-screen-on-its-side).
+
+For 2.4 (GPU output and netplay), see the notes at the top and [the 2.4 release notes](ps5/RELEASE-2.4.md).
 
 **2.3:** **Daytona USA** (Sega AM2, 1993-1994; `daytona`, `daytonase`, `daytona93`, `daytonas`), FBNeo PS5's first
 **Sega Model 2** game, ported from MAME (commit `b7f483f`): the main board's Intel i960KB and its MB86234 "TGP" geometry
@@ -856,7 +870,9 @@ Triangle on the shelf, or "Settings" in the pause menu:
 
 - **Video:** **shader** (see [CRT shaders](#crt-shaders); CRT Easymode style by default), screen size (fit to
   screen, integer scale, stretch), aspect ratio (the game's monitor -- 4:3, or 3:4 for vertical games --, square
-  pixels, 16:9 stretched), smooth picture and scanlines (for the plain picture, with the shader Off), FPS counter.
+  pixels, 16:9 stretched), **TATE mode** (2.5: for a screen turned on its side, see
+  [TATE mode](#tate-mode-a-screen-on-its-side)), smooth picture and scanlines (for the plain picture, with the shader
+  Off), FPS counter.
 - **Audio:** sound on/off, volume.
 - **Emulation:** save high scores.
 - **Controls:** **button layout** (Auto, Classic, Fighting, Fighting (R1 R2), Custom), then the PS5 button of
@@ -921,12 +937,37 @@ FBNeo's (public domain, CC0, Unlicense, MIT) are built in. crt-easymode itself i
 original code aiming at the same look. Every minute in a game, `boot.log` says how long the shader took per frame
 (`shader N ms`); if a heavy one slows a demanding board down, pick a lighter one.
 
+## TATE mode (a screen on its side)
+
+Many arcade games -- most shoot'em ups (Mushihime-sama, DoDonPachi, Raiden, 1942...), Pac-Man, Galaga -- ran on a
+monitor standing on its side ("tate", in Japanese; a monitor lying flat is "yoko"). On a TV lying flat FBNeo PS5 shows
+them upright, at their monitor's 3:4 shape, in a column in the middle of the screen. Turn the TV or monitor on its side
+and set **Settings, VIDEO, TATE mode (screen on its side)**: the game's picture is turned a quarter turn, and fills the
+screen from top to bottom.
+
+| Choice | What it does |
+|---|---|
+| **Off** | As before: vertical games upright in the middle of a screen lying flat. |
+| **Vertical games, screen turned right** | For a screen turned clockwise (its top edge on the right): the vertical games fill it; the horizontal ones stay as they are (for a screen you turn back when you play them). |
+| **Vertical games, screen turned left** | The same for a screen turned counter-clockwise (its top edge on the left). |
+| **Every game, screen turned right** / **left** | Every game turned, the horizontal ones too (then they are upright on the turned screen, in a band across it). |
+
+- If the picture comes out upside down, choose the other side.
+- It is one setting for every game (from the shelf or from a game's pause menu). Changed in the pause menu, the paused
+  picture behind the menu turns at once.
+- The shaders, scanlines, screen size and aspect ratio work on the turned picture: the CRT shaders' lines then run
+  along the screen's long side, as on a vertical arcade monitor.
+- The menus, the shelf and the messages stay as they are (sideways on a turned screen).
+- Kept in `fbneo-ps5.ini` as `tate=` 0 (off), 1 / 2 (vertical games, screen turned right / left), 3 / 4 (every game,
+  right / left).
+
 ## Picture and sound
 
 - 1920x1080 output through `libSceVideoOut`, flipping on vsync. With little video memory it falls back to
   1280x720.
 - The core draws in 32-bit colour (16-bit for the few drivers that need it); **vertical games are turned upright**
-  (as FBNeo's own frontends turn them) and shown at their monitor's 3:4 shape in the middle of the screen.
+  (as FBNeo's own frontends turn them) and shown at their monitor's 3:4 shape in the middle of the screen, or (2.5) a
+  quarter turn more for a screen on its side (see [TATE mode](#tate-mode-a-screen-on-its-side)).
 - Sound through `libSceAudioOut` at 48 kHz, on its own thread; the core makes its sound at 48 kHz.
 - **Speed:** boards between 58.5 and 61.5 Hz (CPS-1/2 at 59.6, the Neo Geo at 59.2, the many 60 Hz ones) run at
   the display's 60 Hz, paced by vsync -- smooth scrolling, the game up to 2.5% faster than the real board, its

@@ -23,6 +23,10 @@ struct Choice
 };
 extern const Choice kAspects[]; // the game's monitor (4:3, or 3:4 for vertical games), square pixels, 16:9
 extern const int kAspectCount;
+// 2.5 (fbneo-ps5#7): TATE mode (fe::Settings::tate, burn::SetTate's order): off; the vertical games or every game, the
+// screen turned right (clockwise) or left
+extern const Choice kTate[];
+extern const int kTateCount;
 extern const Choice kLayouts[]; // auto, classic, fighting (6 buttons), custom, fighting with R1 R2, driving (2.3)
 extern const int kLayoutCount;
 constexpr int kCustomLayout = 3;

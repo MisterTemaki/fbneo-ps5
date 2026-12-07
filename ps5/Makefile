@@ -26,7 +26,7 @@ PS5_HOST ?= ps5
 PS5_PORT ?= 9021
 GPU ?= 1
 APP_CORE_ARCHIVE = $(PS5_CORE_OUT)/libfbneo.a
-VERSION ?= 2.4
+VERSION ?= 2.5
 TITLE_ID ?= PPSA99924
 # where the app looks for its updates (Settings, SYSTEM, Updates): this repository's GitHub releases
 UPDATE_REPO ?= MisterTemaki/FBNeo-PS5

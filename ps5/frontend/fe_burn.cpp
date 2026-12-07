@@ -115,6 +115,7 @@ struct G
 	std::vector<uint32_t> pic;
 	int pic_w = 0, pic_h = 0;
 	bool drawing = false; // inside a frame that is drawn (pBurnDraw set)
+	int tate = 0; // 2.5 (fbneo-ps5#7): the TATE setting (SetTate)
 
 	// sound: 48 kHz stereo, a frame of it
 	std::vector<int16_t> snd;
@@ -922,8 +923,21 @@ inline uint32_t Px(int x, int y)
 	return 0xff000000u | (((r << 3) | (r >> 2)) << 16) | (((gg << 2) | (gg >> 4)) << 8) | ((b << 3) | (b >> 2));
 }
 
+// 2.5 (fbneo-ps5#7): the quarter turns (counter-clockwise) the TATE setting adds to this game's upright picture: 1 for a
+// screen turned right (clockwise: what is drawn turns with it, so the picture is turned back the other way), 3 for a
+// screen turned left; 0 when the setting is off, or is for the vertical games and this one isn't.
+int TateTurns()
+{
+	if (g.tate <= 0 || g.tate >= burn::kTateChoices)
+		return 0;
+	const bool all = g.tate >= 3, right = g.tate == 1 || g.tate == 3;
+	if (!all && !(g.cur.flags & BDF_ORIENTATION_VERTICAL))
+		return 0;
+	return right ? 1 : 3;
+}
+
 // The driver's picture, turned as FBNeo's SDL frontend shows it: vertical games 90 degrees counter-clockwise
-// (clockwise when also flipped), flipped horizontal games 180 degrees.
+// (clockwise when also flipped), flipped horizontal games 180 degrees; then (2.5) the TATE setting's quarter turn.
 void MakePicture()
 {
 	const int w = g.draw_w, h = g.draw_h;
@@ -932,23 +946,27 @@ void MakePicture()
 	const uint32_t flags = g.cur.flags;
 	const bool vertical = flags & BDF_ORIENTATION_VERTICAL;
 	const bool flipped = flags & BDF_ORIENTATION_FLIPPED;
-	g.pic_w = vertical ? h : w;
-	g.pic_h = vertical ? w : h;
+	// counter-clockwise quarter turns from the driver's picture: upright, then TATE's
+	const int upright = vertical ? (flipped ? 3 : 1) : (flipped ? 2 : 0);
+	const int turns = (upright + TateTurns()) % 4;
+	const bool across = turns % 2 != 0;
+	g.pic_w = across ? h : w;
+	g.pic_h = across ? w : h;
 	g.pic.resize(size_t(w) * h);
 	uint32_t* out = g.pic.data();
-	if (!vertical && !flipped)
+	if (turns == 0)
 	{
 		for (int y = 0; y < h; y++)
 			for (int x = 0; x < w; x++)
 				out[size_t(y) * w + x] = Px(x, y);
 	}
-	else if (!vertical)
+	else if (turns == 2)
 	{
 		for (int y = 0; y < h; y++)
 			for (int x = 0; x < w; x++)
 				out[size_t(h - 1 - y) * w + (w - 1 - x)] = Px(x, y);
 	}
-	else if (!flipped)
+	else if (turns == 1)
 	{
 		// counter-clockwise: (x, y) -> (y, w - 1 - x) in an h-wide picture
 		for (int y = 0; y < h; y++)
@@ -1902,9 +1920,33 @@ double Aspect()
 		y = 3;
 	}
 	// the monitor's shape as the picture is shown (turned the right way up): a vertical game's is taller than wide
-	// (the drivers give 3:4 or 4:3 for it)
+	// (the drivers give 3:4 or 4:3 for it); 2.5: a quarter turn of the TATE setting swaps it
 	const double a = double(x) / y;
-	return g.cur.vertical && a > 1.0 ? 1.0 / a : a;
+	const double upright = g.cur.vertical && a > 1.0 ? 1.0 / a : a;
+	return g.loaded && TateTurns() % 2 ? 1.0 / upright : upright;
+}
+
+bool SetTate(int tate)
+{
+	if (tate < 0 || tate >= kTateChoices)
+		tate = 0;
+	if (tate == g.tate)
+		return false;
+	g.tate = tate;
+	return true;
+}
+
+int TateTurnsNow()
+{
+	return g.loaded ? TateTurns() : 0;
+}
+
+bool RemakePicture()
+{
+	if (!g.loaded || g.draw.empty() || !g.draw_w || !g.draw_h || g.pic.empty())
+		return false;
+	MakePicture();
+	return true;
 }
 
 int ButtonCount()

@@ -120,6 +120,8 @@ void Settings::Load()
 			shader = Clamp(n, 0, kShaderCount - 1);
 		else if (key == "aspect")
 			aspect = Clamp(n, 0, 2);
+		else if (key == "tate")
+			tate = Clamp(n, 0, 4);
 		else if (key == "smooth")
 			smooth = n != 0;
 		else if (key == "scanlines")
@@ -192,6 +194,7 @@ void Settings::Save() const
 	fprintf(f, "scale=%d\n", scale);
 	fprintf(f, "shader=%d\n", shader);
 	fprintf(f, "aspect=%d\n", aspect);
+	fprintf(f, "tate=%d\n", tate);
 	fprintf(f, "smooth=%d\n", smooth ? 1 : 0);
 	fprintf(f, "scanlines=%d\n", scanlines ? 1 : 0);
 	fprintf(f, "show_fps=%d\n", show_fps ? 1 : 0);

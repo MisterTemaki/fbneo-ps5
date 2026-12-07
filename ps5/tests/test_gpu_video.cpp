@@ -29,6 +29,7 @@ void Check(bool ok, const char* text)
 	++checks; failures += !ok; printf("%s %s\n", ok ? "PASS" : "FAIL", text);
 }
 int Red(int x=960, int y=540) { return output.empty() ? -1 : output[(size_t(y)*1920+x)*4+2]; }
+int Blue(int x=960, int y=540) { return output.empty() ? -1 : output[(size_t(y)*1920+x)*4]; }
 void Frame(std::vector<uint32_t>& pixels, int w, int h, int shader=0, double aspect=4.0/3.0,
 	ps5video::Scale scale=ps5video::Scale::Stretch)
 {
@@ -51,6 +52,16 @@ int main()
 	Frame(quadrants,2,2); Present();
 	Check(Red(480,270)==255 && Red(1440,270)==0 && Red(480,810)==0 && Red(1440,810)==255,
 		"texture orientation and all four source quadrants remain correct");
+	// 2.5 (TATE mode): a game's picture turned a quarter turn between two frames (its width and height swapped): the
+	// texture follows the new shape, the turned picture the right way round
+	std::vector<uint32_t> wide(4*3,0xffff0000), tall(3*4,0xffff0000);
+	for(int y=0;y<3;++y) wide[size_t(y)*4]=0xff0000ff; // the left column blue
+	for(int x=0;x<3;++x) tall[size_t(x)]=0xff0000ff;   // the top row blue
+	Frame(wide,4,3); Present();
+	const bool wide_ok=Blue(120,540)==255 && Red(120,540)==0 && Red(1800,540)==255;
+	Frame(tall,3,4,0,0.75); Present();
+	Check(wide_ok && Blue(960,60)==255 && Red(960,60)==0 && Red(960,1000)==255 && Blue(960,1000)==0,
+		"a picture turned between two frames (TATE mode): the texture follows its new shape");
 	Frame(pixels,32,24);
 	fe::DrawText(900,500,"GPU",4,ps5video::Rgb(255,255,255),true);
 	bool coverage=false, transparent=false;

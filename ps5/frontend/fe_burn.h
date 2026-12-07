@@ -140,9 +140,21 @@ void HddTestRead(uint32_t lba, uint32_t count);
 void NvramTestFill(uint8_t fill);
 #endif
 
-// The game's frame rate (nBurnFPS / 100) and the picture's shape on its monitor (4:3, or 3:4 for vertical games).
+// The game's frame rate (nBurnFPS / 100) and the picture's shape on its monitor (4:3, or 3:4 for vertical games), as it
+// is shown (2.5: a quarter turn of the TATE setting swaps it).
 double Fps();
 double Aspect();
+
+// 2.5 (fbneo-ps5#7): TATE mode, for a screen turned on its side (fe::Settings::tate, emu::kTate's order): 0 off; 1 / 2
+// the vertical games, the screen turned right (clockwise) / left; 3 / 4 every game, the same. Each picture made from
+// then on is turned for it. Returns true when it changed.
+constexpr int kTateChoices = 5;
+bool SetTate(int tate);
+// the quarter turns (counter-clockwise) TATE adds to the running game's upright picture: 0, 1 (the screen turned right)
+// or 3 (turned left)
+int TateTurnsNow();
+// the last frame the driver drew made into the picture again (after SetTate, while the game is paused); false: none
+bool RemakePicture();
 
 // ---- input --------------------------------------------------------------------------------------------------------
 constexpr int kMaxPlayers = 4;

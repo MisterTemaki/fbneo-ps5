@@ -157,6 +157,30 @@ const Entry kTable[] = {
 	{"The game's monitor", "El monitor del juego", "O monitor do jogo", "Le moniteur du jeu", "Monitor des Spiels"},
 	{"Square pixels", "Píxeles cuadrados", "Pixels quadrados", "Pixels carrés", "Quadratische Pixel"},
 	{"16:9 (stretched)", "16:9 (estirado)", "16:9 (esticado)", "16:9 (étiré)", "16:9 (gestreckt)"},
+	// 2.5 (fbneo-ps5#7): TATE mode
+	{"TATE mode (screen on its side)", "Modo TATE (pantalla de lado)", "Modo TATE (tela de lado)",
+		"Mode TATE (écran sur le côté)", "TATE-Modus (Bildschirm hochkant)"},
+	{"Vertical games, screen turned right", "Juegos verticales, pantalla girada a la derecha",
+		"Jogos verticais, tela virada para a direita", "Jeux verticaux, écran tourné vers la droite",
+		"Vertikale Spiele, Bildschirm nach rechts gedreht"},
+	{"Vertical games, screen turned left", "Juegos verticales, pantalla girada a la izquierda",
+		"Jogos verticais, tela virada para a esquerda", "Jeux verticaux, écran tourné vers la gauche",
+		"Vertikale Spiele, Bildschirm nach links gedreht"},
+	{"Every game, screen turned right", "Todos los juegos, pantalla girada a la derecha",
+		"Todos os jogos, tela virada para a direita", "Tous les jeux, écran tourné vers la droite",
+		"Alle Spiele, Bildschirm nach rechts gedreht"},
+	{"Every game, screen turned left", "Todos los juegos, pantalla girada a la izquierda",
+		"Todos os jogos, tela virada para a esquerda", "Tous les jeux, écran tourné vers la gauche",
+		"Alle Spiele, Bildschirm nach links gedreht"},
+	{"For a TV or monitor turned on its side: right is clockwise (its top edge on the right). The menus stay as they are.",
+		"Para una TV o un monitor puesto de lado: derecha es en el sentido de las agujas del reloj (su borde superior a la "
+		"derecha). Los menús no cambian.",
+		"Para uma TV ou monitor virado de lado: direita é no sentido horário (a borda de cima fica à direita). Os menus "
+		"continuam como estão.",
+		"Pour une TV ou un écran posé sur le côté : droite, c'est le sens horaire (son bord supérieur à droite). Les menus "
+		"restent comme ils sont.",
+		"Für einen Fernseher oder Monitor hochkant: rechts heißt im Uhrzeigersinn (die Oberkante rechts). Die Menüs "
+		"bleiben, wie sie sind."},
 	{"Auto", "Auto", "Auto", "Auto", "Auto"},
 	{"Classic", "Clásica", "Clássico", "Classique", "Klassisch"},
 	{"Fighting (6 buttons)", "Lucha (6 botones)", "Luta (6 botões)", "Combat (6 boutons)", "Kampf (6 Tasten)"},
