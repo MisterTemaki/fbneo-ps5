@@ -1,7 +1,8 @@
 # FBNeo PS5
 
 > **New in 2.5 — TATE mode** (thanks to chanksworld, fbneo-ps5#7): turn your TV or monitor on its side and the vertical
-> games are shown across its whole width, a third bigger each way, the way they were made to be seen. **Settings, VIDEO, TATE mode (screen on its side):** for the vertical
+> games are shown across its whole width, a third bigger each way (with Screen size: Fit to screen, the default), the way
+> they were made to be seen. **Settings, VIDEO, TATE mode (screen on its side):** for the vertical
 > games or for every game, with the screen turned right or left. See [TATE mode](#tate-mode-a-screen-on-its-side).
 
 > **New in 2.4 — experimental netplay:** two-console Host/Join and rollback are available from the pause menu. See [netplay setup and limits](ps5/NETPLAY.md).
@@ -113,8 +114,9 @@ current release's ELF.
 **2.5:** **TATE mode** (thanks to chanksworld, fbneo-ps5#7). A vertical game (a shoot'em up such as Mushihime-sama
 Futari, DoDonPachi, 1942 or Pac-Man) was made for a monitor standing on its side; on a TV lying flat it is shown upright
 in a narrow column in the middle. With the TV or monitor turned on its side and **Settings, VIDEO, TATE mode** set, the
-game's picture is turned a quarter turn: it is shown across the whole width of the turned screen, a third bigger each way
-(1080x1440 instead of 810x1080 on a 1080p screen; 16:9 (stretched) fills all of it). The choices: **Off** (as
+game's picture is turned a quarter turn: with Screen size: Fit to screen (the default) it is shown across the whole width
+of the turned screen, a third bigger each way (1080x1440 instead of 810x1080 on a 1080p screen; Aspect ratio: 16:9
+(stretched) fills all of it). The choices: **Off** (as
 before), **Vertical games, screen turned right** or **left** (the horizontal games stay as they are), **Every game,
 screen turned right** or **left**. Changed in the pause menu, the paused picture behind it turns at once. Kept in
 `fbneo-ps5.ini` (`tate=0` to `4`). See [TATE mode](#tate-mode-a-screen-on-its-side).
@@ -950,7 +952,7 @@ with Screen size: Fit to screen; Aspect ratio: 16:9 (stretched) fills all of it)
 | Choice | What it does |
 |---|---|
 | **Off** | As before: vertical games upright in the middle of a screen lying flat. |
-| **Vertical games, screen turned right** | For a screen turned clockwise (its top edge on the right): the vertical games fill it; the horizontal ones stay as they are (for a screen you turn back when you play them). |
+| **Vertical games, screen turned right** | For a screen turned clockwise (its top edge on the right): the vertical games are shown across its whole width; the horizontal ones stay as they are (for a screen you turn back when you play them). |
 | **Vertical games, screen turned left** | The same for a screen turned counter-clockwise (its top edge on the left). |
 | **Every game, screen turned right** / **left** | Every game turned, the horizontal ones too (then they are upright on the turned screen, in a band across it). |
 
@@ -1039,7 +1041,7 @@ make send PS5_HOST=192.168.0.10  # sends it to elfldr (port 9021)
 make dist                        # build/dist/FBNeoPS5-v<version>.elf + the release zip + the ROM DAT
 make dat                         # ps5/dat/fbneo-ps5-arcade.dat, again (after a core update or a version change)
 make app                         # only build/app/PPSA99924/, to copy by hand
-make test                        # Linux builds (app, installer, helper, headless core) + 820 host tests (ASan/UBSan)
+make test                        # Linux builds (app, installer, helper, headless core) + 848 host tests (ASan/UBSan)
 make test-mips3                  # the MIPS III core alone, four builds (in make test)
 make test-kinst-hdd              # Killer Instinct's hard disk alone, on synthetic CHDs (in make test)
 make test-cpus                   # 2.3: the i960KB and MB86234 cores against MAME's own (in make test)
@@ -1135,8 +1137,8 @@ The build has three stages:
   DIP switches saved and read back and in place before a driver starts, a frame's and a save state's time, a driver's palette made at start), the
   stand-in ROM sets (`make_fake_set.py`: every ROM a driver lists, with its name and its CRC, as FBNeo's split
   sets are made), the test programs (`tests/data`: a tiny Z80 program on the Pac-Man board, red screen, green
-  while the joystick or the button is pressed), and the 820 tests: picture, rotation, input and states on a
-  vertical and a horizontal game, the library (parents, BIOS sets, incomplete sets, the check's cache), a set with
+  while the joystick or the button is pressed), and the 848 tests: picture, rotation, input and states on a
+  vertical and a horizontal game, TATE mode's quarter turns (2.5: each choice on three games), the library (parents, BIOS sets, incomplete sets, the check's cache), a set with
   a ROM missing, DIP switches, button layouts (a layout per game, a clone using its parent's, Auto's Fighting (R1 R2) for 6-button games), sound latency and pacing by the sound, 720p, install (packed
   files), covers (flyer, parent's flyer, screenshot, 404, the no-cover card's arcade panel with a long title below it), tabs and clones, the CRT shaders (each one, both
   orientations, under ASan/UBSan), settings, no fast forward or rewind, the pause menu's Service, the pad, the helper and sandbox request

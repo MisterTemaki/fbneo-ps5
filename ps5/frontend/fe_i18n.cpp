@@ -158,8 +158,8 @@ const Entry kTable[] = {
 	{"Square pixels", "Píxeles cuadrados", "Pixels quadrados", "Pixels carrés", "Quadratische Pixel"},
 	{"16:9 (stretched)", "16:9 (estirado)", "16:9 (esticado)", "16:9 (étiré)", "16:9 (gestreckt)"},
 	// 2.5 (fbneo-ps5#7): TATE mode
-	{"TATE mode (screen on its side)", "Modo TATE (pantalla de lado)", "Modo TATE (tela de lado)",
-		"Mode TATE (écran sur le côté)", "TATE-Modus (Bildschirm hochkant)"},
+	{"TATE mode (screen on its side)", "Modo TATE (de lado)", "Modo TATE (tela de lado)", "Mode TATE (écran sur le côté)",
+		"TATE-Modus (hochkant)"},
 	{"Vertical games, screen turned right", "Juegos verticales, pantalla girada a la derecha",
 		"Jogos verticais, tela virada para a direita", "Jeux verticaux, écran tourné vers la droite",
 		"Vertikale Spiele, Bildschirm nach rechts gedreht"},
