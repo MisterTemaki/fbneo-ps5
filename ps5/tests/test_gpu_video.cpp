@@ -60,7 +60,9 @@ int main()
 	Frame(wide,4,3); Present();
 	const bool wide_ok=Blue(120,540)==255 && Red(120,540)==0 && Red(1800,540)==255;
 	Frame(tall,3,4,0,0.75); Present();
-	Check(wide_ok && Blue(960,60)==255 && Red(960,60)==0 && Red(960,1000)==255 && Blue(960,1000)==0,
+	// (a texture kept at 4x3 with the 3x4 picture in it would show red at the top right, and blue lower down)
+	Check(wide_ok && Blue(960,60)==255 && Red(960,60)==0 && Blue(1800,60)==255 && Red(960,300)==255 && Blue(960,300)==0
+		&& Red(960,1000)==255 && Blue(960,1000)==0,
 		"a picture turned between two frames (TATE mode): the texture follows its new shape");
 	Frame(pixels,32,24);
 	fe::DrawText(900,500,"GPU",4,ps5video::Rgb(255,255,255),true);

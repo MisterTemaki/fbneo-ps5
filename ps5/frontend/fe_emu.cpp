@@ -1449,10 +1449,7 @@ void ApplySettings()
 	{
 		LogTate();
 		if (burn::RemakePicture())
-		{
-			PictureIdle(); // (the picture's thread is done with the frame it had before g.frame changes)
-			TakePicture();
-		}
+			TakePicture(); // (the picture's thread draws its own copy of a frame: g.frame is the game thread's)
 	}
 	if (g.loaded)
 		ApplyLayout();

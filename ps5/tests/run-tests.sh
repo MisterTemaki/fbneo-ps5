@@ -2841,10 +2841,12 @@ echo "== 48. TATE mode (2.5, fbneo-ps5#7): the picture turned for a screen on it
 # the tate-test program: red, with a blue band along the top of Pac-Man's upright screen (its two top tile rows)
 TATE_PAC="--put pacman.6e=tests/data/tate-test.6e --put 82s123.7f=tests/data/tate-test.7f --put 82s126.4a=tests/data/tate-test.4a --put pacman.5e= --put pacman.5f="
 TATE_PON="--put ppokoj1.bin=tests/data/tate-test.6e --put 82s123.7f=tests/data/tate-test.7f --put 82s126.4a=tests/data/tate-test.4a --put ppoko9.bin= --put ppoko10.bin="
-for g in pacman ponpoko; do
+# Dream Shopper: the same board, vertical and not flipped (its upright picture is the driver's turned counter-clockwise)
+TATE_DRM="--put red_1.50=tests/data/tate-test.6e --put 6331-1.6=tests/data/tate-test.7f --put 6301-1.37=tests/data/tate-test.4a"
+for g in pacman ponpoko dremshpr; do
 	if [ ! -d "$SETS/tate-$g" ]; then
 		mkdir -p "$SETS/tate-$g"
-		[ $g = pacman ] && P=$TATE_PAC || P=$TATE_PON
+		case $g in pacman) P=$TATE_PAC ;; ponpoko) P=$TATE_PON ;; *) P=$TATE_DRM ;; esac
 		ASAN_OPTIONS=detect_leaks=0 $FAKE $g "$SETS/tate-$g" $P >/dev/null 2>&1 || echo "  (could not make the set tate-$g)"
 	fi
 done
@@ -2875,6 +2877,20 @@ expect "[ $rc = 0 ] && grep -q 'TATE mode (Every game, screen turned right): the
 nosan "$T"
 tate_run t48f ponpoko 4
 expect "[ $rc = 0 ] && grep -q 'the picture turned a quarter turn clockwise' $T/root/logs/boot.log && grep -q -- '-> [0-9]*,0 810x1080' $T/root/logs/boot.log && $BAND $T/dump/flip00090.ppm $T/root/logs/boot.log top >/dev/null" "every game, screen turned left: Ponpoko turned clockwise (its left side at the top)"
+nosan "$T"
+# a vertical game that isn't flipped (Dream Shopper: the band at the bottom of its upright picture): each side, and "every
+# game" turns it as "vertical games" does
+tate_run t48i dremshpr 0
+expect "[ $rc = 0 ] && grep -q 'running dremshpr .* aspect 0.7500' $T/root/logs/boot.log && grep -q -- '-> [0-9]*,0 810x1080' $T/root/logs/boot.log && $BAND $T/dump/flip00090.ppm $T/root/logs/boot.log bottom >/dev/null" "off: a vertical game that isn't flipped, upright (the band at the bottom)"
+nosan "$T"
+tate_run t48j dremshpr 1
+expect "[ $rc = 0 ] && grep -q 'the picture turned a quarter turn counter-clockwise' $T/root/logs/boot.log && grep -q -- '-> 240,0 1440x1080' $T/root/logs/boot.log && $BAND $T/dump/flip00090.ppm $T/root/logs/boot.log right >/dev/null" "  screen turned right: turned counter-clockwise (the band on the right: the bottom of a screen turned clockwise)"
+nosan "$T"
+tate_run t48k dremshpr 2
+expect "[ $rc = 0 ] && grep -q 'the picture turned a quarter turn clockwise' $T/root/logs/boot.log && $BAND $T/dump/flip00090.ppm $T/root/logs/boot.log left >/dev/null" "  screen turned left: turned clockwise (the band on the left)"
+nosan "$T"
+tate_run t48l dremshpr 3
+expect "[ $rc = 0 ] && grep -q 'TATE mode (Every game, screen turned right): the picture turned a quarter turn counter-clockwise' $T/root/logs/boot.log && $BAND $T/dump/flip00090.ppm $T/root/logs/boot.log right >/dev/null" "  every game, screen turned right: the same as for the vertical games"
 nosan "$T"
 # from the pause menu (Settings, Down x3 from Shader: TATE mode, Right): the paused picture turned at once, behind the
 # menu; the game goes on turned; kept in fbneo-ps5.ini
