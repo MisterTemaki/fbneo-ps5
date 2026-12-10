@@ -9,7 +9,7 @@
 
 > **New in 2.4 — GPU output:** Vulkan/RADV now handles game texture scaling, 11 CRT filters and final presentation. The FBNeo core still generates the source frame on the CPU. Software output remains available. Initial PS5 logs confirm 3840x2160 output and the Easymode style GPU filter in four games; see [validation and limits](ps5/VALIDATION-2.4.md) and [GPU build and settings](ps5/GPU.md).
 
-The installer for 2.5 is **`FBNeoPS5-v2.5.elf`**, produced by `make dist` in `ps5/`. It embeds the complete app and updates an existing installation (2.4 or earlier) under the same title ID. `fbneo-pie.elf` and `fbneo-gpu-pie.elf` are intermediate development files; they do not install the app. The supplied PS5 logs confirm the update from 2.3 to 2.4 and initial GPU operation. See the [2.4 release notes](ps5/RELEASE-2.4.md).
+The installer for 2.5 is **`FBNeoPS5-v2.5.elf`**, produced by `make dist` in `ps5/`. It embeds the complete app and updates an existing installation (2.4 or earlier) under the same title ID. `fbneo-pie.elf` and `fbneo-gpu-pie.elf` are intermediate development files; they do not install the app. The supplied PS5 logs confirm the update from 2.3 to 2.4 and initial GPU operation. See the [2.5 release notes](ps5/RELEASE-2.5.md).
 
 > **The title ID is now PPSA99924** (it was PPSA99012 up to 1.8, which another app in the homebrew catalog uses). From 1.9 on the app installs in `/data/homebrew/PPSA99924/`; our old version under `/data/homebrew/PPSA99012/` stays as a separate icon until you delete it (check that the folder is ours first), and your games, saves and settings are kept. Replace the old ELF in your autoload. See [New title ID](#new-title-id-ppsa99924).
 
