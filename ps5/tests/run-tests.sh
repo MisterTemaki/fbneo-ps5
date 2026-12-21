@@ -3030,6 +3030,23 @@ P=$(PAUSE_SETTINGS 60 4 $RIGHT)
 rc=$(run "$T" "0:0;$P;$(QUITAT 300)" "280" "$T/root/roms/pacman.zip")
 expect "[ $rc = 0 ] && grep -q '^border=1$' $T/root/fbneo-ps5.ini && grep -q '\[border\] pacman -> FBNeo/puckman.png (parent)' $T/root/logs/boot.log && $CHECK $T/dump/flip00280.ppm 100 540 0 0 255 8 >/dev/null" "the pause menu's Settings: Border Auto, shown and kept"
 nosan "$T"
+# Settings (Triangle on the shelf), Up x9 from Shader: Download all borders, Cross: the bezels of the games shown go to
+# borders/wanted.txt, those already there left out (pacman's); with border_download=0, nothing
+ALLBORDERS="0:0;20:$TRIANGLE;22:0;30:$UP;32:0;36:$UP;38:0;42:$UP;44:0;48:$UP;50:0;54:$UP;56:0;60:$UP;62:0;66:$UP;68:0;72:$UP;74:0;78:$UP;80:0;90:$CROSS;92:0;110:$CIRCLE;112:0;$(SHELFQUIT_AT 130)"
+bezel_root t50h 1 pacman=green
+addset ponpoko "$T/root/roms"
+cp "$SETS/mslug/mslug.zip" "$T/root/roms/"
+rc=$(run "$T" "$ALLBORDERS" "100")
+W=$T/root/borders/wanted.txt
+expect "[ $rc = 0 ] && grep -q 'the borders of the library asked for: 2 to download' $T/root/logs/boot.log && [ \"\$(cut -f1 $W | sort | tr '\n' ' ')\" = 'FBNeo/ponpoko.png FBNeo/puckman.png ' ]" "Download all borders: the missing bezels of the games shown (ponpoko, puckman) to borders/wanted.txt, not pacman's (there) or a hidden set's (mslug, incomplete)"
+expect "grep -q '^FBNeo/ponpoko.png	https://raw.githubusercontent.com/thebezelproject/bezelproject-MAME/master/retroarch/overlay/ArcadeBezels/ponpoko.png$' $W" "  each with The Bezel Project's address"
+nosan "$T"
+bezel_root t50i 1
+addset ponpoko "$T/root/roms"
+echo "border_download=0" >>"$T/root/fbneo-ps5.ini"
+rc=$(run "$T" "$ALLBORDERS" "100")
+expect "[ $rc = 0 ] && grep -q 'but border_download=0: nothing downloaded' $T/root/logs/boot.log && [ ! -e $T/root/borders/wanted.txt ]" "border_download=0: Download all borders asks for nothing"
+nosan "$T"
 fi
 
 echo

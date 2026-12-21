@@ -584,10 +584,15 @@ CoverArt CoverService::Art(int i) const
 
 std::string CoverService::CachePath(int i) const
 {
+	return CachePathFor(i, Art(i));
+}
+
+std::string CoverService::CachePathFor(int i, CoverArt art) const
+{
 	const GameInfo& g = m_games[size_t(i)];
 	if (g.nointro.empty())
 		return "";
-	return OrbisDir("covers") + "/" + CoverFileFor(g, Art(i));
+	return OrbisDir("covers") + "/" + CoverFileFor(g, art);
 }
 
 bool CoverService::ArtMissing(int i) const
@@ -712,10 +717,12 @@ void CoverService::Refetch(int i)
 	m_wake.notify_one();
 }
 
-CoverArt CoverService::CycleArt(int i, bool* saved)
+CoverArt CoverService::CycleArt(int i, bool* saved, bool* need_out)
 {
 	if (saved)
 		*saved = true;
+	if (need_out)
+		*need_out = false;
 	if (i < 0 || size_t(i) >= m_games.size() || size_t(i) >= m_art_count || m_games[size_t(i)].nointro.empty())
 		return CoverArt::Flyer;
 	const CoverArt art = NextArt(m_games[size_t(i)].file_base, saved);
@@ -725,30 +732,37 @@ CoverArt CoverService::CycleArt(int i, bool* saved)
 	// shown as it is
 	unlink((cache.substr(0, cache.size() - 4) + ".missing").c_str());
 	const bool need = NeedsDownload(i);
+	if (need_out)
+		*need_out = need;
 	if (need && m_allow_download)
 		m_to_download++;
 	struct stat st = {};
 	const long long mtime = stat(cache.c_str(), &st) == 0 ? (long long)st.st_mtime : -1;
 	std::lock_guard<std::mutex> lock(m_lock);
 	m_fetched[size_t(i)] = 0;
-	if (m_state[size_t(i)] == 2)
-		m_state[size_t(i)] = 0; // loaded again: the card changes to the picture chosen (or the flyer, meanwhile)
+	// loaded again: the card changes to the picture chosen (or the flyer, meanwhile); a load under way (state 1) is for the
+	// choice before, and Run drops its result
+	if (m_state[size_t(i)] != 0)
+		m_state[size_t(i)] = 0;
 	if (m_background && need)
+	{
 		m_refetching[i] = mtime; // the helper's file replaces the card when it lands (PollBackground)
+		m_prio_dirty = true; // and it goes first: covers/priority.txt now, not when the selection moves
+	}
 	m_wake.notify_one();
 	return art;
 }
 
-bool CoverService::Download(int i)
+bool CoverService::Download(int i, CoverArt art)
 {
 	const GameInfo& g = m_games[size_t(i)];
-	const std::string cache = CachePath(i);
+	const std::string cache = CachePathFor(i, art);
 	if (cache.empty())
 		return false;
 	const std::string marker = cache.substr(0, cache.size() - 4) + ".missing";
 	if (m_offline || RecentlyMissing(marker))
 		return false;
-	const std::string url = CoverUrlFor(g, Art(i));
+	const std::string url = CoverUrlFor(g, art);
 	std::vector<uint8_t> data;
 	FBNEO_STAGE(Cover, "http get cover");
 	const int status = FetchCoverUrl(m_http, url, ThumbnailName(g.nointro), data);
@@ -807,7 +821,7 @@ CoverPtr CoverService::Load(int i, bool* downloaded)
 		if (!flyer.empty() && NonEmptyFile(flyer))
 			cands.push_back({flyer, "cache", 0});
 	};
-	const std::string cache = CachePath(i); // the picture chosen (the flyer's file, unless a title screen or a screenshot)
+	const std::string cache = CachePathFor(i, art); // the picture chosen (the flyer's file, unless a title screen or a screenshot)
 	if (art == CoverArt::Flyer)
 		add_flyer();
 	else if (!cache.empty() && NonEmptyFile(cache))
@@ -823,7 +837,7 @@ CoverPtr CoverService::Load(int i, bool* downloaded)
 	if (try_download)
 	{
 		const bool counted = NeedsDownload(i);
-		if (Download(i))
+		if (Download(i, art))
 		{
 			cands.insert(cands.begin(), {cache, "download", art_n});
 			*downloaded = true;
@@ -903,7 +917,7 @@ void CoverService::Run()
 			lock.unlock();
 			if (NeedsDownload(fetch))
 			{
-				Download(fetch);
+				Download(fetch, Art(fetch));
 				DecrementToZero(m_to_download);
 			}
 			lock.lock();
@@ -967,8 +981,9 @@ void CoverService::PollBackground(int focus)
 			}
 		}
 	}
-	// 2. the covers around the selection go first: covers/priority.txt, nearest first
-	if (focus != m_prio_focus)
+	// 2. the covers around the selection go first: covers/priority.txt, nearest first (2.6: and again when a card's picture
+	// changed)
+	if (focus != m_prio_focus || m_prio_dirty.exchange(false))
 	{
 		m_prio_focus = focus;
 		std::string text;

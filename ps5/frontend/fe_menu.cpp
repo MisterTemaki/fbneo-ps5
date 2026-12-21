@@ -310,6 +310,8 @@ struct BorderAsk
 
 std::string BorderDownloadValue()
 {
+	if (!Config().border_download)
+		return "Downloads off"; // border_download=0 in fbneo-ps5.ini: the press does nothing
 	const CoverProgress p = ReadBorderProgress();
 	const double age = Now() - g_border_ask.at;
 	if (p.valid && p.left > 0)

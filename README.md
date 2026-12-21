@@ -101,8 +101,8 @@ on the console: `FBNeoPS5.elf` is about 22 MB.
 When it opens, the app asks the helper to let it out of its sandbox; without that an app sees neither `/data`
 nor USB drives. The request is the one PS5SX2 makes:
 
-- **Who is asked, in order:** the FBNeo helper (127.0.0.1:9092 since 1.9; 1.8's used 9082; older helpers used 9078 in 1.0 and 9079 up to
-  1.7, and are left alone),
+- **Who is asked, in order:** the FBNeo helper (127.0.0.1:9098 since 2.6; 1.9 to 2.5's used 9092, 1.8's 9082; older helpers used 9078 in
+  1.0 and 9079 up to 1.7, and are left alone),
   then etaHEN (9028) and the daemon on port 9069.
 - **If nobody answers:** the app carries a copy of the helper (`FBNeoPS5-helper.elf`), sends it to the ELF loader
   (127.0.0.1:9021) and asks again. So the icon keeps working after a reboot, as long as the ELF loader runs.
@@ -132,6 +132,10 @@ current release's ELF.
   year, set name, what is missing) on the right. **Up / Down** a game, **L2 / R2** a page, **Left / Right** the letter.
   **The touch pad** on the shelf switches between the shelf and the list (**Settings, LIBRARY, Library view** too; kept
   as `shelf_view` in `fbneo-ps5.ini`).
+- **The helper listens on a new port, 9098** (it was 9092 from 1.9 to 2.5): 2.5's helper can't download the borders or
+  the other pictures, so after an update a 2.5 helper still running is left alone and the app starts its own through the
+  ELF loader (as when no helper runs; after an update from the app too). Until the console restarts both may download
+  the same covers in the background; each writes its own temporary files.
 - **Other covers** (fbneo-ps5#9): **Square** on a game switches its card between its **flyer** (as before), its **title
   screen** and a **screenshot**, from the same libretro-thumbnails collection; the one chosen is downloaded the first
   time, and kept per set in `covers/art.txt`. Up to 2.5 Square downloaded the cover again; a picture the server didn't
@@ -256,7 +260,7 @@ Settings, SYSTEM, Debug logs, to report a problem).
 
 **1.9:** **New title ID: PPSA99924** (it was PPSA99012, which another app in the homebrew catalog uses; see
 [New title ID](#new-title-id-ppsa99924)). Nothing under the old ID is touched (it may be
-another app's): an earlier version of ours stays as its own icon until you delete it. Games, saves and settings are shared. The helper listens on port 9092.
+another app's): an earlier version of ours stays as its own icon until you delete it. Games, saves and settings are shared. The helper listens on port 9092 (9098 since 2.6).
 **Updates from the app** (Settings, SYSTEM, Updates), as Porpoise does: see [Updates](#updates). A big library
 no longer holds "Looking for games..." for long: each zip is looked at once per start (the ROM check of a set
 keeps the size and date the folder walk read, instead of asking the drive again for every set, its parent and
@@ -368,7 +372,9 @@ From 1.9 on, the app updates itself from this repository's GitHub releases, as
   payload follows the same rules. Games, saves and settings aren't touched.
 - **Your autoload:** the app updated this way is newer than the ELF in your autoload. The older ELF sees that and
   leaves the app alone (its notification says so), and its helper still serves the newer app. Put the new ELF in
-  your autoload when you can: a new version may come with a new helper.
+  your autoload when you can: a new version may come with a new helper. 2.6's helper listens on a new port (9098):
+  updated from 2.5 or older, the app starts its own helper through the ELF loader, as it does when no helper runs, and
+  the older one (on 9092) is left alone until the console restarts.
 
 For a release, `make dist` builds the zip (`build/dist/FBNeoPS5-v<version>-PPSA99924.zip`, the app
 folder stored without compression, with its manifest). Attach it to the GitHub release, tagged `v<version>`,

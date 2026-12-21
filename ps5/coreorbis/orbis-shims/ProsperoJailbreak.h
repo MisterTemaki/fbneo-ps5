@@ -24,7 +24,10 @@ namespace jailbreak
 // download the covers) on 9079; 1.8's, with its own HTTPS, listens on 9082, so an older helper still running
 // (until the console restarts) is left alone and the app starts its own.
 // 1.9 moved the app to a new title ID (PPSA99924): older helpers only let PPSA99012 out, so 1.9's listens on 9092.
-constexpr int kHelperPort = 9092;
+// 2.6: the helper downloads the borders and the title screens and screenshots of the cards too, which 1.9 to 2.5's can't:
+// 2.6's listens on 9098, so a 2.5 helper still running (until the console restarts: an update from the app leaves it) is
+// left alone and the app starts its own.
+constexpr int kHelperPort = 9098;
 // the ELF loader the helper is sent to when it isn't running (FBNEO_ELFLDR_PORT on the host)
 constexpr int kElfLoaderPort = 9021;
 

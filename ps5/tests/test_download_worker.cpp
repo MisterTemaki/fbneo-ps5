@@ -10,6 +10,7 @@
 
 #include "OrbisPaths.h"
 
+#include <dirent.h>
 #include <sys/stat.h>
 #include <unistd.h>
 
@@ -92,6 +93,22 @@ bool Exists(const std::string& path)
 	return stat(path.c_str(), &st) == 0;
 }
 
+// files named *.part in a folder (what WriteFileAtomicTo leaves when it stops half way)
+int CountParts(const std::string& dir)
+{
+	int n = 0;
+	if (DIR* d = opendir(dir.c_str()))
+	{
+		while (const dirent* e = readdir(d))
+		{
+			const size_t len = strlen(e->d_name);
+			n += len > 5 && strcmp(e->d_name + len - 5, ".part") == 0 ? 1 : 0;
+		}
+		closedir(d);
+	}
+	return n;
+}
+
 bool IsPng(const std::string& path)
 {
 	return Read(path).compare(0, 4, "\x89PNG") == 0;
@@ -136,7 +153,11 @@ int main()
 		"borders land in borders/FBNeo/");
 	CHECK(IsPng(covers + "/FBNeo/Pac-Man (Midway).png") && IsPng(covers + "/FBNeo/1942 (Revision B).png"), "covers land in covers/FBNeo/");
 	CHECK(!Exists(covers + "/FBNeo/sf2.png") && !Exists(borders + "/FBNeo/Pac-Man (Midway).png"), "and nowhere else");
-	CHECK(!Exists(borders + "/FBNeo/sf2.png.part") && !Exists(covers + "/FBNeo/Pac-Man (Midway).png.part"), "no temporary file is left");
+	// (2.6: a temporary file is <file>.<pid>.part, the helper's own)
+	const std::string pid = std::to_string(getpid());
+	CHECK(!Exists(borders + "/FBNeo/sf2.png." + pid + ".part") && !Exists(covers + "/FBNeo/Pac-Man (Midway).png." + pid + ".part") &&
+			  CountParts(borders + "/FBNeo") == 0 && CountParts(covers + "/FBNeo") == 0,
+		"no temporary file is left");
 
 	const fe::CoverProgress bp = fe::ReadBorderProgress(), cp = fe::ReadCoverProgress();
 	CHECK(bp.valid && bp.left == 0 && bp.fetched == 3 && bp.state == "idle", "borders/progress.txt: nothing left, 3 fetched");

@@ -191,7 +191,7 @@ private:
 struct Backdrop
 {
 	std::vector<uint32_t> px; // W*H
-	const CoverTex* from = nullptr;
+	const CoverTex* from = nullptr; // which cover it was made from: compared only (the texture may be gone since)
 	bool floor = true; // 2.6: the shelf's floor under the covers (the list view has none)
 };
 
@@ -892,6 +892,12 @@ void ShelfShutdown()
 int DownloadBorders()
 {
 	const std::string pack = OrbisDir("borders");
+	if (!Config().border_download)
+	{
+		// border_download=0: no downloads at all (Auto uses what is in the folder)
+		OrbisLog("[border] the borders of the library asked for, but border_download=0: nothing downloaded");
+		return 0;
+	}
 	const std::vector<WantedCover> wanted = border::MissingBorders(pack, S().all);
 	border::WriteWantedBorders(pack, wanted);
 	OrbisLog("[border] the borders of the library asked for: %zu to download", wanted.size());
@@ -1329,8 +1335,8 @@ std::string Shelf()
 			// 2.6 (fbneo-ps5#9): the card's picture: the flyer, the title screen, a screenshot, the flyer... (kept per set in
 			// covers/art.txt); one that isn't here yet is fetched (a "not on the server" of before is asked again, as
 			// Square's new try did up to 2.5), the card showing the flyer meanwhile
-			bool saved = true;
-			const CoverArt art = st.covers.CycleArt(sel, &saved);
+			bool saved = true, need = false;
+			const CoverArt art = st.covers.CycleArt(sel, &saved, &need);
 			toast = !saved ? "Could not save the cover choice."
 				: art == CoverArt::Title ? "Cover: title screen"
 				: art == CoverArt::Snap ? "Cover: screenshot"
@@ -1339,7 +1345,7 @@ std::string Shelf()
 			OrbisLog("[shelf] %s: cover %s%s", st.games[size_t(sel)].file_base.c_str(), CoverArtName(art),
 				saved ? "" : " (not saved)");
 			dirty = true;
-			if (!ShelfDownloads()) // the console: the helper fetches it (or the prefetch at the next start)
+			if (!ShelfDownloads() && need) // the console: the helper fetches it (or the prefetch at the next start)
 			{
 				cfg.last_rom = st.games[size_t(sel)].path;
 				cfg.Save();
@@ -1394,8 +1400,10 @@ std::string Shelf()
 		const bool want_floor = cfg.shelf_view != 1;
 		if (bd_cur.floor != want_floor)
 		{
-			// 2.6: the view switched: the same backdrop with or without the floor, at once
-			BuildBackdrop(pool, bd_cur, bd_cur.from, want_floor);
+			// 2.6: the view switched: the backdrop with or without the floor, at once, from the selected cover as it is now
+			// (bd_cur.from may be gone: a letter, a maker or a setting frees the textures; it is only ever compared)
+			BuildBackdrop(pool, bd_cur, sel_tex, want_floor);
+			bd_wanted = sel_tex;
 			bd_old.px.clear();
 			fade = 1.0f;
 			dirty = true;

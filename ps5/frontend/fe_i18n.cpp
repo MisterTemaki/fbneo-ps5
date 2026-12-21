@@ -710,6 +710,7 @@ const Entry kTable[] = {
 	{"Nothing to fetch", "Nada que descargar", "Nada para baixar", "Rien à télécharger", "Nichts zu laden"},
 	{"Waiting for the helper", "Esperando al helper", "Aguardando o helper", "En attente du helper", "Warte auf den Helper"},
 	{"%d fetched", "%d descargados", "%d baixadas", "%d téléchargées", "%d geladen"},
+	{"Downloads off", "Descargas desactivadas", "Downloads desligados", "Téléchargements désactivés", "Downloads aus"},
 	{"Auto: the game's own border in /data/fbneo/borders, else The Bezel Project's, downloaded the first time you play it; "
 	 "until then, or for a game it has none for, the default frame. Off while TATE mode turns the picture.",
 		"Auto: el marco propio del juego en /data/fbneo/borders, si no el de The Bezel Project, descargado la primera vez que "

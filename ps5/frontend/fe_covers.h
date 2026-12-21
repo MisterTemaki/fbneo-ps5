@@ -105,7 +105,8 @@ public:
 	void Refetch(int index);
 	// 2.6: Square on the shelf: game i's card shows the next picture (NextArt), fetched when it isn't there (a "not on the
 	// server" of before is asked again). Returns the choice now.
-	CoverArt CycleArt(int index, bool* saved);
+	// *need (optional): the picture chosen has to be downloaded.
+	CoverArt CycleArt(int index, bool* saved, bool* need = nullptr);
 	// The choice game i's card is for, and whether the server said it has none (the card shows the flyer then).
 	CoverArt ArtOf(int index) const { return Art(index); }
 	bool ArtMissing(int index) const;
@@ -121,8 +122,9 @@ public:
 private:
 	void Run();
 	CoverPtr Load(int i, bool* downloaded);
-	bool Download(int i);
+	bool Download(int i, CoverArt art);
 	std::string CachePath(int i) const;
+	std::string CachePathFor(int i, CoverArt art) const; // (2.6: the choice read once, by Load)
 	// No cover of its own, none beside the ROM, none downloaded, and no recent 404: a download is wanted.
 	// Touches the disk: never called with m_lock held.
 	bool NeedsDownload(int i) const;
@@ -137,6 +139,7 @@ private:
 	// worker: atomics, so no lock is needed around a path (CachePath)
 	std::unique_ptr<std::atomic<uint8_t>[]> m_art;
 	size_t m_art_count = 0;
+	std::atomic<bool> m_prio_dirty{false}; // 2.6: a card's picture changed: covers/priority.txt is written again
 	CoverArt Art(int i) const;
 	std::map<int, long long> m_refetching; // Square in background mode: game -> its cover file's mtime then
 	int m_prio_focus = -1;
