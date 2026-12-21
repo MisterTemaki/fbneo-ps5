@@ -122,6 +122,10 @@ void Settings::Load()
 			aspect = Clamp(n, 0, 2);
 		else if (key == "tate")
 			tate = Clamp(n, 0, 4);
+		else if (key == "border")
+			border = Clamp(n, 0, 2);
+		else if (key == "border_download")
+			border_download = n != 0;
 		else if (key == "smooth")
 			smooth = n != 0;
 		else if (key == "scanlines")
@@ -170,6 +174,8 @@ void Settings::Load()
 			shelf_family = Clamp(n, 0, 64);
 		else if (key == "shelf_letter")
 			shelf_letter = std::string(val).substr(0, 1);
+		else if (key == "shelf_view")
+			shelf_view = Clamp(n, 0, 1);
 		else if (key == "last_tab")
 			last_tab = Clamp(n, 0, 2);
 		else if (key == "last_rom")
@@ -195,6 +201,8 @@ void Settings::Save() const
 	fprintf(f, "shader=%d\n", shader);
 	fprintf(f, "aspect=%d\n", aspect);
 	fprintf(f, "tate=%d\n", tate);
+	fprintf(f, "border=%d\n", border);
+	fprintf(f, "border_download=%d\n", border_download ? 1 : 0);
 	fprintf(f, "smooth=%d\n", smooth ? 1 : 0);
 	fprintf(f, "scanlines=%d\n", scanlines ? 1 : 0);
 	fprintf(f, "show_fps=%d\n", show_fps ? 1 : 0);
@@ -216,6 +224,7 @@ void Settings::Save() const
 	fprintf(f, "debug_logs=%d\n", debug_logs ? 1 : 0);
 	fprintf(f, "shelf_family=%d\n", shelf_family);
 	fprintf(f, "shelf_letter=%s\n", shelf_letter.c_str());
+	fprintf(f, "shelf_view=%d\n", shelf_view);
 	fprintf(f, "last_tab=%d\n", last_tab);
 	fprintf(f, "last_rom=%s\n", last_rom.c_str());
 	bool ok = ferror(f) == 0;

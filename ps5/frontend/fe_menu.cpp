@@ -8,10 +8,12 @@
 #include "fe_menu.h"
 #include "fe_osk.h"
 
+#include "fe_coverworker.h"
 #include "fe_emu.h"
 #include "fe_games.h"
 #include "fe_i18n.h"
 #include "fe_settings.h"
+#include "fe_shelf.h"
 #include "fe_text.h"
 
 #include "OrbisPaths.h"
@@ -240,6 +242,7 @@ enum SettingRow
 	S_SCALE,
 	S_ASPECT,
 	S_TATE, // 2.5 (fbneo-ps5#7)
+	S_BORDER, // 2.6 (fbneo-ps5#8): the art around the picture (fe_border.h)
 	S_SMOOTH,
 	S_SCANLINES,
 	S_FPS,
@@ -259,7 +262,9 @@ enum SettingRow
 	S_PAD_LAST = S_PAD_FIRST + emu::kPads - 1,
 	S_BTN_DEFAULT, // "Default controls": the buttons and the players
 	H_LIBRARY,
+	S_VIEW, // 2.6 (fbneo-ps5#9): the shelf or the list
 	S_COVERS,
+	S_BORDERS_ALL, // 2.6 (fbneo-ps5#8): Download all borders (an action)
 	S_CLONES,
 	S_INCOMPLETE,
 	S_BIOS,
@@ -282,6 +287,40 @@ std::string NetworkSummary()
 	for (const NetfsShareInfo& i : shares)
 		ready += i.state == NetfsState::Ready;
 	return Fmt(T("%d of %d connected"), ready, int(shares.size()));
+}
+
+// 2.6 (fbneo-ps5#8): Settings::border: nothing, the game's own art from /data/fbneo/borders (else a default, else the
+// built-in frame), or the default frame only.
+const char* BorderName(int b)
+{
+	switch (b)
+	{
+		case 1: return "Auto";
+		case 2: return "Default frame";
+		default: return "Off";
+	}
+}
+
+// The Download all borders row: what the helper is doing (borders/progress.txt), or what the last press asked for.
+struct BorderAsk
+{
+	double at = -1000;
+	int queued = 0;
+} g_border_ask;
+
+std::string BorderDownloadValue()
+{
+	const CoverProgress p = ReadBorderProgress();
+	const double age = Now() - g_border_ask.at;
+	if (p.valid && p.left > 0)
+		return Fmt(T("%d left"), int(p.left));
+	if (age < 6.0)
+		return g_border_ask.queued > 0 ? Fmt(T("%d queued"), g_border_ask.queued) : std::string("Nothing to fetch");
+	if (g_border_ask.queued > 0 && !p.valid && age < 120.0)
+		return "Waiting for the helper";
+	if (p.valid && p.fetched > 0)
+		return Fmt(T("%d fetched"), int(p.fetched));
+	return "";
 }
 
 // The game's buttons, when one is running (the layouts depend on how many it has: auto)
@@ -373,6 +412,7 @@ Row SettingRowFor(int s)
 		case S_SCALE: return {"Screen size", ps5video::ScaleName(ps5video::Scale(c.scale))};
 		case S_ASPECT: return {"Aspect ratio", emu::kAspects[c.aspect % emu::kAspectCount].name};
 		case S_TATE: return {"TATE mode (screen on its side)", emu::kTate[c.tate % emu::kTateCount].name};
+		case S_BORDER: return {"Border", BorderName(c.border)};
 		case S_SMOOTH: return {"Smooth picture", c.shader ? "(shader)" : OnOff(c.smooth), c.shader == 0};
 		case S_SCANLINES: return {"Scanlines (CRT effect)", c.shader ? "(shader)" : OnOff(c.scanlines), c.shader == 0};
 		case S_FPS: return {"Show FPS", OnOff(c.show_fps)};
@@ -406,7 +446,14 @@ Row SettingRowFor(int s)
 		}
 		case S_BTN_DEFAULT: return {"Default controls (buttons and players)", ""};
 		case H_LIBRARY: return {"LIBRARY", "", true, true};
+		case S_VIEW: return {"Library view", c.shelf_view == 1 ? "List" : "Shelf"};
 		case S_COVERS: return {"Download covers", OnOff(c.covers_download)};
+		case S_BORDERS_ALL:
+		{
+			Row r{"Download all borders", BorderDownloadValue()};
+			r.action = true;
+			return r;
+		}
 		case S_CLONES: return {"Show clones (other versions)", OnOff(c.show_clones)};
 		case S_INCOMPLETE: return {"Show incomplete sets", OnOff(c.show_incomplete)};
 		case S_BIOS:
@@ -492,6 +539,7 @@ void ChangeSetting(int s, int dir)
 		case S_SCALE: c.scale = Cycle(c.scale, dir, int(ps5video::Scale::Count)); break;
 		case S_ASPECT: c.aspect = Cycle(c.aspect, dir, emu::kAspectCount); break;
 		case S_TATE: c.tate = Cycle(c.tate, dir, emu::kTateCount); break;
+		case S_BORDER: c.border = Cycle(c.border, dir, 3); break;
 		case S_SMOOTH: c.smooth = !c.smooth; break;
 		case S_SCANLINES: c.scanlines = !c.scanlines; break;
 		case S_FPS: c.show_fps = !c.show_fps; break;
@@ -505,6 +553,7 @@ void ChangeSetting(int s, int dir)
 			emu::SetControls(l); // in a game, for that game only
 			break;
 		}
+		case S_VIEW: c.shelf_view = c.shelf_view == 1 ? 0 : 1; break;
 		case S_COVERS: c.covers_download = !c.covers_download; break;
 		case S_CLONES: c.show_clones = !c.show_clones; break;
 		case S_INCOMPLETE: c.show_incomplete = !c.show_incomplete; break;
@@ -666,6 +715,18 @@ void SettingsScreen(bool over_game)
 		}
 		else if (sel == S_UPDATES && !g_upd.helper)
 			DrawText(80, H - 130, T("Updates are downloaded by the helper: send the payload, then open Settings again."), 2, kDim);
+		else if (sel == S_BORDER || sel == S_BORDERS_ALL)
+		{
+			// 2.6: where the borders come from (two lines at most, as the TATE note below)
+			const std::vector<std::string> lines = WrapText(T(sel == S_BORDER
+				? "Auto: the game's own border in /data/fbneo/borders, else The Bezel Project's, downloaded the first time you "
+				  "play it; until then, or for a game it has none for, the default frame. Off while TATE mode turns the picture."
+				: "The Bezel Project's borders for every game in the library, downloaded by the helper in the background."),
+				2, W - 160, 2);
+			ps5video::FillRect(0, H - 148, W, 68, kBg);
+			for (size_t i = 0; i < lines.size(); i++)
+				DrawText(80, H - 142 + int(i) * 30, lines[i].c_str(), 2, kDim);
+		}
 		else if (sel == S_TATE)
 		{
 			// 2.5: what the choices mean (two lines at most, as the update's reason above)
@@ -695,6 +756,14 @@ void SettingsScreen(bool over_game)
 		{
 			if (n.ok)
 				BiosScreen(over_game);
+		}
+		else if (sel == S_BORDERS_ALL)
+		{
+			if (n.ok)
+			{
+				g_border_ask.queued = DownloadBorders();
+				g_border_ask.at = Now();
+			}
 		}
 		else if (sel == S_PAD_CHOOSE)
 		{

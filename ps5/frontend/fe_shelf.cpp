@@ -3,6 +3,7 @@
 
 #include "fe_shelf.h"
 
+#include "fe_borderfetch.h"
 #include "fe_covers.h"
 #include "fe_favs.h"
 #include "fe_games.h"
@@ -191,12 +192,14 @@ struct Backdrop
 {
 	std::vector<uint32_t> px; // W*H
 	const CoverTex* from = nullptr;
+	bool floor = true; // 2.6: the shelf's floor under the covers (the list view has none)
 };
 
-void BuildBackdrop(Pool& pool, Backdrop& bd, const CoverTex* tex)
+void BuildBackdrop(Pool& pool, Backdrop& bd, const CoverTex* tex, bool floor = true)
 {
 	bd.px.resize(size_t(W) * H);
 	bd.from = tex;
+	bd.floor = floor;
 	// 1. a 64x36 thumbnail: the cover's smallest level, scaled to fill (cropped), or a plain colour
 	constexpr int TW = 64, TH = 36;
 	float small[TH][TW][3];
@@ -266,7 +269,7 @@ void BuildBackdrop(Pool& pool, Backdrop& bd, const CoverTex* tex)
 			const float wy = std::clamp(fy - y0, 0.0f, 1.0f);
 			const float vy = (y - H * 0.45f) / (H * 0.75f);
 			float floor_k = 1.0f;
-			if (y > floor_y)
+			if (floor && y > floor_y)
 				floor_k = 0.78f - 0.25f * std::min(1.0f, (y - floor_y) / (H - floor_y));
 			uint32_t* row = &bd.px[size_t(y) * W];
 			for (int x = x0; x < x1; x++)
@@ -289,7 +292,7 @@ void BuildBackdrop(Pool& pool, Backdrop& bd, const CoverTex* tex)
 	});
 	// a faint horizon line on the floor
 	const int fy = int(floor_y);
-	for (int x = 0; x < W; x++)
+	for (int x = 0; x < W && floor; x++)
 	{
 		const float k = 1.0f - std::abs(x - W * 0.5f) / (W * 0.5f);
 		uint32_t& p = bd.px[size_t(fy) * W + x];
@@ -809,11 +812,72 @@ void DrawStarBadge(int cx, int cy)
 	DrawText(cx - TextWidth(kStar, 5) / 2, cy - 29, kStar, 5, kStarColor);
 }
 
-// A short message over the shelf ("Added to favorites"), in a box above the game's name.
-void DrawToast(const char* text)
+// ---- 2.6 (fbneo-ps5#9): the list view -------------------------------------------------------------------------------
+// The games of the storage tab, the maker and the letter as a list on the left (a page of kListRows), the selected game's
+// cover and details on the right; Up / Down a game, L2 / R2 a page, Left / Right the letter. The touch pad switches
+// between it and the shelf (Settings > Library view too).
+constexpr int kListX = 60, kListY = 212, kListW = 1030, kListRowH = 52, kListRows = 14;
+constexpr int kCoverBoxX = 1150, kCoverBoxY = 212, kCoverBoxW = 690, kCoverBoxH = 440;
+
+// A cover flat, as large as fits in the box at its own shape, centred; bilinear from the mip level nearest its size, the
+// bands of columns on the pool.
+void DrawFlatCover(Pool& pool, const CoverTex& t, int bx, int by, int bw, int bh)
 {
-	const std::string fit = FitText(text, 3, W - 300);
-	const int tw = TextWidth(fit.c_str(), 3), bw = tw + 70, bh = 58, bx = (W - bw) / 2, by = 712;
+	const float s = std::min(float(bw) / float(t.w[0]), float(bh) / float(t.h[0]));
+	const int dw = std::max(1, int(t.w[0] * s)), dh = std::max(1, int(t.h[0] * s));
+	const int x0 = bx + (bw - dw) / 2, y0 = by + (bh - dh) / 2;
+	const int l = s < 0.38f ? 2 : s < 0.75f ? 1 : 0;
+	const int tw = t.w[l], th = t.h[l];
+	const uint32_t* px = t.px[l].data();
+	uint32_t* surf = ps5video::Surface();
+	pool.Run([&](int bx0, int bx1) {
+		const int xa = std::max({bx0, x0, 0}), xb = std::min({bx1, x0 + dw, W});
+		for (int x = xa; x < xb; x++)
+		{
+			const float u = (x - x0 + 0.5f) * tw / dw - 0.5f;
+			const int u0 = std::clamp(int(std::floor(u)), 0, tw - 1), u1 = std::min(u0 + 1, tw - 1);
+			const uint32_t fu = uint32_t(std::clamp(u - std::floor(u), 0.0f, 1.0f) * 256);
+			const uint32_t* c0 = px + size_t(u0) * th;
+			const uint32_t* c1 = px + size_t(u1) * th;
+			for (int y = std::max(0, y0); y < std::min(H, y0 + dh); y++)
+			{
+				const float v = (y - y0 + 0.5f) * th / dh - 0.5f;
+				const int v0 = std::clamp(int(std::floor(v)), 0, th - 1), v1 = std::min(v0 + 1, th - 1);
+				const uint32_t fv = uint32_t(std::clamp(v - std::floor(v), 0.0f, 1.0f) * 256);
+				surf[size_t(y) * W + x] = Lerp32(Lerp32(c0[v0], c0[v1], fv), Lerp32(c1[v0], c1[v1], fv), fu);
+			}
+		}
+	});
+	// a thin frame in the shelf's accent
+	const uint32_t edge = Rgb(150, 125, 255);
+	ps5video::FillRect(x0 - 3, y0 - 3, dw + 6, 3, edge);
+	ps5video::FillRect(x0 - 3, y0 + dh, dw + 6, 3, edge);
+	ps5video::FillRect(x0 - 3, y0, 3, dh, edge);
+	ps5video::FillRect(x0 + dw, y0, 3, dh, edge);
+}
+
+// The words for a card's picture when it is a title screen or a screenshot the player chose (Square), or "" for the flyer.
+std::string ArtNote(CoverService& covers, int index, const CoverTex* tex, bool offline)
+{
+	const CoverArt art = covers.ArtOf(index);
+	if (art == CoverArt::Flyer)
+		return "";
+	if (tex && tex->art == int(art))
+		return T(art == CoverArt::Title ? "title screen" : "screenshot");
+	if (covers.ArtMissing(index))
+		return T(art == CoverArt::Title ? "no title screen on the server" : "no screenshot on the server");
+	if (offline)
+		return T(art == CoverArt::Title ? "title screen: next time online" : "screenshot: next time online");
+	return T(art == CoverArt::Title ? "title screen: downloading" : "screenshot: downloading");
+}
+
+// A short message over the shelf ("Added to favorites"), in a box above the game's name (2.6: the list view: over the
+// bottom of the cover, centred on it).
+void DrawToast(const char* text, bool list_view = false)
+{
+	const int cx = list_view ? kCoverBoxX + kCoverBoxW / 2 : W / 2, by = list_view ? kCoverBoxY + kCoverBoxH - 90 : 712;
+	const std::string fit = FitText(text, 3, list_view ? kCoverBoxW - 70 : W - 300);
+	const int tw = TextWidth(fit.c_str(), 3), bw = tw + 70, bh = 58, bx = cx - bw / 2;
 	ps5video::FillRect(bx - 3, by - 3, bw + 6, bh + 6, Rgb(150, 125, 255));
 	ps5video::FillRect(bx, by, bw, bh, Rgb(26, 24, 48));
 	DrawText(bx + 35, by + 13, fit.c_str(), 3, Rgb(240, 240, 250));
@@ -823,6 +887,15 @@ void DrawToast(const char* text)
 void ShelfShutdown()
 {
 	S().covers.Stop();
+}
+
+int DownloadBorders()
+{
+	const std::string pack = OrbisDir("borders");
+	const std::vector<WantedCover> wanted = border::MissingBorders(pack, S().all);
+	border::WriteWantedBorders(pack, wanted);
+	OrbisLog("[border] the borders of the library asked for: %zu to download", wanted.size());
+	return int(wanted.size());
 }
 
 std::string Shelf()
@@ -980,11 +1053,12 @@ std::string Shelf()
 	Backdrop bd_cur, bd_old;
 	float fade = 1.0f; // 0..1: old -> cur
 	FBNEO_STAGE(Shelf, "build backdrop");
-	BuildBackdrop(pool, bd_cur, nullptr);
+	BuildBackdrop(pool, bd_cur, nullptr, cfg.shelf_view != 1);
 	FBNEO_STAGE(Shelf, "first frame");
 	const CoverTex* bd_wanted = nullptr;
 
-	Repeat rep_l, rep_r, rep_l2, rep_r2;
+	Repeat rep_l, rep_r, rep_l2, rep_r2, rep_u, rep_d;
+	int list_top = 0; // 2.6: the list view's first row shown
 	ps5input::Poll();
 	uint32_t prev = ps5input::Pad(0).buttons;
 	double last = Now();
@@ -1047,7 +1121,8 @@ std::string Shelf()
 		const uint32_t down = cur & ~prev;
 		prev = cur;
 		const int old_sel = sel;
-		if (n > 0)
+		const bool list_view = cfg.shelf_view == 1; // 2.6 (fbneo-ps5#9)
+		if (n > 0 && !list_view)
 		{
 			if (rep_l.Fire(cur & SCE_PAD_BUTTON_LEFT, now))
 				sel = std::max(0, sel - 1);
@@ -1059,10 +1134,24 @@ std::string Shelf()
 			if (rep_r2.Fire(cur & SCE_PAD_BUTTON_R2, now))
 				sel = std::min(n - 1, sel + 10);
 		}
-		// Up / Down: the previous / next letter that has games; L3 / R3 (the sticks pressed): the previous / next maker
-		// (the letter kept when that maker has games under it; L2 / R2 did up to 2.0). The selection stays on the same
-		// game when it is still shown.
-		const bool letter_key = (down & (SCE_PAD_BUTTON_UP | SCE_PAD_BUTTON_DOWN)) != 0;
+		else if (n > 0)
+		{
+			// the list: Up / Down a game, L2 / R2 a page (the first / last game at the ends)
+			if (rep_u.Fire(cur & SCE_PAD_BUTTON_UP, now))
+				sel = std::max(0, sel - 1);
+			if (rep_d.Fire(cur & SCE_PAD_BUTTON_DOWN, now))
+				sel = std::min(n - 1, sel + 1);
+			if (rep_l2.Fire(cur & SCE_PAD_BUTTON_L2, now))
+				sel = std::max(0, sel - kListRows);
+			if (rep_r2.Fire(cur & SCE_PAD_BUTTON_R2, now))
+				sel = std::min(n - 1, sel + kListRows);
+		}
+		// Up / Down (the list: Left / Right): the previous / next letter that has games; L3 / R3 (the sticks pressed): the
+		// previous / next maker (the letter kept when that maker has games under it; L2 / R2 did up to 2.0). The selection
+		// stays on the same game when it is still shown.
+		const uint32_t letter_bits = list_view ? (SCE_PAD_BUTTON_LEFT | SCE_PAD_BUTTON_RIGHT) : (SCE_PAD_BUTTON_UP | SCE_PAD_BUTTON_DOWN);
+		const uint32_t letter_next = list_view ? SCE_PAD_BUTTON_RIGHT : SCE_PAD_BUTTON_DOWN;
+		const bool letter_key = (down & letter_bits) != 0;
 		const uint32_t maker_bits = down & (SCE_PAD_BUTTON_L3 | SCE_PAD_BUTTON_R3);
 		const bool maker_key = maker_bits != 0 && maker_bits != (SCE_PAD_BUTTON_L3 | SCE_PAD_BUTTON_R3) && ftabs.size() > 1;
 		if (letter_key || maker_key)
@@ -1077,7 +1166,7 @@ std::string Shelf()
 			else
 			{
 				const std::vector<bool> has = LettersWithGames(in_family);
-				const int dir = (down & SCE_PAD_BUTTON_DOWN) ? 1 : -1;
+				const int dir = (down & letter_next) ? 1 : -1;
 				const char* p = st.letter ? strchr(kLetters, st.letter) : nullptr;
 				int at = p ? int(p - kLetters) : 0;
 				for (int i = 0; i < 27; i++)
@@ -1237,8 +1326,18 @@ std::string Shelf()
 		}
 		else if ((down & SCE_PAD_BUTTON_SQUARE) && n > 0)
 		{
-			st.covers.Refetch(sel);
-			st.slots[size_t(sel)] = nullptr;
+			// 2.6 (fbneo-ps5#9): the card's picture: the flyer, the title screen, a screenshot, the flyer... (kept per set in
+			// covers/art.txt); one that isn't here yet is fetched (a "not on the server" of before is asked again, as
+			// Square's new try did up to 2.5), the card showing the flyer meanwhile
+			bool saved = true;
+			const CoverArt art = st.covers.CycleArt(sel, &saved);
+			toast = !saved ? "Could not save the cover choice."
+				: art == CoverArt::Title ? "Cover: title screen"
+				: art == CoverArt::Snap ? "Cover: screenshot"
+										: "Cover: flyer";
+			toast_until = now + 2.0;
+			OrbisLog("[shelf] %s: cover %s%s", st.games[size_t(sel)].file_base.c_str(), CoverArtName(art),
+				saved ? "" : " (not saved)");
 			dirty = true;
 			if (!ShelfDownloads()) // the console: the helper fetches it (or the prefetch at the next start)
 			{
@@ -1246,6 +1345,17 @@ std::string Shelf()
 				cfg.Save();
 				CoversRestartIfNeeded(st.all, cfg.covers_download, true, Loading);
 			}
+		}
+		if (down & SCE_PAD_BUTTON_TOUCH_PAD)
+		{
+			// 2.6 (fbneo-ps5#9): the shelf or the list, kept (Settings > Library view)
+			cfg.shelf_view = cfg.shelf_view == 1 ? 0 : 1;
+			cfg.Save();
+			toast = cfg.shelf_view == 1 ? "List view" : "Shelf view";
+			toast_until = now + 1.5;
+			pos = float(sel);
+			OrbisLog("[shelf] view: %s", cfg.shelf_view == 1 ? "list" : "shelf");
+			dirty = true;
 		}
 		if (down & SCE_PAD_BUTTON_OPTIONS)
 		{
@@ -1267,8 +1377,10 @@ std::string Shelf()
 		if (after != before)
 			dirty = true;
 
-		// -- glide
+		// -- glide (the shelf; the list jumps)
 		const float target = float(sel);
+		if (cfg.shelf_view == 1)
+			pos = target;
 		if (std::abs(target - pos) > 0.0005f)
 		{
 			pos += (target - pos) * (1.0f - std::exp(-dt * 11.0f));
@@ -1279,11 +1391,20 @@ std::string Shelf()
 
 		// -- backdrop follows the selection once it rests for a moment
 		const CoverTex* sel_tex = (n > 0 && st.slots[size_t(sel)]) ? st.slots[size_t(sel)].get() : nullptr;
+		const bool want_floor = cfg.shelf_view != 1;
+		if (bd_cur.floor != want_floor)
+		{
+			// 2.6: the view switched: the same backdrop with or without the floor, at once
+			BuildBackdrop(pool, bd_cur, bd_cur.from, want_floor);
+			bd_old.px.clear();
+			fade = 1.0f;
+			dirty = true;
+		}
 		if (sel_tex && sel_tex != bd_cur.from && sel_tex != bd_wanted && now - sel_since > 0.12)
 		{
 			bd_wanted = sel_tex;
 			std::swap(bd_old, bd_cur);
-			BuildBackdrop(pool, bd_cur, sel_tex);
+			BuildBackdrop(pool, bd_cur, sel_tex, want_floor);
 			fade = bd_old.px.empty() ? 1.0f : 0.0f;
 			dirty = true;
 		}
@@ -1314,9 +1435,10 @@ std::string Shelf()
 		}
 		dirty = false;
 
-		// -- place the covers, far ones first
+		// -- place the covers, far ones first (the shelf; the list draws the selected one flat, below)
+		const bool list_now = cfg.shelf_view == 1;
 		std::vector<Placed> placed;
-		if (n > 0)
+		if (n > 0 && !list_now)
 		{
 			const int lo = std::max(0, int(std::floor(pos - kVisible)));
 			const int hi = std::min(n - 1, int(std::ceil(pos + kVisible)));
@@ -1357,6 +1479,58 @@ std::string Shelf()
 			}
 		});
 
+		if (list_now)
+		{
+			// 2.6: the list on the left, a dark panel under it; the selected game's cover on the right
+			if (n > 0)
+			{
+				list_top = std::clamp(list_top, std::max(0, sel - kListRows + 1), sel);
+				list_top = std::clamp(list_top, 0, std::max(0, n - kListRows));
+				ps5video::DarkenRect(kListX - 20, kListY - 12, kListW + 40, kListRows * kListRowH + 24);
+				for (int r = 0; r < kListRows && list_top + r < n; r++)
+				{
+					const int i = list_top + r;
+					const GameInfo& g = st.games[size_t(i)];
+					const int y = kListY + r * kListRowH;
+					const bool on = i == sel;
+					if (on)
+					{
+						ps5video::FillRect(kListX - 12, y, kListW + 24, kListRowH - 4, Rgb(78, 62, 170));
+						ps5video::FillRect(kListX - 12, y, 6, kListRowH - 4, Rgb(170, 150, 255));
+					}
+					int x = kListX + (g.clone ? 34 : 0); // a clone under its parent, a little to the right
+					if (favs::Has(g.file_base))
+					{
+						DrawText(x, y + 6, kStar, 3, kStarColor);
+						x += TextWidth(kStar, 3) + 12;
+					}
+					const std::string year = g.year.empty() ? std::string() : g.year;
+					const int year_w = year.empty() ? 0 : TextWidth(year.c_str(), 3) + 30;
+					const uint32_t col = on ? Rgb(250, 250, 255) : !g.complete || !g.working ? Rgb(150, 145, 180) : Rgb(220, 218, 240);
+					std::string name = g.title;
+					if (g.clone && !g.region.empty())
+						name += " (" + g.region + ")"; // the clones' titles are their parent's: the version tells them apart
+					DrawText(x, y + 6, FitText(name, 3, kListX + kListW - year_w - x).c_str(), 3, col);
+					if (!year.empty())
+						DrawText(kListX + kListW - TextWidth(year.c_str(), 3), y + 6, year.c_str(), 3,
+							on ? Rgb(225, 220, 255) : Rgb(160, 155, 195));
+				}
+				// where the page is in the letter: a thin bar at the right of the list
+				if (n > kListRows)
+				{
+					const int track = kListRows * kListRowH - 4;
+					const int thumb = std::max(30, track * kListRows / n);
+					const int at = (track - thumb) * list_top / std::max(1, n - kListRows);
+					ps5video::FillRect(kListX + kListW + 14, kListY, 6, track, Rgb(40, 36, 70));
+					ps5video::FillRect(kListX + kListW + 14, kListY + at, 6, thumb, Rgb(150, 125, 255));
+				}
+				const CoverTex* tex = st.slots[size_t(sel)] ? st.slots[size_t(sel)].get() : LoadingCard().get();
+				DrawFlatCover(pool, *tex, kCoverBoxX, kCoverBoxY, kCoverBoxW, kCoverBoxH);
+				if (favs::Has(st.games[size_t(sel)].file_base))
+					DrawStarBadge(kCoverBoxX + 60, kCoverBoxY + 60);
+			}
+		}
+		else
 		{
 			static double sum = 0;
 			static int frames = 0;
@@ -1397,8 +1571,8 @@ std::string Shelf()
 				const int x = x0 + i * step - TextWidth(t, sc) / 2;
 				DrawText(x, cur_letter ? 60 : 72, t, sc, col);
 			}
-			const std::string label = std::string(icon::DpadUpDown) + " " + T("Letter") + "      " + icon::L3 + " " + icon::R3 + "  " +
-				T(FamilyName(ftabs[size_t(tab)]));
+			const std::string label = std::string(list_now ? icon::DpadLeftRight : icon::DpadUpDown) + " " + T("Letter") + "      " +
+				icon::L3 + " " + icon::R3 + "  " + T(FamilyName(ftabs[size_t(tab)]));
 			CenterText(110, label, 3, flash ? Rgb(245, 240, 255) : Rgb(190, 180, 230));
 			if (flash)
 				dirty = true;
@@ -1413,7 +1587,8 @@ std::string Shelf()
 			snprintf(count, sizeof(count), "%d / %d", sel + 1, n);
 			DrawText(W - 80 - TextWidth(count, 4), 50, count, 4, Rgb(220, 220, 235));
 			const GameInfo& g = st.games[size_t(sel)];
-			CenterText(800, g.title, 6, Rgb(245, 245, 252));
+			if (!list_now)
+				CenterText(800, g.title, 6, Rgb(245, 245, 252));
 			// "CPS1   Capcom 1992   World 920513   sf2ce"
 			std::string sub = g.board + "   " + g.maker + " " + g.year + "   ";
 			if (!g.region.empty())
@@ -1441,7 +1616,80 @@ std::string Shelf()
 				sub += std::string("   ") + T("not working yet in FBNeo");
 			if (sel_tex && !sel_tex->real)
 				sub += std::string("   ") + T("no cover");
-			if (favs::Has(g.file_base))
+			// 2.6: a title screen or a screenshot chosen (the downloads' state as the status line at the top right says it)
+			const bool offline = !cfg.covers_download || st.covers.Offline() ||
+				(!ShelfDownloads() && (st.covers.BackgroundOffline() || !BackgroundCovers()));
+			const std::string art_note = ArtNote(st.covers, sel, sel_tex, offline);
+			if (list_now)
+			{
+				// 2.6: the details under the cover, a line each
+				const int x = kCoverBoxX, w = kCoverBoxW;
+				int y = kCoverBoxY + kCoverBoxH + 26;
+				// the title, on two lines at most
+				std::vector<std::string> lines;
+				{
+					std::string cur;
+					for (size_t a = 0; a <= g.title.size();)
+					{
+						size_t b = g.title.find(' ', a);
+						if (b == std::string::npos)
+							b = g.title.size();
+						const std::string word = g.title.substr(a, b - a);
+						const std::string tryline = cur.empty() ? word : cur + " " + word;
+						if (!cur.empty() && TextWidth(tryline.c_str(), 4) > w)
+						{
+							lines.push_back(cur);
+							cur = word;
+						}
+						else
+							cur = tryline;
+						a = b + 1;
+					}
+					if (!cur.empty())
+						lines.push_back(cur);
+					if (lines.size() > 2)
+					{
+						std::string rest = lines[1];
+						for (size_t k = 2; k < lines.size(); k++)
+							rest += " " + lines[k];
+						lines.resize(2);
+						lines[1] = rest;
+					}
+				}
+				for (const std::string& l : lines)
+				{
+					DrawText(x, y, FitText(l, 4, w).c_str(), 4, Rgb(245, 245, 252));
+					y += 54;
+				}
+				y += 6;
+				const uint32_t info = Rgb(200, 196, 225), dim = Rgb(165, 160, 195), warn = Rgb(255, 190, 120);
+				auto line = [&](const std::string& t, uint32_t c) {
+					if (t.empty())
+						return;
+					DrawText(x, y, FitText(t, 3, w).c_str(), 3, c);
+					y += 44;
+				};
+				line(g.region, info);
+				line(g.board + "   " + g.maker + (g.year.empty() ? "" : "  " + g.year), info);
+				line(g.file_base + (g.ext == ".7z" ? " (7z)" : "") + (g.clone && !g.parent.empty() ? "   (" + g.parent + ")" : ""), dim);
+				std::string status;
+				if (g.check_pending)
+					status = T("ROMs not checked yet");
+				else if (!g.complete)
+					status = missing;
+				else if (disk[0])
+					status = disk;
+				else if (!g.working)
+					status = T("not working yet in FBNeo");
+				if (sel_tex && !sel_tex->real)
+					status += (status.empty() ? "" : "   ") + std::string(T("no cover"));
+				if (!art_note.empty())
+					status += (status.empty() ? "" : "   ") + art_note;
+				line(status, warn);
+			}
+			else if (!art_note.empty())
+				sub += "   " + art_note;
+			if (!list_now && favs::Has(g.file_base))
 			{
 				// 2.3: a favorite's line starts with a gold star
 				const int sw = TextWidth(kStar, 3) + 16;
@@ -1450,7 +1698,7 @@ std::string Shelf()
 				DrawText(x, 880, kStar, 3, kStarColor);
 				DrawText(x + sw, 880, fit.c_str(), 3, Rgb(175, 170, 205));
 			}
-			else
+			else if (!list_now)
 				CenterText(880, sub, 3, Rgb(175, 170, 205));
 		}
 		else if (stab == tabs::Network)
@@ -1506,7 +1754,15 @@ std::string Shelf()
 			int shown = 0;
 			for (const NetLine& l : net.lines)
 				if (!l.ready && shown++ < 2)
-					CenterText(y + 28 * (shown - 1), l.text, 2, l.color);
+				{
+					if (list_now) // 2.6: the list fills the middle: at the top right, under the download status
+					{
+						const std::string t = FitText(l.text, 2, 900);
+						DrawText(W - 80 - TextWidth(t.c_str(), 2), 150 + 28 * (shown - 1), t.c_str(), 2, l.color);
+					}
+					else
+						CenterText(y + 28 * (shown - 1), l.text, 2, l.color);
+				}
 		}
 		// download status
 		if (st.covers.ToDownload() > 0 && !st.covers.Offline() && cfg.covers_download)
@@ -1530,13 +1786,16 @@ std::string Shelf()
 		// hints
 		ps5video::DarkenRect(0, H - 78, W, 78);
 		auto make_hint = [&](const std::string& sp) {
-			const std::string square = std::string(icon::Square) + " " + T(stab == tabs::Network ? "Scan again" : "Get cover") + sp;
+			const std::string square = std::string(icon::Square) + " " + T(stab == tabs::Network ? "Scan again" : "Cover art") + sp;
 			const std::string maker = std::string(icon::L3) + " " + icon::R3 + " " + T("Maker") + sp;
+			// 2.6: the list view: Up / Down browse, Left / Right the letter, L2 / R2 a page; the touch pad switches the view
+			const std::string view = std::string(icon::Touchpad) + " " + T(list_now ? "Shelf" : "List") + sp;
 			return n > 0
-				? std::string(icon::Cross) + " " + T("Play") + sp + icon::Circle + " " + T("Favorite") + sp + icon::DpadLeftRight +
-					" " + T("Browse") + sp + icon::DpadUpDown + " " + T("Letter") + sp + maker + icon::L1 + " " + icon::R1 + " " +
-					T("Tabs") + sp + icon::L2 + " " + icon::R2 + " " + T("Skip 10") + sp + icon::Triangle + " " + T("Settings") + sp +
-					square + icon::Options + " " + T("Quit")
+				? std::string(icon::Cross) + " " + T("Play") + sp + icon::Circle + " " + T("Favorite") + sp +
+					(list_now ? icon::DpadUpDown : icon::DpadLeftRight) + " " + T("Browse") + sp +
+					(list_now ? icon::DpadLeftRight : icon::DpadUpDown) + " " + T("Letter") + sp + maker + icon::L1 + " " + icon::R1 +
+					" " + T("Tabs") + sp + icon::L2 + " " + icon::R2 + " " + T(list_now ? "Page" : "Skip 10") + sp + icon::Triangle +
+					" " + T("Settings") + sp + square + view + icon::Options + " " + T("Quit")
 				: std::string(icon::L1) + " " + icon::R1 + " " + T("Tabs") + sp + (ftabs.size() > 1 ? maker : std::string()) +
 					icon::Triangle + " " + T("Settings") + sp + (stab == tabs::Network ? square : std::string()) + icon::Options +
 					" " + T("Quit");
@@ -1562,7 +1821,7 @@ std::string Shelf()
 			OrbisLog("[shelf] hint (size %d): %s", hint_scale, hint_fit.c_str());
 		}
 		if (!toast.empty())
-			DrawToast(T(toast.c_str()));
+			DrawToast(T(toast.c_str()), list_now);
 
 		ps5video::Present(0, 0, 0, 0, true);
 	}

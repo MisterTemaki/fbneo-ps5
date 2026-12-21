@@ -46,6 +46,7 @@ constexpr const char* R3 = "\xE2\x86\xBB";
 constexpr const char* DpadLeftRight = "\xE2\x86\xA2";
 constexpr const char* DpadUpDown = "\xE2\x86\xA3";
 constexpr const char* Options = "\xE2\x88\x88";
+constexpr const char* Touchpad = "\xE2\x88\x87"; // 2.6: PromptFont's PS5 touch pad (U+2207)
 constexpr const char* GitHub = "\xEF\x82\x9B"; // U+F09B, Font Awesome Brands
 } // namespace icon
 } // namespace fe

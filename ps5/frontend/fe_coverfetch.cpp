@@ -24,7 +24,7 @@ bool WriteFileAtomicTo(const std::string& path, const std::vector<uint8_t>& data
 	FILE* f = fopen(tmp.c_str(), "wb");
 	if (!f)
 		return false;
-	bool ok = fwrite(data.data(), 1, data.size(), f) == data.size();
+	bool ok = data.empty() || fwrite(data.data(), 1, data.size(), f) == data.size(); // (2.6: an empty list is a valid file)
 	ok = fflush(f) == 0 && ok;
 	ok = fsync(fileno(f)) == 0 && ok;
 	ok = fclose(f) == 0 && ok;
@@ -87,10 +87,13 @@ int FetchCoverUrl(HttpClient& http, std::string urls, const std::string& label, 
 
 bool SafeCoverFile(const std::string& f)
 {
-	// "FBNeo/<name>.png": the cover folder, then a name with no folder part, so no way out of the covers folder
+	// "FBNeo/<name>.png": the cover folder (2.6: or the title screens' or the screenshots'), then a name with no folder part,
+	// so no way out of the covers folder
 	const size_t slash = f.find('/');
-	if (slash == std::string::npos || f.find('\0') != std::string::npos ||
-		f.compare(0, slash, kCoverFolder) != 0 || slash != strlen(kCoverFolder))
+	if (slash == std::string::npos || f.find('\0') != std::string::npos)
+		return false;
+	const std::string folder = f.substr(0, slash);
+	if (folder != kCoverFolder && folder != kTitleFolder && folder != kSnapFolder)
 		return false;
 	const std::string name = f.substr(slash + 1);
 	return name.size() > 4 && name.size() < 250 && name.find('/') == std::string::npos &&

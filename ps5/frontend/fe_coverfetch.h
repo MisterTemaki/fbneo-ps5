@@ -22,6 +22,9 @@ struct WantedCover
 
 // The cover folder the app's covers go to (fe_games.cpp's system folder).
 constexpr const char* kCoverFolder = "FBNeo";
+// 2.6 (fbneo-ps5#9): the title screens and the screenshots chosen for a card (fe_covers.h, CoverArt)
+constexpr const char* kTitleFolder = "FBNeo-Titles";
+constexpr const char* kSnapFolder = "FBNeo-Snaps";
 
 // A PNG or a JPEG (by its first bytes).
 bool IsImage(const std::vector<uint8_t>& d);
@@ -30,7 +33,8 @@ bool IsImage(const std::vector<uint8_t>& d);
 // the real file's name). The HTTP status (404 only when no address has it); `data` is the image when it is 200.
 int FetchCoverUrl(HttpClient& http, std::string urls, const std::string& label, std::vector<uint8_t>& data);
 
-// "file<TAB>url[<TAB>url...]" lines -> the covers, keeping only plain names in the cover folder ("FBNeo/x.png")
+// "file<TAB>url[<TAB>url...]" lines -> the covers, keeping only plain names in the cover folder ("FBNeo/x.png"; 2.6: or in
+// FBNeo-Titles/ or FBNeo-Snaps/)
 // and http(s) addresses; a last line without its end (a list being written) is skipped.
 std::vector<WantedCover> ParseWantedList(const std::string& text);
 bool SafeCoverFile(const std::string& file);

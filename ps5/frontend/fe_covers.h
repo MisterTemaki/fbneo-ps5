@@ -41,20 +41,39 @@ struct CoverTex
 	uint32_t average = 0; // for the glow
 	bool real = false; // false: a placeholder
 	const char* source = ""; // "manual", "beside", "cache", "download", "placeholder"
+	int art = 0; // 2.6: the CoverArt it shows (a title screen or a screenshot the player chose), else 0
 };
 using CoverPtr = std::shared_ptr<const CoverTex>;
 
 constexpr int kCoverTexH = 512; // level 0 height
+
+// 2.6 (fbneo-ps5#9): the picture a game's card shows, chosen per set with Square on the shelf (alternate covers):
+//   Flyer   the flyer (Named_Boxarts, its own or its parent's), else a screenshot; your own cover first (as before 2.6)
+//   Title   its title screen (Named_Titles), kept in covers/FBNeo-Titles/
+//   Snap    a screenshot of the game (Named_Snaps), kept in covers/FBNeo-Snaps/
+// A choice other than Flyer is kept in /data/fbneo/covers/art.txt ("<set> title" or "<set> snap" lines; a set not listed is
+// Flyer). While the picture chosen isn't there (being downloaded, or not on the server), the card shows the flyer.
+enum class CoverArt : int
+{
+	Flyer = 0,
+	Title,
+	Snap,
+	Count
+};
+const char* CoverArtName(CoverArt a); // "Flyer", "Title screen", "Screenshot" (English: T() them)
+CoverArt ArtFor(const std::string& set);
+// The next choice for the set (Flyer, Title, Snap, Flyer...), saved; *saved false when art.txt could not be written.
+CoverArt NextArt(const std::string& set, bool* saved);
 
 // "Super Metroid (Japan, USA) (En,Ja)" -> its file name in libretro-thumbnails (&*/:`<>?\| become _).
 std::string ThumbnailName(const std::string& nointro);
 
 // The download address of a game's box art: libretro-thumbnails/<its system's repository>/Named_Boxarts/<name>.png
 // (FBNEO_COVER_URL on the host, with ${repo} and ${name}).
-std::string CoverUrlFor(const GameInfo& g);
+std::string CoverUrlFor(const GameInfo& g, CoverArt art = CoverArt::Flyer);
 // Its file in the cover cache, relative to /data/fbneo/covers: "<system folder>/<No-Intro name>.png"
 // ("MegaDrive/Sonic The Hedgehog (USA, Europe).png"), so the same name on two systems doesn't collide.
-std::string CoverFileFor(const GameInfo& g);
+std::string CoverFileFor(const GameInfo& g, CoverArt art = CoverArt::Flyer);
 // Your own cover for a game, or "": covers/<system folder>/<ROM name>.png|jpg, else covers/<ROM name>.png|jpg.
 std::string OwnCover(const GameInfo& g);
 // The covers the library still needs (WantedCover, fe_coverfetch.h); covers/wanted.txt lists them for the helper,
@@ -82,8 +101,14 @@ public:
 	// ... and takes what is ready. Textures far from the focus are dropped to save memory and come back
 	// from the disk cache when needed.
 	void Collect(std::vector<CoverPtr>& slots, int keep_radius);
-	// Forget game i's downloaded cover and fetch it again (Square on the shelf).
+	// Forget game i's downloaded cover and fetch it again.
 	void Refetch(int index);
+	// 2.6: Square on the shelf: game i's card shows the next picture (NextArt), fetched when it isn't there (a "not on the
+	// server" of before is asked again). Returns the choice now.
+	CoverArt CycleArt(int index, bool* saved);
+	// The choice game i's card is for, and whether the server said it has none (the card shows the flyer then).
+	CoverArt ArtOf(int index) const { return Art(index); }
+	bool ArtMissing(int index) const;
 
 	// For the status line.
 	int Downloaded() const { return m_downloaded; }
@@ -107,7 +132,12 @@ private:
 	std::vector<GameInfo> m_games;
 	bool m_allow_download = true;
 	bool m_background = false;
-	std::vector<uint8_t> m_placeholder; // the game's card is a placeholder (no picture yet)
+	std::vector<uint8_t> m_placeholder; // the game's card is a placeholder (no picture yet), or not the picture chosen yet
+	// 2.6: each game's CoverArt, read at Start (the worker stopped), changed by CycleArt (the shelf's thread) and read by the
+	// worker: atomics, so no lock is needed around a path (CachePath)
+	std::unique_ptr<std::atomic<uint8_t>[]> m_art;
+	size_t m_art_count = 0;
+	CoverArt Art(int i) const;
 	std::map<int, long long> m_refetching; // Square in background mode: game -> its cover file's mtime then
 	int m_prio_focus = -1;
 	std::string m_last_prio;

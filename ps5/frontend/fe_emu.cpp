@@ -17,6 +17,7 @@
 #include "fe_pool.h"
 
 #include "ProsperoNotify.h"
+#include "fe_border.h"
 #include "fe_games.h"
 #include "fe_i18n.h"
 #include "fe_settings.h"
@@ -1363,6 +1364,25 @@ double FrameAspect()
 	}
 }
 
+// 2.6 (fbneo-ps5#8): the picture the border's window is fitted to (fe_border.h): FrameAspect's ratio and the line count
+// DrawLast uses, from the last frame (before the first one: 224 lines, refitted when it comes)
+fe::border::Shape BorderShape()
+{
+	fe::border::Shape shape;
+	shape.valid = true;
+	shape.base_h = g.fh > 0 ? g.fh : 224;
+	shape.aspect = FrameAspect();
+	shape.scale = ps5video::Scale(fe::Config().scale);
+	return shape;
+}
+
+// The Border setting as it applies now: none while TATE mode turns the picture (a border is drawn for a screen the right way
+// up; turned, its art would stand on its side)
+int BorderSetting()
+{
+	return burn::TateTurnsNow() != 0 ? 0 : fe::Config().border;
+}
+
 ps5video::Rect DrawLast()
 {
 	if (g.frame.empty())
@@ -1452,7 +1472,10 @@ void ApplySettings()
 			TakePicture(); // (the picture's thread draws its own copy of a frame: g.frame is the game thread's)
 	}
 	if (g.loaded)
+	{
 		ApplyLayout();
+		fe::border::Reselect(BorderShape(), BorderSetting()); // the Border setting, TATE, or a setting the window follows
+	}
 }
 
 bool LoadGame(const std::string& path, std::string* error)
@@ -1548,6 +1571,15 @@ bool LoadGame(const std::string& path, std::string* error)
 	ApplyLayout();
 	ps5input::Poll();
 	ShowPlayers(false);
+	// 2.6 (fbneo-ps5#8): the border, its picture read from /data before the game's first frame and before realtime (a new
+	// picture shape later only refits it)
+	{
+		fe::GameInfo info;
+		info.file_base = g.set;
+		info.parent = g.parent;
+		info.title = g.title;
+		fe::border::Select(info, BorderShape(), BorderSetting());
+	}
 	ps5video::InvalidateFrame();
 	// realtime from here: the set was read as the driver started (from a share too); the shelf's check pass is stopped,
 	// and nothing in netfs waits on the network for the game's thread unless the driver reads a ROM again (a reset)
@@ -1575,6 +1607,7 @@ void CloseGame()
 	HddFlushNow("game's end", false); // the periodic writer done first, then the hard disk's changes
 	NvCollect(true); // the periodic NVRAM writer done first: Unload writes what changed since
 	burn::Unload(); // writes the NVRAM (and the core its EEPROM and high scores)
+	fe::border::Release(); // 2.6
 	burn::NetplayPersistence(false);
 	g_netplay_restore_failed = false;
 	g.loaded = false;
@@ -1957,6 +1990,7 @@ int GamePlayers()
 void RedrawLastFrame()
 {
 	PictureIdle();
+	ps5video::InvalidateFrame(); // 2.6: what is around the picture is drawn again too (black, or the border)
 	DrawLast();
 }
 
@@ -2040,6 +2074,8 @@ FrameResult RunFrame()
 	// 2.3: a game paced by the sound hands its picture to the picture's thread before its sound goes out (whether this
 	// frame may go undrawn depends on the sound queued before it); the 60 Hz games draw after it, as before
 	bool want_draw = g.new_frame || (!g.osd.empty() && Now() < g.osd_until + 0.1) || cfg.show_fps;
+	if (want_draw)
+		fe::border::Reselect(BorderShape(), BorderSetting()); // 2.6: a few comparisons; a new picture shape (rare) refits it
 	if (want_draw && !g.vsynced)
 	{
 		g.new_frame = false;

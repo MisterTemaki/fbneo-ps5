@@ -21,6 +21,8 @@
 #include <cstdlib>
 #include <cstring>
 #include <ctime>
+#include <map>
+#include <mutex>
 
 #define STB_IMAGE_IMPLEMENTATION
 #define STB_IMAGE_STATIC
@@ -324,6 +326,105 @@ std::shared_ptr<CoverTex> Placeholder(const GameInfo& g)
 }
 } // namespace
 
+// ---- 2.6 (fbneo-ps5#9): the picture each set's card shows (covers/art.txt) ---------------------------------------------
+namespace
+{
+std::mutex g_art_lock;
+bool g_art_loaded = false;
+std::map<std::string, CoverArt> g_art; // the sets with a choice other than the flyer
+
+std::string ArtListPath()
+{
+	return OrbisDir("covers") + "/art.txt";
+}
+
+const char* ArtWord(CoverArt a)
+{
+	return a == CoverArt::Title ? "title" : a == CoverArt::Snap ? "snap" : "flyer";
+}
+
+// A set's name as art.txt keeps it: one word (FBNeo's names are lowercase letters, digits and underscores)
+bool ArtKey(const std::string& set)
+{
+	if (set.empty() || set.size() > 64)
+		return false;
+	for (char c : set)
+		if (c <= ' ' || c == 0x7f)
+			return false;
+	return true;
+}
+
+void LoadArtLocked()
+{
+	if (g_art_loaded)
+		return;
+	g_art_loaded = true;
+	FILE* f = fopen(ArtListPath().c_str(), "r");
+	if (!f)
+		return;
+	char line[256];
+	while (fgets(line, sizeof(line), f))
+	{
+		char set[128] = {}, word[16] = {};
+		if (sscanf(line, "%127s %15s", set, word) != 2 || !ArtKey(set))
+			continue;
+		if (strcmp(word, "title") == 0)
+			g_art[set] = CoverArt::Title;
+		else if (strcmp(word, "snap") == 0)
+			g_art[set] = CoverArt::Snap;
+	}
+	fclose(f);
+	OrbisLog("[covers] %zu set(s) with a title screen or a screenshot for a cover (art.txt)", g_art.size());
+}
+} // namespace
+
+const char* CoverArtName(CoverArt a)
+{
+	switch (a)
+	{
+		case CoverArt::Title: return "Title screen";
+		case CoverArt::Snap: return "Screenshot";
+		default: return "Flyer";
+	}
+}
+
+CoverArt ArtFor(const std::string& set)
+{
+	std::lock_guard<std::mutex> lock(g_art_lock);
+	LoadArtLocked();
+	const auto it = g_art.find(set);
+	return it == g_art.end() ? CoverArt::Flyer : it->second;
+}
+
+CoverArt NextArt(const std::string& set, bool* saved)
+{
+	std::lock_guard<std::mutex> lock(g_art_lock);
+	LoadArtLocked();
+	const auto it = g_art.find(set);
+	const CoverArt now = it == g_art.end() ? CoverArt::Flyer : it->second;
+	const CoverArt next = CoverArt((int(now) + 1) % int(CoverArt::Count));
+	if (!ArtKey(set))
+	{
+		if (saved)
+			*saved = false;
+		return now;
+	}
+	if (next == CoverArt::Flyer)
+		g_art.erase(set);
+	else
+		g_art[set] = next;
+	// written whole on each change (a .part, then renamed over the old one), sorted, so it is easy to edit by hand
+	std::string text = "# FBNeo PS5: the picture a game's card shows, when it isn't the flyer (Square on the shelf)\n";
+	for (const auto& a : g_art)
+		text += a.first + " " + ArtWord(a.second) + "\n";
+	OrbisMkdirs(OrbisDir("covers"));
+	const bool ok = WriteFileAtomic(ArtListPath(), std::vector<uint8_t>(text.begin(), text.end()));
+	if (saved)
+		*saved = ok;
+	OrbisLog("[covers] %s: %s%s", set.c_str(), ArtWord(next), ok ? "" : " (art.txt could not be written)");
+	return next;
+}
+
 std::string ThumbnailName(const std::string& nointro)
 {
 	std::string s = nointro;
@@ -366,10 +467,11 @@ std::string OneUrl(const GameInfo& g, const char* kind, const std::string& name)
 }
 } // namespace
 
-std::string CoverUrlFor(const GameInfo& g)
+std::string CoverUrlFor(const GameInfo& g, CoverArt art)
 {
 	// libretro-thumbnails has flyers for most parent sets and few clones: the set's, its parent's, then a
-	// screenshot of either (tab-separated: FetchCoverUrl tries them in order)
+	// screenshot of either (tab-separated: FetchCoverUrl tries them in order). 2.6: a title screen or a screenshot chosen
+	// for the card: the set's, then its parent's.
 	std::vector<std::string> urls;
 	auto add = [&](const char* kind, const std::string& name) {
 		if (name.empty())
@@ -378,10 +480,23 @@ std::string CoverUrlFor(const GameInfo& g)
 		if (std::find(urls.begin(), urls.end(), u) == urls.end())
 			urls.push_back(u);
 	};
-	add("Named_Boxarts", g.nointro);
-	add("Named_Boxarts", g.parent_title);
-	add("Named_Snaps", g.nointro);
-	add("Named_Snaps", g.parent_title);
+	if (art == CoverArt::Title)
+	{
+		add("Named_Titles", g.nointro);
+		add("Named_Titles", g.parent_title);
+	}
+	else if (art == CoverArt::Snap)
+	{
+		add("Named_Snaps", g.nointro);
+		add("Named_Snaps", g.parent_title);
+	}
+	else
+	{
+		add("Named_Boxarts", g.nointro);
+		add("Named_Boxarts", g.parent_title);
+		add("Named_Snaps", g.nointro);
+		add("Named_Snaps", g.parent_title);
+	}
 	std::string out;
 	for (const std::string& u : urls)
 		out += (out.empty() ? "" : "\t") + u;
@@ -398,9 +513,10 @@ std::string OwnCover(const GameInfo& g)
 	return own;
 }
 
-std::string CoverFileFor(const GameInfo& g)
+std::string CoverFileFor(const GameInfo& g, CoverArt art)
 {
-	return std::string(Info(g.system).folder) + "/" + ThumbnailName(g.nointro) + ".png";
+	const char* folder = art == CoverArt::Title ? kTitleFolder : art == CoverArt::Snap ? kSnapFolder : Info(g.system).folder;
+	return std::string(folder) + "/" + ThumbnailName(g.nointro) + ".png";
 }
 
 std::string WantedListPath()
@@ -433,6 +549,22 @@ std::vector<WantedCover> MissingCovers(const std::vector<GameInfo>& games)
 		if (!dup)
 			out.push_back({file, CoverUrlFor(g)});
 	}
+	// 2.6: the title screens and screenshots chosen for a card (the flyer above stays wanted: the card shows it meanwhile)
+	for (const GameInfo& g : games)
+	{
+		const CoverArt art = g.nointro.empty() ? CoverArt::Flyer : ArtFor(g.file_base);
+		if (art == CoverArt::Flyer)
+			continue;
+		const std::string file = CoverFileFor(g, art);
+		const std::string path = covers + "/" + file;
+		if (!Exists(RefetchMarker(path)) && (NonEmptyFile(path) || RecentlyMissing(path.substr(0, path.size() - 4) + ".missing")))
+			continue;
+		bool dup = false;
+		for (const WantedCover& w : out)
+			dup = dup || w.file == file;
+		if (!dup)
+			out.push_back({file, CoverUrlFor(g, art)});
+	}
 	return out;
 }
 
@@ -445,12 +577,25 @@ void WriteWantedList(const std::vector<WantedCover>& wanted)
 	OrbisLog("[covers] wanted list: %zu cover(s) for the next prefetch", wanted.size());
 }
 
+CoverArt CoverService::Art(int i) const
+{
+	return i >= 0 && size_t(i) < m_art_count ? CoverArt(m_art[size_t(i)].load()) : CoverArt::Flyer;
+}
+
 std::string CoverService::CachePath(int i) const
 {
 	const GameInfo& g = m_games[size_t(i)];
 	if (g.nointro.empty())
 		return "";
-	return OrbisDir("covers") + "/" + CoverFileFor(g);
+	return OrbisDir("covers") + "/" + CoverFileFor(g, Art(i));
+}
+
+bool CoverService::ArtMissing(int i) const
+{
+	if (i < 0 || size_t(i) >= m_games.size() || Art(i) == CoverArt::Flyer)
+		return false;
+	const std::string cache = CachePath(i);
+	return !cache.empty() && !NonEmptyFile(cache) && RecentlyMissing(cache.substr(0, cache.size() - 4) + ".missing");
 }
 
 bool CoverService::NeedsDownload(int i) const
@@ -459,6 +604,13 @@ bool CoverService::NeedsDownload(int i) const
 	const std::string cache = CachePath(i);
 	if (cache.empty())
 		return false;
+	if (Art(i) != CoverArt::Flyer)
+	{
+		// 2.6: a title screen or a screenshot chosen for the card: your own cover doesn't stand for it
+		if (Exists(RefetchMarker(cache)))
+			return true;
+		return !NonEmptyFile(cache) && !RecentlyMissing(cache.substr(0, cache.size() - 4) + ".missing");
+	}
 	const std::string own = OwnCover(g);
 	if (!own.empty() && own != cache)
 		return false; // your own cover, named after the ROM (not the downloaded one, when the names are the same)
@@ -477,6 +629,10 @@ void CoverService::Start(const std::vector<GameInfo>& games, bool allow_download
 	m_allow_download = allow_download;
 	m_background = background && !allow_download;
 	m_placeholder.assign(games.size(), 0);
+	m_art.reset(new std::atomic<uint8_t>[games.size() ? games.size() : 1]);
+	m_art_count = games.size();
+	for (size_t i = 0; i < games.size(); i++)
+		m_art[i] = uint8_t(games[i].nointro.empty() ? CoverArt::Flyer : ArtFor(games[i].file_base));
 	m_refetching.clear();
 	m_prio_focus = -1;
 	m_last_prio.clear();
@@ -556,6 +712,33 @@ void CoverService::Refetch(int i)
 	m_wake.notify_one();
 }
 
+CoverArt CoverService::CycleArt(int i, bool* saved)
+{
+	if (saved)
+		*saved = true;
+	if (i < 0 || size_t(i) >= m_games.size() || size_t(i) >= m_art_count || m_games[size_t(i)].nointro.empty())
+		return CoverArt::Flyer;
+	const CoverArt art = NextArt(m_games[size_t(i)].file_base, saved);
+	m_art[size_t(i)] = uint8_t(art);
+	const std::string cache = CachePath(i);
+	// a "not on the server" seen before is asked again (Square forced a new try before 2.6 too); a picture already there is
+	// shown as it is
+	unlink((cache.substr(0, cache.size() - 4) + ".missing").c_str());
+	const bool need = NeedsDownload(i);
+	if (need && m_allow_download)
+		m_to_download++;
+	struct stat st = {};
+	const long long mtime = stat(cache.c_str(), &st) == 0 ? (long long)st.st_mtime : -1;
+	std::lock_guard<std::mutex> lock(m_lock);
+	m_fetched[size_t(i)] = 0;
+	if (m_state[size_t(i)] == 2)
+		m_state[size_t(i)] = 0; // loaded again: the card changes to the picture chosen (or the flyer, meanwhile)
+	if (m_background && need)
+		m_refetching[i] = mtime; // the helper's file replaces the card when it lands (PollBackground)
+	m_wake.notify_one();
+	return art;
+}
+
 bool CoverService::Download(int i)
 {
 	const GameInfo& g = m_games[size_t(i)];
@@ -565,7 +748,7 @@ bool CoverService::Download(int i)
 	const std::string marker = cache.substr(0, cache.size() - 4) + ".missing";
 	if (m_offline || RecentlyMissing(marker))
 		return false;
-	const std::string url = CoverUrlFor(g);
+	const std::string url = CoverUrlFor(g, Art(i));
 	std::vector<uint8_t> data;
 	FBNEO_STAGE(Cover, "http get cover");
 	const int status = FetchCoverUrl(m_http, url, ThumbnailName(g.nointro), data);
@@ -604,22 +787,34 @@ CoverPtr CoverService::Load(int i, bool* downloaded)
 	{
 		std::string path;
 		const char* source;
+		int art; // the CoverArt it is (0: the flyer's pictures)
 	};
 	std::vector<Cand> cands;
-	const std::string manual = OwnCover(g);
-	if (!manual.empty())
-		cands.push_back({manual, "manual"});
-	const std::string dir = g.path.substr(0, g.path.find_last_of('/'));
-	// not beside a game on a share: this thread would make network calls while Settings may reload the shares (netfs
-	// reloads only when no other call is running); the covers of network games are kept on the console
-	const std::string beside = g.on_network ? std::string() : FindWithExts(dir + "/" + g.file_base);
-	if (!beside.empty())
-		cands.push_back({beside, "beside"});
-	const std::string cache = CachePath(i);
-	if (!cache.empty() && NonEmptyFile(cache))
-		cands.push_back({cache, "cache"});
+	const CoverArt art = Art(i);
+	const int art_n = art == CoverArt::Flyer ? 0 : int(art);
+	// the flyer's pictures: your own, beside the ROM, the download
+	auto add_flyer = [&]() {
+		const std::string manual = OwnCover(g);
+		if (!manual.empty())
+			cands.push_back({manual, "manual", 0});
+		const std::string dir = g.path.substr(0, g.path.find_last_of('/'));
+		// not beside a game on a share: this thread would make network calls while Settings may reload the shares (netfs
+		// reloads only when no other call is running); the covers of network games are kept on the console
+		const std::string beside = g.on_network ? std::string() : FindWithExts(dir + "/" + g.file_base);
+		if (!beside.empty())
+			cands.push_back({beside, "beside", 0});
+		const std::string flyer = g.nointro.empty() ? std::string() : OrbisDir("covers") + "/" + CoverFileFor(g);
+		if (!flyer.empty() && NonEmptyFile(flyer))
+			cands.push_back({flyer, "cache", 0});
+	};
+	const std::string cache = CachePath(i); // the picture chosen (the flyer's file, unless a title screen or a screenshot)
+	if (art == CoverArt::Flyer)
+		add_flyer();
+	else if (!cache.empty() && NonEmptyFile(cache))
+		cands.push_back({cache, art == CoverArt::Title ? "title" : "snap", art_n});
 	bool try_download = false;
-	if ((cands.empty() || (NonEmptyFile(cache) && NeedsDownload(i))) && m_allow_download)
+	const bool want = art == CoverArt::Flyer ? (cands.empty() || (NonEmptyFile(cache) && NeedsDownload(i))) : NeedsDownload(i);
+	if (want && m_allow_download)
 	{
 		std::lock_guard<std::mutex> lock(m_lock); // Refetch (the shelf's thread) writes m_fetched too
 		try_download = !m_fetched[size_t(i)];
@@ -630,12 +825,14 @@ CoverPtr CoverService::Load(int i, bool* downloaded)
 		const bool counted = NeedsDownload(i);
 		if (Download(i))
 		{
-			cands.insert(cands.begin(), {cache, "download"});
+			cands.insert(cands.begin(), {cache, "download", art_n});
 			*downloaded = true;
 		}
 		if (counted)
 			DecrementToZero(m_to_download);
 	}
+	if (art != CoverArt::Flyer)
+		add_flyer(); // 2.6: the flyer while the picture chosen isn't there
 	for (const Cand& c : cands)
 	{
 		std::vector<uint8_t> file;
@@ -647,6 +844,7 @@ CoverPtr CoverService::Load(int i, bool* downloaded)
 		{
 			tex->real = true;
 			tex->source = c.source;
+			tex->art = c.art;
 			return tex;
 		}
 		OrbisLog("[covers] can't decode %s", c.path.c_str());
@@ -680,7 +878,10 @@ void CoverService::Run()
 			{
 				m_ready.emplace_back(best, tex);
 				m_state[size_t(best)] = 2;
-				m_placeholder[size_t(best)] = tex && !tex->real ? 1 : 0;
+				// (2.6: a card showing the flyer in place of the picture chosen is loaded again when that lands, as a
+				// placeholder is)
+				m_placeholder[size_t(best)] =
+					tex && (!tex->real || (Art(best) != CoverArt::Flyer && tex->art != int(Art(best)))) ? 1 : 0;
 			}
 			continue;
 		}
@@ -777,7 +978,7 @@ void CoverService::PollBackground(int focus)
 				const int i = focus + sgn * d;
 				if ((d == 0 && sgn > 0) || i < lo || i > hi || !NeedsDownload(i))
 					continue;
-				text += CoverFileFor(m_games[size_t(i)]) + "\t" + CoverUrlFor(m_games[size_t(i)]) + "\n";
+				text += CoverFileFor(m_games[size_t(i)], Art(i)) + "\t" + CoverUrlFor(m_games[size_t(i)], Art(i)) + "\n";
 			}
 		if (text != m_last_prio)
 		{

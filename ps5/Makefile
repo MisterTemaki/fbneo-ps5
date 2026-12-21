@@ -107,6 +107,7 @@ EMU_SRC := coreorbis/main-boot.cpp \
 	frontend/fe_games.cpp frontend/fe_http.cpp frontend/fe_covers.cpp frontend/fe_shelf.cpp \
 	frontend/fe_prefetch.cpp frontend/fe_coverfetch.cpp frontend/fe_coverworker.cpp \
 	frontend/fe_netscreen.cpp frontend/fe_osk.cpp frontend/fe_ui.cpp frontend/fe_7z.cpp frontend/fe_hdd.cpp frontend/fe_favs.cpp \
+	frontend/fe_border.cpp frontend/fe_borderimg.cpp frontend/fe_borderfetch.cpp \
 	$(NETFS_SRC)
 # the glue that talks to the core (built with the core's headers and defines)
 GLUE_SRC := frontend/fe_burn.cpp core/burn_frontend.cpp
@@ -153,6 +154,14 @@ GLUE_WARN := -Wall -Wextra -Wno-unused-parameter -Wno-missing-field-initializers
 
 # stb_image in fe_covers.o has warnings of its own
 %/port/frontend/fe_covers.o: EXTRA_FLAGS = -Wno-error -Wno-sign-compare -Wno-unused-but-set-variable -Wno-implicit-fallthrough
+# the borders (2.6, fbneo-ps5#8): the built-in frame is embedded in fe_border.o (tools/make_default_border.py), the names of the
+# borders The Bezel Project has in fe_borderfetch.o (tools/make_border_index.py; the pictures are downloaded); stb_image in
+# fe_borderimg.o
+%/port/frontend/fe_border.o: EXTRA_FLAGS = -DBORDER_DEFAULT_PNG='"$(abspath frontend/assets/borders/default.png)"'
+%/port/frontend/fe_border.o: frontend/assets/borders/default.png
+%/port/frontend/fe_borderfetch.o: EXTRA_FLAGS = -DBORDER_INDEX_TXT='"$(abspath frontend/data/border-index.txt)"'
+%/port/frontend/fe_borderfetch.o: frontend/data/border-index.txt
+%/port/frontend/fe_borderimg.o: EXTRA_FLAGS = -Wno-error -Wno-sign-compare -Wno-unused-but-set-variable -Wno-implicit-fallthrough
 # the UI fonts (PS5SX2's: PCSX2's Roboto Regular and PromptFont; Font Awesome's brands) built into fe_text.o
 %/port/frontend/fe_text.o: EXTRA_FLAGS = -DFE_FONT_DIR='"$(abspath frontend/assets/fonts)"' -Wno-error -Wno-sign-compare -Wno-unused-function
 # the helper's HTTPS client: Mbed TLS's headers, and Mozilla's CA list built in
@@ -600,6 +609,36 @@ test-7z: $(SEVENZIP_TEST)
 	ASAN_OPTIONS=detect_leaks=1 $(SEVENZIP_TEST) tests/7z
 
 test: test-7z
+
+# 2.6 (fbneo-ps5#8): the borders' unit tests, ported from Genesis Plus GX PS5 2.1's (themselves from Snes9x PS5 2.7's).
+# The border pack (fe_border.cpp, fe_borderimg.cpp, fe_borderfetch.cpp) with the renderer and the systems' table stood in for
+# by the test: generated PNGs through the lookup order (the set's own, its parent's, the defaults), the window, the backdrop,
+# the rim, the shape, the index of The Bezel Project's names and the downloads
+BORDER_TEST := $(HOST_OUT)/test-border-pack
+BORDER_TEST_OBJ := $(patsubst %.cpp,$(HOST_OUT)/port/%.o,tests/test_border_pack.cpp frontend/fe_border.cpp frontend/fe_borderimg.cpp \
+	frontend/fe_borderfetch.cpp frontend/fe_coverfetch.cpp frontend/fe_settings.cpp coreorbis/orbis-shims/orbis_paths.cpp)
+$(BORDER_TEST): $(BORDER_TEST_OBJ) $(HOST_ZLIB_OBJ)
+	$(HOST_CXX) $(HOST_SAN) -o $@ $^ -lpthread
+# the border in the renderer (ProsperoVideo.cpp) on the CPU and for the GPU (its front, ProsperoGpu.cpp, stood in for), against
+# the host's video output
+BORDER_RENDER_TEST := $(HOST_OUT)/test-border-render
+BORDER_RENDER_OBJ := $(patsubst %.cpp,$(HOST_OUT)/port/%.o,tests/test_border_render.cpp coreorbis/orbis-shims/ProsperoVideo.cpp \
+	coreorbis/orbis-shims/ProsperoCrt.cpp coreorbis/orbis-shims/ProsperoCrash.cpp coreorbis/orbis-shims/orbis_paths.cpp host/sce_host.cpp)
+$(BORDER_RENDER_TEST): $(BORDER_RENDER_OBJ)
+	$(HOST_CXX) $(HOST_SAN) -o $@ $^ -lpthread
+# the helper's download loop with its covers and borders lanes (fe_coverworker.cpp), against a fake HTTP client
+DOWNLOAD_WORKER_TEST := $(HOST_OUT)/test-download-worker
+DOWNLOAD_WORKER_OBJ := $(patsubst %.cpp,$(HOST_OUT)/port/%.o,tests/test_download_worker.cpp frontend/fe_coverworker.cpp frontend/fe_coverfetch.cpp \
+	frontend/fe_http.cpp coreorbis/orbis-shims/orbis_paths.cpp coreorbis/orbis-shims/ProsperoCrash.cpp host/sce_host.cpp)
+$(DOWNLOAD_WORKER_TEST): $(DOWNLOAD_WORKER_OBJ)
+	$(HOST_CXX) $(HOST_SAN) -o $@ $^ -lpthread
+
+# all three run, a failure in one does not hide the others' results
+test-borders: $(BORDER_TEST) $(BORDER_RENDER_TEST) $(DOWNLOAD_WORKER_TEST)
+	@status=0; for t in $^; do echo "== $$t"; ASAN_OPTIONS=detect_leaks=1 $$t || status=1; done; exit $$status
+
+test: test-borders
+.PHONY: test-borders
 
 # 2.2: the MIPS III core of Killer Instinct (src/cpu/mips3, upstream's new one) on its own, built four ways: the cached
 # interpreter or not, the idle-loop skip or not. Known-answer programs, and random programs whose results must be the

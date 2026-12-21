@@ -16,6 +16,10 @@ struct Settings
 	// 2.5 (fbneo-ps5#7): TATE mode, for a screen turned on its side (emu::kTate: off; the vertical games or every game,
 	// the screen turned right or left; burn::SetTate)
 	int tate = 0;
+	// 2.6 (fbneo-ps5#8): art around the picture (fe_border.h): 0 Off, 1 Auto (the game's own, else a default), 2 Default
+	// frame; and whether Auto downloads the game's border from The Bezel Project (border_download=0 turns it off)
+	int border = 0;
+	bool border_download = true;
 	bool smooth = false; // bilinear when the scale isn't whole
 	bool scanlines = false;
 	bool show_fps = false;
@@ -50,6 +54,7 @@ struct Settings
 	bool debug_logs = false;     // boot.log and the others in /data/fbneo/logs (OrbisLogSetEnabled)
 	int shelf_family = 0; // fe::Family the shelf shows
 	std::string shelf_letter; // and its letter tab: "#", "A".."Z"
+	int shelf_view = 0; // 2.6 (fbneo-ps5#9): how the library is shown: 0 the 3D shelf, 1 a list (the touch pad switches)
 	int last_tab = 0; // the shelf's storage tab (fe_tabs.h): 0 Internal, 1 USB, 2 Network
 	std::string last_rom; // the shelf puts the selection on this game
 

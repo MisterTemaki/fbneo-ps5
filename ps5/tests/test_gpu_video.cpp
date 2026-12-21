@@ -11,6 +11,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <memory>
 #include <string>
 #include <thread>
 #include <vector>
@@ -88,6 +89,28 @@ int main()
 	const size_t center=(size_t(540)*1920+960)*4;
 	Check(Red()>=120 && Red()<=136 && output[center]>=120 && output[center]<=136,
 		"half-transparent HUD composites over the GPU picture");
+	// 2.6 (fbneo-ps5#8): a border (fe_border.h): its art around the window from the UI layer, the GPU's picture through the
+	// window, and a soft rim pixel of the art laid over the picture (premultiplied, half blue)
+	{
+		auto b=std::make_shared<ps5video::Border>();
+		b->backdrop.assign(size_t(1920)*1080,ps5video::Rgb(0,0,255));
+		b->window={600,60,720,960};
+		for(int y=60;y<1020;++y)
+			std::fill(b->backdrop.begin()+size_t(y)*1920+600,b->backdrop.begin()+size_t(y)*1920+1320,0xff000000u);
+		b->rim.push_back({uint32_t(540*1920+610),uint32_t(128u<<16),127u});
+		ps5video::SetBorder(b);
+		std::fill(pixels.begin(),pixels.end(),0xffff0000);
+		ps5video::InvalidateFrame();
+		Frame(pixels,32,24,0,0.75,ps5video::Scale::Fit); Present();
+		Check(Blue(100,540)==255 && Red(100,540)==0 && Red(960,540)==255 && Blue(960,540)==0,
+			"a border: its art around the window, the GPU's picture in the window");
+		Check(Red(610,540)>=118 && Red(610,540)<=138 && Blue(610,540)>=118 && Blue(610,540)<=138,
+			"  the border's soft rim laid over the GPU's picture (half blue, half red)");
+		ps5video::SetBorder(nullptr);
+		ps5video::InvalidateFrame();
+		Frame(pixels,32,24); Present();
+		Check(Blue(100,540)==0 && Red(100,540)==255, "  and gone again with no border");
+	}
 	std::atomic<bool> stop{false}, timing_valid{true};
 	std::thread timing([&] {
 		while (!stop.load()) {

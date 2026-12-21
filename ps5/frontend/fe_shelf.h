@@ -20,4 +20,7 @@ namespace fe
 std::string Shelf();
 // Stops the cover downloads before the payload exits.
 void ShelfShutdown();
+// 2.6 (fbneo-ps5#8): Settings > Download all borders: borders/wanted.txt lists The Bezel Project's borders the library
+// still needs (the games the shelf last listed), for the helper. Returns how many.
+int DownloadBorders();
 } // namespace fe

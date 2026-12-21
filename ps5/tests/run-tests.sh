@@ -42,8 +42,8 @@ PAUSE_SETTINGS() {
 	p="$p;$t:$3;$((t + 2)):0;$((t + 10)):$CIRCLE;$((t + 12)):0;$((t + 20)):$CIRCLE;$((t + 22)):0"
 	echo "$p"
 }
-# Settings rows, Down from Shader (2.1): Button 1 is 11 down (2.3: Button 1..8, Coin, Start; 2.5: TATE mode after Aspect ratio),
-# Choose players 21, Controller 1 22, Default controls 26
+# Settings rows, Down from Shader (2.1): Button 1 is 12 down (2.3: Button 1..8, Coin, Start; 2.5: TATE mode after Aspect ratio; 2.6: Border after it),
+# Choose players 22, Controller 1 23, Default controls 27
 
 ok() { echo "  ok: $*"; PASS=$((PASS + 1)); }
 bad() { echo "  FAIL: $*"; FAIL=$((FAIL + 1)); }
@@ -215,10 +215,10 @@ nosan "$T"
 # the settings screen: Button 1 row Right -> the layout becomes custom
 T=$(newroot t6c)
 addset ponpoko "$T/root/roms"
-# Shader, then Down x11 to "Button 1" (Screen size, Aspect, TATE mode, Smooth, Scanlines, FPS, Sound, Volume, High scores, Button
+# Shader, then Down x12 to "Button 1" (Screen size, Aspect, TATE mode, Border, Smooth, Scanlines, FPS, Sound, Volume, High scores, Button
 # layout, Button 1)
 P="0:0;30:$TRIANGLE;32:0"; t=40
-for i in $(seq 1 11); do P="$P;$t:$DOWN;$((t + 2)):0"; t=$((t + 6)); done
+for i in $(seq 1 12); do P="$P;$t:$DOWN;$((t + 2)):0"; t=$((t + 6)); done
 P="$P;$t:$RIGHT;$((t + 2)):0;$((t + 10)):$CIRCLE;$((t + 12)):0;$(SHELFQUIT_AT $((t + 30)))"
 rc=$(run "$T" "$P" "")
 expect "grep -q '^layout=3$' $T/root/fbneo-ps5.ini && grep -q '^btn_1=1$' $T/root/fbneo-ps5.ini && grep -q '^btn_2=1$' $T/root/fbneo-ps5.ini" "the settings screen made a custom layout from the classic one (button 1: Cross -> Circle)"
@@ -246,8 +246,8 @@ if [ ! -d "$SETS/v-ponpokov" ]; then
 	ASAN_OPTIONS=detect_leaks=0 $FAKE ponpokov "$SETS/v-ponpokov" --put ppoko1.bin=tests/data/pacman-test.6e >/dev/null 2>&1
 fi
 cp "$SETS/v-ponpokov/ponpokov.zip" "$T/root/roms/" # its own ROMs: the shared ones (and the colours) come from ponpoko.zip
-# Ponpoko: before the change (Settings, Down x11: Button 1, Right), Cross presses button 1; after it, Circle does
-rc=$(run "$T" "0:0;30:$CROSS;50:0;$(PAUSE_SETTINGS 60 11 $RIGHT);300:$CIRCLE;340:0;360:$CROSS;400:0;$(QUITAT 420)" "45,330,390" "$T/root/roms/ponpoko.zip")
+# Ponpoko: before the change (Settings, Down x12: Button 1, Right), Cross presses button 1; after it, Circle does
+rc=$(run "$T" "0:0;30:$CROSS;50:0;$(PAUSE_SETTINGS 60 12 $RIGHT);300:$CIRCLE;340:0;360:$CROSS;400:0;$(QUITAT 420)" "45,330,390" "$T/root/roms/ponpoko.zip")
 expect "[ $rc = 0 ]" "exit code 0 (got $rc)"
 expect "$CHECK $T/dump/flip00045.ppm 960 540 green >/dev/null" "Ponpoko, the general layout (Auto = Classic): Cross presses button 1"
 expect "grep -q '^layout=3$' $T/root/config/ponpoko.btn && grep -q '^btn_1=1$' $T/root/config/ponpoko.btn && grep -q '^btn_2=1$' $T/root/config/ponpoko.btn" "changed in the game: config/ponpoko.btn holds Ponpoko's layout (custom, button 1 on Circle)"
@@ -265,15 +265,15 @@ expect "$CHECK $T/dump/flip00130.ppm 960 540 red >/dev/null && $CHECK $T/dump/fl
 rc=$(run "$T" "0:0;100:$CROSS;140:0;160:$CIRCLE;200:0;$(QUITAT 220)" "130,190" "$T/root/roms/ponpokov.zip")
 expect "grep -q 'running ponpokov' $T/root/logs/boot.log && grep -q 'button layout of the parent set: .*/config/ponpoko.btn' $T/root/logs/boot.log" "the clone (Ponpoko (Venture Line)) uses its parent's file"
 expect "$CHECK $T/dump/flip00130.ppm 960 540 red >/dev/null && $CHECK $T/dump/flip00190.ppm 960 540 green >/dev/null" "the clone: Circle presses button 1"
-# the clone's "Default controls" (Default button layout up to 2.0; Settings, Down x26): the general layout for it,
+# the clone's "Default controls" (Default button layout up to 2.0; Settings, Down x27): the general layout for it,
 # though its parent has one
-rc=$(run "$T" "0:0;$(PAUSE_SETTINGS 30 26 $CROSS);300:$CROSS;340:0;$(QUITAT 360)" "330" "$T/root/roms/ponpokov.zip")
+rc=$(run "$T" "0:0;$(PAUSE_SETTINGS 30 27 $CROSS);300:$CROSS;340:0;$(QUITAT 360)" "330" "$T/root/roms/ponpokov.zip")
 expect "grep -q '^layout=general$' $T/root/config/ponpokov.btn && grep -q 'ponpokov: back to the general button layout' $T/root/logs/boot.log" "the clone's Default button layout: config/ponpokov.btn says general"
 expect "$CHECK $T/dump/flip00330.ppm 960 540 green >/dev/null" "the clone: Cross presses button 1 again"
 rc=$(MAXFLIPS=200 run "$T" "0:0;$(QUITAT 60)" "" "$T/root/roms/ponpokov.zip")
 expect "grep -q 'button layout: the general one (.*ponpokov.btn says so)' $T/root/logs/boot.log" "and keeps it at the next start"
 # Ponpoko's "Default controls": its file removed, the general layout back
-rc=$(run "$T" "0:0;$(PAUSE_SETTINGS 30 26 $CROSS);300:$CROSS;340:0;$(QUITAT 360)" "330" "$T/root/roms/ponpoko.zip")
+rc=$(run "$T" "0:0;$(PAUSE_SETTINGS 30 27 $CROSS);300:$CROSS;340:0;$(QUITAT 360)" "330" "$T/root/roms/ponpoko.zip")
 expect "[ ! -f $T/root/config/ponpoko.btn ] && grep -q 'ponpoko: back to the general button layout (.*ponpoko.btn removed)' $T/root/logs/boot.log" "Default button layout in Ponpoko: config/ponpoko.btn removed"
 expect "$CHECK $T/dump/flip00330.ppm 960 540 green >/dev/null" "Ponpoko: Cross presses button 1 again (the general layout)"
 rc=$(MAXFLIPS=200 run "$T" "0:0;$(QUITAT 60)" "" "$T/root/roms/ponpoko.zip")
@@ -1150,9 +1150,9 @@ for L in 1 2 3 4; do
 	echo "controller_1=2" >>"$T/root/fbneo-ps5.ini" # (2.1) the game starts with the message "Controller 1: Player 2"
 	addset ponpoko "$T/root/roms"
 	cp "$SETS/mslug/mslug.zip" "$T/root/roms/" # Metal Slug without neogeo.zip: a BIOS set needed and missing
-	# the settings screen: every row (Down x36 back to Shader; 2.5: TATE mode), then Up x6 to BIOS sets, its screen, back out
+	# the settings screen: every row (Down x39 back to Shader; 2.5: TATE mode; 2.6: Border, Library view, Download all borders), then Up x6 to BIOS sets, its screen, back out
 	pad="0:0;20:$TRIANGLE;22:0"; f=30
-	for i in $(seq 1 36); do pad="$pad;$f:$DOWN;$((f + 2)):0"; f=$((f + 6)); done
+	for i in $(seq 1 39); do pad="$pad;$f:$DOWN;$((f + 2)):0"; f=$((f + 6)); done
 	for i in $(seq 1 6); do pad="$pad;$f:$UP;$((f + 2)):0"; f=$((f + 6)); done
 	pad="$pad;$f:$CROSS;$((f + 2)):0"; f=$((f + 10))
 	for i in $(seq 1 6); do pad="$pad;$f:$DOWN;$((f + 2)):0"; f=$((f + 6)); done
@@ -1837,7 +1837,7 @@ nosan "$T"
 T=$(newroot t36b)
 addset ssriders "$T/root/roms"
 P2="0:0;300:$LEFT;340:0;350:$CIRCLE;360:0"
-rc=$(FBNEO_HOST_PADS=2 FBNEO_HOST_PAD2="$P2" run "$T" "0:0;$(PAUSE_SETTINGS 30 22 $RIGHT);300:$UP;340:0;$(QUITAT 400)" "" "$T/root/roms/ssriders.zip")
+rc=$(FBNEO_HOST_PADS=2 FBNEO_HOST_PAD2="$P2" run "$T" "0:0;$(PAUSE_SETTINGS 30 23 $RIGHT);300:$UP;340:0;$(QUITAT 400)" "" "$T/root/roms/ssriders.zip")
 expect "[ $rc = 0 ] && grep -q '^controller_1=2\$' $T/root/config/ssriders.btn && grep -q '^controller_2=1\$' $T/root/config/ssriders.btn && grep -q '^controller_3=3\$' $T/root/config/ssriders.btn && grep -q '^controller_4=4\$' $T/root/config/ssriders.btn" "changed in the game: config/ssriders.btn has controller 1 on player 2, controller 2 on player 1"
 expect "grep -q '^controller_1=1\$' $T/root/fbneo-ps5.ini && grep -q '^controller_2=2\$' $T/root/fbneo-ps5.ini" "the general setting (fbneo-ps5.ini) is unchanged"
 expect "grep -q \"players (this game's layout): controller 1=player 2 controller 2=player 1 controller 3=player 3\" $T/root/logs/boot.log" "at once (logged)"
@@ -1852,8 +1852,8 @@ rc=$(MAXFLIPS=300 run "$T" "0:0;100:$UP;120:0;$(QUITAT 140)" "" "$T/root/roms/ss
 expect "[ $rc = 0 ] && grep -q 'running ssridersebd' $T/root/logs/boot.log && grep -q \"players (the parent set's layout): controller 1=player 2 controller 2=player 1\" $T/root/logs/boot.log" "the clone uses its parent's file: controller 1 on player 2"
 expect "grep -q 'inputs the game got: player 1 nothing, player 2 up\$' $T/root/logs/boot.log" "the clone: controller 1's Up reached player 2"
 expect "grep -q 'message: Controller 1: Player 2\$' $T/root/logs/boot.log" "one controller connected: the message names it alone"
-# e. Default controls in the game (Settings, Down x26, Cross): the file removed, the general players back
-rc=$(MAXFLIPS=400 run "$T" "0:0;$(PAUSE_SETTINGS 30 26 $CROSS);$(QUITAT 300)" "" "$T/root/roms/ssriders.zip")
+# e. Default controls in the game (Settings, Down x27, Cross): the file removed, the general players back
+rc=$(MAXFLIPS=400 run "$T" "0:0;$(PAUSE_SETTINGS 30 27 $CROSS);$(QUITAT 300)" "" "$T/root/roms/ssriders.zip")
 expect "[ $rc = 0 ] && [ ! -f $T/root/config/ssriders.btn ] && grep -q 'players (general layout): controller 1=player 1 controller 2=player 2' $T/root/logs/boot.log" "Default controls: ssriders.btn removed, controller N plays player N again"
 # f. a .btn from 2.0 (no controller_ keys): the general setting's players -- the default, then controller_1=3; controller 1
 # set to player 3: its stick, button and coin reach player 3 alone
@@ -1870,7 +1870,7 @@ nosan "$T"
 # lowest free one, Player 1); no game's file
 T=$(newroot t36g)
 P="0:0;30:$TRIANGLE;32:0"; t=40
-for i in $(seq 1 22); do P="$P;$t:$DOWN;$((t + 2)):0"; t=$((t + 6)); done
+for i in $(seq 1 23); do P="$P;$t:$DOWN;$((t + 2)):0"; t=$((t + 6)); done
 P="$P;$t:$RIGHT;$((t + 2)):0"; t=$((t + 8)); D1=$((t - 3))
 for i in 1 2 3; do P="$P;$t:$LEFT;$((t + 2)):0"; t=$((t + 8)); done
 D2=$((t - 3))
@@ -1881,7 +1881,7 @@ expect "[ -z \"\$(ls $T/root/config/*.btn 2>/dev/null)\" ]" "from the shelf: the
 expect "[ -f $T/dump/flip$(printf %05d $D1).ppm ] && [ -f $T/dump/flip$(printf %05d $D2).ppm ]" "the CONTROLLERS rows drawn (dumps $D1, $D2)"
 # "Default controls" from the shelf: controller N = player N again
 P="0:0;30:$TRIANGLE;32:0"; t=40
-for i in $(seq 1 26); do P="$P;$t:$DOWN;$((t + 2)):0"; t=$((t + 6)); done
+for i in $(seq 1 27); do P="$P;$t:$DOWN;$((t + 2)):0"; t=$((t + 6)); done
 P="$P;$t:$CROSS;$((t + 2)):0;$((t + 10)):$CIRCLE;$((t + 12)):0;$(SHELFQUIT_AT $((t + 40)))"
 rc=$(run "$T" "$P" "")
 expect "[ $rc = 0 ] && grep -q '^controller_1=1\$' $T/root/fbneo-ps5.ini && grep -q '^controller_4=4\$' $T/root/fbneo-ps5.ini && grep -q '^layout=0\$' $T/root/fbneo-ps5.ini" "Default controls from the shelf: controller N = player N, Auto"
@@ -1904,7 +1904,7 @@ addset ssriders "$T/root/roms"
 P="0:0;30:$L3R3;32:0"; t=40
 for i in $(seq 1 9); do P="$P;$t:$DOWN;$((t + 2)):0"; t=$((t + 6)); done
 P="$P;$t:$CROSS;$((t + 2)):0"; t=$((t + 12))
-for i in $(seq 1 22); do P="$P;$t:$DOWN;$((t + 2)):0"; t=$((t + 6)); done
+for i in $(seq 1 23); do P="$P;$t:$DOWN;$((t + 2)):0"; t=$((t + 6)); done
 for i in $(seq 1 5); do P="$P;$t:$RIGHT;$((t + 2)):0"; t=$((t + 8)); done
 P="$P;$t:$CIRCLE;$((t + 2)):0;$((t + 10)):$CIRCLE;$((t + 12)):0;$(QUITAT $((t + 40)))"
 rc=$(FBNEO_HOST_PADS=4 run "$T" "$P" "" "$T/root/roms/ssriders.zip")
@@ -1927,13 +1927,13 @@ expect "[ $rc = 0 ] && grep -q 'message: Controller 1: no player\$' $T/root/logs
 T=$(newroot t37c)
 addset ponpoko "$T/root/roms"
 echo "controller_1=2" >>"$T/root/fbneo-ps5.ini"
-rc=$(run "$T" "0:0;$(PAUSE_SETTINGS 30 11 $RIGHT);$(QUITAT 300)" "" "$T/root/roms/ponpoko.zip")
+rc=$(run "$T" "0:0;$(PAUSE_SETTINGS 30 12 $RIGHT);$(QUITAT 300)" "" "$T/root/roms/ponpoko.zip")
 expect "[ $rc = 0 ] && grep -q '^btn_1=1\$' $T/root/config/ponpoko.btn && ! grep -q '^controller_' $T/root/config/ponpoko.btn" "a button changed in the game: ponpoko.btn has the buttons, not the players"
 echo "controller_1=3" >>"$T/root/fbneo-ps5.ini"
 rc=$(MAXFLIPS=200 run "$T" "0:0;$(QUITAT 60)" "" "$T/root/roms/ponpoko.zip")
 expect "[ $rc = 0 ] && grep -q \"players (general layout): controller 1=player 3 controller 2=player 1 controller 3=player 2\" $T/root/logs/boot.log" "so the game follows the general players when they change (controller 1 on player 3)"
 printf 'layout=0\ncontroller_1=2\ncontroller_2=1\n' >"$T/root/config/ponpoko.btn"
-rc=$(run "$T" "0:0;$(PAUSE_SETTINGS 30 11 $RIGHT);$(QUITAT 300)" "" "$T/root/roms/ponpoko.zip")
+rc=$(run "$T" "0:0;$(PAUSE_SETTINGS 30 12 $RIGHT);$(QUITAT 300)" "" "$T/root/roms/ponpoko.zip")
 expect "[ $rc = 0 ] && grep -q '^layout=3\$' $T/root/config/ponpoko.btn && grep -q '^controller_1=2\$' $T/root/config/ponpoko.btn && grep -q '^controller_2=1\$' $T/root/config/ponpoko.btn" "a file with players of its own keeps them after a button change"
 nosan "$T"
 # d. a user signs out during a game (three signed in, the second leaves): the third user's pad moves up to controller 2
@@ -2056,10 +2056,10 @@ rc=$(FBNEO_HOST_PADS=3 FBNEO_HOST_PAD2="0:0;100:$CROSS;102:0" FBNEO_HOST_PAD3="0
 expect "[ $rc = 0 ] && grep -q 'choose players: 2 player(s)' $T/root/logs/boot.log && grep -q 'done (every player has a controller)' $T/root/logs/boot.log && grep -q 'chosen: controller 1=0 controller 2=1 controller 3=2 controller 4=3' $T/root/logs/boot.log" "a 2-player game: it ends once players 1 and 2 have controllers"
 expect "grep -q 'message: Controller 1: no player,  Controller 2: Player 1,  Controller 3: Player 2\$' $T/root/logs/boot.log" "the message: controller 1 on no player"
 nosan "$T"
-# f. from the shelf's Settings (Choose players, Down x21): four players, the general setting (fbneo-ps5.ini)
+# f. from the shelf's Settings (Choose players, Down x22): four players, the general setting (fbneo-ps5.ini)
 T=$(newroot t38f)
 P="0:0;30:$TRIANGLE;32:0"; t=40
-for i in $(seq 1 21); do P="$P;$t:$DOWN;$((t + 2)):0"; t=$((t + 6)); done
+for i in $(seq 1 22); do P="$P;$t:$DOWN;$((t + 2)):0"; t=$((t + 6)); done
 P="$P;$t:$CROSS;$((t + 2)):0"; D=$((t + 20)); P="$P;$((t + 40)):$CROSS;$((t + 42)):0"; t=$((t + 120))
 P="$P;$t:$CIRCLE;$((t + 2)):0;$(SHELFQUIT_AT $((t + 30)))"
 rc=$(FBNEO_HOST_PADS=2 FBNEO_HOST_PAD2="0:0;$((t - 100)):$CROSS;$((t - 98)):0" run "$T" "$P" "$D")
@@ -2084,7 +2084,7 @@ T=$(newroot t38j)
 addset ssriders "$T/root/roms"
 cp "$SETS/ssridersebd/ssridersebd.zip" "$T/root/roms/" 2>/dev/null || { mkset ssridersebd; cp "$SETS/ssridersebd/ssridersebd.zip" "$T/root/roms/"; }
 mkdir -p "$T/root/config" && printf 'layout=general\ncontroller_1=2\ncontroller_2=1\n' >"$T/root/config/ssriders.btn"
-rc=$(MAXFLIPS=400 run "$T" "0:0;$(PAUSE_SETTINGS 30 26 $CROSS);$(QUITAT 300)" "" "$T/root/roms/ssridersebd.zip")
+rc=$(MAXFLIPS=400 run "$T" "0:0;$(PAUSE_SETTINGS 30 27 $CROSS);$(QUITAT 300)" "" "$T/root/roms/ssridersebd.zip")
 expect "[ $rc = 0 ] && grep -q \"players (the parent set's layout): controller 1=player 2\" $T/root/logs/boot.log && grep -q '^layout=general\$' $T/root/config/ssridersebd.btn" "the clone's Default controls: ssridersebd.btn says layout=general"
 rc=$(MAXFLIPS=200 run "$T" "0:0;$(QUITAT 60)" "" "$T/root/roms/ssridersebd.zip")
 expect "[ $rc = 0 ] && grep -q 'players (general layout): controller 1=player 1 controller 2=player 2' $T/root/logs/boot.log" "and at the next start: the general players, not the parent's"
@@ -2094,7 +2094,7 @@ for L in 0 1 2 3 4; do
 	T=$(newroot t38g_$L)
 	echo "language=$L" >>"$T/root/fbneo-ps5.ini"
 	P="0:0;30:$TRIANGLE;32:0"; t=40
-	for i in $(seq 1 21); do P="$P;$t:$DOWN;$((t + 2)):0"; t=$((t + 6)); done
+	for i in $(seq 1 22); do P="$P;$t:$DOWN;$((t + 2)):0"; t=$((t + 6)); done
 	P="$P;$t:$CROSS;$((t + 2)):0"; D=$((t + 40)); P="$P;$((t + 50)):$CIRCLE;$((t + 52)):0;$((t + 70)):$CIRCLE;$((t + 72)):0;$(SHELFQUIT_AT $((t + 100)))"
 	rc=$(FBNEO_HOST_PADS=4 FBNEO_HOST_PAD3="0:0;$((t + 20)):$CROSS;$((t + 22)):0" FBNEO_HOST_I18N_MISSING=$T/missing.txt run "$T" "$P" "$D")
 	untr=$(grep -v 'ponpoko' $T/missing.txt 2>/dev/null | python3 - $PWD/frontend/fe_i18n.cpp <<'PY'
@@ -2909,6 +2909,126 @@ cp "$SETS/tate-pacman/"*.zip "$T/root/roms/"
 echo "tate=-3" >>"$T/root/fbneo-ps5.ini"
 rc=$(run "$T" "0:0;$(QUITAT 100)" "90" "$T/root/roms/pacman.zip")
 expect "[ $rc = 0 ] && grep -q '^tate=0$' $T/root/fbneo-ps5.ini && $BAND $T/dump/flip00090.ppm $T/root/logs/boot.log top >/dev/null" "tate=-3 in fbneo-ps5.ini: off"
+nosan "$T"
+fi
+
+if want 49; then
+echo "== 49. the list view (2.6, fbneo-ps5#9): the touch pad, a page of games with the cover beside it, and Square's other pictures"
+T=$(newroot t49)
+REPO=FBNeo_-_Arcade_Games
+mkdir -p "$T/srv/$REPO/Named_Boxarts" "$T/srv/$REPO/Named_Titles" "$T/srv/$REPO/Named_Snaps"
+python3 - "$T/srv/$REPO" <<'PY'
+import sys
+from PIL import Image
+r = sys.argv[1]
+Image.new('RGB', (512, 700), (255, 0, 0)).save(r + '/Named_Boxarts/Puck Man (Japan, set 1).png')
+Image.new('RGB', (640, 480), (0, 0, 255)).save(r + '/Named_Titles/Pac-Man (Midway).png')
+Image.new('RGB', (640, 480), (0, 255, 0)).save(r + '/Named_Snaps/Puck Man (Japan, set 1).png')
+PY
+addset pacman "$T/root/roms"
+addset ponpoko "$T/root/roms"
+echo "shelf_view=1" >>"$T/root/fbneo-ps5.ini"
+PORT=18093
+(cd "$T/srv" && exec python3 -m http.server $PORT --bind 127.0.0.1 >/dev/null 2>&1) &
+SRVPID=$!
+sleep 1
+# the list (P: Pac-Man, Ponpoko): Square three times on Pac-Man (title screen, screenshot, flyer), Down, Square on
+# Ponpoko (no title screen on the server), the touch pad (the shelf)
+rc=$(OFFLINE= COVER_URL="http://127.0.0.1:$PORT/\${repo}/\${kind}/\${name}.png" FBNEO_HOST_REALTIME=1 run "$T" \
+	"0:0;220:$SQUARE;222:0;340:$SQUARE;342:0;460:$SQUARE;462:0;570:$DOWN;572:0;580:$SQUARE;582:0;710:$TOUCH;712:0;$(SHELFQUIT_AT 780)" \
+	"200,330,450,560,700,760")
+kill $SRVPID 2>/dev/null
+B=$T/root/logs/boot.log
+expect "[ $rc = 0 ]" "exit code 0 (got $rc)"
+expect "grep -q '\[shelf\] hint (size 3): .*Browse.*Letter.*Page.*Cover art.*Shelf .*Quit\$' $B" "the list's hints: Up / Down browse, Left / Right the letter, L2 / R2 a page, the touch pad the shelf"
+expect "$CHECK $T/dump/flip00200.ppm 50 236 170 150 255 12 >/dev/null" "the first row (Pac-Man) is the selected one"
+expect "$CHECK $T/dump/flip00200.ppm 1495 432 red >/dev/null" "  and its cover is beside the list: the flyer (its parent's, red)"
+expect "cmp -s '$T/root/covers/FBNeo-Titles/Pac-Man (Midway).png' '$T/srv/$REPO/Named_Titles/Pac-Man (Midway).png' && $CHECK $T/dump/flip00330.ppm 1495 432 blue >/dev/null" "Square: the title screen, downloaded into covers/FBNeo-Titles and shown (blue)"
+expect "cmp -s '$T/root/covers/FBNeo-Snaps/Pac-Man (Midway).png' '$T/srv/$REPO/Named_Snaps/Puck Man (Japan, set 1).png' && $CHECK $T/dump/flip00450.ppm 1495 432 green >/dev/null" "Square again: a screenshot (its parent's, green), in covers/FBNeo-Snaps"
+expect "$CHECK $T/dump/flip00560.ppm 1495 432 red >/dev/null" "Square again: the flyer"
+expect "grep -q 'pacman: cover Title screen' $B && grep -q 'pacman: cover Screenshot' $B && grep -q 'pacman: cover Flyer' $B" "  each change logged"
+expect "! grep -q '^pacman ' $T/root/covers/art.txt && grep -q '^ponpoko title$' $T/root/covers/art.txt" "covers/art.txt: Ponpoko's title screen kept, Pac-Man back on its flyer (not listed)"
+expect "[ -f $T/root/covers/FBNeo-Titles/Ponpoko.missing ]" "Ponpoko has no title screen on the server: remembered (.missing)"
+expect "grep -q '\[shelf\] view: shelf' $B && grep -q '^shelf_view=0$' $T/root/fbneo-ps5.ini && grep -q '\[shelf\] hint (size 3): .*Skip 10.*Cover art.*List .*Quit\$' $B" "the touch pad: back to the shelf, kept in fbneo-ps5.ini"
+nosan "$T"
+# a damaged value: kept within the choices; art.txt lines that aren't a set and a choice are skipped
+T=$(newroot t49b)
+addset ponpoko "$T/root/roms"
+mkdir -p "$T/root/covers"
+printf 'shelf_view=7\ncovers_download=0\n' >>"$T/root/fbneo-ps5.ini"
+printf '# a comment\nponpoko snap\nbad\nx y z\n' >"$T/root/covers/art.txt"
+rc=$(run "$T" "0:0;$(SHELFQUIT_AT 60)" "")
+expect "[ $rc = 0 ] && grep -q '^shelf_view=1$' $T/root/fbneo-ps5.ini && grep -q '1 set(s) with a title screen or a screenshot' $T/root/logs/boot.log" "shelf_view=7: the list; art.txt read (one set)"
+nosan "$T"
+fi
+
+if want 51; then
+echo "== 51. borders (2.6, fbneo-ps5#8): the set's own, its parent's, the default frame, the download asked of the helper, behind the pause menu, none in TATE mode"
+mkdir -p "$WORK/bezels"
+# stand-in bezels: 1920x1080, opaque blue or green, with an upright (3:4) clear window at 600,60 720x960
+python3 - "$WORK/bezels" <<'PY'
+import sys
+from PIL import Image, ImageDraw
+d = sys.argv[1]
+for name, colour in (("blue", (0, 0, 255, 255)), ("green", (0, 255, 0, 255))):
+    im = Image.new('RGBA', (1920, 1080), colour)
+    ImageDraw.Draw(im).rectangle([600, 60, 1319, 1019], fill=(0, 0, 0, 0))
+    im.save(d + '/' + name + '.png')
+PY
+bezel_root() { # name border [files...]: a root with Pac-Man, Border = $2, and borders/FBNeo/<file>=<colour> pictures
+	local name=$1 border=$2
+	shift 2
+	T=$(newroot $name)
+	addset pacman "$T/root/roms"
+	echo "border=$border" >>"$T/root/fbneo-ps5.ini"
+	mkdir -p "$T/root/borders/FBNeo"
+	for f in "$@"; do cp "$WORK/bezels/${f#*=}.png" "$T/root/borders/FBNeo/${f%=*}.png"; done
+}
+# the pause menu at 120 (a frame dumped behind it), then Up to Quit, Cross
+PAUSEQUIT="0:0;120:$L3R3;122:0;150:$UP;152:0;160:$CROSS;162:0"
+bezel_root t50a 1 puckman=blue
+rc=$(run "$T" "$PAUSEQUIT" "90,140" "$T/root/roms/pacman.zip")
+B=$T/root/logs/boot.log
+expect "[ $rc = 0 ] && grep -q '\[border\] pacman -> FBNeo/puckman.png (parent): window 600,60 720x960' $B" "Auto: a clone (Pac-Man) gets its parent's border (puckman.png), its upright window found"
+expect "$CHECK $T/dump/flip00090.ppm 100 540 0 0 255 8 >/dev/null && $CHECK $T/dump/flip00090.ppm 960 540 red >/dev/null" "  the art around the picture, the picture in the window"
+expect "grep -q -- '-> 600,60 720x960, border window 600,60 720x960' $B" "  the picture fills the window"
+expect "$CHECK $T/dump/flip00140.ppm 100 540 0 0 63 10 >/dev/null" "  behind the pause menu: the border, darkened with the picture"
+expect "[ ! -e $T/root/borders/priority.txt ]" "  a border of its own (the parent's): nothing asked of the helper"
+nosan "$T"
+bezel_root t50b 1 puckman=blue pacman=green
+rc=$(run "$T" "$PAUSEQUIT" "90" "$T/root/roms/pacman.zip")
+expect "[ $rc = 0 ] && grep -q '\[border\] pacman -> FBNeo/pacman.png (own file)' $T/root/logs/boot.log && $CHECK $T/dump/flip00090.ppm 100 540 0 255 0 8 >/dev/null" "the set's own border first (pacman.png, green)"
+nosan "$T"
+bezel_root t50c 2 pacman=green
+rc=$(run "$T" "$PAUSEQUIT" "90" "$T/root/roms/pacman.zip")
+expect "[ $rc = 0 ] && grep -q '\[border\] pacman -> built-in (built-in)' $T/root/logs/boot.log && $CHECK $T/dump/flip00090.ppm 960 540 red >/dev/null" "Default frame: the built-in frame, even with a border of the game's own"
+nosan "$T"
+# Auto with nothing in the folder: the built-in frame, The Bezel Project's border asked of the helper (borders/
+# priority.txt); when the picture lands (copied here, as the helper would), it is put up while the game runs
+bezel_root t50d 1
+(for i in $(seq 1 200); do if [ -s "$T/root/borders/priority.txt" ]; then sleep 0.5; cp "$WORK/bezels/blue.png" "$T/root/borders/FBNeo/pacman.png.tmp" && mv "$T/root/borders/FBNeo/pacman.png.tmp" "$T/root/borders/FBNeo/pacman.png"; break; fi; sleep 0.05; done) &
+rc=$(FBNEO_BORDER_URL=http://127.0.0.1:9/bz/ FBNEO_HOST_REALTIME=1 run "$T" "0:0;$(QUITAT 300)" "60,280" "$T/root/roms/pacman.zip")
+wait
+B=$T/root/logs/boot.log
+expect "[ $rc = 0 ] && grep -q '\[border\] pacman -> built-in (built-in)' $B" "Auto, nothing in the folder: the built-in frame first"
+expect "[ \"\$(cat $T/root/borders/priority.txt)\" = \"\$(printf 'FBNeo/pacman.png\thttp://127.0.0.1:9/bz/pacman.png')\" ] && grep -q 'pacman: asking the helper for FBNeo/pacman.png' $B" "  The Bezel Project's border asked of the helper: borders/priority.txt, by the set's name"
+expect "grep -q '\[border\] pacman -> FBNeo/pacman.png (downloaded)' $B && $CHECK $T/dump/flip00280.ppm 100 540 0 0 255 8 >/dev/null" "  the picture landed: put up while the game runs"
+nosan "$T"
+bezel_root t50e 1
+echo "border_download=0" >>"$T/root/fbneo-ps5.ini"
+rc=$(run "$T" "0:0;$(QUITAT 100)" "" "$T/root/roms/pacman.zip")
+expect "[ $rc = 0 ] && grep -q '\[border\] pacman -> built-in (built-in)' $T/root/logs/boot.log && [ ! -e $T/root/borders/priority.txt ]" "border_download=0: nothing asked of the helper"
+nosan "$T"
+bezel_root t50f 1 puckman=blue
+echo "tate=1" >>"$T/root/fbneo-ps5.ini"
+rc=$(run "$T" "0:0;$(QUITAT 100)" "" "$T/root/roms/pacman.zip")
+expect "[ $rc = 0 ] && grep -q 'TATE mode (Vertical games, screen turned right): the picture turned' $T/root/logs/boot.log && ! grep -q '\[border\] pacman ->' $T/root/logs/boot.log" "TATE mode turning the picture: no border"
+nosan "$T"
+# from the pause menu (Settings, Down x4 from Shader: Border, Right: Off -> Auto): the border at once, kept
+bezel_root t50g 0 puckman=blue
+P=$(PAUSE_SETTINGS 60 4 $RIGHT)
+rc=$(run "$T" "0:0;$P;$(QUITAT 300)" "280" "$T/root/roms/pacman.zip")
+expect "[ $rc = 0 ] && grep -q '^border=1$' $T/root/fbneo-ps5.ini && grep -q '\[border\] pacman -> FBNeo/puckman.png (parent)' $T/root/logs/boot.log && $CHECK $T/dump/flip00280.ppm 100 540 0 0 255 8 >/dev/null" "the pause menu's Settings: Border Auto, shown and kept"
 nosan "$T"
 fi
 

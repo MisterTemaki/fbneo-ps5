@@ -1,0 +1,645 @@
+// FBNeo PS5 frontend: the border around the picture (fe_border.h), from Genesis Plus GX PS5 2.1 (ported from Snes9x PS5 2.7).
+// SPDX-License-Identifier: MIT
+
+#include "fe_border.h"
+
+#include "fe_borderfetch.h"
+#include "fe_borderimg.h"
+#include "fe_games.h"
+#include "fe_settings.h"
+
+#include "OrbisPaths.h"
+#include "ProsperoThread.h"
+#include "ProsperoVideo.h"
+
+#include <strings.h>
+#include <sys/stat.h>
+
+#include <algorithm>
+#include <cctype>
+#include <cmath>
+#include <chrono>
+#include <condition_variable>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <ctime>
+#include <exception>
+#include <functional>
+#include <mutex>
+#include <utility>
+#include <vector>
+
+#ifndef BORDER_DEFAULT_PNG
+#error BORDER_DEFAULT_PNG must name the built-in border picture
+#endif
+#define FBNEO_BORDER_INCBIN(sym, path)                                                                                  \
+	__asm__(".section .rodata\n"                                                                               \
+			".balign 16\n"                                                                                     \
+			".global " #sym "_begin\n" #sym "_begin:\n"                                                        \
+			".incbin \"" path "\"\n"                                                                           \
+			".global " #sym "_end\n" #sym "_end:\n"                                                            \
+			".previous\n");                                                                                    \
+	extern "C" const unsigned char sym##_begin[];                                                              \
+	extern "C" const unsigned char sym##_end[];
+
+FBNEO_BORDER_INCBIN(fbneo_border_default, BORDER_DEFAULT_PNG)
+
+namespace fe::border
+{
+namespace
+{
+// ---- the .ini beside a picture ----
+struct Ini
+{
+	bool off = false;
+	bool has_window = false;
+	ps5video::Rect window = {};
+};
+
+std::string Trim(const std::string& s)
+{
+	const size_t a = s.find_first_not_of(" \t\r\n");
+	if (a == std::string::npos)
+		return std::string();
+	return s.substr(a, s.find_last_not_of(" \t\r\n") - a + 1);
+}
+
+// A missing file is the defaults; a value that makes no sense is ignored with one log line.
+Ini ReadIni(const std::string& path)
+{
+	Ini ini;
+	FILE* f = fopen(path.c_str(), "r");
+	if (!f)
+		return ini;
+	char raw[512];
+	while (fgets(raw, sizeof(raw), f))
+	{
+		const std::string line = Trim(raw);
+		const size_t eq = line.find('=');
+		if (line.empty() || line[0] == '#' || eq == std::string::npos)
+			continue;
+		std::string key = Trim(line.substr(0, eq));
+		std::transform(key.begin(), key.end(), key.begin(), [](unsigned char c) { return char(tolower(c)); });
+		const std::string val = Trim(line.substr(eq + 1));
+		if (key == "off")
+		{
+			if (val == "1" || val == "0")
+				ini.off = val == "1";
+			else
+				OrbisLog("[border] %s: off=%s ignored (use 0 or 1)", path.c_str(), val.c_str());
+		}
+		else if (key == "window")
+		{
+			ps5video::Rect w = {};
+			int used = 0;
+			if (sscanf(val.c_str(), " %d , %d , %d , %d %n", &w.x, &w.y, &w.w, &w.h, &used) == 4 && val[size_t(used)] == 0 &&
+				WindowFits(w))
+			{
+				ini.has_window = true;
+				ini.window = w;
+			}
+			else
+				OrbisLog("[border] %s: window=%s ignored (x,y,w,h inside 1920x1080, at least %dx%d)", path.c_str(), val.c_str(),
+					kMinWindowW, kMinWindowH);
+		}
+	}
+	fclose(f);
+	return ini;
+}
+
+// ---- files ----
+bool IsFile(const std::string& path)
+{
+	struct stat st = {};
+	return stat(path.c_str(), &st) == 0 && S_ISREG(st.st_mode);
+}
+
+// A set's name as a file name in the pack: no folder part, nothing hidden (the core's names are lowercase letters, digits and
+// underscores; this only keeps a strange one out of the path)
+bool SafeStem(const std::string& stem)
+{
+	return !stem.empty() && stem.size() < 200 && stem[0] != '.' && stem.find('/') == std::string::npos &&
+		   stem.find('\\') == std::string::npos && stem.find('\0') == std::string::npos;
+}
+
+bool ReadFile(const std::string& path, std::vector<uint8_t>* out, std::string* why)
+{
+	struct stat st = {};
+	if (stat(path.c_str(), &st) != 0 || !S_ISREG(st.st_mode))
+	{
+		*why = "cannot be read";
+		return false;
+	}
+	if (st.st_size > off_t(kMaxFileBytes))
+	{
+		*why = "the file is over 8 MiB";
+		return false;
+	}
+	FILE* f = fopen(path.c_str(), "rb");
+	if (!f)
+	{
+		*why = "cannot be opened";
+		return false;
+	}
+	out->resize(size_t(st.st_size));
+	const bool ok = fread(out->data(), 1, out->size(), f) == out->size();
+	fclose(f);
+	if (!ok)
+		*why = "cannot be read";
+	return ok;
+}
+
+// ---- one picture ----
+// A picture decoded, with its window found or given (before any fitting): a new picture shape (a setting, a game switching
+// its screen mode) refits it without reading and decoding the PNG again.
+struct Art
+{
+	std::shared_ptr<const Image> img; // null: none
+	ps5video::Rect window = {};
+};
+// The last picture decoded, keyed by the file and its size, time and .ini: picking again (the setting changed) finds it here.
+struct Decoded
+{
+	std::string key;
+	Art art;
+};
+std::mutex s_decoded_lock;
+Decoded s_decoded;
+
+// From a PNG to the picture and its window; false (one log line) when it cannot be used. label: what the log calls the file;
+// key: what makes the decoded picture the same as last time ("" never is); read: the PNG's bytes, asked for only when it isn't.
+bool Decode(const std::string& label, const std::string& key, const std::function<bool(std::vector<uint8_t>*, std::string*)>& read,
+	const Ini& ini, Art* out)
+{
+	{
+		std::lock_guard<std::mutex> lock(s_decoded_lock);
+		if (!key.empty() && s_decoded.key == key)
+		{
+			*out = s_decoded.art;
+			return true;
+		}
+	}
+	std::string why;
+	std::vector<uint8_t> bytes;
+	auto img = std::make_shared<Image>();
+	ps5video::Rect window = ini.window;
+	if (!read(&bytes, &why) || !DecodePng(bytes.data(), bytes.size(), img.get(), &why))
+	{
+		OrbisLog("[border] %s: %s", label.c_str(), why.c_str());
+		return false;
+	}
+	if (ini.has_window)
+		PunchWindow(img.get(), window);
+	else if (!FindWindow(*img, &window, &why))
+	{
+		OrbisLog("[border] %s: %s", label.c_str(), why.c_str());
+		return false;
+	}
+	out->img = std::move(img);
+	out->window = window;
+	std::lock_guard<std::mutex> lock(s_decoded_lock);
+	s_decoded.key = key;
+	s_decoded.art = *out;
+	return true;
+}
+
+// A decoded picture to a border; null (one log line) when it cannot be used. The art is refitted so its window has the shape
+// of the picture, or the size of its whole-multiple picture for Integer scale (FitToShape).
+std::shared_ptr<const ps5video::Border> Fit(const std::string& label, const Art& art, const Shape& shape)
+{
+	Image img = *art.img;
+	ps5video::Rect window = art.window;
+	std::string why;
+	if (!FitToShape(&img, &window, shape, &why))
+		OrbisLog("[border] %s: not fitted to the picture, drawn as it is: %s", label.c_str(), why.c_str());
+	auto border = BuildBorder(img, window, &why);
+	if (!border)
+		OrbisLog("[border] %s: %s", label.c_str(), why.c_str());
+	return border;
+}
+
+// Decode and Fit; *art (when given) gets the decoded picture of a border that could be built.
+std::shared_ptr<const ps5video::Border> Build(const std::string& label, const std::string& key,
+	const std::function<bool(std::vector<uint8_t>*, std::string*)>& read, const Ini& ini, const Shape& shape, Art* art = nullptr)
+{
+	Art decoded;
+	if (!Decode(label, key, read, ini, &decoded))
+		return nullptr;
+	auto border = Fit(label, decoded, shape);
+	if (border && art)
+		*art = decoded;
+	return border;
+}
+
+std::string IniKey(const Ini& ini)
+{
+	char buf[64];
+	snprintf(buf, sizeof(buf), "|%d|%d,%d,%d,%d", ini.has_window ? 1 : 0, ini.window.x, ini.window.y, ini.window.w, ini.window.h);
+	return buf;
+}
+
+std::shared_ptr<const ps5video::Border> LoadFile(const std::string& label, const std::string& path, const Ini& ini,
+	const Shape& shape, Art* art = nullptr)
+{
+	struct stat st = {};
+	std::string key;
+	if (stat(path.c_str(), &st) == 0)
+		key = path + "|" + std::to_string((long long)st.st_size) + "|" + std::to_string((long long)st.st_mtime) + "." +
+			  std::to_string((long long)st.st_mtim.tv_nsec) + IniKey(ini);
+	return Build(label, key, [&path](std::vector<uint8_t>* bytes, std::string* why) { return ReadFile(path, bytes, why); }, ini,
+		shape, art);
+}
+
+} // namespace
+
+Pick Choose(const std::string& pack, int setting, const GameInfo& game, const Shape& shape)
+{
+	Pick pick;
+	const std::string folder = Info(game.system).folder;
+	const std::string games_dir = pack + "/" + folder;
+	if (setting == 1)
+	{
+		// This game has no border, whatever its picture is called (its set's own .ini; the parent's picture's, below).
+		if (ReadIni(games_dir + "/" + game.file_base + ".ini").off)
+		{
+			pick.source = "off";
+			return pick;
+		}
+		auto try_stem = [&](const std::string& stem, const char* how) {
+			const std::string file = stem + ".png";
+			if (!IsFile(games_dir + "/" + file))
+				return false;
+			const Ini ini = ReadIni(games_dir + "/" + stem + ".ini");
+			if (ini.off)
+			{
+				pick.source = "off";
+				pick.file = folder + "/" + file;
+				return true;
+			}
+			Art art;
+			pick.border = LoadFile(folder + "/" + file, games_dir + "/" + file, ini, shape, &art);
+			if (!pick.border)
+				return false;
+			pick.art = art.img;
+			pick.art_window = art.window;
+			pick.source = how;
+			pick.file = folder + "/" + file;
+			return true;
+		};
+		// the set's own picture ("sf2ce.png"), then its parent's ("sf2.png": The Bezel Project has few clones)
+		if (SafeStem(game.file_base) && try_stem(game.file_base, "own file"))
+			return pick;
+		if (SafeStem(game.parent) && game.parent != game.file_base && try_stem(game.parent, "parent"))
+			return pick;
+	}
+	// the system's default, then the pack's
+	const std::pair<std::string, const char*> defaults[] = {{folder + "/default", "system default.png"}, {"default", "default.png"}};
+	for (const auto& d : defaults)
+	{
+		if (!IsFile(pack + "/" + d.first + ".png"))
+			continue;
+		Art art;
+		pick.border = LoadFile(d.first + ".png", pack + "/" + d.first + ".png", ReadIni(pack + "/" + d.first + ".ini"), shape, &art);
+		if (pick.border)
+		{
+			pick.art = art.img;
+			pick.art_window = art.window;
+			pick.source = d.second;
+			pick.file = d.first + ".png";
+			return pick;
+		}
+	}
+	Art art;
+	pick.border = Build("the built-in frame", "built-in",
+		[](std::vector<uint8_t>* bytes, std::string*) {
+			bytes->assign(fbneo_border_default_begin, fbneo_border_default_end);
+			return true;
+		},
+		Ini(), shape, &art);
+	if (pick.border)
+	{
+		pick.art = art.img;
+		pick.art_window = art.window;
+		pick.source = "built-in";
+		pick.file = "built-in";
+	}
+	return pick;
+}
+
+namespace
+{
+// The game that is loaded (its set and its parent, from Select), to pick again when the setting changes, and the picture
+// chosen for it, to refit when the picture's shape changes. Used on the thread that loads games; the download watcher reads
+// `shape` and sets `label`, `art`, `art_id` and `shown`, all under s_lock (the loader thread writes them under it too, and
+// reads its own `shape` without it).
+struct Current
+{
+	bool game = false;
+	GameInfo info;
+	int setting = 0; // the setting the border on screen was picked for
+	Shape shape; // and the picture it was fitted to
+	std::string label; // the picture on screen: its file in the pack ("built-in")
+	Art art; // and as decoded (null: no border on screen)
+	uint64_t art_id = 0; // changes with `art`
+	bool shown = false; // SetBorder has been given a border
+} s_cur;
+
+// s_gen changes whenever the border is picked again or released: the watcher for an older pick gives up. s_lock guards it and
+// the fields above; the cv wakes the watcher at once.
+std::mutex s_lock;
+std::condition_variable s_cv;
+uint64_t s_gen = 0;
+ps5::BigThread s_watch; // started and joined by the thread that loads games
+
+constexpr std::chrono::milliseconds kWatchPoll(500);
+constexpr std::chrono::minutes kWatchMax(30); // the helper may be offline for a while; after this the next game start asks again
+
+// (2.6: the line count only counts for Integer scale: a game's first frame telling it no longer refits a Fit window)
+bool SameShape(const Shape& a, const Shape& b)
+{
+	return a.valid == b.valid && (a.scale != ps5video::Scale::Integer || a.base_h == b.base_h) && a.scale == b.scale &&
+		   std::fabs(a.aspect - b.aspect) <= 0.005 * std::max(a.aspect, b.aspect);
+}
+
+const char* ScaleWord(ps5video::Scale s)
+{
+	switch (s)
+	{
+		case ps5video::Scale::Integer: return "integer scale";
+		case ps5video::Scale::Stretch: return "16:9";
+		default: return "fit";
+	}
+}
+
+// The picture on screen from now on (what a new shape refits); called with s_lock held.
+void SetChosenLocked(const std::string& label, Art art)
+{
+	s_cur.label = label;
+	s_cur.art = std::move(art);
+	s_cur.art_id++;
+}
+
+void Show(std::shared_ptr<const ps5video::Border> border)
+{
+	std::lock_guard<std::mutex> lock(s_lock);
+	if (!border && !s_cur.shown)
+		return; // nothing on screen, nothing to take away: the renderer is not disturbed
+	s_cur.shown = border != nullptr;
+	ps5video::SetBorder(std::move(border));
+}
+
+void StopWatch()
+{
+	{
+		std::lock_guard<std::mutex> lock(s_lock);
+		s_gen++;
+	}
+	s_cv.notify_all();
+	s_watch.join();
+}
+
+// The helper is downloading `file` into the pack for the game that was just loaded: waits for it (a stat twice a second, on
+// this thread), loads it and puts it up in place of the frame the game started with, fitted to the picture's shape of the
+// moment (a shape that changes meanwhile fits it again). Never on the emulation thread.
+void Watch(uint64_t gen, std::string pack, std::string file, std::string game_name)
+{
+	try
+	{
+		const std::string path = pack + "/" + file;
+		const std::string stem = file.substr(0, file.size() - 4);
+		const time_t since = time(nullptr);
+		const auto deadline = std::chrono::steady_clock::now() + kWatchMax;
+		struct stat st = {};
+		for (;;)
+		{
+			if (stat(path.c_str(), &st) == 0 && S_ISREG(st.st_mode) && st.st_size > 0)
+				break;
+			if (stat((pack + "/" + stem + ".missing").c_str(), &st) == 0 && st.st_mtime >= since)
+			{
+				OrbisLog("[border] %s: The Bezel Project has no picture named %s", game_name.c_str(), file.c_str());
+				return;
+			}
+			std::unique_lock<std::mutex> lock(s_lock);
+			if (s_cv.wait_for(lock, kWatchPoll, [&] { return s_gen != gen; }) || std::chrono::steady_clock::now() >= deadline)
+				return;
+		}
+		const auto t0 = std::chrono::steady_clock::now();
+		const Ini ini = ReadIni(pack + "/" + stem + ".ini");
+		if (ini.off)
+			return;
+		Art art;
+		std::shared_ptr<const ps5video::Border> border;
+		Shape shape;
+		{
+			std::lock_guard<std::mutex> lock(s_lock);
+			shape = s_cur.shape;
+		}
+		border = LoadFile(file, path, ini, shape, &art);
+		for (;;)
+		{
+			if (!border)
+				return;
+			{
+				std::lock_guard<std::mutex> lock(s_lock);
+				if (s_gen != gen)
+					return;
+				if (SameShape(shape, s_cur.shape))
+				{
+					const ps5video::Rect w = border->window;
+					const size_t rim = border->rim.size();
+					SetChosenLocked(file, art);
+					s_cur.shown = true;
+					ps5video::SetBorder(std::move(border));
+					const long ms =
+						long(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t0).count());
+					OrbisLog("[border] %s -> %s (downloaded): window %d,%d %dx%d, rim %zu pixels, %ld ms", game_name.c_str(), file.c_str(),
+						w.x, w.y, w.w, w.h, rim, ms);
+					return;
+				}
+				shape = s_cur.shape; // the picture changed shape while this one was being fitted: again
+			}
+			border = Fit(file, art, shape);
+		}
+	}
+	catch (const std::exception& e)
+	{
+		OrbisLog("[border] watching for the download failed: %s", e.what());
+	}
+	catch (...)
+	{
+		OrbisLog("[border] watching for the download failed");
+	}
+}
+
+// Auto, and the game has only the default or the built-in frame: asks the helper for The Bezel Project's border (borders/
+// priority.txt, fe_borderfetch.h) and starts watching for it.
+void RequestDownload(const std::string& pack, const GameInfo& game)
+{
+	WantedCover want;
+	if (BorderWanted(pack, game, &want))
+	{
+		WritePriorityBorders(pack, {want});
+		OrbisLog("[border] %s: asking the helper for %s", game.file_base.c_str(), want.file.c_str());
+	}
+	else
+	{
+		// the download may have landed while this pick was made (after the folder was listed): the watcher puts it up
+		const std::string name = BezelNameFor(game);
+		if (name.empty())
+			return;
+		want.file = std::string(Info(game.system).folder) + "/" + name + ".png";
+		struct stat st = {};
+		if (stat((pack + "/" + want.file).c_str(), &st) != 0 || !S_ISREG(st.st_mode) || st.st_size <= 0)
+			return;
+	}
+	uint64_t gen;
+	{
+		std::lock_guard<std::mutex> lock(s_lock);
+		gen = s_gen;
+	}
+	s_watch = ps5::BigThread([gen, pack, file = want.file, name = game.file_base] { Watch(gen, pack, file, name); }, 1024 * 1024);
+}
+
+// Picks the border for the game Select described (the pack on /data, nothing on a share).
+void Apply(int setting)
+{
+	StopWatch();
+	s_cur.setting = setting;
+	const Shape shape = s_cur.shape;
+	{
+		std::lock_guard<std::mutex> lock(s_lock);
+		SetChosenLocked("", Art());
+	}
+	if (s_cur.setting <= 0)
+	{
+		Show(nullptr);
+		return;
+	}
+	try
+	{
+		const auto t0 = std::chrono::steady_clock::now();
+		const GameInfo& game = s_cur.info;
+		const std::string pack = OrbisDir("borders");
+		Pick pick = Choose(pack, s_cur.setting, game, shape);
+		const long ms = long(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t0).count());
+		if (pick.border)
+		{
+			const ps5video::Rect& w = pick.border->window;
+			OrbisLog("[border] %s -> %s (%s): window %d,%d %dx%d, rim %zu pixels, %ld ms, picture %.3f:1 %d lines %s", game.file_base.c_str(),
+				pick.file.c_str(), pick.source.c_str(), w.x, w.y, w.w, w.h, pick.border->rim.size(), ms, shape.aspect, shape.base_h,
+				ScaleWord(shape.scale));
+		}
+		else if (pick.source == "off")
+			OrbisLog("[border] %s: none, an .ini says off=1", game.file_base.c_str());
+		else
+			OrbisLog("[border] %s: none usable", game.file_base.c_str());
+		const bool no_own = pick.source != "own file" && pick.source != "parent" && pick.source != "off";
+		if (pick.border)
+		{
+			std::lock_guard<std::mutex> lock(s_lock);
+			SetChosenLocked(pick.file, Art{pick.art, pick.art_window});
+		}
+		Show(std::move(pick.border));
+		if (s_cur.setting == 1 && no_own && Config().border_download)
+			RequestDownload(pack, game);
+	}
+	catch (const std::exception& e)
+	{
+		OrbisLog("[border] failed, the game runs without: %s", e.what());
+		Show(nullptr);
+	}
+	catch (...)
+	{
+		OrbisLog("[border] failed, the game runs without");
+		Show(nullptr);
+	}
+}
+
+// The picture's shape changed: the picture on screen fitted again, from its decoded copy (no folder listed, no file read).
+void Refit(const Shape& shape)
+{
+	Art art;
+	std::string label;
+	uint64_t id;
+	{
+		std::lock_guard<std::mutex> lock(s_lock);
+		s_cur.shape = shape;
+		art = s_cur.art;
+		label = s_cur.label;
+		id = s_cur.art_id;
+	}
+	if (!art.img)
+		return; // no border on screen (off=1, none usable): nothing to fit
+	try
+	{
+		const auto t0 = std::chrono::steady_clock::now();
+		auto border = Fit(label, art, shape);
+		const long ms = long(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now() - t0).count());
+		std::lock_guard<std::mutex> lock(s_lock);
+		if (s_cur.art_id != id)
+			return; // the watcher put up a downloaded border meanwhile, fitted to this shape
+		if (border)
+			OrbisLog("[border] %s refitted: window %d,%d %dx%d, rim %zu pixels, %ld ms, picture %.3f:1 %d lines %s", label.c_str(),
+				border->window.x, border->window.y, border->window.w, border->window.h, border->rim.size(), ms, shape.aspect,
+				shape.base_h, ScaleWord(shape.scale));
+		if (!border && !s_cur.shown)
+			return;
+		s_cur.shown = border != nullptr;
+		ps5video::SetBorder(std::move(border));
+	}
+	catch (const std::exception& e)
+	{
+		OrbisLog("[border] refitting failed, the game runs without: %s", e.what());
+		Show(nullptr);
+	}
+	catch (...)
+	{
+		OrbisLog("[border] refitting failed, the game runs without");
+		Show(nullptr);
+	}
+}
+} // namespace
+
+void Select(const GameInfo& game, const Shape& shape, int setting)
+{
+	s_cur.game = true;
+	s_cur.info = game;
+	{
+		std::lock_guard<std::mutex> lock(s_lock);
+		s_cur.shape = shape;
+	}
+	Apply(setting);
+}
+
+void Reselect(const Shape& shape, int setting)
+{
+	if (!s_cur.game)
+		return;
+	if (setting != s_cur.setting)
+	{
+		{
+			std::lock_guard<std::mutex> lock(s_lock);
+			s_cur.shape = shape;
+		}
+		Apply(setting);
+		return;
+	}
+	// the shape counts too: the window is stretched to it (an Off border has nothing to fit)
+	if (s_cur.setting <= 0 || SameShape(shape, s_cur.shape))
+		return;
+	Refit(shape);
+}
+
+void Release()
+{
+	StopWatch();
+	s_cur.game = false;
+	s_cur.info = GameInfo();
+	{
+		std::lock_guard<std::mutex> lock(s_lock);
+		SetChosenLocked("", Art());
+	}
+	Show(nullptr);
+}
+} // namespace fe::border

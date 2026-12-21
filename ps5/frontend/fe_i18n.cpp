@@ -700,6 +700,61 @@ const Entry kTable[] = {
 		"FBNeo PS5: partes da imagem de disco rígido não puderam ser lidas (um compartilhamento de rede caiu?)",
 		"FBNeo PS5 : des parties de l'image de disque dur n'ont pas pu être lues (un partage réseau perdu ?)",
 		"FBNeo PS5: Teile des Festplatten-Images konnten nicht gelesen werden (eine Netzwerkfreigabe verloren?)"},
+	// 2.6 (fbneo-ps5#8): the borders
+	{"Border", "Marco", "Moldura", "Bordure", "Rahmen"},
+	{"Default frame", "Marco predeterminado", "Moldura padrão", "Cadre par défaut", "Standardrahmen"},
+	{"Download all borders", "Descargar todos los marcos", "Baixar todas as molduras", "Télécharger toutes les bordures",
+		"Alle Rahmen herunterladen"},
+	{"%d left", "faltan %d", "faltam %d", "%d restantes", "noch %d"},
+	{"%d queued", "%d en cola", "%d na fila", "%d en attente", "%d eingereiht"},
+	{"Nothing to fetch", "Nada que descargar", "Nada para baixar", "Rien à télécharger", "Nichts zu laden"},
+	{"Waiting for the helper", "Esperando al helper", "Aguardando o helper", "En attente du helper", "Warte auf den Helper"},
+	{"%d fetched", "%d descargados", "%d baixadas", "%d téléchargées", "%d geladen"},
+	{"Auto: the game's own border in /data/fbneo/borders, else The Bezel Project's, downloaded the first time you play it; "
+	 "until then, or for a game it has none for, the default frame. Off while TATE mode turns the picture.",
+		"Auto: el marco propio del juego en /data/fbneo/borders, si no el de The Bezel Project, descargado la primera vez que "
+		"lo juegas; mientras tanto, o si no tiene ninguno, el marco predeterminado. Desactivado mientras el modo TATE gira la "
+		"imagen.",
+		"Auto: a moldura do próprio jogo em /data/fbneo/borders, senão a do The Bezel Project, baixada na primeira vez que "
+		"você o joga; até lá, ou para um jogo sem nenhuma, a moldura padrão. Desligado enquanto o modo TATE gira a imagem.",
+		"Auto : la bordure du jeu dans /data/fbneo/borders, sinon celle de The Bezel Project, téléchargée la première fois "
+		"que vous y jouez ; en attendant, ou pour un jeu qui n'en a pas, le cadre par défaut. Désactivé quand le mode TATE "
+		"fait tourner l'image.",
+		"Auto: der eigene Rahmen des Spiels in /data/fbneo/borders, sonst der von The Bezel Project, beim ersten Spielen "
+		"heruntergeladen; bis dahin, oder für ein Spiel ohne, der Standardrahmen. Aus, solange der TATE-Modus das Bild dreht."},
+	{"The Bezel Project's borders for every game in the library, downloaded by the helper in the background.",
+		"Los marcos de The Bezel Project para todos los juegos de la biblioteca, descargados por el helper en segundo plano.",
+		"As molduras do The Bezel Project para todos os jogos da biblioteca, baixadas pelo helper em segundo plano.",
+		"Les bordures de The Bezel Project pour tous les jeux de la bibliothèque, téléchargées par le helper en arrière-plan.",
+		"Die Rahmen von The Bezel Project für alle Spiele der Bibliothek, vom Helper im Hintergrund heruntergeladen."},
+	// 2.6 (fbneo-ps5#9): the list view and the cover art
+	{"Library view", "Vista de la biblioteca", "Exibição da biblioteca", "Affichage de la bibliothèque", "Bibliotheksansicht"},
+	{"List", "Lista", "Lista", "Liste", "Liste"},
+	{"Shelf", "Estante", "Estante", "Étagère", "Regal"},
+	{"List view", "Vista de lista", "Exibição em lista", "Vue en liste", "Listenansicht"},
+	{"Shelf view", "Vista de estante", "Exibição em estante", "Vue en étagère", "Regalansicht"},
+	{"Page", "Página", "Página", "Page", "Seite"},
+	{"Cover art", "Portada", "Capa", "Jaquette", "Cover"},
+	{"Cover: flyer", "Portada: folleto", "Capa: flyer", "Jaquette : flyer", "Cover: Flyer"},
+	{"Cover: title screen", "Portada: pantalla de título", "Capa: tela de título", "Jaquette : écran titre", "Cover: Titelbild"},
+	{"Cover: screenshot", "Portada: captura", "Capa: captura de tela", "Jaquette : capture d'écran", "Cover: Screenshot"},
+	{"Could not save the cover choice.", "No se pudo guardar la elección de portada.",
+		"Não foi possível salvar a escolha da capa.", "Impossible d'enregistrer le choix de la jaquette.",
+		"Die Cover-Auswahl konnte nicht gespeichert werden."},
+	{"title screen", "pantalla de título", "tela de título", "écran titre", "Titelbild"},
+	{"screenshot", "captura", "captura de tela", "capture d'écran", "Screenshot"},
+	{"no title screen on the server", "sin pantalla de título en el servidor", "sem tela de título no servidor",
+		"pas d'écran titre sur le serveur", "kein Titelbild auf dem Server"},
+	{"no screenshot on the server", "sin captura en el servidor", "sem captura de tela no servidor",
+		"pas de capture d'écran sur le serveur", "kein Screenshot auf dem Server"},
+	{"title screen: downloading", "pantalla de título: descargando", "tela de título: baixando", "écran titre : téléchargement",
+		"Titelbild: wird geladen"},
+	{"screenshot: downloading", "captura: descargando", "captura de tela: baixando", "capture d'écran : téléchargement",
+		"Screenshot: wird geladen"},
+	{"title screen: next time online", "pantalla de título: la próxima vez con conexión", "tela de título: na próxima vez online",
+		"écran titre : à la prochaine connexion", "Titelbild: beim nächsten Mal online"},
+	{"screenshot: next time online", "captura: la próxima vez con conexión", "captura de tela: na próxima vez online",
+		"capture d'écran : à la prochaine connexion", "Screenshot: beim nächsten Mal online"},
 };
 
 const char* const kLanguageNames[] = {"English", "Español", "Português (Brasil)", "Français", "Deutsch"};
