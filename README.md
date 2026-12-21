@@ -1,5 +1,12 @@
 # FBNeo PS5
 
+> **New in 2.6 — borders, a list view and other covers** (thanks to Retroid84, fbneo-ps5#8, and chanksworld,
+> fbneo-ps5#9): **art around the picture** as in Snes9x PS5 and Genesis Plus GX PS5, with each game's arcade bezel from
+> The Bezel Project downloaded the first time you play it (**Settings, VIDEO, Border**); the library as a **list** with
+> the selected game's cover and details beside it (**the touch pad** on the shelf, or **Settings, LIBRARY, Library
+> view**); and **Square** on a game switches its card between the **flyer, the title screen and a screenshot**. See
+> [Borders around the picture](#borders-around-the-picture) and [The game shelf and covers](#the-game-shelf-and-covers).
+
 > **New in 2.5 — TATE mode** (thanks to chanksworld, fbneo-ps5#7): turn your TV or monitor on its side and the vertical
 > games are shown across its whole width, a third bigger each way (with Screen size: Fit to screen, the default), the way
 > they were made to be seen. **Settings, VIDEO, TATE mode (screen on its side):** for the vertical
@@ -9,7 +16,7 @@
 
 > **New in 2.4 — GPU output:** Vulkan/RADV now handles game texture scaling, 11 CRT filters and final presentation. The FBNeo core still generates the source frame on the CPU. Software output remains available. Initial PS5 logs confirm 3840x2160 output and the Easymode style GPU filter in four games; see [validation and limits](ps5/VALIDATION-2.4.md) and [GPU build and settings](ps5/GPU.md).
 
-The installer for 2.5 is **`FBNeoPS5-v2.5.elf`**, produced by `make dist` in `ps5/`. It embeds the complete app and updates an existing installation (2.4 or earlier) under the same title ID. `fbneo-pie.elf` and `fbneo-gpu-pie.elf` are intermediate development files; they do not install the app. The supplied PS5 logs confirm the update from 2.3 to 2.4 and initial GPU operation. See the [2.5 release notes](ps5/RELEASE-2.5.md).
+The installer for 2.6 is **`FBNeoPS5-v2.6.elf`**, produced by `make dist` in `ps5/`. It embeds the complete app and updates an existing installation (2.5 or earlier) under the same title ID. `fbneo-pie.elf` and `fbneo-gpu-pie.elf` are intermediate development files; they do not install the app. The supplied PS5 logs confirm the update from 2.3 to 2.4 and initial GPU operation. See the [2.6 release notes](ps5/RELEASE-2.6.md).
 
 > **The title ID is now PPSA99924** (it was PPSA99012 up to 1.8, which another app in the homebrew catalog uses). From 1.9 on the app installs in `/data/homebrew/PPSA99924/`; our old version under `/data/homebrew/PPSA99012/` stays as a separate icon until you delete it (check that the folder is ours first), and your games, saves and settings are kept. Replace the old ELF in your autoload. See [New title ID](#new-title-id-ppsa99924).
 
@@ -107,9 +114,30 @@ next to Snes9x PS5 (PPSA99922, helper port 9089), Mesen2 PS5 (PPSA99923, port 90
 
 ## Versions
 
-Every release carries its version in the file name: `FBNeoPS5-v2.5.elf` (`make dist`). When updating, replace the
+Every release carries its version in the file name: `FBNeoPS5-v2.6.elf` (`make dist`). When updating, replace the
 old ELF with the new one in your autoload or Payload Manager. In this README, "`FBNeoPS5.elf`" always means the
 current release's ELF.
+
+**2.6:** three requests from the issues.
+
+- **Borders around the picture** (thanks to Retroid84, fbneo-ps5#8), as Snes9x PS5 2.7 and Genesis Plus GX PS5 2.1 have
+  them (Snes9x PS5's design, pull request #3 by thatboialex): while a game runs, the area around the picture can show
+  art instead of black bars. **Settings, VIDEO, Border:** Off (the default), Auto (the game's own border, else its arcade
+  bezel from The Bezel Project, downloaded by the helper the first time you play it), or Default frame. Vertical games
+  get their upright bezels; a clone uses its parent's. **Settings, LIBRARY, Download all borders** fetches the
+  library's in the background. No border while TATE mode turns the picture. See
+  [Borders around the picture](#borders-around-the-picture).
+- **A list view** (thanks to chanksworld, fbneo-ps5#9): the games of the storage tab, the maker and the letter as a
+  list on the left, fourteen at a time, with the selected game's cover and its details (title, version, board, maker,
+  year, set name, what is missing) on the right. **Up / Down** a game, **L2 / R2** a page, **Left / Right** the letter.
+  **The touch pad** on the shelf switches between the shelf and the list (**Settings, LIBRARY, Library view** too; kept
+  as `shelf_view` in `fbneo-ps5.ini`).
+- **Other covers** (fbneo-ps5#9): **Square** on a game switches its card between its **flyer** (as before), its **title
+  screen** and a **screenshot**, from the same libretro-thumbnails collection; the one chosen is downloaded the first
+  time, and kept per set in `covers/art.txt`. Up to 2.5 Square downloaded the cover again; a picture the server didn't
+  have is still asked for again when Square comes back to it. On the Network tab Square still scans the shares again.
+
+The third request of fbneo-ps5#9, a game's own icon on the PS5 home screen, is planned for a later version.
 
 **2.5:** **TATE mode** (thanks to chanksworld, fbneo-ps5#7). A vertical game (a shoot'em up such as Mushihime-sama
 Futari, DoDonPachi, 1942 or Pac-Man) was made for a monitor standing on its side; on a TV lying flat it is shown upright
@@ -615,6 +643,20 @@ wordmark: **github.com/MisterTemaki**.
   don't have are kept; you can edit the file by hand while FBNeo PS5 is closed.
 - **Clones:** the other versions of a game (other regions, revisions, bootlegs) are listed after it; Settings,
   **Show clones**, hides them (a clone still shows when its parent isn't listed, so no game disappears).
+- **The list view (2.6, fbneo-ps5#9):** **the touch pad** switches between the 3D shelf and a list (Settings, LIBRARY,
+  **Library view**: Shelf or List; `shelf_view=0` or `1`). The list shows the games of the storage tab, the maker and the
+  letter, fourteen at a time (a clone a little to the right, a favorite with its star, the year at the end of the line),
+  and on the right the selected game's cover with its title, version, board, maker, year, set name (and its parent's)
+  and what keeps it from starting (missing ROMs, a hard disk image). **Up / Down** move a game (hold to speed up),
+  **L2 / R2** a page, **Left / Right** go to the previous / next letter; the other buttons do what they do on the shelf.
+- **Another picture for a card (2.6, fbneo-ps5#9):** **Square** switches the selected game's card between its **flyer**
+  (as below), its **title screen** (`Named_Titles`) and a **screenshot** (`Named_Snaps`), its own or its parent's, and a
+  short message says which. The one chosen is downloaded the first time (kept in `covers/FBNeo-Titles/` and
+  `covers/FBNeo-Snaps/`), the card showing the flyer meanwhile; a game the server has none for says so on its line
+  ("no title screen on the server") and keeps the flyer. The choice is kept per set in `/data/fbneo/covers/art.txt`
+  (`<set> title` or `<set> snap` lines; a set not listed shows its flyer), so it follows the game to every storage tab.
+  On the Network tab Square scans the shares again, as before: choose there on the Internal or USB tab, or in
+  `art.txt`.
 - **Automatic covers, in the background:** the art comes from libretro-thumbnails' **FBNeo - Arcade Games**
   collection over HTTPS. For each game, in order: its flyer
   (`Named_Boxarts`), its parent's flyer (most clones have none of their own), then a picture of the game
@@ -629,7 +671,8 @@ wordmark: **github.com/MisterTemaki**.
   - With another jailbreak daemon instead of the FBNeo helper (etaHEN, 9069), 1.0's way still works: a prefetch
     before the app asks for `/data` (30 s), and a restart when new games need covers.
   - Covers are kept in `covers/FBNeo/<the game's full name>.png` and never downloaded twice. A cover the server
-    doesn't have is marked (`.missing`) and only looked for again after 30 days; **Square** forces a new try.
+    doesn't have is marked (`.missing`) and only looked for again after 30 days; **Square** coming back to the flyer
+    forces a new try (2.6; up to 2.5 Square downloaded the cover again).
   - Without a network nothing is tried and the shelf works the same.
 - **Your own covers:** a `.png` or `.jpg` named after the set, in `/data/fbneo/covers/FBNeo/` or `covers/`
   (`covers/sf2ce.png`), or next to the zip (not on a share: the covers of a share's sets are kept on the console),
@@ -755,15 +798,16 @@ of a `.7z` set can be either. Its ROMs are found by the CRCs and names its direc
 
 | Button | Does |
 |---|---|
-| Left / Right (D-pad or stick) | change game (hold to speed up) |
-| Up / Down | previous / next letter tab (#, A-Z) |
+| Left / Right (D-pad or stick) | change game (hold to speed up); in the list view: previous / next letter tab |
+| Up / Down | previous / next letter tab (#, A-Z); in the list view: change game (hold to speed up) |
 | L1 / R1 | previous / next storage tab (Internal, USB, Network); up to 2.0 they skipped 10 games |
-| L2 / R2 | skip 10 games; up to 2.0 they changed the maker |
+| L2 / R2 | skip 10 games (in the list view: a page); up to 2.0 they changed the maker |
 | L3 / R3 (the sticks pressed) | previous / next maker (All games, Favorites, Capcom, Neo Geo, ...) |
 | Cross | play |
 | Circle | add the game to the favorites, or take it out (2.3) |
 | Triangle | settings |
-| Square | download this game's cover again (the cover it has stays until the new one has arrived); on the Network tab: scan the shares again |
+| Square | the game's card: flyer, title screen, screenshot (2.6; up to 2.5: download the cover again); on the Network tab: scan the shares again |
+| touch pad (2.6) | switch between the shelf and the list view |
 | OPTIONS | quit FBNeo PS5 (asks first) |
 
 **In a game:** the joystick is the D-pad or the left stick; **touchpad click = Coin**, **OPTIONS = Start**. The
@@ -874,8 +918,9 @@ Triangle on the shelf, or "Settings" in the pause menu:
 - **Video:** **shader** (see [CRT shaders](#crt-shaders); CRT Easymode style by default), screen size (fit to
   screen, integer scale, stretch), aspect ratio (the game's monitor -- 4:3, or 3:4 for vertical games --, square
   pixels, 16:9 stretched), **TATE mode** (2.5: for a screen turned on its side, see
-  [TATE mode](#tate-mode-a-screen-on-its-side)), smooth picture and scanlines (for the plain picture, with the shader
-  Off), FPS counter.
+  [TATE mode](#tate-mode-a-screen-on-its-side)), **Border** (2.6: Off, Auto, Default frame; see
+  [Borders around the picture](#borders-around-the-picture)), smooth picture and scanlines (for the plain picture, with
+  the shader Off), FPS counter.
 - **Audio:** sound on/off, volume.
 - **Emulation:** save high scores.
 - **Controls:** **button layout** (Auto, Classic, Fighting, Fighting (R1 R2), Custom), then the PS5 button of
@@ -888,11 +933,76 @@ Triangle on the shelf, or "Settings" in the pause menu:
   Saved in `fbneo-ps5.ini` (`layout`, `btn_1`...`btn_start`, `controller_1`...`controller_4`; L2 is 9 and R2 is 10
   there). From a game's pause menu, the change is for that game only (`config/<set>.btn`, the same keys; see
   [Controls](#controls)), and Default controls puts the game back on the general layout and players.
-- **Library:** download covers, show clones, show incomplete sets, **BIOS sets** (Cross: which BIOS sets your
+- **Library:** **Library view** (2.6: Shelf or List), download covers, **Download all borders** (2.6), show clones, show
+  incomplete sets, **BIOS sets** (Cross: which BIOS sets your
   games need and whether each is there; see [ROM sets](#rom-sets)), **Network shares** (see
   [Network shares](#network-shares-smb-and-nfs); not from a game's pause menu).
 - **System:** **Language** (see [Language](#language)); **Debug logs** (Off by default) -- see [Debugging](#debugging-logs-and-crashes); **Updates** -- see
   [Updates](#updates).
+
+## Borders around the picture
+
+While a game runs, the area around the picture can show art, such as an arcade cabinet's bezel, instead of black bars
+(2.6, fbneo-ps5#8), as in Snes9x PS5 2.7 and Genesis Plus GX PS5 2.1 (Snes9x PS5's design, pull request #3 by
+thatboialex). The picture sits in a window of the art (a rounded glass, for the built-in frame).
+
+**Settings (Triangle on the shelf, or L3 + R3 in a game, then Settings) > VIDEO > Border:**
+
+| Value | What you see |
+|---|---|
+| **Off** (default) | Black bars, as before. |
+| **Auto** | The game's own border from `/data/fbneo/borders/FBNeo/`, else its parent's (a clone); without one, the game's bezel from The Bezel Project, downloaded the first time you play it (see below); until it lands, or for a game it has none for, `borders/FBNeo/default.png`, then `borders/default.png`; without those, the built-in frame. |
+| **Default frame** | `borders/FBNeo/default.png` or `borders/default.png` if you put one there, else the built-in frame, for every game. |
+
+It is saved as `border=0`, `1` or `2` in `fbneo-ps5.ini`. Changing it in the pause menu shows at once behind the menu.
+It works with the CPU and the GPU output and every shader: the CPU draws the border and its soft edge over the picture;
+with the GPU the border is drawn on the layer the menus use, clear over the picture, so the GPU's picture and its
+shader show through the window. **No border while TATE mode turns the picture** (the art is drawn for a screen the right
+way up); it comes back when TATE mode is Off or the game is horizontal.
+
+**The window follows the picture.** The art is refitted until its window has the shape of the game's picture, and the
+picture fills it: its **Aspect ratio** (the monitor's: 4:3, or 3:4 for a vertical game, whose bezels The Bezel Project
+draws upright; square pixels; 16:9); **Stretch to 16:9**, a 16:9 window; **Integer scale**, a window exactly the
+whole-multiple picture. The side art is scaled evenly and cropped, not squeezed; the 24 pixels along the window and the
+corners of the window stay as drawn. A window that already has the shape (within 3%) is not touched.
+
+**Your own borders.** Put PNG files in `/data/fbneo/borders` (over FTP, like the covers):
+
+```
+/data/fbneo/borders/
+  default.png          used when a game has no border of its own (optional)
+  FBNeo/
+    default.png        the same, in the folder of the downloads (optional)
+    sf2.png            a border for one game, named after its ROM set
+    sf2.ini            optional settings for it
+```
+
+- A game's border is its set's (`sf2ce.png` for `sf2ce.zip`), else its parent's (`sf2.png`): a clone, a bootleg or
+  another region of a game finds the original game's border.
+- **The art:** exactly 1920x1080 pixels, a PNG with transparency (RGBA, or palette with a `tRNS` chunk), under 8 MiB.
+  The clear area in the middle is the window. A file of another size, one without a clear centre, or one whose window
+  is smaller than 480x270 is skipped, with a line `[border] <file>: <reason>` in `logs/boot.log`; the next choice
+  applies and the game starts as usual. `boot.log` also says which file a game got
+  (`[border] <set> -> <file> (<source>): window ..., rim N pixels, N ms, ...`).
+- **The `.ini`** (same name as the PNG, `key=value` lines): `window=x,y,w,h`, the window in screen pixels (at least
+  480x270) when it cannot be found by itself (an RGB image); `off=1`, this game has no border even when Border is Auto.
+- **The Bezel Project:** its arcade bezels (`retroarch/overlay/ArcadeBezels/*.png` in
+  [bezelproject-MAME](https://github.com/thebezelproject/bezelproject-MAME)) are named after the ROM sets and work as
+  they are: copy them to `borders/FBNeo/`, or let the app download the ones you need.
+- **Downloaded borders.** With Auto, a game that has no border of its own gets The Bezel Project's bezel for it. The app
+  has the list of the 11,205 names the project has (built in from its bezelproject-MAME repository; the pictures are
+  not) and looks for the game's set, then its parent's. The helper downloads the picture (100 to 400 KB) into
+  `borders/FBNeo/` under the project's own name, the frame stays up until it lands, and then the game's border replaces
+  it while you play. It is downloaded once. A game the project has no picture for keeps the default or built-in frame and
+  is not asked about again for 30 days (`<name>.missing`).
+  - **Settings > LIBRARY > Download all borders** fetches the borders of every game in the library in the background;
+    the row shows how many are left.
+  - Downloads need the helper (like the covers) and a network connection.
+  - `border_download=0` in `fbneo-ps5.ini` turns downloading off: Auto then uses only what is in the folder.
+  - The project states no licence for its pictures. The app does not include them; it fetches them from the project's
+    GitHub repository on your console, only with Border on Auto.
+- **The built-in frame** is original art, Genesis Plus GX PS5's, generated by `ps5/tools/make_default_border.py` (Python
+  with Pillow and numpy; the result, `ps5/frontend/assets/borders/default.png`, is checked in and built into the app).
 
 ## CRT shaders
 
@@ -1015,6 +1125,9 @@ covers, emu, menu), and the return addresses, which map into `ps5/build/app/fbne
 - The PS and Create buttons are not reported by `scePadReadState`, so Coin is on the touchpad.
 - No light-gun aiming beyond the left stick, no mouse, no keyboard games (mahjong panels, typing games).
 - No cheats, no IPS patches, no FBNeo "romdata" files, no netplay, no input recording.
+- The cover choice (2.6, Square) is made on the Internal and USB tabs: on the Network tab Square scans the shares again
+  (the choice is per set, so a game on a share shows the picture chosen for the same set elsewhere, or set in
+  `covers/art.txt`). No game icon of its own on the PS5 home screen yet (fbneo-ps5#9's third request).
 - `.7z` sets packed with BZip2, Deflate or Zstandard, encrypted, or in a solid block over 512 MiB are refused; sample
   sets (`samples/`) must be zips.
 - Network shares: SMB 2/3 and NFS 3/4, read only, up to 8; names of servers often don't resolve on the console (use
@@ -1088,7 +1201,11 @@ The build has three stages:
     the picture and its overlays;
   - `fe_games.cpp`: the library (sets, parents, BIOS sets, the ROM check and its cache, the tabs);
   - `fe_favs.cpp` (2.3): the favorites (`favorites.txt`);
-  - `fe_shelf.cpp`, `fe_covers.cpp`, `fe_prefetch.cpp`, `fe_http.cpp`: the 3D shelf and covers;
+  - `fe_shelf.cpp`, `fe_covers.cpp`, `fe_prefetch.cpp`, `fe_http.cpp`: the 3D shelf, the list view (2.6) and covers
+    (2.6: the title screen or screenshot chosen for a card, `covers/art.txt`);
+  - `fe_border.cpp`, `fe_borderimg.cpp`, `fe_borderfetch.cpp` (2.6): the borders around the picture, the pictures'
+    windows and fitting, and The Bezel Project's downloads (`data/border-index.txt`, `tools/make_border_index.py`; the
+    built-in frame `assets/borders/default.png`, `tools/make_default_border.py`);
   - `fe_coverworker.cpp`, `fe_coverfetch.cpp`: the helper's background downloads, and the fetch code the app and
     the helper share;
   - `fe_tlshttp.cpp`, `fe_mbedtls_config.h`, `data/cacert.pem`: the helper's own HTTPS client (sockets, Mbed TLS,
@@ -1202,6 +1319,12 @@ The build has three stages:
   contains code under other terms: "derived from the RSA Data Security, Inc. MD4 Message-Digest Algorithm",
   public-domain AES and MD5, and the RFC 4634 SHA/HMAC code (its notices are in the files); libnfs's generated RPC
   code is under its BSD licence.
+- **The borders** (2.6: `fe_border*.cpp`, the border drawing in `ProsperoVideo.cpp`, the two download lanes of
+  `fe_coverworker.cpp` and the built-in frame) come from Genesis Plus GX PS5 2.1, which took them from Snes9x PS5 2.7,
+  where they are by [thatboialex](https://github.com/thatboialex) (pull request
+  [#3](https://github.com/MisterTemaki/snes9xPS5/pull/3)); MIT. **The Bezel Project**'s pictures
+  ([github.com/thebezelproject](https://github.com/thebezelproject)) are not part of FBNeo PS5: only their names are
+  built in, and the app downloads a picture on the console when Border is Auto (the project states no licence for them).
 - **The network share code** (`ps5/netfs/`, the Network shares screen, the on-screen keyboard) and the shelf's storage
   tabs come from NES FCEUmm PS5 1.1 (and Beetle PCE PS5 1.1.1, Genesis Plus GX PS5 2.1.1), which took them from
   Snes9x PS5, where they are by [thatboialex](https://github.com/thatboialex) (pull request
