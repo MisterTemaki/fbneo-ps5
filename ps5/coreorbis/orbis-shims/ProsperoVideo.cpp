@@ -813,7 +813,7 @@ void RestoreBackdrop(int x, int y, int w, int h)
 {
 	const Border* b = s_geom.border.get();
 	R r{x, y, w, h};
-	if (!b || !g.surface || b->backdrop.size() != size_t(kWidth) * kHeight || !Intersect(r, R{0, 0, kWidth, kHeight}))
+	if (!b || s_geom.src_w == 0 || !g.surface || b->backdrop.size() != size_t(kWidth) * kHeight || !Intersect(r, R{0, 0, kWidth, kHeight}))
 		return;
 	const Rect& d = s_geom.dst;
 	for (int j = r.y; j < r.y + r.h; j++)
@@ -829,6 +829,7 @@ void RestoreBackdrop(int x, int y, int w, int h)
 void InvalidateFrame()
 {
 	s_geom.src_w = 0;
+	s_geom.border.reset(); // 2.6: set again with the frame (a closed game's border isn't kept, nor put back by RestoreBackdrop)
 }
 
 void SkipFrame()

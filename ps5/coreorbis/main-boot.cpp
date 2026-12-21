@@ -24,6 +24,7 @@
 #include "ProsperoVideo.h"
 #include "ProsperoGpu.h"
 
+#include "fe_borderfetch.h"
 #include "fe_covers.h"
 #include "fe_emu.h"
 #include "fe_i18n.h"
@@ -318,6 +319,10 @@ int Run(int argc, char** argv)
 		AutoCheckUpdates();
 	}
 	fe::Config().Load();
+	// 2.6: border_download=0: what was asked of the helper before is taken back now, before the helper (started above for
+	// the covers) gets far, and also when a game is started directly (the shelf does it too)
+	if (have_data && !fe::Config().border_download && fe::border::ClearBorderLists(OrbisDir("borders")))
+		OrbisLog("[border] border_download=0: the helper's border lists emptied");
 
 	if (have_data)
 	{
