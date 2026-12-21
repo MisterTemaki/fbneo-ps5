@@ -204,6 +204,9 @@ bool LoadDips(const std::string& path);
 void RunFrame(const Input& in, bool draw);
 // The last picture, 0xAARRGGBB, turned the right way up.
 const uint32_t* Picture(int* w, int* h);
+// 2.6: the size Picture() will have, from the driver's screen as soon as it has started (before its first frame); false
+// when no game is loaded.
+bool PictureSize(int* w, int* h);
 const int16_t* Sound(int* frames);
 void Reset(); // the machine's reset (the driver's own)
 

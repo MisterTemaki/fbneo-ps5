@@ -304,6 +304,7 @@ struct State
 	// video
 	std::vector<uint32_t> frame;
 	int fw = 0, fh = 0;
+	int first_w = 0, first_h = 0; // 2.6: the size the driver draws, known before its first frame (BorderShape)
 	bool new_frame = false;
 	double fps = 60.0;
 	bool vsynced = true; // the game runs at the display's 60 Hz (see the top of the file)
@@ -884,6 +885,7 @@ void DrawOverlay(const Overlay& o, ps5video::Rect* damage)
 			a = b + 1;
 		}
 		const int n = int(lines.size()), top = ps5video::kHeight - 100 - (n - 1) * 50;
+		ps5video::RestoreBackdrop(40, top, w + 40, 60 + (n - 1) * 50); // 2.6: the border's art, darkened once (not to black)
 		ps5video::DarkenRect(40, top, w + 40, 60 + (n - 1) * 50);
 		for (int i = 0; i < n; i++)
 			fe::DrawText(60, top + 10 + i * 50, lines[size_t(i)].c_str(), 3, ps5video::Rgb(255, 255, 255));
@@ -1370,8 +1372,12 @@ fe::border::Shape BorderShape()
 {
 	fe::border::Shape shape;
 	shape.valid = true;
-	shape.base_h = g.fh > 0 ? g.fh : 224;
-	shape.aspect = FrameAspect();
+	// before the first frame: the size the driver draws (2.6 review: else the first frame refits the picture, on the game's
+	// thread, for a game that isn't 224 lines with Integer scale or square pixels)
+	const bool framed = g.fh > 0;
+	const int fw = framed ? g.fw : g.first_w, fh = framed ? g.fh : g.first_h;
+	shape.base_h = fh > 0 ? fh : 224;
+	shape.aspect = !framed && fh > 0 && fe::Config().aspect % emu::kAspectCount == 1 ? double(fw) / fh : FrameAspect();
 	shape.scale = ps5video::Scale(fe::Config().scale);
 	return shape;
 }
@@ -1542,6 +1548,7 @@ bool LoadGame(const std::string& path, std::string* error)
 	SetTiming();
 	g.frame.clear();
 	g.fw = g.fh = 0;
+	g.first_w = g.first_h = 0;
 	g.in.clear();
 	g.mute = false;
 	g.loaded = true;
@@ -1578,6 +1585,7 @@ bool LoadGame(const std::string& path, std::string* error)
 		info.file_base = g.set;
 		info.parent = g.parent;
 		info.title = g.title;
+		burn::PictureSize(&g.first_w, &g.first_h);
 		fe::border::Select(info, BorderShape(), BorderSetting());
 	}
 	ps5video::InvalidateFrame();

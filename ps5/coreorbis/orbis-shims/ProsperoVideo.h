@@ -94,6 +94,9 @@ void SkipFrame();
 Rect LastFrameRect();
 // Forget the cached geometry: the next DrawFrame clears the borders.
 void InvalidateFrame();
+// 2.6: the border's art put back in a rectangle, outside the picture (where the surface is painted only when the frame is set
+// up): before darkening it again for a box drawn there every frame. Nothing without a border. The drawing thread.
+void RestoreBackdrop(int x, int y, int w, int h);
 
 // Blends a w x h 0xAARRGGBB overlay (a HUD) over the whole surface, scaled.
 // row_used (h entries, optional) skips rows with nothing drawn.

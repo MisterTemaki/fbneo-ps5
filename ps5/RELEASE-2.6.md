@@ -9,7 +9,7 @@ Requested by Retroid84 in [#8](https://github.com/MisterTemaki/fbneo-ps5/issues/
 - It works with the CPU and the GPU output and every shader. Changing it in the pause menu shows it at once behind the menu.
 - **Settings > LIBRARY > Download all borders** fetches the bezels of every game in the library in the background.
 - No border while TATE mode turns the picture.
-- The app includes only the list of The Bezel Project's names (11,205 arcade bezels), never the pictures: they are downloaded on the console, only with Border on Auto. `border_download=0` in `fbneo-ps5.ini` turns the downloads off.
+- The app includes only the list of The Bezel Project's names (11,205 arcade bezels), never the pictures: they are downloaded on the console, only with Border on Auto or when you choose Download all borders. `border_download=0` in `fbneo-ps5.ini` turns the downloads off.
 
 ## New: the list view
 
@@ -35,7 +35,7 @@ The new code is covered by automated tests in `ps5/tests`: the border lookup, th
 ## Updating
 
 - **From 2.5 or earlier:** Settings > SYSTEM > Updates offers 2.6 from the app. Or send `FBNeoPS5-v2.6.elf` to your payload loader. It updates the existing app under the same title ID (PPSA99924).
-- **The helper listens on a new port, 9098** (it was 9092 from 1.9 to 2.5), because 2.5's helper can't download the borders or the other pictures. After an update from the app, the app starts its own helper through the ELF loader, as it does when no helper runs; a 2.5 helper still running is left alone until the console restarts (both may download the same covers meanwhile, each with its own temporary files).
+- **The helper listens on a new port, 9098** (it was 9092 from 1.9 to 2.5), because 2.5's helper can't download the borders or the other pictures. After an update from the app, the app starts its own helper through the ELF loader, as it does when no helper runs; a 2.5 helper still running is left alone until the console restarts (both may download the same covers meanwhile, each with its own temporary files, and the count of covers left may jump between their two numbers).
 - **Your autoload:** replace `FBNeoPS5-v2.5.elf` with `FBNeoPS5-v2.6.elf`. An older ELF leaves a newer app alone, but its helper is the old one.
 
 ## Files

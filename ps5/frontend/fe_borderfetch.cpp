@@ -218,4 +218,20 @@ void WritePriorityBorders(const std::string& pack, const std::vector<WantedCover
 {
 	WriteList(pack + "/priority.txt", wanted);
 }
+
+bool ClearBorderLists(const std::string& pack)
+{
+	bool cleared = false;
+	for (const char* name : {"/wanted.txt", "/priority.txt"})
+	{
+		const std::string path = pack + name;
+		struct stat st = {};
+		if (stat(path.c_str(), &st) == 0 && st.st_size > 0)
+		{
+			WriteList(path, {});
+			cleared = true;
+		}
+	}
+	return cleared;
+}
 } // namespace fe::border

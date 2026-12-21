@@ -3047,6 +3047,24 @@ echo "border_download=0" >>"$T/root/fbneo-ps5.ini"
 rc=$(run "$T" "$ALLBORDERS" "100")
 expect "[ $rc = 0 ] && grep -q 'but border_download=0: nothing downloaded' $T/root/logs/boot.log && [ ! -e $T/root/borders/wanted.txt ]" "border_download=0: Download all borders asks for nothing"
 nosan "$T"
+# border_download=0 after a Download all borders: the lists it left for the helper are emptied when the game list opens
+bezel_root t50j 1
+printf 'FBNeo/ponpoko.png\thttp://127.0.0.1:9/bz/ponpoko.png\n' >"$T/root/borders/wanted.txt"
+printf 'FBNeo/pacman.png\thttp://127.0.0.1:9/bz/pacman.png\n' >"$T/root/borders/priority.txt"
+echo "border_download=0" >>"$T/root/fbneo-ps5.ini"
+rc=$(run "$T" "0:0;$(SHELFQUIT_AT 40)" "")
+expect "[ $rc = 0 ] && [ -e $T/root/borders/wanted.txt ] && [ ! -s $T/root/borders/wanted.txt ] && [ ! -s $T/root/borders/priority.txt ] && grep -q 'the helper.s border lists emptied' $T/root/logs/boot.log" "border_download=0: the helper's border lists left by an earlier Download all borders are emptied"
+nosan "$T"
+# the border fitted to the driver's own screen before the first frame (Pac-Man: 288 lines upright): with Integer scale,
+# nothing refitted on the game's thread when the first frame comes; a message box over the art (Controller 1: Player 2)
+# darkens it, not to black
+bezel_root t50k 1 puckman=blue
+printf 'scale=1\ncontroller_1=2\n' >>"$T/root/fbneo-ps5.ini"
+rc=$(run "$T" "0:0;$(QUITAT 100)" "60" "$T/root/roms/pacman.zip")
+B=$T/root/logs/boot.log
+expect "[ $rc = 0 ] && grep -q '\[border\] pacman -> FBNeo/puckman.png (parent): .* 288 lines' $B && ! grep -q 'refitted' $B" "Integer scale: the border fitted to Pac-Man's 288 lines at once, no refit at the first frame"
+expect "$CHECK $T/dump/flip00060.ppm 50 1000 0 0 127 12 >/dev/null && $CHECK $T/dump/flip00060.ppm 50 900 0 0 255 8 >/dev/null" "  the message box over the border: the art darkened (not black), the art around it as it is"
+nosan "$T"
 fi
 
 echo

@@ -44,4 +44,7 @@ std::vector<WantedCover> MissingBorders(const std::string& pack, const std::vect
 // borders/wanted.txt (the library, the helper works through it last) and borders/priority.txt (the game being played, first).
 void WriteWantedBorders(const std::string& pack, const std::vector<WantedCover>& wanted);
 void WritePriorityBorders(const std::string& pack, const std::vector<WantedCover>& wanted);
+// Both emptied, when they have anything in them (border_download=0: a list written before must not keep the helper going,
+// which reads it again at every start). True when one was emptied.
+bool ClearBorderLists(const std::string& pack);
 } // namespace fe::border

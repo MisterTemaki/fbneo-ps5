@@ -936,6 +936,16 @@ int TateTurns()
 	return right ? 1 : 3;
 }
 
+// The counter-clockwise quarter turns from the driver's picture to the one shown: upright, then TATE's.
+int PictureTurns()
+{
+	const uint32_t flags = g.cur.flags;
+	const bool vertical = flags & BDF_ORIENTATION_VERTICAL;
+	const bool flipped = flags & BDF_ORIENTATION_FLIPPED;
+	const int upright = vertical ? (flipped ? 3 : 1) : (flipped ? 2 : 0);
+	return (upright + TateTurns()) % 4;
+}
+
 // The driver's picture, turned as FBNeo's SDL frontend shows it: vertical games 90 degrees counter-clockwise
 // (clockwise when also flipped), flipped horizontal games 180 degrees; then (2.5) the TATE setting's quarter turn.
 void MakePicture()
@@ -943,12 +953,7 @@ void MakePicture()
 	const int w = g.draw_w, h = g.draw_h;
 	if (!w || !h)
 		return;
-	const uint32_t flags = g.cur.flags;
-	const bool vertical = flags & BDF_ORIENTATION_VERTICAL;
-	const bool flipped = flags & BDF_ORIENTATION_FLIPPED;
-	// counter-clockwise quarter turns from the driver's picture: upright, then TATE's
-	const int upright = vertical ? (flipped ? 3 : 1) : (flipped ? 2 : 0);
-	const int turns = (upright + TateTurns()) % 4;
+	const int turns = PictureTurns();
 	const bool across = turns % 2 != 0;
 	g.pic_w = across ? h : w;
 	g.pic_h = across ? w : h;
@@ -1933,6 +1938,21 @@ bool SetTate(int tate)
 	if (tate == g.tate)
 		return false;
 	g.tate = tate;
+	return true;
+}
+
+bool PictureSize(int* w, int* h)
+{
+	*w = *h = 0;
+	if (!g.loaded)
+		return false;
+	INT32 dw = 0, dh = 0;
+	BurnDrvGetFullSize(&dw, &dh);
+	if (dw <= 0 || dh <= 0 || dw > 4096 || dh > 4096)
+		return false;
+	const bool across = PictureTurns() % 2 != 0;
+	*w = across ? dh : dw;
+	*h = across ? dw : dh;
 	return true;
 }
 

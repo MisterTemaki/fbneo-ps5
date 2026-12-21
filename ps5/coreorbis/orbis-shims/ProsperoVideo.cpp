@@ -554,6 +554,7 @@ struct FrameGeom
 	std::vector<uint32_t> ysrc; // dst row -> src row
 	std::vector<uint16_t> yw; // smooth: weight of the lower row, 0..256
 	std::vector<uint8_t> dark; // dst row is a scanline row
+	std::shared_ptr<const Border> border; // 2.6: the border the surface was set up with (RestoreBackdrop)
 };
 FrameGeom s_geom;
 
@@ -808,6 +809,23 @@ Rect LastFrameRect()
 	return s_geom.dst;
 }
 
+void RestoreBackdrop(int x, int y, int w, int h)
+{
+	const Border* b = s_geom.border.get();
+	R r{x, y, w, h};
+	if (!b || !g.surface || b->backdrop.size() != size_t(kWidth) * kHeight || !Intersect(r, R{0, 0, kWidth, kHeight}))
+		return;
+	const Rect& d = s_geom.dst;
+	for (int j = r.y; j < r.y + r.h; j++)
+	{
+		const bool rows = j >= d.y && j < d.y + d.h;
+		const size_t row = size_t(j) * kWidth;
+		for (int i = r.x; i < r.x + r.w; i++)
+			if (!rows || i < d.x || i >= d.x + d.w) // the picture (and the rim over it) is drawn again every frame
+				g.surface[row + size_t(i)] = b->backdrop[row + size_t(i)];
+	}
+}
+
 void InvalidateFrame()
 {
 	s_geom.src_w = 0;
@@ -857,6 +875,7 @@ Rect DrawFrame(const uint32_t* argb, int w, int h, int base_h, double aspect, Sc
 		border_gen != s_geom.border_gen)
 	{
 		Setup(w, h, base_h, aspect, scale, smooth, scanlines, shader, border.get(), border_gen);
+		s_geom.border = border;
 		cleared = true;
 	}
 

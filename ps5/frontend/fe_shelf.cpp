@@ -944,6 +944,9 @@ std::string Shelf()
 		CoversRestartIfNeeded(games, cfg.covers_download, false, Loading);
 	}
 	st.all = games;
+	// 2.6: border_download=0: what an earlier Download all borders (or game) asked of the helper is taken back
+	if (!cfg.border_download && border::ClearBorderLists(OrbisDir("borders")))
+		OrbisLog("[border] border_download=0: the helper's border lists emptied");
 	NetCheck checking; // checks the sets on shares while the shelf is up; stops with it (a game owns the core's tables)
 	checking.Add();
 	int checked_seen = 0;
