@@ -16,6 +16,9 @@
 //   "-N" name for a set-aside), then the file is renamed over that empty file of ours. Only libkernel's calls: no
 //   link() (the SDK's libc.a has it as a raw syscall, not something a title may run; tools/check_syscalls.py);
 // - writes are atomic: <set>.diff.tmp, fsync'ed (its result checked), renamed over <set>.diff.
+// FBNeo PS5 2.7 (upstream FBNeo's since, merged in): raw CHDs (chdman createraw: the unit is the sector, no geometry),
+// the search by the set's zip names and the lone disk <romset>/<romset>.chd (without the frontend's lookup),
+// BurnHDDGetPath, BurnHDDGetSize, BurnHDDReadBytes, BurnHDDGetMetadata.
 
 #include "burnint.h"
 #include "burn_hdd.h"
@@ -549,12 +552,45 @@ static void OpenDiff(BurnHDD* pDisk)
 // ---- opening ----------------------------------------------------------------------------------------------------------
 
 // the driver gives the disk name without extension
-static FILE* OpenInDir(const TCHAR* szDir, const char* szName, const TCHAR* szExt, TCHAR* szPathOut)
+static FILE* OpenInDir(const char* szDir, const char* szName, const TCHAR* szExt, TCHAR* szPathOut)
 {
-	if (szDir == NULL || szDir[0] == 0) return NULL;
+	if (szDir == NULL || szDir[0] == 0 || szName == NULL || szName[0] == 0) return NULL;
 
-	_stprintf(szPathOut, _T("%s%s/") HDD_NARROW_FMT _T("%s"), szAppHDDPath, szDir, szName, szExt);
+	_stprintf(szPathOut, _T("%s") HDD_NARROW_FMT _T("/") HDD_NARROW_FMT _T("%s"), szAppHDDPath, szDir, szName, szExt);
 	return _tfopen(szPathOut, _T("rb"));
+}
+
+// (without the frontend's lookup, as upstream FBNeo) search order: zip names (what rom managers use), driver name,
+// parent name, then <romset>/<romset> for the first disk
+static FILE* FindDisk(INT32 nIndex, const char* szName, const TCHAR* const* pszExts, INT32 nExts, TCHAR* szPath)
+{
+	FILE* fp = NULL;
+
+	for (UINT32 i = 0; i < 8 && fp == NULL; i++) {
+		char* szZipName = NULL;
+		if (BurnDrvGetZipName(&szZipName, i)) break;
+		for (INT32 j = 0; j < nExts && fp == NULL; j++) {
+			fp = OpenInDir(szZipName, szName, pszExts[j], szPath);
+		}
+	}
+
+	const char* szDrvName = BurnDrvGetTextA(DRV_NAME);
+	const char* szParent = BurnDrvGetTextA(DRV_PARENT);
+
+	for (INT32 j = 0; j < nExts && fp == NULL; j++) {
+		fp = OpenInDir(szDrvName, szName, pszExts[j], szPath);
+		if (fp == NULL) fp = OpenInDir(szParent, szName, pszExts[j], szPath);
+	}
+
+	if (nIndex == 0) {
+		char* szZipName = NULL;
+		for (INT32 j = 0; j < nExts && fp == NULL; j++) {
+			if (BurnDrvGetZipName(&szZipName, 0) == 0) fp = OpenInDir(szZipName, szZipName, pszExts[j], szPath);
+			if (fp == NULL) fp = OpenInDir(szDrvName, szDrvName, pszExts[j], szPath);
+		}
+	}
+
+	return fp;
 }
 
 static INT32 OpenChd(BurnHDD* pDisk)
@@ -575,20 +611,25 @@ static INT32 OpenChd(BurnHDD* pDisk)
 	}
 
 	const chd_header* pHeader = chd_get_header(pDisk->pChd);
+	if (pHeader == NULL || pHeader->hunkbytes == 0) return 1;
+
 	char szMeta[256];
 	UINT32 nMetaLen = 0;
-
-	if (pHeader == NULL || pHeader->hunkbytes == 0 ||
-		chd_get_metadata(pDisk->pChd, HARD_DISK_METADATA_TAG, 0, szMeta, sizeof(szMeta) - 1, &nMetaLen, NULL, NULL) != CHDERR_NONE) {
-		bprintf(PRINT_ERROR, _T("HDD: the CHD is not a hard disk image\n"));
-		return 1;
-	}
-	szMeta[nMetaLen < sizeof(szMeta) ? nMetaLen : sizeof(szMeta) - 1] = 0;
-
 	INT32 nCyls = 0, nHeads = 0, nSecs = 0, nBps = 0;
-	if (sscanf(szMeta, HARD_DISK_METADATA_FORMAT, &nCyls, &nHeads, &nSecs, &nBps) != 4 || nBps <= 0 || pHeader->hunkbytes % nBps) {
-		bprintf(PRINT_ERROR, _T("HDD: bad CHD geometry\n"));
-		return 1;
+
+	if (chd_get_metadata(pDisk->pChd, HARD_DISK_METADATA_TAG, 0, szMeta, sizeof(szMeta) - 1, &nMetaLen, NULL, NULL) == CHDERR_NONE) {
+		szMeta[nMetaLen < sizeof(szMeta) ? nMetaLen : sizeof(szMeta) - 1] = 0;
+		if (sscanf(szMeta, HARD_DISK_METADATA_FORMAT, &nCyls, &nHeads, &nSecs, &nBps) != 4 || nBps <= 0 || pHeader->hunkbytes % nBps) {
+			bprintf(PRINT_ERROR, _T("HDD: bad CHD geometry\n"));
+			return 1;
+		}
+	} else {
+		// raw CHD (chdman createraw, e.g. NAND dumps): its unit is the sector, no geometry
+		if (pHeader->version < 5 || pHeader->unitbytes == 0 || pHeader->hunkbytes % pHeader->unitbytes) {
+			bprintf(PRINT_ERROR, _T("HDD: the CHD is neither a hard disk image nor a raw image\n"));
+			return 1;
+		}
+		nBps = pHeader->unitbytes;
 	}
 
 	pDisk->nCylinders = nCyls;
@@ -666,10 +707,7 @@ BurnHDD* BurnHDDOpen(INT32 nIndex)
 		}
 	} else {
 		static const TCHAR* szExts[] = { _T(".chd"), _T(".img") };
-		for (INT32 i = 0; i < 2 && fp == NULL; i++) {
-			fp = OpenInDir(BurnDrvGetText(DRV_NAME), szName, szExts[i], szPath);
-			if (fp == NULL) fp = OpenInDir(BurnDrvGetText(DRV_PARENT), szName, szExts[i], szPath);
-		}
+		fp = FindDisk(nIndex, szName, szExts, 2, szPath);
 		if (fp == NULL) {
 			bprintf(PRINT_ERROR, _T("HDD: ") HDD_NARROW_FMT _T(".chd not found\n"), szName);
 			return NULL;
@@ -879,6 +917,38 @@ UINT32 BurnHDDGetSectorCount(BurnHDD* pDisk)
 	return pDisk ? pDisk->nSectorCount : 0;
 }
 
+UINT64 BurnHDDGetSize(BurnHDD* pDisk)
+{
+	return pDisk ? (UINT64)pDisk->nSectorCount * pDisk->nSectorSize : 0;
+}
+
+INT32 BurnHDDGetPath(INT32 nIndex, const TCHAR* pszExt, TCHAR* pszPath)
+{
+	char* szName = NULL;
+	if (BurnDrvGetHDDName(&szName, nIndex, 0) || szName == NULL || pszExt == NULL || pszPath == NULL) return 1;
+
+	if (BurnHDDFindImageHook) {
+		// the frontend's lookup: its image, when it is a file of that kind
+		char szFound[MAX_PATH];
+		if (BurnHDDFindImageHook(nIndex, szName, szFound, MAX_PATH) == 0) {
+			const size_t nFound = strlen(szFound), nExt = _tcslen(pszExt);
+			if (nFound >= nExt && strcasecmp(szFound + nFound - nExt, pszExt) == 0) {
+				struct stat st;
+				if (stat(szFound, &st) != 0) return 1;
+				snprintf(pszPath, MAX_PATH, "%s", szFound);
+				return 0;
+			}
+		}
+		return 1;
+	}
+
+	FILE* fp = FindDisk(nIndex, szName, &pszExt, 1, pszPath);
+	if (fp == NULL) return 1;
+
+	fclose(fp);
+	return 0;
+}
+
 INT32 BurnHDDGetGeometry(BurnHDD* pDisk, INT32* pnCylinders, INT32* pnHeads, INT32* pnSectors)
 {
 	if (pDisk == NULL || pDisk->nCylinders == 0) return 1;
@@ -970,4 +1040,66 @@ void BurnHDDDiscardWrites(BurnHDD* pDisk)
 	pDisk->bDiffDirty = true;	// an empty diff file replaces the old one
 	pDisk->nGeneration++;
 	BurnHDDFlush(pDisk);
+}
+
+INT32 BurnHDDReadBytes(BurnHDD* pDisk, UINT64 nOffset, UINT32 nSize, void* pDest)
+{
+	if (pDisk == NULL || pDest == NULL) return 1;
+
+	UINT8* pDst = (UINT8*)pDest;
+	UINT64 nDiskSize = (UINT64)pDisk->nSectorCount * pDisk->nSectorSize;
+	INT32 nRet = 0;
+
+	if (nOffset >= nDiskSize) {
+		memset(pDst, 0, nSize);
+		return 1;
+	}
+	if (nSize > nDiskSize - nOffset) {
+		UINT32 nInside = (UINT32)(nDiskSize - nOffset);
+		memset(pDst + nInside, 0, nSize - nInside);
+		nSize = nInside;
+		nRet = 1;
+	}
+
+	// raw dump with nothing written: one read, whatever the alignment
+	if (pDisk->pChd == NULL && pDisk->Diff.empty()) {
+		if (hddFseek(pDisk->pFile, (INT64)nOffset, SEEK_SET) == 0 && fread(pDst, nSize, 1, pDisk->pFile) == 1) return nRet;
+		memset(pDst, 0, nSize);
+		pDisk->nReadErrors++;
+		return 1;
+	}
+
+	std::vector<UINT8> sector(pDisk->nSectorSize);
+
+	while (nSize) {
+		UINT32 nLba = (UINT32)(nOffset / pDisk->nSectorSize);
+		UINT32 nPos = (UINT32)(nOffset % pDisk->nSectorSize);
+		UINT32 nLen = pDisk->nSectorSize - nPos;
+		if (nLen > nSize) nLen = nSize;
+
+		if (nLen == pDisk->nSectorSize) {
+			nRet |= BurnHDDRead(pDisk, nLba, 1, pDst);
+		} else {
+			nRet |= BurnHDDRead(pDisk, nLba, 1, &sector[0]);
+			memcpy(pDst, &sector[nPos], nLen);
+		}
+
+		pDst += nLen;
+		nOffset += nLen;
+		nSize -= nLen;
+	}
+
+	return nRet;
+}
+
+INT32 BurnHDDGetMetadata(BurnHDD* pDisk, UINT32 nTag, UINT32 nIndex, void* pDest, UINT32 nLen, UINT32* pnResultLen)
+{
+	if (pnResultLen) *pnResultLen = 0;
+	if (pDisk == NULL || pDisk->pChd == NULL) return 1;
+
+	UINT32 nResultLen = 0;
+	if (chd_get_metadata(pDisk->pChd, nTag, nIndex, pDest, nLen, &nResultLen, NULL, NULL) != CHDERR_NONE) return 1;
+
+	if (pnResultLen) *pnResultLen = nResultLen;
+	return 0;
 }

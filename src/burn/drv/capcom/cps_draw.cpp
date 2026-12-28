@@ -1,6 +1,8 @@
 #include "cps.h"
 // CPS - Draw
 
+CpsDrawPaletteCallback CpsDrawPaletteCallbackFunction = NULL;
+
 UINT8 CpsRecalcPal = 0;			// Flag - If it is 1, recalc the whole palette
 
 static INT32 LayerCont;
@@ -499,8 +501,10 @@ static void DoDraw(INT32 Recalc)
 {
 	CtvReady();								// Point to correct tile drawing functions
 
-	if (CpsRecalcPal || bCpsUpdatePalEveryFrame) GetPalette(0, 6);
-	if (Recalc || bCpsUpdatePalEveryFrame) CpsPalUpdate(CpsSavePal);		// recalc whole palette if needed
+	if (!CpsDrawPaletteCallbackFunction || !CpsDrawPaletteCallbackFunction()) {
+		if (bCpsUpdatePalEveryFrame) GetPalette(0, 6);			// otherwise CpsSavePal is the latch of the last palette DMA
+		if (Recalc || bCpsUpdatePalEveryFrame) CpsPalUpdate(CpsSavePal);		// recalc whole palette if needed
+	}
 
 	CpsClearScreen();
 

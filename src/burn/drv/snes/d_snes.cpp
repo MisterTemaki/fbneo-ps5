@@ -1413,6 +1413,26 @@ struct BurnDriver BurnDrvsnes_Acromission = {
 	512, 448, 4, 3
 };
 
+// Missao Acrobatica (Hack, Portuguese v1.1)
+// https://www.romhacking.net.br/index.php?topic=3659.0
+
+static struct BurnRomInfo snes_AcromissiontpRomDesc[] = {
+	{ "Missao Acrobatica PT-BR v1.1 (2026)(PO.B.R.E.).sfc", 2097152, 0xbf1733a7, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Acromissiontp)
+STD_ROM_FN(snes_Acromissiontp)
+
+struct BurnDriver BurnDrvsnes_Acromissiontp = {
+	"snes_acromissiontp", "snes_acromission", NULL, NULL, "2026",
+	"Missao Acrobatica (Hack, Portuguese v1.1)\0", NULL, "PO.B.R.E.", "SNES / Super Famicom",
+	L"Miss\u00e3o Acrob\u00e1tica (Hack, Portuguese v1.1)\0", NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_VERSHOOT, 0,
+	SNESGetZipName, snes_AcromissiontpRomInfo, snes_AcromissiontpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Action Pachio (Japan)
 
 static struct BurnRomInfo snes_ActionpachioRomDesc[] = {
@@ -1904,6 +1924,25 @@ struct BurnDriver BurnDrvsnes_Advhouraite = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HACK, 1, HARDWARE_SNES, GBF_RPG, 0,
 	SNESGetZipName, snes_AdvhouraiteRomInfo, snes_AdvhouraiteRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Aventuras do Colegio Hourai, As (Hack, Portuguese)
+
+static struct BurnRomInfo snes_AdvhouraitpRomDesc[] = {
+	{ "Aventuras do Colegio Hourai, As PT-BR (2026)(Nightsy).sfc", 4194304, 0xc6ec7585, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Advhouraitp)
+STD_ROM_FN(snes_Advhouraitp)
+
+struct BurnDriver BurnDrvsnes_Advhouraitp = {
+	"snes_advhouraitp", "snes_advhouraite", NULL, NULL, "2026",
+	"Aventuras do Colegio Hourai, As (Hack, Portuguese)\0", NULL, "Nightsy", "SNES / Super Famicom",
+	L"Aventuras do Col\u00e9gio Hourai, As (Hack, Portuguese)\0", NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_RPG, 0,
+	SNESGetZipName, snes_AdvhouraitpRomInfo, snes_AdvhouraitpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -2763,10 +2802,10 @@ struct BurnDriver BurnDrvsnes_Angeliquej = {
 	512, 448, 4, 3
 };
 
-// Angelique (Hack, English, v0.99)
+// Angelique (Hack, English, v0.99a)
 // https://www.romhacking.net/translations/7783/
 static struct BurnRomInfo snes_AngeliqueteRomDesc[] = {
-	{ "Angelique T-Eng v0.99 (2026)(Neocrypton).sfc", 4194304, 0x89fc8894, BRF_ESS | BRF_PRG },
+	{ "Angelique T-Eng v0.99a (2026)(Neocrypton).sfc", 4194304, 0x46be57be, BRF_ESS | BRF_PRG },
 };
 
 STD_ROM_PICK(snes_Angeliquete)
@@ -2774,7 +2813,7 @@ STD_ROM_FN(snes_Angeliquete)
 
 struct BurnDriver BurnDrvsnes_Angeliquete = {
 	"snes_angeliquete", NULL, NULL, NULL, "2026",
-	"Angelique (Hack, English, v0.99)\0", NULL, "Neocrypton", "SNES / Super Famicom",
+	"Angelique (Hack, English, v0.99a)\0", NULL, "Neocrypton", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING, 1, HARDWARE_SNES, GBF_ADV, 0,
 	SNESGetZipName, snes_AngeliqueteRomInfo, snes_AngeliqueteRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -3980,6 +4019,26 @@ struct BurnDriver BurnDrvsnes_Batmanforeverj = {
 	512, 448, 4, 3
 };
 
+// Batman Forever (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3594.0
+
+static struct BurnRomInfo snes_BatmanforevertpRomDesc[] = {
+	{ "Batman Forever PT-BR (2026)(ByFTR, Taihen, Mumm-Ra).sfc", 4194304, 0xdfffac86, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Batmanforevertp)
+STD_ROM_FN(snes_Batmanforevertp)
+
+struct BurnDriver BurnDrvsnes_Batmanforevertp = {
+	"snes_batmanforevertp", "snes_batmanforever", NULL, NULL, "2026",
+	"Batman Forever (Hack, Portuguese)\0", NULL, "ByFTR, Taihen, Mumm-Ra", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_SCRFIGHT, 0,
+	SNESGetZipName, snes_BatmanforevertpRomInfo, snes_BatmanforevertpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Batman Returns (USA)
 
 static struct BurnRomInfo snes_BatmanreturnsRomDesc[] = {
@@ -4033,6 +4092,26 @@ struct BurnDriver BurnDrvsnes_Batmanreturnsj = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_SCRFIGHT, 0,
 	SNESGetZipName, snes_BatmanreturnsjRomInfo, snes_BatmanreturnsjRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Batman O Retorno (Hack, Portuguese v1.1)
+// https://www.romhacking.net.br/index.php?topic=3536.0
+
+static struct BurnRomInfo snes_BatmanreturnstpRomDesc[] = {
+	{ "Batman O Retorno PT-BR v1.1 (2026)(Diegoshark).sfc", 1048576, 0xd17743ee, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Batmanreturnstp)
+STD_ROM_FN(snes_Batmanreturnstp)
+
+struct BurnDriver BurnDrvsnes_Batmanreturnstp = {
+	"snes_batmanreturnstp", "snes_batmanreturns", NULL, NULL, "2026",
+	"Batman O Retorno (Hack, Portuguese v1.1)\0", NULL, "Diegoshark", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_SCRFIGHT, 0,
+	SNESGetZipName, snes_BatmanreturnstpRomInfo, snes_BatmanreturnstpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -4223,6 +4302,26 @@ struct BurnDriver BurnDrvsnes_Battlemast = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_BattlemastRomInfo, snes_BattlemastRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Battle Master - Os Guerreiros Supremos (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3679.0
+
+static struct BurnRomInfo snes_BattlemasttpRomDesc[] = {
+	{ "Battle Master - Os Guerreiros Supremos PT-BR (2026)(ByFTR).sfc", 2097152, 0x298b21da, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Battlemasttp)
+STD_ROM_FN(snes_Battlemasttp)
+
+struct BurnDriver BurnDrvsnes_Battlemasttp = {
+	"snes_battlemasttp", "snes_battlemast", NULL, NULL, "2026",
+	"Battle Master - Os Guerreiros Supremos (Hack, Portuguese)\0", NULL, "ByFTR", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
+	SNESGetZipName, snes_BattlemasttpRomInfo, snes_BattlemasttpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -4584,6 +4683,26 @@ struct BurnDriver BurnDrvsnes_Beautye = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
 	SNESGetZipName, snes_BeautyeRomInfo, snes_BeautyeRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Disney's Beauty and the Beast ~ Bela e a Fera, A (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3547.0
+
+static struct BurnRomInfo snes_BeautytpRomDesc[] = {
+	{ "Bela e a Fera, A PT-BR (2026)(Diegoshark).sfc", 2097152, 0x556e95cc, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Beautytp)
+STD_ROM_FN(snes_Beautytp)
+
+struct BurnDriver BurnDrvsnes_Beautytp = {
+	"snes_beautytp", "snes_beauty", NULL, NULL, "2026",
+	"Disney's Beauty and the Beast ~ Bela e a Fera, A (Hack, Portuguese)\0", NULL, "Diegoshark", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
+	SNESGetZipName, snes_BeautytpRomInfo, snes_BeautytpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -6014,6 +6133,26 @@ struct BurnDriver BurnDrvsnes_Bsdraculae = {
 	512, 448, 4, 3
 };
 
+// Dracula de Bram Stoker (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3634.0
+
+static struct BurnRomInfo snes_BsdraculatpRomDesc[] = {
+	{ "Dracula de Bram Stoker PT-BR (2026)(Diegoshark).sfc", 2097152, 0xc76aeaa4, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Bsdraculatp)
+STD_ROM_FN(snes_Bsdraculatp)
+
+struct BurnDriver BurnDrvsnes_Bsdraculatp = {
+	"snes_bsdraculatp", "snes_bsdracula", NULL, NULL, "2026",
+	"Dracula de Bram Stoker (Hack, Portuguese)\0", NULL, "Diegoshark", "SNES / Super Famicom",
+	L"Dr\u00e1cula de Bram Stoker (Hack, Portuguese)\0", NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
+	SNESGetZipName, snes_BsdraculatpRomInfo, snes_BsdraculatpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // BattleTech 3050 (Japan)
 
 static struct BurnRomInfo snes_Bt3050RomDesc[] = {
@@ -7203,19 +7342,38 @@ STD_ROM_PICK(snes_Cbwarsj)
 STD_ROM_FN(snes_Cbwarsj)
 
 struct BurnDriver BurnDrvsnes_Cbwarsj = {
-	"snes_cbwarsj", NULL, NULL, NULL, "1992",
+	"snes_cbwarsj", "snes_cbwarste", NULL, NULL, "1992",
 	"CB Chara Wars: Ushinawareta Gag (Japan)\0", NULL, "Banpresto", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING, 2, HARDWARE_SNES, GBF_SCRFIGHT, 0,
+	L"CB Chara Wars: Ushinawareta Gag (Japan)\0CB\u30ad\u30e3\u30e9\u30a6\u30a9\u30fc\u30ba \u5931\u308f\u308c\u305f\u30ae\u30e3\u301c\u30b0\0", NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_SCRFIGHT, 0,
 	SNESGetZipName, snes_CbwarsjRomInfo, snes_CbwarsjRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
 
-// Champions - World Class Soccer (USA)
+// CB Chara Wars: The Lost Gaaag (Hack, v0.2)
+// https://github.com/mtlgames/cb-chara-wars-en
+static struct BurnRomInfo snes_CbwarsteRomDesc[] = {
+	{ "CB Chara Wars - The Lost Gaaag T-Eng v0.2 (2026)(minhnhattonthat).sfc", 2097152, 0x62d7e84e, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Cbwarste)
+STD_ROM_FN(snes_Cbwarste)
+
+struct BurnDriver BurnDrvsnes_Cbwarste = {
+	"snes_cbwarste", NULL, NULL, NULL, "2026",
+	"CB Chara Wars: The Lost Gaaag (Hack, v0.2)\0", NULL, "minhnhattonthat", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HACK, 2, HARDWARE_SNES, GBF_SCRFIGHT, 0,
+	SNESGetZipName, snes_CbwarsteRomInfo, snes_CbwarsteRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Champions: World Class Soccer (USA)
 
 static struct BurnRomInfo snes_ChampwcsoccerRomDesc[] = {
-	{ "Champions - World Class Soccer (U)(1993)(Acclaim Ent.).sfc", 1048576, 0xbcd59d08, BRF_ESS | BRF_PRG },
+	{ "Champions - World Class Soccer (U)(1993)(Acclaim Entertainment).sfc", 1048576, 0xbcd59d08, BRF_ESS | BRF_PRG },
 };
 
 STD_ROM_PICK(snes_Champwcsoccer)
@@ -7223,7 +7381,7 @@ STD_ROM_FN(snes_Champwcsoccer)
 
 struct BurnDriver BurnDrvsnes_Champwcsoccer = {
 	"snes_champwcsoccer", NULL, NULL, NULL, "1993",
-	"Champions - World Class Soccer (USA)\0", NULL, "Acclaim Ent.", "SNES / Super Famicom",
+	"Champions: World Class Soccer (USA)\0", NULL, "Acclaim Entertainment", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING, 2, HARDWARE_SNES, GBF_SPORTSFOOTBALL, 0,
 	SNESGetZipName, snes_ChampwcsoccerRomInfo, snes_ChampwcsoccerRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -7231,10 +7389,10 @@ struct BurnDriver BurnDrvsnes_Champwcsoccer = {
 	512, 448, 4, 3
 };
 
-// Champions - World Class Soccer (Euro)
+// Champions: World Class Soccer (Euro)
 
 static struct BurnRomInfo snes_ChampwcsoccereRomDesc[] = {
-	{ "Champions - World Class Soccer (E)(1993)(Acclaim Ent.).sfc", 1048576, 0xd89c8156, BRF_ESS | BRF_PRG },
+	{ "Champions - World Class Soccer (E)(1993)(Acclaim Entertainment).sfc", 1048576, 0xd89c8156, BRF_ESS | BRF_PRG },
 };
 
 STD_ROM_PICK(snes_Champwcsoccere)
@@ -7242,7 +7400,7 @@ STD_ROM_FN(snes_Champwcsoccere)
 
 struct BurnDriver BurnDrvsnes_Champwcsoccere = {
 	"snes_champwcsoccere", "snes_champwcsoccer", NULL, NULL, "1993",
-	"Champions - World Class Soccer (Euro)\0", NULL, "Acclaim Ent.", "SNES / Super Famicom",
+	"Champions: World Class Soccer (Euro)\0", NULL, "Acclaim Entertainment", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_SPORTSFOOTBALL, 0,
 	SNESGetZipName, snes_ChampwcsoccereRomInfo, snes_ChampwcsoccereRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -7250,10 +7408,10 @@ struct BurnDriver BurnDrvsnes_Champwcsoccere = {
 	512, 448, 4, 3
 };
 
-// Champions - World Class Soccer (Japan)
+// Champions: World Class Soccer (Japan)
 
 static struct BurnRomInfo snes_ChampwcsoccerjRomDesc[] = {
-	{ "Champions - World Class Soccer (J)(1993)(Acclaim Ent.).sfc", 1048576, 0x07cad002, BRF_ESS | BRF_PRG },
+	{ "Champions - World Class Soccer (J)(1993)(Acclaim Entertainment).sfc", 1048576, 0x07cad002, BRF_ESS | BRF_PRG },
 };
 
 STD_ROM_PICK(snes_Champwcsoccerj)
@@ -7261,7 +7419,7 @@ STD_ROM_FN(snes_Champwcsoccerj)
 
 struct BurnDriver BurnDrvsnes_Champwcsoccerj = {
 	"snes_champwcsoccerj", "snes_champwcsoccer", NULL, NULL, "1993",
-	"Champions - World Class Soccer (Japan)\0", NULL, "Acclaim Ent.", "SNES / Super Famicom",
+	"Champions: World Class Soccer (Japan)\0", NULL, "Acclaim Entertainment", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_SPORTSFOOTBALL, 0,
 	SNESGetZipName, snes_ChampwcsoccerjRomInfo, snes_ChampwcsoccerjRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -7348,7 +7506,7 @@ struct BurnDriver BurnDrvsnes_Chaosengine = {
 // Chaos Seed: Fuusui Kairouki (Japan)
 
 static struct BurnRomInfo snes_ChaosseedjRomDesc[] = {
-	{ "Chaos Seed - Fuusui Kairouki (J)(1996)(Taito Corp.).sfc", 2621440, 0x76e01ccb, BRF_ESS | BRF_PRG },
+	{ "Chaos Seed - Fuusui Kairouki (J)(1996)(Taito).sfc", 2621440, 0x76e01ccb, BRF_ESS | BRF_PRG },
 };
 
 STD_ROM_PICK(snes_Chaosseedj)
@@ -7357,7 +7515,7 @@ STD_ROM_FN(snes_Chaosseedj)
 struct BurnDriver BurnDrvsnes_Chaosseedj = {
 	"snes_chaosseedj", "snes_chaosseedte", NULL, NULL, "1996",
 	"Chaos Seed: Fuusui Kairouki (Japan)\0", NULL, "Taito Corp.", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	L"Chaos Seed: Fuusui Kairouki (Japan)\0\u30ab\u30aa\u30b9\u30b7\u30fc\u30c9 \u98a8\u6c34\u56de\u5eca\u8a18\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_ACTION | GBF_RPG, 0,
 	SNESGetZipName, snes_ChaosseedjRomInfo, snes_ChaosseedjRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
@@ -7383,19 +7541,19 @@ struct BurnDriver BurnDrvsnes_Chaosseedte = {
 	512, 448, 4, 3
 };
 
-// Chaos Seed: Cronicas do Feng Shui (Hack, Portuguese)
+// Chaos Seed: Cronicas do Feng Shui (Hack, Portuguese v1.01)
 // https://www.romhacking.net.br/index.php?topic=3202.0
 static struct BurnRomInfo snes_ChaosseedtpRomDesc[] = {
-	{ "Chaos Seed - Cronicas do Feng Shui PT-BR (2025)(Dindo).sfc", 3145728, 0x357e7441, BRF_ESS | BRF_PRG },
+	{ "Chaos Seed - Cronicas do Feng Shui PT-BR v1.01 (2025-26)(Dindo).sfc", 3145728, 0x665673d7, BRF_ESS | BRF_PRG },
 };
 
 STD_ROM_PICK(snes_Chaosseedtp)
 STD_ROM_FN(snes_Chaosseedtp)
 
 struct BurnDriver BurnDrvsnes_Chaosseedtp = {
-	"snes_chaosseedtp", "snes_chaosseedte", NULL, NULL, "2025",
-	"Chaos Seed: Cronicas do Feng Shui (Hack, Portuguese)\0", NULL, "Dindo", "SNES / Super Famicom",
-	L"Chaos Seed: Cr\u00f4nicas do Feng Shui (Hack, Portuguese)\0", NULL, NULL, NULL,
+	"snes_chaosseedtp", "snes_chaosseedte", NULL, NULL, "2025-26",
+	"Chaos Seed: Cronicas do Feng Shui (Hack, Portuguese v1.01)\0", NULL, "Dindo", "SNES / Super Famicom",
+	L"Chaos Seed: Cr\u00f4nicas do Feng Shui (Hack, Portuguese v1.01)\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_ACTION | GBF_RPG, 0,
 	SNESGetZipName, snes_ChaosseedtpRomInfo, snes_ChaosseedtpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
@@ -7547,7 +7705,7 @@ STD_ROM_FN(snes_Chinhaij)
 struct BurnDriver BurnDrvsnes_Chinhaij = {
 	"snes_chinhaij", NULL, NULL, NULL, "1995",
 	"Chinhai (Japan)\0", NULL, "Banpresto", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	L"Chinhai (Japan)\0\u9673\u724c\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING, 2, HARDWARE_SNES, GBF_MAHJONG | GBF_PUZZLE, 0,
 	SNESGetZipName, snes_ChinhaijRomInfo, snes_ChinhaijRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
@@ -8041,7 +8199,7 @@ STD_ROM_FN(snes_Clocktowerj)
 struct BurnDriver BurnDrvsnes_Clocktowerj = {
 	"snes_clocktowerj", "snes_clocktowerte", NULL, NULL, "1995",
 	"Clock Tower (Japan)\0", NULL, "Human Entertainment", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	L"Clock Tower (Japan)\0\u30af\u30ed\u30c3\u30af\u30bf\u30ef\u30fc\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_ADV, 0,
 	SNESGetZipName, snes_ClocktowerjRomInfo, snes_ClocktowerjRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
@@ -8315,17 +8473,17 @@ struct BurnDriver BurnDrvsnes_Contraiiij = {
 };
 
 // Contra III: The Alien Wars (Hack, Portuguese)
-
+// https://www.romhacking.net.br/index.php?topic=3621.0
 static struct BurnRomInfo snes_ContraiiitpRomDesc[] = {
-	{ "Contra III - The Alien Wars PT-BR (2018)(Ripman).sfc", 1048576, 0xadbb4688, BRF_ESS | BRF_PRG },
+	{ "Contra III - The Alien Wars PT-BR (2026)(Diegoshark).sfc", 1048576, 0x09af38bf, BRF_ESS | BRF_PRG },
 };
 
 STD_ROM_PICK(snes_Contraiiitp)
 STD_ROM_FN(snes_Contraiiitp)
 
 struct BurnDriver BurnDrvsnes_Contraiiitp = {
-	"snes_contraiiitp", "snes_contraiii", NULL, NULL, "2018",
-	"Contra III: The Alien Wars (Hack, Portuguese)\0", NULL, "Ripman", "SNES / Super Famicom",
+	"snes_contraiiitp", "snes_contraiii", NULL, NULL, "2026",
+	"Contra III: The Alien Wars (Hack, Portuguese)\0", NULL, "Diegoshark", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_PLATFORM | GBF_RUNGUN, 0,
 	SNESGetZipName, snes_ContraiiitpRomInfo, snes_ContraiiitpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -9180,11 +9338,30 @@ STD_ROM_PICK(snes_Daikugensan)
 STD_ROM_FN(snes_Daikugensan)
 
 struct BurnDriver BurnDrvsnes_Daikugensan = {
-	"snes_daikugensan", NULL, NULL, NULL, "1993",
+	"snes_daikugensan", "snes_daikugensante", NULL, NULL, "1993",
 	"Ganbare! Daiku no Gen-san (Japan)\0", NULL, "Irem Corp.", "SNES / Super Famicom",
 	L"Ganbare! Daiku no Gen-san (Japan)\0\u304c\u3093\u3070\u308c! \u5927\u5de5\u306e\u6e90\u3055\u3093\0", NULL, NULL, NULL,
-	BDF_GAME_WORKING, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
+	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
 	SNESGetZipName, snes_DaikugensanRomInfo, snes_DaikugensanRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Ganbare! Daiku no Gen-san (Hack, English)
+// https://github.com/Retroplayingbcn/gen-san-sfc-english
+static struct BurnRomInfo snes_DaikugensanteRomDesc[] = {
+	{ "Ganbare! Daiku no Gen-san T-Eng (2026)(Retroplaying BCN).sfc", 2097152, 0x1299babb, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Daikugensante)
+STD_ROM_FN(snes_Daikugensante)
+
+struct BurnDriver BurnDrvsnes_Daikugensante = {
+	"snes_daikugensante", NULL, NULL, NULL, "2026",
+	"Ganbare! Daiku no Gen-san (Hack, English)\0", NULL, "Retroplaying BCN", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
+	SNESGetZipName, snes_DaikugensanteRomInfo, snes_DaikugensanteRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -11033,6 +11210,44 @@ struct BurnDriver BurnDrvsnes_Doremifantasyts = {
 	512, 448, 4, 3
 };
 
+// Down the World - Mervil's Ambition (Japan)
+
+static struct BurnRomInfo snes_DownworldRomDesc[] = {
+	{ "Down the World - Mervil's Ambition (J)(1994)(ASCII).sfc", 2097152, 0xf1110fad, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Downworld)
+STD_ROM_FN(snes_Downworld)
+
+struct BurnDriver BurnDrvsnes_Downworld = {
+	"snes_downworld", "snes_downworldte", NULL, NULL, "1994",
+	"Down the World - Mervil's Ambition (Japan)\0", NULL, "ASCII Corp.", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_RPG, 0,
+	SNESGetZipName, snes_DownworldRomInfo, snes_DownworldRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Down the World - Mervil's Ambition (Hack, English v1.1.0-beta)
+// https://www.romhacking.net/translations/7816/
+static struct BurnRomInfo snes_DownworldteRomDesc[] = {
+	{ "Down the World - Mervil's Ambition T-Eng v1.1.0-beta (2026)(pzapzap).sfc", 4194304, 0x4c87ed04, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Downworldte)
+STD_ROM_FN(snes_Downworldte)
+
+struct BurnDriver BurnDrvsnes_Downworldte = {
+	"snes_downworldte", NULL, NULL, NULL, "2026",
+	"Down the World - Mervil's Ambition (Hack, English v1.1.0-beta)\0", NULL, "pzapzap", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING, 1, HARDWARE_SNES, GBF_RPG, 0,
+	SNESGetZipName, snes_DownworldteRomInfo, snes_DownworldteRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Dr. Mario (Japan)
 
 static struct BurnRomInfo snes_DrmarioRomDesc[] = {
@@ -11280,7 +11495,7 @@ struct BurnDriver BurnDrvsnes_Dquest6te = {
 	512, 448, 4, 3
 };
 
-// Dragon Ball Z - La Legende Saien (Euro, French)
+// Dragon Ball Z: La Legende Saien (Euro, French)
 
 static struct BurnRomInfo snes_Dragballz2efRomDesc[] = {
 	{ "Dragon Ball Z - La Legende Saien (E, France)(1993)(Bandai).sfc", 2097152, 0x8f24f886, BRF_ESS | BRF_PRG },
@@ -11291,7 +11506,7 @@ STD_ROM_FN(snes_Dragballz2ef)
 
 struct BurnDriver BurnDrvsnes_Dragballz2ef = {
 	"snes_dragballz2ef", NULL, NULL, NULL, "1993",
-	"Dragon Ball Z - La Legende Saien (Euro, French)\0", NULL, "Bandai", "SNES / Super Famicom",
+	"Dragon Ball Z: La Legende Saien (Euro, French)\0", NULL, "Bandai", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_Dragballz2efRomInfo, snes_Dragballz2efRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -11299,7 +11514,7 @@ struct BurnDriver BurnDrvsnes_Dragballz2ef = {
 	512, 448, 4, 3
 };
 
-// Dragon Ball Z - Super Butouden 2 (Japan, Rev. 1)
+// Dragon Ball Z: Super Butouden 2 (Japan, Rev. 1)
 
 static struct BurnRomInfo snes_Dragballz2jRomDesc[] = {
 	{ "Dragon Ball Z - Super Butouden 2 (J, Rev 1)(1993)(Bandai).sfc", 2097152, 0x081fde86, BRF_ESS | BRF_PRG },
@@ -11310,15 +11525,15 @@ STD_ROM_FN(snes_Dragballz2j)
 
 struct BurnDriver BurnDrvsnes_Dragballz2j = {
 	"snes_dragballz2j", "snes_dragballz2ef", NULL, NULL, "1993",
-	"Dragon Ball Z - Super Butouden 2 (Japan, Rev. 1)\0", NULL, "Bandai", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	"Dragon Ball Z: Super Butouden 2 (Japan, Rev. 1)\0", NULL, "Bandai", "SNES / Super Famicom",
+	L"Dragon Ball Z: Super Butouden 2 (Japan, Rev. 1)\0Dragon Ball Z \u8d85\u6b66\u95d8\u4f1d 2\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_Dragballz2jRomInfo, snes_Dragballz2jRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
 
-// Dragon Ball Z - Ultime Menace (Euro, French)
+// Dragon Ball Z: Ultime Menace (Euro, French)
 
 static struct BurnRomInfo snes_Dragballz3efRomDesc[] = {
 	{ "Dragon Ball Z - Ultime Menace (E, France)(1994)(Bandai).sfc", 2097152, 0x593eefe0, BRF_ESS | BRF_PRG },
@@ -11329,7 +11544,7 @@ STD_ROM_FN(snes_Dragballz3ef)
 
 struct BurnDriver BurnDrvsnes_Dragballz3ef = {
 	"snes_dragballz3ef", NULL, NULL, NULL, "1994",
-	"Dragon Ball Z - Ultime Menace (Euro, French)\0", NULL, "Bandai", "SNES / Super Famicom",
+	"Dragon Ball Z: Ultime Menace (Euro, French)\0", NULL, "Bandai", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_Dragballz3efRomInfo, snes_Dragballz3efRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -11337,7 +11552,7 @@ struct BurnDriver BurnDrvsnes_Dragballz3ef = {
 	512, 448, 4, 3
 };
 
-// Dragon Ball Z - Super Butouden 3 (Japan)
+// Dragon Ball Z: Super Butouden 3 (Japan)
 
 static struct BurnRomInfo snes_Dragballz3jRomDesc[] = {
 	{ "Dragon Ball Z - Super Butouden 3 (J)(1994)(Bandai).sfc", 2097152, 0xcbfde2d0, BRF_ESS | BRF_PRG },
@@ -11348,15 +11563,15 @@ STD_ROM_FN(snes_Dragballz3j)
 
 struct BurnDriver BurnDrvsnes_Dragballz3j = {
 	"snes_dragballz3j", "snes_dragballz3ef", NULL, NULL, "1994",
-	"Dragon Ball Z - Super Butouden 3 (Japan)\0", NULL, "Bandai", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_VSFIGHT, 0,
+	"Dragon Ball Z: Super Butouden 3 (Japan)\0", NULL, "Bandai", "SNES / Super Famicom",
+	L"Dragon Ball Z: Super Butouden 3 (Japan)\0Dragon Ball Z \u8d85\u6b66\u95d8\u4f1d 3\0", NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_Dragballz3jRomInfo, snes_Dragballz3jRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
 
-// Dragon Ball Z - Super Butouden (Euro, French)
+// Dragon Ball Z: Super Butouden (Euro, French)
 
 static struct BurnRomInfo snes_DragballzefRomDesc[] = {
 	{ "Dragon Ball Z - Super Butouden (E, France)(1993)(Bandai).sfc", 2097152, 0xea7abad1, BRF_ESS | BRF_PRG },
@@ -11367,7 +11582,7 @@ STD_ROM_FN(snes_Dragballzef)
 
 struct BurnDriver BurnDrvsnes_Dragballzef = {
 	"snes_dragballzef", NULL, NULL, NULL, "1993",
-	"Dragon Ball Z - Super Butouden (Euro, French)\0", NULL, "Bandai", "SNES / Super Famicom",
+	"Dragon Ball Z: Super Butouden (Euro, French)\0", NULL, "Bandai", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_DragballzefRomInfo, snes_DragballzefRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -11375,7 +11590,7 @@ struct BurnDriver BurnDrvsnes_Dragballzef = {
 	512, 448, 4, 3
 };
 
-// Dragon Ball Z - Super Butouden (Japan)
+// Dragon Ball Z: Super Butouden (Japan)
 
 static struct BurnRomInfo snes_DragballzjRomDesc[] = {
 	{ "Dragon Ball Z - Super Butouden (J)(1993)(Bandai).sfc", 2097152, 0x8c7780bd, BRF_ESS | BRF_PRG },
@@ -11386,15 +11601,15 @@ STD_ROM_FN(snes_Dragballzj)
 
 struct BurnDriver BurnDrvsnes_Dragballzj = {
 	"snes_dragballzj", "snes_dragballzef", NULL, NULL, "1993",
-	"Dragon Ball Z - Super Butouden (Japan)\0", NULL, "Bandai", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	"Dragon Ball Z: Super Butouden (Japan)\0", NULL, "Bandai", "SNES / Super Famicom",
+	L"Dragon Ball Z: Super Butouden (Japan)\0Dragon Ball Z \u8d85\u6b66\u95d8\u4f1d\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_DragballzjRomInfo, snes_DragballzjRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
 
-// Dragon Ball Z - Hyper Dimension (Euro, French)
+// Dragon Ball Z: Hyper Dimension (Euro, French)
 
 static struct BurnRomInfo snes_DragballzhdefRomDesc[] = {
 	{ "Dragon Ball Z - Hyper Dimension (E, France)(1996)(Bandai).sfc", 3145728, 0xa6dc166b, BRF_ESS | BRF_PRG },
@@ -11405,7 +11620,7 @@ STD_ROM_FN(snes_Dragballzhdef)
 
 struct BurnDriver BurnDrvsnes_Dragballzhdef = {
 	"snes_dragballzhdef", "snes_dragballzhdte", NULL, NULL, "1996",
-	"Dragon Ball Z - Hyper Dimension (Euro, French)\0", "SA-1 enhancement CPU", "Bandai", "SNES / Super Famicom",
+	"Dragon Ball Z: Hyper Dimension (Euro, French)\0", "SA-1 enhancement CPU", "Bandai", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_DragballzhdefRomInfo, snes_DragballzhdefRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -11413,7 +11628,7 @@ struct BurnDriver BurnDrvsnes_Dragballzhdef = {
 	512, 448, 4, 3
 };
 
-// Dragon Ball Z - Hyper Dimension (Japan)
+// Dragon Ball Z: Hyper Dimension (Japan)
 
 static struct BurnRomInfo snes_DragballzhdjRomDesc[] = {
 	{ "Dragon Ball Z - Hyper Dimension (J)(1996)(Bandai).sfc", 3145728, 0xf4ab1557, BRF_ESS | BRF_PRG },
@@ -11424,15 +11639,15 @@ STD_ROM_FN(snes_Dragballzhdj)
 
 struct BurnDriver BurnDrvsnes_Dragballzhdj = {
 	"snes_dragballzhdj", "snes_dragballzhdte", NULL, NULL, "1996",
-	"Dragon Ball Z - Hyper Dimension (Japan)\0", "SA-1 enhancement CPU", "Bandai", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	"Dragon Ball Z: Hyper Dimension (Japan)\0", "SA-1 enhancement CPU", "Bandai", "SNES / Super Famicom",
+	L"Dragon Ball Z: Hyper Dimension (Japan)\0Dragon Ball Z \u30cf\u30a4\u30d1\u30fc \u30c7\u30a3\u30e1\u30f3\u30b7\u30e7\u30f3\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_DragballzhdjRomInfo, snes_DragballzhdjRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
 
-// Dragon Ball Z - Hyper Dimension (Hack, English)
+// Dragon Ball Z: Hyper Dimension (Hack, English)
 // https://www.romhacking.net/translations/1537/
 static struct BurnRomInfo snes_DragballzhdteRomDesc[] = {
 	{ "Dragon Ball Z - Hyper Dimension T-Eng (2010)(Twilight Translations).sfc", 3145728, 0x971c9513, BRF_ESS | BRF_PRG },
@@ -11443,7 +11658,7 @@ STD_ROM_FN(snes_Dragballzhdte)
 
 struct BurnDriver BurnDrvsnes_Dragballzhdte = {
 	"snes_dragballzhdte", NULL, NULL, NULL, "2010",
-	"Dragon Ball Z - Hyper Dimension (Hack, English)\0", "SA-1 enhancement CPU", "Twilight Translations", "SNES / Super Famicom",
+	"Dragon Ball Z: Hyper Dimension (Hack, English)\0", "SA-1 enhancement CPU", "Twilight Translations", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HACK, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_DragballzhdteRomInfo, snes_DragballzhdteRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -11470,7 +11685,7 @@ struct BurnDriver BurnDrvsnes_Dragballzhdtp = {
 	512, 448, 4, 3
 };
 
-// Dragon Ball Z - Chou Gokuuden - Totsugeki Hen (Japan)
+// Dragon Ball Z: Chou Gokuuden - Totsugeki Hen (Japan)
 
 static struct BurnRomInfo snes_DragballzrpgjRomDesc[] = {
 	{ "Dragon Ball Z - Chou Gokuuden - Totsugeki Hen (J)(1995)(Bandai).sfc", 2097152, 0xd531289b, BRF_ESS | BRF_PRG },
@@ -11481,15 +11696,15 @@ STD_ROM_FN(snes_Dragballzrpgj)
 
 struct BurnDriver BurnDrvsnes_Dragballzrpgj = {
 	"snes_dragballzrpgj", "snes_dragballzrpgte", NULL, NULL, "1995",
-	"Dragon Ball Z - Chou Gokuuden - Totsugeki Hen (Japan)\0", NULL, "Bandai", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	"Dragon Ball Z: Chou Gokuuden - Totsugeki Hen (Japan)\0", NULL, "Bandai", "SNES / Super Famicom",
+	L"Dragon Ball Z: Chou Gokuuden - Totsugeki Hen (Japan)\0Dragon Ball Z \u8d85\u609f\u7a7a\u4f1d - \u7a81\u6fc0\u7de8\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_RPG, 0,
 	SNESGetZipName, snes_DragballzrpgjRomInfo, snes_DragballzrpgjRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
 
-// Dragon Ball Z - Super Gokuden - Totsugeki Hen (Hack, English v0.98)
+// Dragon Ball Z: Super Gokuden - Totsugeki Hen (Hack, English v0.98)
 // https://www.romhacking.net/translations/315/
 static struct BurnRomInfo snes_DragballzrpgteRomDesc[] = {
 	{ "Dragon Ball Z - Chou Gokuuden - Totsugeki Hen T-Eng v0.98 (2016)(Kakkoii Translations).sfc", 2097152, 0x3561ff9d, BRF_ESS | BRF_PRG },
@@ -11500,7 +11715,7 @@ STD_ROM_FN(snes_Dragballzrpgte)
 
 struct BurnDriver BurnDrvsnes_Dragballzrpgte = {
 	"snes_dragballzrpgte", NULL, NULL, NULL, "2016",
-	"Dragon Ball Z - Super Gokuden - Totsugeki Hen (Hack, English v0.98)\0", NULL, "Kakkoii Translations", "SNES / Super Famicom",
+	"Dragon Ball Z: Super Gokuden - Totsugeki Hen (Hack, English v0.98)\0", NULL, "Kakkoii Translations", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HACK, 1, HARDWARE_SNES, GBF_RPG, 0,
 	SNESGetZipName, snes_DragballzrpgteRomInfo, snes_DragballzrpgteRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -11508,7 +11723,7 @@ struct BurnDriver BurnDrvsnes_Dragballzrpgte = {
 	512, 448, 4, 3
 };
 
-// Dragon Ball Z - A Lenda de Goku - Embate (Hack, Portuguese)
+// Dragon Ball Z: A Lenda de Goku - Embate (Hack, Portuguese)
 // https://www.romhacking.net/translations/7297/
 static struct BurnRomInfo snes_DragballzrpgtpRomDesc[] = {
 	{ "Dragon Ball Z - A Lenda de Goku - Embate PT-BR (2024)(Nathan).sfc", 2097152, 0x6e20d7eb, BRF_ESS | BRF_PRG },
@@ -11519,7 +11734,7 @@ STD_ROM_FN(snes_Dragballzrpgtp)
 
 struct BurnDriver BurnDrvsnes_Dragballzrpgtp = {
 	"snes_dragballzrpgtp", "snes_dragballzrpgte", NULL, NULL, "2024",
-	"Dragon Ball Z - A Lenda de Goku - Embate (Hack, Portuguese)\0", NULL, "Nathan", "SNES / Super Famicom",
+	"Dragon Ball Z: A Lenda de Goku - Embate (Hack, Portuguese)\0", NULL, "Nathan", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_RPG, 0,
 	SNESGetZipName, snes_DragballzrpgtpRomInfo, snes_DragballzrpgtpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -11584,7 +11799,7 @@ struct BurnDriver BurnDrvsnes_Dragmagic = {
 	512, 448, 4, 3
 };
 
-// Dragon - The Bruce Lee Story (USA)
+// Dragon: The Bruce Lee Story (USA)
 
 static struct BurnRomInfo snes_DragonblsRomDesc[] = {
 	{ "Dragon - The Bruce Lee Story (U)(1994)(Acclaim Ent. - Virgin).sfc", 2097152, 0x407c5c24, BRF_ESS | BRF_PRG },
@@ -11595,7 +11810,7 @@ STD_ROM_FN(snes_Dragonbls)
 
 struct BurnDriver BurnDrvsnes_Dragonbls = {
 	"snes_dragonbls", NULL, NULL, NULL, "1994",
-	"Dragon - The Bruce Lee Story (USA)\0", NULL, "Acclaim Ent. - Virgin Int.", "SNES / Super Famicom",
+	"Dragon: The Bruce Lee Story (USA)\0", NULL, "Acclaim Ent. - Virgin Int.", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_DragonblsRomInfo, snes_DragonblsRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -11603,7 +11818,7 @@ struct BurnDriver BurnDrvsnes_Dragonbls = {
 	512, 448, 4, 3
 };
 
-// Dragon - The Bruce Lee Story (Euro)
+// Dragon: The Bruce Lee Story (Euro)
 
 static struct BurnRomInfo snes_DragonblseRomDesc[] = {
 	{ "Dragon - The Bruce Lee Story (E)(1994)(Virgin).sfc", 2097152, 0x038212ea, BRF_ESS | BRF_PRG },
@@ -11614,7 +11829,7 @@ STD_ROM_FN(snes_Dragonblse)
 
 struct BurnDriver BurnDrvsnes_Dragonblse = {
 	"snes_dragonblse", "snes_dragonbls", NULL, NULL, "1994",
-	"Dragon - The Bruce Lee Story (Euro)\0", NULL, "Virgin Int.", "SNES / Super Famicom",
+	"Dragon: The Bruce Lee Story (Euro)\0", NULL, "Virgin Interactive", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_DragonblseRomInfo, snes_DragonblseRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -11698,7 +11913,7 @@ struct BurnDriver BurnDrvsnes_Drakkhenj = {
 	512, 448, 4, 3
 };
 
-// Yume Meikyuu - Kigurumi Daibouken (Japan)
+// Yume Meikyuu: Kigurumi Daibouken (Japan)
 
 static struct BurnRomInfo snes_DreamazejRomDesc[] = {
 	{ "Yume Meikyuu - Kigurumi Daibouken (J)(1994)(Hect).sfc", 1048576, 0x4b17a200, BRF_ESS | BRF_PRG },
@@ -11709,15 +11924,15 @@ STD_ROM_FN(snes_Dreamazej)
 
 struct BurnDriver BurnDrvsnes_Dreamazej = {
 	"snes_dreamazej", "snes_dreamazete", NULL, NULL, "1994",
-	"Yume Meikyuu - Kigurumi Daibouken (Japan)\0", NULL, "Hect", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	"Yume Meikyuu: Kigurumi Daibouken (Japan)\0", NULL, "Hect", "SNES / Super Famicom",
+	L"Yume Meikyuu: Kigurumi Daibouken (Japan)\0\u3069\u308a\u3044\u3080\u3081\u3044\u305a \u5922\u8ff7\u5bae \u304d\u3050\u308b\u307f\u5927\u5192\u967a\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_MAZE | GBF_RPG, 0,
 	SNESGetZipName, snes_DreamazejRomInfo, snes_DreamazejRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
 
-// Dream Maze - Kigurumi Daibouken (Hack, English v1.0b)
+// Dream Maze: The Kigurumi Adventure (Hack, English v1.0b)
 // https://www.romhacking.net/translations/860/
 static struct BurnRomInfo snes_DreamazeteRomDesc[] = {
 	{ "Dream Maze - Kigurumi Daibouken T-Eng v1.0b (2004)(KingMike's Translations).sfc", 1048576, 0xc5fcafa0, BRF_ESS | BRF_PRG },
@@ -11728,7 +11943,7 @@ STD_ROM_FN(snes_Dreamazete)
 
 struct BurnDriver BurnDrvsnes_Dreamazete = {
 	"snes_dreamazete", NULL, NULL, NULL, "2004",
-	"Dream Maze - Kigurumi Daibouken (Hack, English v1.0b)\0", NULL, "KingMike's Translations", "SNES / Super Famicom",
+	"Dream Maze: The Kigurumi Adventure (Hack, English v1.0b)\0", NULL, "KingMike's Translations", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HACK, 1, HARDWARE_SNES, GBF_MAZE | GBF_RPG, 0,
 	SNESGetZipName, snes_DreamazeteRomInfo, snes_DreamazeteRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -13275,6 +13490,26 @@ struct BurnDriver BurnDrvsnes_Ffight2j = {
 	512, 448, 4, 3
 };
 
+// Final Fight 2 (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3727.0
+
+static struct BurnRomInfo snes_Ffight2tpRomDesc[] = {
+	{ "Final Fight 2 PT-BR (2026)(Retroman_X).sfc", 1428591, 0xef67e8ef, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Ffight2tp)
+STD_ROM_FN(snes_Ffight2tp)
+
+struct BurnDriver BurnDrvsnes_Ffight2tp = {
+	"snes_ffight2tp", "snes_ffight2", NULL, NULL, "2026",
+	"Final Fight 2 (Hack, Portuguese)\0", NULL, "Retroman_X", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_SCRFIGHT, 0,
+	SNESGetZipName, snes_Ffight2tpRomInfo, snes_Ffight2tpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Final Fight 3 (USA)
 
 static struct BurnRomInfo snes_Ffight3RomDesc[] = {
@@ -14073,6 +14308,26 @@ struct BurnDriver BurnDrvsnes_Fireemblem776ti = {
 	512, 448, 4, 3
 };
 
+// Fire Emblem: Thracia 776 (Hack, Portuguese v1.1.1)
+// https://github.com/setor16ptbr/nova-tracia/releases
+
+static struct BurnRomInfo snes_Fireemblem776tpRomDesc[] = {
+	{ "Fire Emblem - Thracia 776 PT-BR v1.1.1 (2026)(Famitino, Setor 16).sfc", 6291456, 0xe7774b28, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Fireemblem776tp)
+STD_ROM_FN(snes_Fireemblem776tp)
+
+struct BurnDriver BurnDrvsnes_Fireemblem776tp = {
+	"snes_fireemblem776tp", "snes_fireemblem776te", NULL, NULL, "2026",
+	"Fire Emblem: Thracia 776 (Hack, Portuguese v1.1.1)\0", NULL, "Famitino, Setor 16", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_RPG | GBF_STRATEGY, 0,
+	SNESGetZipName, snes_Fireemblem776tpRomInfo, snes_Fireemblem776tpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Fire Emblem: Thracia 776 (Hack, Simplified Chinese v1.01)
 
 static struct BurnRomInfo snes_Fireemblem776tscRomDesc[] = {
@@ -14334,7 +14589,7 @@ STD_ROM_FN(snes_Firemenj)
 struct BurnDriver BurnDrvsnes_Firemenj = {
 	"snes_firemenj", "snes_firemen", NULL, NULL, "1994",
 	"Firemen, The (Japan)\0", NULL, "Human Entertainment", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	L"Firemen, The (Japan)\0\u30d5\u30a1\u30a4\u30e4\u30fc\u30e1\u30f3\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_ACTION | GBF_ADV, 0,
 	SNESGetZipName, snes_FiremenjRomInfo, snes_FiremenjRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
@@ -14375,6 +14630,44 @@ struct BurnDriver BurnDrvsnes_Firestriker = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING, 4, HARDWARE_SNES, GBF_BREAKOUT, 0,
 	SNESGetZipName, snes_FirestrikerRomInfo, snes_FirestrikerRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// First Queen: Ornic Senki (Japan)
+
+static struct BurnRomInfo snes_FirstqueenjRomDesc[] = {
+	{ "First Queen - Ornic Senki (J)(1994)(Culture Brain).sfc", 1048576, 0xbe3de834, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Firstqueenj)
+STD_ROM_FN(snes_Firstqueenj)
+
+struct BurnDriver BurnDrvsnes_Firstqueenj = {
+	"snes_firstqueenj", "snes_firstqueente", NULL, NULL, "1994",
+	"First Queen: Ornic Senki (Japan)\0", NULL, "Culture Brain", "Nintendo",
+	L"First Queen: Ornic Senki (Japan)\0First Queen \u30aa\u30eb\u30cb\u30c3\u30af\u6226\u8a18\0", NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_RPG | GBF_STRATEGY, 0,
+	SNESGetZipName, snes_FirstqueenjRomInfo, snes_FirstqueenjRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// First Queen: Ornic Chronicles (Hack, English v1.1)
+// https://github.com/stoneboat65816/First-Queen
+static struct BurnRomInfo snes_FirstqueenteRomDesc[] = {
+	{ "First Queen - Ornic Chronicles T-Eng v1.1 (2026)(Stoneboat).sfc", 2097152, 0x58d29f0d, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Firstqueente)
+STD_ROM_FN(snes_Firstqueente)
+
+struct BurnDriver BurnDrvsnes_Firstqueente = {
+	"snes_firstqueente", NULL, NULL, NULL, "2026",
+	"First Queen: Ornic Chronicles (Hack, English v1.1)\0", NULL, "Stoneboat", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HACK, 1, HARDWARE_SNES, GBF_RPG | GBF_STRATEGY, 0,
+	SNESGetZipName, snes_FirstqueenteRomInfo, snes_FirstqueenteRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -15614,26 +15907,45 @@ struct BurnDriver BurnDrvsnes_Gcdenseij = {
 	512, 448, 4, 3
 };
 
-// Gegege no Kitarou - Fukkatsu! Tenma Daiou (Japan)
+// Gegege no Kitarou: Fukkatsu! Tenma Daiou (Japan)
 
-static struct BurnRomInfo snes_GegekitarouRomDesc[] = {
+static struct BurnRomInfo snes_GegekitaroujRomDesc[] = {
 	{ "Gegege no Kitarou - Fukkatsu! Tenma Daiou (J)(1993)(Bandai).sfc", 1048576, 0xe51fb6f8, BRF_ESS | BRF_PRG },
 };
 
-STD_ROM_PICK(snes_Gegekitarou)
-STD_ROM_FN(snes_Gegekitarou)
+STD_ROM_PICK(snes_Gegekitarouj)
+STD_ROM_FN(snes_Gegekitarouj)
 
-struct BurnDriver BurnDrvsnes_Gegekitarou = {
-	"snes_gegekitarou", NULL, NULL, NULL, "1993",
-	"Gegege no Kitarou - Fukkatsu! Tenma Daiou (Japan)\0", NULL, "Bandai", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING, 1, HARDWARE_SNES, GBF_RUNGUN | GBF_PLATFORM, 0,
-	SNESGetZipName, snes_GegekitarouRomInfo, snes_GegekitarouRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+struct BurnDriver BurnDrvsnes_Gegekitarouj = {
+	"snes_gegekitarouj", "snes_gegekitaroute", NULL, NULL, "1993",
+	"Gegege no Kitarou: Fukkatsu! Tenma Daiou (Japan)\0", NULL, "Bandai", "SNES / Super Famicom",
+	L"Gegege no Kitarou: Fukkatsu! Tenma Daiou (Japan)\0\u30b2\u30b2\u30b2\u306e\u9b3c\u592a\u90ce \u5fa9\u6d3b! \u5929\u9b54\u5927\u738b\0", NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_PLATFORM | GBF_RUNGUN, 0,
+	SNESGetZipName, snes_GegekitaroujRomInfo, snes_GegekitaroujRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
 
-// Gekitotsu Dangan - Battle Mobile (Japan)
+// Gegege no Kitarou: Fukkatsu! Tenma Daiou (Hack, English)
+// https://github.com/mtlgames/gegege-no-kitarou-youkai-donjara-en/releases/tag/v1.0
+static struct BurnRomInfo snes_GegekitarouteRomDesc[] = {
+	{ "Gegege no Kitarou - Fukkatsu! Tenma Daiou T-Eng (2026)(minhnhattonthat).sfc", 2097152, 0xb026ee6f, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Gegekitaroute)
+STD_ROM_FN(snes_Gegekitaroute)
+
+struct BurnDriver BurnDrvsnes_Gegekitaroute = {
+	"snes_gegekitaroute", NULL, NULL, NULL, "2026",
+	"Gegege no Kitarou: Fukkatsu! Tenma Daiou (Hack, English)\0", NULL, "minhnhattonthat", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HACK, 2, HARDWARE_SNES, GBF_PLATFORM | GBF_RUNGUN, 0,
+	SNESGetZipName, snes_GegekitarouteRomInfo, snes_GegekitarouteRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Gekitotsu Dangan: Battle Mobile (Japan)
 
 static struct BurnRomInfo snes_GekidanganRomDesc[] = {
 	{ "Gekitotsu Dangan - Battle Mobile (J)(1993)(System Sacom Corp.).sfc", 1048576, 0x3e88e883, BRF_ESS | BRF_PRG },
@@ -15644,8 +15956,8 @@ STD_ROM_FN(snes_Gekidangan)
 
 struct BurnDriver BurnDrvsnes_Gekidangan = {
 	"snes_gekidangan", NULL, NULL, NULL, "1993",
-	"Gekitotsu Dangan - Battle Mobile (Japan)\0", NULL, "System Sacom Corp.", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	"Gekitotsu Dangan: Battle Mobile (Japan)\0", NULL, "System Sacom Corp.", "SNES / Super Famicom",
+	L"Gekitotsu Dangan: Battle Mobile (Japan)\0\u6fc0\u7a81\u5f3e\u4e38\u81ea\u52d5\u8eca\u6c7a\u6226 Battle Mobile\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING, 2, HARDWARE_SNES, GBF_ACTION, 0,
 	SNESGetZipName, snes_GekidanganRomInfo, snes_GekidanganRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
@@ -15671,7 +15983,7 @@ struct BurnDriver BurnDrvsnes_Gemfire = {
 	512, 448, 4, 3
 };
 
-// Genghis Khan II - Clan of the Gray Wolf (USA)
+// Genghis Khan II: Clan of the Gray Wolf (USA)
 
 static struct BurnRomInfo snes_GenghiskhaniiRomDesc[] = {
 	{ "Genghis Khan II - Clan of the Gray Wolf (U)(1993)(Koei).sfc", 1048576, 0xd7875512, BRF_ESS | BRF_PRG },
@@ -15682,7 +15994,7 @@ STD_ROM_FN(snes_Genghiskhanii)
 
 struct BurnDriver BurnDrvsnes_Genghiskhanii = {
 	"snes_genghiskhanii", NULL, NULL, NULL, "1993",
-	"Genghis Khan II - Clan of the Gray Wolf (USA)\0", NULL, "Koei", "SNES / Super Famicom",
+	"Genghis Khan II: Clan of the Gray Wolf (USA)\0", NULL, "Koei", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING, 2, HARDWARE_SNES, GBF_STRATEGY, 0,
 	SNESGetZipName, snes_GenghiskhaniiRomInfo, snes_GenghiskhaniiRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -15703,7 +16015,7 @@ struct BurnDriver BurnDrvsnes_Genocide2 = {
 	"snes_genocide2", NULL, NULL, NULL, "1994",
 	"Genocide 2 (Japan)\0", NULL, "Kemco", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING, 1, HARDWARE_SNES, GBF_SCRFIGHT | GBF_PLATFORM, 0,
+	BDF_GAME_WORKING, 1, HARDWARE_SNES, GBF_PLATFORM | GBF_SCRFIGHT, 0,
 	SNESGetZipName, snes_Genocide2RomInfo, snes_Genocide2RomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
@@ -15722,7 +16034,7 @@ struct BurnDriver BurnDrvsnes_Georgeforeman = {
 	"snes_georgeforeman", NULL, NULL, NULL, "1992",
 	"George Foreman's KO Boxing (USA, Rev. 1)\0", NULL, "Acclaim Ent. - Beam Software", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING, 2, HARDWARE_SNES, GBF_VSFIGHT | GBF_SPORTSMISC, 0,
+	BDF_GAME_WORKING, 2, HARDWARE_SNES, GBF_SPORTSMISC | GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_GeorgeforemanRomInfo, snes_GeorgeforemanRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
@@ -15741,7 +16053,7 @@ struct BurnDriver BurnDrvsnes_Georgeforemane = {
 	"snes_georgeforemane", "snes_georgeforeman", NULL, NULL, "1992",
 	"George Foreman's KO Boxing (Euro)\0", NULL, "Acclaim Ent. - Beam Software", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_VSFIGHT | GBF_SPORTSMISC, 0,
+	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_SPORTSMISC | GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_GeorgeforemaneRomInfo, snes_GeorgeforemaneRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
@@ -15797,7 +16109,7 @@ STD_ROM_FN(snes_Ggundamj)
 struct BurnDriver BurnDrvsnes_Ggundamj = {
 	"snes_ggundamj", "snes_ggundamte", NULL, NULL, "1994",
 	"Kidou Butouden G-Gundam (Japan)\0", NULL, "Bandai", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	L"Kidou Butouden G-Gundam (Japan)\0\u6a5f\u52d5\u6b66\u95d8\u4f1d G \u30ac\u30f3\u30c0\u30e0\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_GgundamjRomInfo, snes_GgundamjRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
@@ -17338,7 +17650,7 @@ STD_ROM_FN(snes_Hebepopoonj)
 struct BurnDriver BurnDrvsnes_Hebepopoonj = {
 	"snes_hebepopoonj", "snes_hebepopoone", NULL, NULL, "1993",
 	"Hebereke no Popoon (Japan)\0", NULL, "Sunsoft", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	L"Hebereke no Popoon (Japan)\0\u3078\u3079\u308c\u3051\u306e\u307d\u3077\u30fc\u3093\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_PUZZLE, 0,
 	SNESGetZipName, snes_HebepopoonjRomInfo, snes_HebepopoonjRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
@@ -17383,7 +17695,7 @@ struct BurnDriver BurnDrvsnes_Heberekep = {
 	512, 448, 4, 3
 };
 
-// Hero Senki - Project Olympus (Japan)
+// Hero Senki: Project Olympus (Japan)
 
 static struct BurnRomInfo snes_HerosenkijRomDesc[] = {
 	{ "Hero Senki - Project Olympus (J)(1992)(Banpresto).sfc", 1572864, 0x789da99c, BRF_ESS | BRF_PRG },
@@ -17394,15 +17706,15 @@ STD_ROM_FN(snes_Herosenkij)
 
 struct BurnDriver BurnDrvsnes_Herosenkij = {
 	"snes_herosenkij", "snes_herosenkite", NULL, NULL, "1992",
-	"Hero Senki - Project Olympus (Japan)\0", NULL, "Banpresto", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	"Hero Senki: Project Olympus (Japan)\0", NULL, "Banpresto", "SNES / Super Famicom",
+	L"Hero Senki: Project Olympus (Japan)\0\u30d2\u30fc\u30ed\u30fc\u6226\u8a18 \u30d7\u30ed\u30b8\u30a7\u30af\u30c8 \u30aa\u30ea\u30e5\u30f3\u30dd\u30b9\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_RPG, 0,
 	SNESGetZipName, snes_HerosenkijRomInfo, snes_HerosenkijRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
 
-// Hero Chronicle - Project Olympus (Hack, English)
+// Hero Chronicle: Project Olympus (Hack, English)
 // https://aeongenesis.net/projects/herosenki
 static struct BurnRomInfo snes_HerosenkiteRomDesc[] = {
 	{ "Hero Senki - Project Olympus T-Eng (2019)(Aeon Genesis).sfc", 2097152, 0x0177b6d0, BRF_ESS | BRF_PRG },
@@ -17413,7 +17725,7 @@ STD_ROM_FN(snes_Herosenkite)
 
 struct BurnDriver BurnDrvsnes_Herosenkite = {
 	"snes_herosenkite", NULL, NULL, NULL, "2019",
-	"Hero Chronicle - Project Olympus (Hack, English)\0", NULL, "Aeon Genesis", "SNES / Super Famicom",
+	"Hero Chronicle: Project Olympus (Hack, English)\0", NULL, "Aeon Genesis", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HACK, 1, HARDWARE_SNES, GBF_RPG, 0,
 	SNESGetZipName, snes_HerosenkiteRomInfo, snes_HerosenkiteRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -17433,7 +17745,7 @@ STD_ROM_FN(snes_Hkagusta3)
 struct BurnDriver BurnDrvsnes_Hkagusta3 = {
 	"snes_hkagusta3", NULL, NULL, NULL, "1995",
 	"Harukanaru Augusta 3 (Japan, Rev. 1)\0", "SA-1 enhancement CPU", "T&E Soft", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	L"Harukanaru Augusta 3 (Japan, Rev. 1)\0\u9059\u304b\u306a\u308b\u30aa\u30fc\u30ac\u30b9\u30bf 3\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING, 4, HARDWARE_SNES, GBF_SPORTSMISC, 0,
 	SNESGetZipName, snes_Hkagusta3RomInfo, snes_Hkagusta3RomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
@@ -17459,7 +17771,45 @@ struct BurnDriver BurnDrvsnes_Hittheicevhl = {
 	512, 448, 4, 3
 };
 
-// Hokuto no Ken 6: Gekitou Denshouken - Haou e no Michi (Japan)
+// Hokuto no Ken 5: Tenma Ryuuseiden Ai Zesshou (Japan)
+
+static struct BurnRomInfo snes_Hokuto5jRomDesc[] = {
+	{ "Hokuto no Ken 5 - Tenma Ryuuseiden Ai Zesshou (J)(1992)(Toei Animation).sfc", 1048576, 0x68bdcbd7, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Hokuto5j)
+STD_ROM_FN(snes_Hokuto5j)
+
+struct BurnDriver BurnDrvsnes_Hokuto5j = {
+	"snes_hokuto5j", "snes_hokuto5te", NULL, NULL, "1992",
+	"Hokuto no Ken 5: Tenma Ryuuseiden Ai Zesshou (Japan)\0", NULL, "Toei Animation", "Nintendo",
+	L"Hokuto no Ken 5: Tenma Ryuuseiden Ai Zesshou (Japan)\0\u5317\u6597\u306e\u62f3 5 \u5929\u9b54\u6d41\u661f\u4f1d \u54c0\u30fb\u7d76\u7ae0\0", NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_RPG, 0,
+	SNESGetZipName, snes_Hokuto5jRomInfo, snes_Hokuto5jRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Hokuto no Ken 5: Tenma Ryuuseiden Ai Zesshou (Hack, English)
+// https://www.romhacking.net/translations/8273/
+static struct BurnRomInfo snes_Hokuto5teRomDesc[] = {
+	{ "Hokuto no Ken 5 - Tenma Ryuuseiden Ai Zesshou T-Eng (2026)(SegataKenshiro).sfc", 2097152, 0xc53a3e61, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Hokuto5te)
+STD_ROM_FN(snes_Hokuto5te)
+
+struct BurnDriver BurnDrvsnes_Hokuto5te = {
+	"snes_hokuto5te", NULL, NULL, NULL, "2026",
+	"Hokuto no Ken 5: Tenma Ryuuseiden Ai Zesshou (Hack, English)\0", NULL, "SegataKenshiro", "Nintendo",
+	L"Hokuto no Ken 5: Tenma Ryuuseiden Ai Zesshou (Hack, English)\0\u5317\u6597\u306e\u62f3 5 \u5929\u9b54\u6d41\u661f\u4f1d \u54c0\u30fb\u7d76\u7ae0\0", NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HACK, 1, HARDWARE_SNES, GBF_RPG, 0,
+	SNESGetZipName, snes_Hokuto5teRomInfo, snes_Hokuto5teRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Hokuto no Ken 6: Gekitou Denshouken Haou e no Michi (Japan)
 
 static struct BurnRomInfo snes_Hokuto6jRomDesc[] = {
 	{ "Hokuto no Ken 6 - Gekitou Denshouken Haou e no Michi (J)(1992)(Toei Animation).sfc", 1572864, 0xe51cd206, BRF_ESS | BRF_PRG },
@@ -17470,15 +17820,15 @@ STD_ROM_FN(snes_Hokuto6j)
 
 struct BurnDriver BurnDrvsnes_Hokuto6j = {
 	"snes_hokuto6j", NULL, NULL, NULL, "1992",
-	"Hokuto no Ken 6: Gekitou Denshouken - Haou e no Michi (Japan)\0", NULL, "Toei Animation", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	"Hokuto no Ken 6: Gekitou Denshouken Haou e no Michi (Japan)\0", NULL, "Toei Animation", "SNES / Super Famicom",
+	L"Hokuto no Ken 6: Gekitou Denshouken Haou e no Michi (Japan)\0\u5317\u6597\u306e\u62f3 6 \u6fc0\u95d8\u4f1d\u627f\u62f3 \u8987\u738b\u3078\u306e\u9053\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_Hokuto6jRomInfo, snes_Hokuto6jRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
 
-// Hokuto no Ken 7: Seiken Retsuden - Denshousha e no Michi (Japan)
+// Hokuto no Ken 7: Seiken Retsuden Denshousha e no Michi (Japan)
 
 static struct BurnRomInfo snes_Hokuto7jRomDesc[] = {
 	{ "Hokuto no Ken 7 - Seiken Retsuden Denshousha e no Michi (J)(1993)(Toei Animation).sfc", 2621440, 0x143e5a7d, BRF_ESS | BRF_PRG },
@@ -17489,8 +17839,8 @@ STD_ROM_FN(snes_Hokuto7j)
 
 struct BurnDriver BurnDrvsnes_Hokuto7j = {
 	"snes_hokuto7j", NULL, NULL, NULL, "1993",
-	"Hokuto no Ken 7: Seiken Retsuden - Denshousha e no Michi (Japan)\0", NULL, "Toei Animation", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	"Hokuto no Ken 7: Seiken Retsuden Denshousha e no Michi (Japan)\0", NULL, "Toei Animation", "SNES / Super Famicom",
+	L"Hokuto no Ken 7: Seiken Retsuden Denshousha e no Michi (Japan)\0\u5317\u6597\u306e\u62f3 7 \u8056\u62f3\u5217\u4f1d \u4f1d\u627f\u8005\u3078\u306e\u9053\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_Hokuto7jRomInfo, snes_Hokuto7jRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
@@ -17509,7 +17859,7 @@ STD_ROM_FN(snes_Holystriker)
 struct BurnDriver BurnDrvsnes_Holystriker = {
 	"snes_holystriker", "snes_firestriker", NULL, NULL, "1993",
 	"Holy Striker (Japan)\0", NULL, "Hect", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	L"Holy Striker (Japan)\0\u30db\u30fc\u30ea\u30fc\u30b9\u30c8\u30e9\u30a4\u30ab\u30fc\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 4, HARDWARE_SNES, GBF_BREAKOUT, 0,
 	SNESGetZipName, snes_HolystrikerRomInfo, snes_HolystrikerRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
@@ -17528,7 +17878,7 @@ STD_ROM_FN(snes_Holyumbrj)
 struct BurnDriver BurnDrvsnes_Holyumbrj = {
 	"snes_holyumbrj", "snes_holyumbrte", NULL, NULL, "1995",
 	"Holy Umbrella: Dondera no Mubou!! (Japan)\0", NULL, "Naxat Soft", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	L"Holy Umbrella: Dondera no Mubou!! (Japan)\0\u30db\u30fc\u30ea\u30fc\u30a2\u30f3\u30d6\u30ec\u30e9 \u30c9\u30f3\u30c7\u30e9\u306e\u7121\u8b00!!\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_ACTION | GBF_ADV, 0,
 	SNESGetZipName, snes_HolyumbrjRomInfo, snes_HolyumbrjRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
@@ -18519,6 +18869,26 @@ struct BurnDriver BurnDrvsnes_Indianajonesj = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
 	SNESGetZipName, snes_IndianajonesjRomInfo, snes_IndianajonesjRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Indiana Jones: Os Cacadores da Arca Perdida (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3583.0
+
+static struct BurnRomInfo snes_IndianajonestpRomDesc[] = {
+	{ "Indiana Jones - Os Cacadores da Arca Perdida PT-BR (2026)(Diegoshark).sfc", 4194304, 0x8a81cb51, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Indianajonestp)
+STD_ROM_FN(snes_Indianajonestp)
+
+struct BurnDriver BurnDrvsnes_Indianajonestp = {
+	"snes_indianajonestp", "snes_indianajones", NULL, NULL, "2026",
+	"Indiana Jones: Os Cacadores da Arca Perdida (Hack, Portuguese)\0", NULL, "Diegoshark", "SNES / Super Famicom",
+	L"Indiana Jones: Os Ca\u00e7adores da Arca Perdida (Hack, Portuguese)\0", NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
+	SNESGetZipName, snes_IndianajonestpRomInfo, snes_IndianajonestpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -19663,6 +20033,26 @@ struct BurnDriver BurnDrvsnes_Jpark2e = {
 	512, 448, 4, 3
 };
 
+// Jurassic Park II: O Caos Continua (Hack, Portuguese)
+// https://www.romhacking.net/translations/7903/
+
+static struct BurnRomInfo snes_Jpark2tpRomDesc[] = {
+	{ "Jurassic Park II - O Caos Continua (2026)(Diegoshark).sfc", 4194304, 0x92126bb2, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Jpark2tp)
+STD_ROM_FN(snes_Jpark2tp)
+
+struct BurnDriver BurnDrvsnes_Jpark2tp = {
+	"snes_jpark2tp", "snes_jpark2", NULL, NULL, "2026",
+	"Jurassic Park II: O Caos Continua (Hack, Portuguese)\0", NULL, "Diegoshark", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_PLATFORM | GBF_RUNGUN, 0,
+	SNESGetZipName, snes_Jpark2tpRomInfo, snes_Jpark2tpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Jurassic Park (Euro, English)
 
 static struct BurnRomInfo snes_JparkeRomDesc[] = {
@@ -19929,18 +20319,18 @@ struct BurnDriver BurnDrvsnes_Junglebookj = {
 	512, 448, 4, 3
 };
 
-// Disney's The Jungle Book (Hack, Portuguese)
-
+// Disney's The Jungle Book ~ Mogli: O Menino Lobo (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3574.0
 static struct BurnRomInfo snes_JunglebooktpRomDesc[] = {
-	{ "Disney's The Jungle Book T-Por (2019)(Ripman).sfc", 2097152, 0x894760b1, BRF_ESS | BRF_PRG },
+	{ "Mogli - O Menino Lobo (2026)(Diegoshark).sfc", 4194304, 0xf071108a, BRF_ESS | BRF_PRG },
 };
 
 STD_ROM_PICK(snes_Junglebooktp)
 STD_ROM_FN(snes_Junglebooktp)
 
 struct BurnDriver BurnDrvsnes_Junglebooktp = {
-	"snes_junglebooktp", "snes_junglebook", NULL, NULL, "2019",
-	"Disney's The Jungle Book (Hack, Portuguese)\0", NULL, "Ripman", "Nintendo",
+	"snes_junglebooktp", "snes_junglebook", NULL, NULL, "2026",
+	"Disney's The Jungle Book ~ Mogli: O Menino Lobo (Hack, Portuguese)\0", NULL, "Diegoshark", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
 	SNESGetZipName, snes_JunglebooktpRomInfo, snes_JunglebooktpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -20153,6 +20543,26 @@ struct BurnDriver BurnDrvsnes_Kamenrider = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_SCRFIGHT, 0,
 	SNESGetZipName, snes_KamenriderRomInfo, snes_KamenriderRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Kamen Rider (Hack, Portuguese)
+// https://www.romhacking.net/translations/7848/
+
+static struct BurnRomInfo snes_KamenridertpRomDesc[] = {
+	{ "Kamen Rider PT-BR (2026)(Starman).sfc", 2097152, 0x5537b115, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Kamenridertp)
+STD_ROM_FN(snes_Kamenridertp)
+
+struct BurnDriver BurnDrvsnes_Kamenridertp = {
+	"snes_kamenridertp", "snes_kamenriderte", NULL, NULL, "2026",
+	"Kamen Rider (Hack, Portuguese)\0", NULL, "Starman", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_SCRFIGHT, 0,
+	SNESGetZipName, snes_KamenridertpRomInfo, snes_KamenridertpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -21221,6 +21631,26 @@ struct BurnDriver BurnDrvsnes_Ladystalkerte = {
 	512, 448, 4, 3
 };
 
+// Lady Stalker - The Apocalypse Engine (Hack, Portuguese Beta v0.42)
+// https://www.romhacking.net.br/index.php?topic=3570.0
+
+static struct BurnRomInfo snes_LadystalkertpRomDesc[] = {
+	{ "Lady Stalker - The Apocalypse Engine PT-BR Beta v0.42 (2026)(Fabri).sfc", 4194304, 0x7278167f, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Ladystalkertp)
+STD_ROM_FN(snes_Ladystalkertp)
+
+struct BurnDriver BurnDrvsnes_Ladystalkertp = {
+	"snes_ladystalkertp", "snes_ladystalkerte", NULL, NULL, "2026",
+	"Lady Stalker - The Apocalypse Engine (Hack, Portuguese Beta v0.42)\0", NULL, "Fabri", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_RPG, 0,
+	SNESGetZipName, snes_LadystalkertpRomInfo, snes_LadystalkertpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Lagoon (USA)
 
 static struct BurnRomInfo snes_LagoonRomDesc[] = {
@@ -22113,6 +22543,26 @@ struct BurnDriver BurnDrvsnes_Lionkinge = {
 	512, 448, 4, 3
 };
 
+// Disney's The Lion King ~ Rei Leao, O (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3556.0
+
+static struct BurnRomInfo snes_LionkingtpRomDesc[] = {
+	{ "Rei Leao, O PT-BR (2026)(Diegoshark).sfc", 4194304, 0xad223ece, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Lionkingtp)
+STD_ROM_FN(snes_Lionkingtp)
+
+struct BurnDriver BurnDrvsnes_Lionkingtp = {
+	"snes_lionkingtp", "snes_lionking", NULL, NULL, "2026",
+	"Disney's The Lion King ~ Rei Leao, O (Hack, Portuguese)\0", NULL, "Diegoshark", "SNES / Super Famicom",
+	L"Disney's The Lion King ~ Rei Le\u00e3o, O (Hack, Portuguese)\0", NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
+	SNESGetZipName, snes_LionkingtpRomInfo, snes_LionkingtpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Little Magic (Japan)
 
 static struct BurnRomInfo snes_LittlemagicjRomDesc[] = {
@@ -22490,6 +22940,44 @@ struct BurnDriver BurnDrvsnes_Ltbballtp = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_SPORTSMISC, 0,
 	SNESGetZipName, snes_LtbballtpRomInfo, snes_LtbballtpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Love Quest (Japan)
+
+static struct BurnRomInfo snes_LovequestRomDesc[] = {
+	{ "Love Quest (J)(1995)(Tokuma Shoten).sfc", 1572864, 0x92fad6fc, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Lovequest)
+STD_ROM_FN(snes_Lovequest)
+
+struct BurnDriver BurnDrvsnes_Lovequest = {
+	"snes_lovequest", "snes_lovequestte", NULL, NULL, "1995",
+	"Love Quest (Japan)\0", NULL, "Tokuma Shoten", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_ADV, 0,
+	SNESGetZipName, snes_LovequestRomInfo, snes_LovequestRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Love Quest (Hack, English v1.1.0-beta)
+// https://www.romhacking.net/translations/7825/
+static struct BurnRomInfo snes_LovequestteRomDesc[] = {
+	{ "Love Quest T-Eng v1.1.0-beta (2026)(pzapzap).sfc", 3145728, 0x47b42865, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Lovequestte)
+STD_ROM_FN(snes_Lovequestte)
+
+struct BurnDriver BurnDrvsnes_Lovequestte = {
+	"snes_lovequestte", NULL, NULL, NULL, "2026",
+	"Love Quest (Hack, English v1.1.0-beta)\0", NULL, "pzapzap", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING, 1, HARDWARE_SNES, GBF_ADV, 0,
+	SNESGetZipName, snes_LovequestteRomInfo, snes_LovequestteRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -23272,6 +23760,26 @@ struct BurnDriver BurnDrvsnes_Magicswordj = {
 	512, 448, 4, 3
 };
 
+// Magic Sword (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3688.0
+
+static struct BurnRomInfo snes_MagicswordtpRomDesc[] = {
+	{ "Magic Sword PT-BR (2026)(Elizomar).sfc", 1048576, 0xd67c7401, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Magicswordtp)
+STD_ROM_FN(snes_Magicswordtp)
+
+struct BurnDriver BurnDrvsnes_Magicswordtp = {
+	"snes_magicswordtp", "snes_magicsword", NULL, NULL, "2026",
+	"Magic Sword (Hack, Portuguese)\0", NULL, "Elizomar", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_PLATFORM | GBF_SCRFIGHT, 0,
+	SNESGetZipName, snes_MagicswordtpRomInfo, snes_MagicswordtpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Mahou Kishi Rayearth (Japan)
 
 static struct BurnRomInfo snes_MagkrayjRomDesc[] = {
@@ -23872,7 +24380,7 @@ STD_ROM_FN(snes_Masktp)
 
 struct BurnDriver BurnDrvsnes_Masktp = {
 	"snes_masktp", "snes_mask", NULL, NULL, "2017",
-	"Mask, The (Hack, Portuguese v1.0.1)\0", NULL, "THQ Inc. - Black Pearl Software", "SNES / Super Famicom",
+	"Mask, The (Hack, Portuguese v1.0.1)\0", NULL, "Ripman", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
 	SNESGetZipName, snes_MasktpRomInfo, snes_MasktpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -23975,6 +24483,26 @@ struct BurnDriver BurnDrvsnes_Mauimallardj = {
 	512, 448, 4, 3
 };
 
+// Maui Mallard in Cold Shadow (Hack, Portuguese v1.1)
+// https://www.romhacking.net.br/index.php?topic=3580.0
+
+static struct BurnRomInfo snes_MauimallardtpRomDesc[] = {
+	{ "Maui Mallard in Cold Shadow PT-BR v1.1 (2026)(Diegoshark).sfc", 4194304, 0x3e56efce, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Mauimallardtp)
+STD_ROM_FN(snes_Mauimallardtp)
+
+struct BurnDriver BurnDrvsnes_Mauimallardtp = {
+	"snes_mauimallardtp", "snes_mauimallard", NULL, NULL, "2026",
+	"Maui Mallard in Cold Shadow (Hack, Portuguese v1.1)\0", NULL, "Diegoshark", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
+	SNESGetZipName, snes_MauimallardtpRomInfo, snes_MauimallardtpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Spider-Man and Venom: Maximum Carnage (USA)
 
 static struct BurnRomInfo snes_MaxcarnageRomDesc[] = {
@@ -24015,19 +24543,38 @@ struct BurnDriver BurnDrvsnes_Maxcarnagee = {
 
 // Mazinger Z (Japan)
 
-static struct BurnRomInfo snes_MazingerzRomDesc[] = {
+static struct BurnRomInfo snes_MazingerzjRomDesc[] = {
 	{ "Mazinger Z (J)(1993)(Bandai).sfc", 1048576, 0x202b3738, BRF_ESS | BRF_PRG },
 };
 
-STD_ROM_PICK(snes_Mazingerz)
-STD_ROM_FN(snes_Mazingerz)
+STD_ROM_PICK(snes_Mazingerzj)
+STD_ROM_FN(snes_Mazingerzj)
 
-struct BurnDriver BurnDrvsnes_Mazingerz = {
-	"snes_mazingerz", NULL, NULL, NULL, "1993",
+struct BurnDriver BurnDrvsnes_Mazingerzj = {
+	"snes_mazingerzj", "snes_mazingerzte", NULL, NULL, "1993",
 	"Mazinger Z (Japan)\0", NULL, "Bandai", "SNES / Super Famicom",
+	L"Mazinger Z (Japan)\0\u30de\u30b8\u30f3\u30ac\u30fcZ\0", NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_PLATFORM | GBF_SCRFIGHT, 0,
+	SNESGetZipName, snes_MazingerzjRomInfo, snes_MazingerzjRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Mazinger Z (Hack, English)
+// https://github.com/SegataKenshiro/mazinga-sfc-eng/releases/tag/v1.0
+static struct BurnRomInfo snes_MazingerzteRomDesc[] = {
+	{ "Mazinger Z T-Eng (2026)(Segata Kenshiro).sfc", 2097152, 0x8d5e7903, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Mazingerzte)
+STD_ROM_FN(snes_Mazingerzte)
+
+struct BurnDriver BurnDrvsnes_Mazingerzte = {
+	"snes_mazingerzte", NULL, NULL, NULL, "2026",
+	"Mazinger Z T-Eng (Hack, English)\0", NULL, "Segata Kenshiro", "Nintendo",
 	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING, 1, HARDWARE_SNES, GBF_SCRFIGHT | GBF_PLATFORM, 0,
-	SNESGetZipName, snes_MazingerzRomInfo, snes_MazingerzRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	BDF_GAME_WORKING | BDF_HACK, 1, HARDWARE_SNES, GBF_PLATFORM | GBF_SCRFIGHT, 0,
+	SNESGetZipName, snes_MazingerzteRomInfo, snes_MazingerzteRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -24108,7 +24655,7 @@ struct BurnDriver BurnDrvsnes_Megalomaniae = {
 	512, 448, 4, 3
 };
 
-// Mega lo Mania - Jikuu Daisenryaku (Japan)
+// Mega lo Mania: Jikuu Daisenryaku (Japan)
 
 static struct BurnRomInfo snes_MegalomaniajRomDesc[] = {
 	{ "Mega lo Mania - Jikuu Daisenryaku (J)(1993)(Imagineer).sfc", 1048576, 0xf23bc69e, BRF_ESS | BRF_PRG },
@@ -24119,8 +24666,8 @@ STD_ROM_FN(snes_Megalomaniaj)
 
 struct BurnDriver BurnDrvsnes_Megalomaniaj = {
 	"snes_megalomaniaj", "snes_megalomaniae", NULL, NULL, "1993",
-	"Mega lo Mania - Jikuu Daisenryaku (Japan)\0", "'SNES Mouse' compatible game (Set Dipswitches)", "Imagineer", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	"Mega lo Mania: Jikuu Daisenryaku (Japan)\0", "'SNES Mouse' compatible game (Set Dipswitches)", "Imagineer", "SNES / Super Famicom",
+	L"Mega lo Mania: Jikuu Daisenryaku (Japan)\0\u30e1\u30ac\u30ed\u30de\u30cb\u30a2 \u6642\u7a7a\u5927\u6226\u7565\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_ACTION | GBF_STRATEGY, 0,
 	SNESGetZipName, snes_MegalomaniajRomInfo, snes_MegalomaniajRomName, NULL, NULL, NULL, NULL, SNESMouseInputInfo, SNESMouseDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
@@ -24583,6 +25130,26 @@ struct BurnDriver BurnDrvsnes_Metalmaxrts = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_RPG, 0,
 	SNESGetZipName, snes_MetalmaxrtsRomInfo, snes_MetalmaxrtsRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Metal Max Returns (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3602.0
+
+static struct BurnRomInfo snes_MetalmaxrtpRomDesc[] = {
+	{ "Metal Max Returns PT-BR (2026)(Fabri).sfc", 4194304, 0x14837535, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Metalmaxrtp)
+STD_ROM_FN(snes_Metalmaxrtp)
+
+struct BurnDriver BurnDrvsnes_Metalmaxrtp = {
+	"snes_metalmaxrtp", "snes_metalmaxrte", NULL, NULL, "2026",
+	"Metal Max Returns (Hack, Portuguese)\0", NULL, "Fabri", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_RPG, 0,
+	SNESGetZipName, snes_MetalmaxrtpRomInfo, snes_MetalmaxrtpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -25423,6 +25990,44 @@ struct BurnDriver BurnDrvsnes_Mother2 = {
 	512, 448, 4, 3
 };
 
+// Motoko-chan no Wonder Kitchen (Japan)
+
+static struct BurnRomInfo snes_MotokowkjRomDesc[] = {
+	{ "Motoko-chan no Wonder Kitchen (J)(1993)(Ajinomoto).sfc", 1048576, 0x18aff666, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Motokowkj)
+STD_ROM_FN(snes_Motokowkj)
+
+struct BurnDriver BurnDrvsnes_Motokowkj = {
+	"snes_motokowkj", "snes_motokowkte", NULL, NULL, "1993",
+	"Motoko-chan no Wonder Kitchen (Japan)\0", NULL, "Ajinomoto", "Nintendo",
+	L"Motoko-chan no Wonder Kitchen (Japan)\0\u3082\u3068\u5b50\u3061\u3083\u3093\u306e\u30ef\u30f3\u30c0\u30fc\u30ad\u30c3\u30c1\u30f3\0", NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_ADV, 0,
+	SNESGetZipName, snes_MotokowkjRomInfo, snes_MotokowkjRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Motoko-chan's Wonder Kitchen (Hack, English)
+
+static struct BurnRomInfo snes_MotokowkteRomDesc[] = {
+	{ "Motoko-chan's Wonder Kitchen T-Eng (2026)(CYRU5).sfc", 1048576, 0x311e3a73, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Motokowkte)
+STD_ROM_FN(snes_Motokowkte)
+
+struct BurnDriver BurnDrvsnes_Motokowkte = {
+	"snes_motokowkte", NULL, NULL, NULL, "2026",
+	"Motoko-chan's Wonder Kitchen (Hack, English)\0", NULL, "CYRU5", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HACK, 1, HARDWARE_SNES, GBF_ADV, 0,
+	SNESGetZipName, snes_MotokowkteRomInfo, snes_MotokowkteRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Mountain Bike Rally (USA)
 
 static struct BurnRomInfo snes_MountbikerallyRomDesc[] = {
@@ -25727,7 +26332,7 @@ struct BurnDriver BurnDrvsnes_Musclebomber = {
 	512, 448, 4, 3
 };
 
-// Musya - The Classic Japanese Tale of Horror (USA)
+// Musya: The Classic Japanese Tale of Horror (USA)
 
 static struct BurnRomInfo snes_MusyaRomDesc[] = {
 	{ "Musya - The Classic Japanese Tale of Horror (U)(1992)(Seta).sfc", 1048576, 0x011907a4, BRF_ESS | BRF_PRG },
@@ -25738,7 +26343,7 @@ STD_ROM_FN(snes_Musya)
 
 struct BurnDriver BurnDrvsnes_Musya = {
 	"snes_musya", NULL, NULL, NULL, "1992",
-	"Musya - The Classic Japanese Tale of Horror (USA)\0", NULL, "Seta", "SNES / Super Famicom",
+	"Musya: The Classic Japanese Tale of Horror (USA)\0", NULL, "Seta", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING, 1, HARDWARE_SNES, GBF_SCRFIGHT | GBF_PLATFORM, 0,
 	SNESGetZipName, snes_MusyaRomInfo, snes_MusyaRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -25892,28 +26497,66 @@ STD_ROM_FN(snes_Nangokuj)
 struct BurnDriver BurnDrvsnes_Nangokuj = {
 	"snes_nangokuj", NULL, NULL, NULL, "1994",
 	"Nangoku Shounen Papuwa-kun (Japan)\0", NULL, "Enix", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	L"Nangoku Shounen Papuwa-kun (Japan)\0\u5357\u56fd\u5c11\u5e74 \u30d1\u30d7\u30ef\u304f\u3093\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
 	SNESGetZipName, snes_NangokujRomInfo, snes_NangokujRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
 
+// Nangoku Shounen Papuwa-kun (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3622.0
+static struct BurnRomInfo snes_NangokutpRomDesc[] = {
+	{ "Nangoku Shounen Papuwa-kun PT-BR (2026)(Diegoshark).sfc", 2097152, 0xdae19c0c, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Nangokutp)
+STD_ROM_FN(snes_Nangokutp)
+
+struct BurnDriver BurnDrvsnes_Nangokutp = {
+	"snes_nangokutp", "snes_nangokuj", NULL, NULL, "2026",
+	"Nangoku Shounen Papuwa-kun (Hack, Portuguese)\0", NULL, "Diegoshark", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
+	SNESGetZipName, snes_NangokutpRomInfo, snes_NangokutpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Natsuki Crisis Battle (Japan)
 
-static struct BurnRomInfo snes_NatsukicbRomDesc[] = {
+static struct BurnRomInfo snes_NatsukicbjRomDesc[] = {
 	{ "Natsuki Crisis Battle (J)(1995)(Angel-Bandai).sfc", 2621440, 0x97727818, BRF_ESS | BRF_PRG },
 };
 
-STD_ROM_PICK(snes_Natsukicb)
-STD_ROM_FN(snes_Natsukicb)
+STD_ROM_PICK(snes_Natsukicbj)
+STD_ROM_FN(snes_Natsukicbj)
 
-struct BurnDriver BurnDrvsnes_Natsukicb = {
-	"snes_natsukicb", NULL, NULL, NULL, "1995",
+struct BurnDriver BurnDrvsnes_Natsukicbj = {
+	"snes_natsukicbj", "snes_natsukicbte", NULL, NULL, "1995",
 	"Natsuki Crisis Battle (Japan)\0", NULL, "Angel(Bandai)", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
-	SNESGetZipName, snes_NatsukicbRomInfo, snes_NatsukicbRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	L"Natsuki Crisis Battle (Japan)\0\u306a\u3064\u304d\u30af\u30e9\u30a4\u30b7\u30b9\u30d0\u30c8\u30eb\0", NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_ADV | GBF_VSFIGHT, 0,
+	SNESGetZipName, snes_NatsukicbjRomInfo, snes_NatsukicbjRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Natsuki Crisis Battle (Hack, English)
+// https://github.com/mtlgames/natsuki-crisis-battle-en
+static struct BurnRomInfo snes_NatsukicbteRomDesc[] = {
+	{ "Natsuki Crisis Battle T-Eng (2026)(Game Translate).sfc", 2621440, 0xa90cf656, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Natsukicbte)
+STD_ROM_FN(snes_Natsukicbte)
+
+struct BurnDriver BurnDrvsnes_Natsukicbte = {
+	"snes_natsukicbte", NULL, NULL, NULL, "2026",
+	"Natsuki Crisis Battle (Hack, English)\0", NULL, "Game Translate", "Nintendo",
+	L"Natsuki Crisis Battle (Hack, English)\0\u306a\u3064\u304d\u30af\u30e9\u30a4\u30b7\u30b9\u30d0\u30c8\u30eb\0", NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HACK, 2, HARDWARE_SNES, GBF_ADV | GBF_VSFIGHT, 0,
+	SNESGetZipName, snes_NatsukicbteRomInfo, snes_NatsukicbteRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -27187,6 +27830,26 @@ struct BurnDriver BurnDrvsnes_Nosferatuj = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_PLATFORM | GBF_SCRFIGHT, 0,
 	SNESGetZipName, snes_NosferatujRomInfo, snes_NosferatujRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Nosferatu (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3587.0
+
+static struct BurnRomInfo snes_NosferatutpRomDesc[] = {
+	{ "Nosferatu PT-BR (2026)(Diegoshark).sfc", 4194304, 0xc142cd86, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Nosferatutp)
+STD_ROM_FN(snes_Nosferatutp)
+
+struct BurnDriver BurnDrvsnes_Nosferatutp = {
+	"snes_nosferatutp", "snes_nosferatu", NULL, NULL, "2026",
+	"Nosferatu (Hack, Portuguese)\0", NULL, "Diegoshark", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_PLATFORM | GBF_SCRFIGHT, 0,
+	SNESGetZipName, snes_NosferatutpRomInfo, snes_NosferatutpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -28902,6 +29565,26 @@ struct BurnDriver BurnDrvsnes_Pockyrocky = {
 	512, 448, 4, 3
 };
 
+// Pocky & Rocky (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3592.0
+
+static struct BurnRomInfo snes_PockyrockytpRomDesc[] = {
+	{ "Pocky & Rocky PT-BR (2026)(Diegoshark).sfc", 2097152, 0x461c49a6, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Pockyrockytp)
+STD_ROM_FN(snes_Pockyrockytp)
+
+struct BurnDriver BurnDrvsnes_Pockyrockytp = {
+	"snes_pockyrockytp", "snes_pockyrocky", NULL, NULL, "2026",
+	"Pocky & Rocky (Hack, Portuguese)\0", NULL, "Diegoshark", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_RUNGUN, 0,
+	SNESGetZipName, snes_PockyrockytpRomInfo, snes_PockyrockytpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Pocky & Rocky 2 (USA)
 
 static struct BurnRomInfo snes_Pockyrocky2RomDesc[] = {
@@ -28978,19 +29661,19 @@ struct BurnDriver BurnDrvsnes_Popeyete = {
 	512, 448, 4, 3
 };
 
-// Popeye - Tale of Teasing Witch Sea Hag (Hack, Portuguese v.Beta 1)
-// https://romhackers.org/traducoes/console/super-nes/popeye-ijiwaru-majo-sea-hag-no-maki-ripman/
+// Popeye: A Historia da Bruxa do Mar (Hack, Portuguese v.Alfa 17)
+// https://www.romhacking.net/translations/7864/
 static struct BurnRomInfo snes_PopeyetpRomDesc[] = {
-	{ "Popeye - Tale of Teasing Witch Sea Hag PT-BR v.Beta 1 (2018)(Ripman).sfc", 1572864, 0x1602e6c2, BRF_ESS | BRF_PRG },
+	{ "Popeye - A Historia da Bruxa do Mar PT-BR v.Alfa 17 (2026)(Starman).sfc", 2097152, 0xa192402a, BRF_ESS | BRF_PRG },
 };
 
 STD_ROM_PICK(snes_Popeyetp)
 STD_ROM_FN(snes_Popeyetp)
 
 struct BurnDriver BurnDrvsnes_Popeyetp = {
-	"snes_popeyetp", "snes_popeyete", NULL, NULL, "2018",
-	"Popeye - Tale of Teasing Witch Sea Hag (Hack, Portuguese v.Beta 1)\0", NULL, "Ripman", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	"snes_popeyetp", "snes_popeyete", NULL, NULL, "2026",
+	"Popeye: A Historia da Bruxa do Mar (Hack, Portuguese v.Alfa 17)\0", NULL, "Starman", "SNES / Super Famicom",
+	L"Popeye: A Hist\u00f3ria da Bruxa do Mar (Hack, Portuguese v.Alfa 17)\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_MINIGAMES | GBF_BOARD, 0,
 	SNESGetZipName, snes_PopeyetpRomInfo, snes_PopeyetpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
@@ -28999,19 +29682,38 @@ struct BurnDriver BurnDrvsnes_Popeyetp = {
 
 // Popful Mail (Japan)
 
-static struct BurnRomInfo snes_PopfulmailRomDesc[] = {
+static struct BurnRomInfo snes_PopfulmailjRomDesc[] = {
 	{ "Popful Mail (J)(1994)(Nihon Falcom).sfc", 1048576, 0x88e5bcdf, BRF_ESS | BRF_PRG },
 };
 
-STD_ROM_PICK(snes_Popfulmail)
-STD_ROM_FN(snes_Popfulmail)
+STD_ROM_PICK(snes_Popfulmailj)
+STD_ROM_FN(snes_Popfulmailj)
 
-struct BurnDriver BurnDrvsnes_Popfulmail = {
-	"snes_popfulmail", NULL, NULL, NULL, "1994",
+struct BurnDriver BurnDrvsnes_Popfulmailj = {
+	"snes_popfulmailj", "snes_popfulmailte", NULL, NULL, "1994",
 	"Popful Mail (Japan)\0", NULL, "Nihon Falcom", "SNES / Super Famicom",
+	L"Popful Mail (Japan)\0\u307d\u3063\u3077\u308b\u30e1\u30a4\u30eb\0", NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_ADV | GBF_PLATFORM, 0,
+	SNESGetZipName, snes_PopfulmailjRomInfo, snes_PopfulmailjRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Popful Mail (Hack, English v2.0)
+// https://github.com/Netrunner12/Popful-Mail-SFC-English-Translation
+static struct BurnRomInfo snes_PopfulmailteRomDesc[] = {
+	{ "Popful Mail T-Eng v2.0 (2026)(Netrunner, JosepMC).sfc", 2097152, 0xfca1733a, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Popfulmailte)
+STD_ROM_FN(snes_Popfulmailte)
+
+struct BurnDriver BurnDrvsnes_Popfulmailte = {
+	"snes_popfulmailte", NULL, NULL, NULL, "2026",
+	"Popful Mail (Hack, English v2.0)\0", NULL, "Netrunner, JosepMC", "Nintendo",
 	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
-	SNESGetZipName, snes_PopfulmailRomInfo, snes_PopfulmailRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	BDF_GAME_WORKING | BDF_HACK, 1, HARDWARE_SNES, GBF_ADV | GBF_PLATFORM, 0,
+	SNESGetZipName, snes_PopfulmailteRomInfo, snes_PopfulmailteRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -29092,7 +29794,7 @@ struct BurnDriver BurnDrvsnes_Popntwinbeerbe = {
 	512, 448, 4, 3
 };
 
-// Heisei Inu Monogatari Bow - Pop'n Smash!! (Japan)
+// Heisei Inu Monogatari Bow: Pop'n Smash!! (Japan)
 
 static struct BurnRomInfo snes_PopsmashRomDesc[] = {
 	{ "Heisei Inu Monogatari Bow - Pop'n Smash!! (J)(1994)(Takara).sfc", 524288, 0xfe4a2622, BRF_ESS | BRF_PRG },
@@ -29103,8 +29805,8 @@ STD_ROM_FN(snes_Popsmash)
 
 struct BurnDriver BurnDrvsnes_Popsmash = {
 	"snes_popsmash", NULL, NULL, NULL, "1994",
-	"Heisei Inu Monogatari Bow - Pop'n Smash!! (Japan)\0", NULL, "Takara Co.", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	"Heisei Inu Monogatari Bow: Pop'n Smash!! (Japan)\0", NULL, "Takara Co.", "SNES / Super Famicom",
+	L"Heisei Inu Monogatari Bow: Pop'n Smash!! (Japan)\0\u5e73\u6210\u30a4\u30cc\u7269\u8a9e\u30d0\u30a6 \u30dd\u30c3\u30d7\u30f3\u30b9\u30de\u30c3\u30b7\u30e5!!\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING, 2, HARDWARE_SNES, GBF_BALLPADDLE, 0,
 	SNESGetZipName, snes_PopsmashRomInfo, snes_PopsmashRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
@@ -29278,6 +29980,26 @@ struct BurnDriver BurnDrvsnes_Powermoves = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_PowermovesRomInfo, snes_PowermovesRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Power Moves (Hack, Portuguese v36)
+// https://www.romhacking.net.br/index.php?topic=3720.0
+
+static struct BurnRomInfo snes_PowermovestpRomDesc[] = {
+	{ "Power Moves PT-BR v36 (2026)(Mummrabr).sfc", 1048576, 0x0c34db4f, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Powermovestp)
+STD_ROM_FN(snes_Powermovestp)
+
+struct BurnDriver BurnDrvsnes_Powermovestp = {
+	"snes_powermovestp", "snes_powermoves", NULL, NULL, "2026",
+	"Power Moves (Hack, Portuguese v36)\0", NULL, "Mummrabr", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
+	SNESGetZipName, snes_PowermovestpRomInfo, snes_PowermovestpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -31602,6 +32324,26 @@ struct BurnDriver BurnDrvsnes_Rushbeatshurate = {
 	512, 448, 4, 3
 };
 
+// Rushing Beat Shura: O Conflito Eterno (Hack, Portuguese v1.1)
+// https://www.romhacking.net.br/index.php?topic=3648.0
+
+static struct BurnRomInfo snes_RushbeatshuratpRomDesc[] = {
+	{ "Rushing Beat Shura - O Conflito Eterno PT-BR v1.1 (2026)(Hawksd).sfc", 4194304, 0xce07abb5, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Rushbeatshuratp)
+STD_ROM_FN(snes_Rushbeatshuratp)
+
+struct BurnDriver BurnDrvsnes_Rushbeatshuratp = {
+	"snes_rushbeatshuratp", "snes_peacekeepers", NULL, NULL, "2026",
+	"Rushing Beat Shura: O Conflito Eterno (Hack, Portuguese v1.1)\0", NULL, "Hawksd", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_SCRFIGHT | GBF_VSFIGHT, 0,
+	SNESGetZipName, snes_RushbeatshuratpRomInfo, snes_RushbeatshuratpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Ryuuko no Ken (Japan)
 
 static struct BurnRomInfo snes_RyuukoRomDesc[] = {
@@ -32450,7 +33192,7 @@ STD_ROM_FN(snes_Seikdens2)
 struct BurnDriver BurnDrvsnes_Seikdens2 = {
 	"snes_seikdens2", "snes_secretmana", NULL, NULL, "1993",
 	"Seiken Densetsu 2 (Japan)\0", NULL, "Squaresoft", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	L"Seiken Densetsu 2 (Japan)\0\u8056\u5263\u4f1d\u8aac 2\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_ACTION | GBF_RPG, 0,
 	SNESGetZipName, snes_Seikdens2RomInfo, snes_Seikdens2RomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
@@ -32545,7 +33287,7 @@ STD_ROM_FN(snes_Sengokuj)
 struct BurnDriver BurnDrvsnes_Sengokuj = {
 	"snes_sengokuj", "snes_sengokute", NULL, NULL, "1993",
 	"Sengoku Denshou (Japan)\0", NULL, "Data East", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	L"Sengoku Denshou (Japan)\0\u6226\u56fd\u4f1d\u627f\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_SCRFIGHT, 0,
 	SNESGetZipName, snes_SengokujRomInfo, snes_SengokujRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
@@ -32590,7 +33332,7 @@ struct BurnDriver BurnDrvsnes_Sensiblesoccer = {
 	512, 478, 4, 3
 };
 
-// Venom & Spider-Man - Separation Anxiety (USA)
+// Venom & Spider-Man: Separation Anxiety (USA)
 
 static struct BurnRomInfo snes_SepanxietyRomDesc[] = {
 	{ "Venom & Spider-Man - Separation Anxiety (U)(1995)(Acclaim Entertainment).sfc", 3145728, 0x919c509d, BRF_ESS | BRF_PRG },
@@ -32601,7 +33343,7 @@ STD_ROM_FN(snes_Sepanxiety)
 
 struct BurnDriver BurnDrvsnes_Sepanxiety = {
 	"snes_sepanxiety", NULL, NULL, NULL, "1995",
-	"Venom & Spider-Man - Separation Anxiety (USA)\0", NULL, "Acclaim Entertainment", "SNES / Super Famicom",
+	"Venom & Spider-Man: Separation Anxiety (USA)\0", NULL, "Acclaim Entertainment", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING, 2, HARDWARE_SNES, GBF_SCRFIGHT, 0,
 	SNESGetZipName, snes_SepanxietyRomInfo, snes_SepanxietyRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -32609,7 +33351,7 @@ struct BurnDriver BurnDrvsnes_Sepanxiety = {
 	512, 448, 4, 3
 };
 
-// Venom & Spider-Man - Separation Anxiety (Euro)
+// Venom & Spider-Man: Separation Anxiety (Euro)
 
 static struct BurnRomInfo snes_SepanxietyeRomDesc[] = {
 	{ "Venom & Spider-Man - Separation Anxiety (E)(1995)(Acclaim Entertainment).sfc", 3145728, 0xcd274974, BRF_ESS | BRF_PRG },
@@ -32620,7 +33362,7 @@ STD_ROM_FN(snes_Sepanxietye)
 
 struct BurnDriver BurnDrvsnes_Sepanxietye = {
 	"snes_sepanxietye", "snes_sepanxiety", NULL, NULL, "1995",
-	"Venom & Spider-Man - Separation Anxiety (Euro)\0", NULL, "Acclaim Entertainment", "SNES / Super Famicom",
+	"Venom & Spider-Man: Separation Anxiety (Euro)\0", NULL, "Acclaim Entertainment", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_SCRFIGHT, 0,
 	SNESGetZipName, snes_SepanxietyeRomInfo, snes_SepanxietyeRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -32738,25 +33480,6 @@ struct BurnDriver BurnDrvsnes_Sf1climitedj = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING, 1, HARDWARE_SNES, GBF_RACING, 0,
 	SNESGetZipName, snes_Sf1climitedjRomInfo, snes_Sf1climitedjRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
-	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
-	512, 448, 4, 3
-};
-
-// Super Mario So Estrelas (Hack, Portuguese v1.11)
-// https://www.romhacking.net/translations/6690/
-static struct BurnRomInfo snes_SmallstarstpRomDesc[] = {
-	{ "Super Mario So Estrelas PT-BR v1.11 (2022)(bMatSantos).sfc", 2097152, 0xc0df4bd8, BRF_ESS | BRF_PRG },
-};
-
-STD_ROM_PICK(snes_Smallstarstp)
-STD_ROM_FN(snes_Smallstarstp)
-
-struct BurnDriver BurnDrvsnes_Smallstarstp = {
-	"snes_smallstarstp", "snes_smallstars", NULL, NULL, "2022",
-	"Super Mario So Estrelas (Hack, Portuguese v1.11)\0", NULL, "bMatSantos", "SNES / Super Famicom",
-	L"Super Mario S\u00f3 Estrelas (Hack, Portuguese v1.11)\0", NULL, NULL, NULL,
-	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_PLATFORM, 0,
-	SNESGetZipName, snes_SmallstarstpRomInfo, snes_SmallstarstpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -33255,7 +33978,7 @@ struct BurnDriver BurnDrvsnes_Shienrevenge = {
 	512, 448, 4, 3
 };
 
-// Shien - The Blade Chaser (Japan)
+// Shien: The Blade Chaser (Japan)
 
 static struct BurnRomInfo snes_ShientbcRomDesc[] = {
 	{ "Shien - The Blade Chaser (J)(1994)(Dynamic Kikaku).sfc", 2097152, 0x17db8d06, BRF_ESS | BRF_PRG },
@@ -33266,15 +33989,15 @@ STD_ROM_FN(snes_Shientbc)
 
 struct BurnDriver BurnDrvsnes_Shientbc = {
 	"snes_shientbc", "snes_shienrevenge", NULL, NULL, "1994",
-	"Shien - The Blade Chaser (Japan)\0", NULL, "Dynamic Kikaku", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	"Shien: The Blade Chaser (Japan)\0", NULL, "Dynamic Kikaku", "SNES / Super Famicom",
+	L"Shien: The Blade Chaser (Japan)\0\u7d2b\u708e The Blade Chaser\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_SHOOT, 0,
 	SNESGetZipName, snes_ShientbcRomInfo, snes_ShientbcRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
 
-// Shin Nekketsu Kouha - Kunio-tachi no Banka (Japan)
+// Shin Nekketsu Kouha: Kunio-tachi no Banka (Japan)
 
 static struct BurnRomInfo snes_ShinkouhajRomDesc[] = {
 	{ "Shin Nekketsu Kouha - Kunio-tachi no Banka (J)(1994)(Technos).sfc", 2097152, 0x31be696c, BRF_ESS | BRF_PRG },
@@ -33285,15 +34008,15 @@ STD_ROM_FN(snes_Shinkouhaj)
 
 struct BurnDriver BurnDrvsnes_Shinkouhaj = {
 	"snes_shinkouhaj", "snes_shinkouhate", NULL, NULL, "1994",
-	"Shin Nekketsu Kouha - Kunio-tachi no Banka (Japan)\0", NULL, "Technos", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_SCRFIGHT | GBF_ADV, 0,
+	"Shin Nekketsu Kouha: Kunio-tachi no Banka (Japan)\0", NULL, "Technos", "SNES / Super Famicom",
+	L"Shin Nekketsu Kouha: Kunio-tachi no Banka (Japan)\0\u65b0\u30fb\u71b1\u8840\u786c\u6d3e \u304f\u306b\u304a\u305f\u3061\u306e\u633d\u6b4c\0", NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_ADV | GBF_SCRFIGHT, 0,
 	SNESGetZipName, snes_ShinkouhajRomInfo, snes_ShinkouhajRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
 
-// Shin Nekketsu Kouha - Kunio-tachi no Banka (Hack, English)
+// Shin Nekketsu Kouha: Kunio-tachi no Banka (Hack, English)
 // https://www.romhacking.net/translations/598/
 static struct BurnRomInfo snes_ShinkouhateRomDesc[] = {
 	{ "Shin Nekketsu Kouha - Kunio-tachi no Banka T-Eng (2002)(Aeon Genesis).sfc", 2097664, 0x71012823, BRF_ESS | BRF_PRG },
@@ -33304,9 +34027,9 @@ STD_ROM_FN(snes_Shinkouhate)
 
 struct BurnDriver BurnDrvsnes_Shinkouhate = {
 	"snes_shinkouhate", NULL, NULL, NULL, "2002",
-	"Shin Nekketsu Kouha - Kunio-tachi no Banka (Hack, English)\0", NULL, "Aeon Genesis", "SNES / Super Famicom",
+	"Shin Nekketsu Kouha: Kunio-tachi no Banka (Hack, English)\0", NULL, "Aeon Genesis", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING | BDF_HACK, 2, HARDWARE_SNES, GBF_SCRFIGHT | GBF_ADV, 0,
+	BDF_GAME_WORKING | BDF_HACK, 2, HARDWARE_SNES, GBF_ADV | GBF_SCRFIGHT, 0,
 	SNESGetZipName, snes_ShinkouhateRomInfo, snes_ShinkouhateRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
@@ -33326,7 +34049,7 @@ struct BurnDriver BurnDrvsnes_shodanekte = {
 	"snes_shodanekte", NULL, NULL, NULL, "2007",
 	"Shodai Nekketsu Kouha Kunio-kun (Hack, English, v1.00)\0", NULL, "Aeon Genesis", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING | BDF_HACK, 2, HARDWARE_SNES, GBF_SCRFIGHT | GBF_ADV, 0,
+	BDF_GAME_WORKING | BDF_HACK, 2, HARDWARE_SNES, GBF_ADV | GBF_SCRFIGHT, 0,
 	SNESGetZipName, snes_shodanekteRomInfo, snes_shodanekteRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
@@ -33345,7 +34068,7 @@ struct BurnDriver BurnDrvsnes_shodanek = {
 	"snes_shodanek", "snes_shodanekte", NULL, NULL, "1992",
 	"Shodai Nekketsu Kouha Kunio-kun (Japan, Rev 1)\0", NULL, "Technos", "SNES / Super Famicom",
 	L"Shodai Nekketsu Kouha Kunio-kun (Japan, Rev 1)\0\u521d\u4ee3\u71b1\u8840\u786c\u6d3e\u304f\u306b\u304a\u304f\u3093\0", NULL, NULL, NULL,
-	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_SCRFIGHT | GBF_ADV, 0,
+	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_ADV | GBF_SCRFIGHT, 0,
 	SNESGetZipName, snes_shodanekRomInfo, snes_shodanekRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
@@ -33446,7 +34169,7 @@ struct BurnDriver BurnDrvsnes_Silvasaga2te = {
 	512, 448, 4, 3
 };
 
-// SimAnt - The Electronic Ant Colony (USA)
+// SimAnt: The Electronic Ant Colony (USA)
 
 static struct BurnRomInfo snes_SimantRomDesc[] = {
 	{ "SimAnt - The Electronic Ant Colony (U)(1993)(Imagineer).sfc", 1048576, 0xd08c05df, BRF_ESS | BRF_PRG },
@@ -33457,7 +34180,7 @@ STD_ROM_FN(snes_Simant)
 
 struct BurnDriver BurnDrvsnes_Simant = {
 	"snes_simant", NULL, NULL, NULL, "1993",
-	"SimAnt - The Electronic Ant Colony (USA)\0", "'SNES Mouse' compatible game (Set Dipswitches)", "Imagineer", "SNES / Super Famicom",
+	"SimAnt: The Electronic Ant Colony (USA)\0", "'SNES Mouse' compatible game (Set Dipswitches)", "Imagineer", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING, 1, HARDWARE_SNES, GBF_STRATEGY, 0,
 	SNESGetZipName, snes_SimantRomInfo, snes_SimantRomName, NULL, NULL, NULL, NULL, SNESMouseInputInfo, SNESMouseDIPInfo,
@@ -33579,7 +34302,7 @@ struct BurnDriver BurnDrvsnes_Simcityj = {
 	512, 448, 4, 3
 };
 
-// SimCity 2000 - The Ultimate City Simulator (USA)
+// SimCity 2000: The Ultimate City Simulator (USA)
 
 static struct BurnRomInfo snes_Simcity2RomDesc[] = {
 	{ "SimCity 2000 - The Ultimate City Simulator (U)(1995)(Black Pearl).sfc", 2097152, 0x2d5dc011, BRF_ESS | BRF_PRG },
@@ -33590,7 +34313,7 @@ STD_ROM_FN(snes_Simcity2)
 
 struct BurnDriver BurnDrvsnes_Simcity2 = {
 	"snes_simcity2", NULL, NULL, NULL, "1995",
-	"SimCity 2000 - The Ultimate City Simulator (USA)\0", NULL, "THQ Inc. - Black Pearl Software", "SNES / Super Famicom",
+	"SimCity 2000: The Ultimate City Simulator (USA)\0", NULL, "THQ Inc. - Black Pearl Software", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING, 1, HARDWARE_SNES, GBF_STRATEGY, 0,
 	SNESGetZipName, snes_Simcity2RomInfo, snes_Simcity2RomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -33598,7 +34321,7 @@ struct BurnDriver BurnDrvsnes_Simcity2 = {
 	512, 448, 4, 3
 };
 
-// SimCity 2000 - The Ultimate City Simulator (Euro)
+// SimCity 2000: The Ultimate City Simulator (Euro)
 
 static struct BurnRomInfo snes_Simcity2eRomDesc[] = {
 	{ "SimCity 2000 - The Ultimate City Simulator (E)(1995)(Black Pearl).sfc", 2097152, 0xa1c28940, BRF_ESS | BRF_PRG },
@@ -33609,7 +34332,7 @@ STD_ROM_FN(snes_Simcity2e)
 
 struct BurnDriver BurnDrvsnes_Simcity2e = {
 	"snes_simcity2e", "snes_simcity2", NULL, NULL, "1995",
-	"SimCity 2000 - The Ultimate City Simulator (Euro)\0", NULL, "THQ Inc. - Black Pearl Software", "SNES / Super Famicom",
+	"SimCity 2000: The Ultimate City Simulator (Euro)\0", NULL, "THQ Inc. - Black Pearl Software", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_STRATEGY, 0,
 	SNESGetZipName, snes_Simcity2eRomInfo, snes_Simcity2eRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -33617,7 +34340,7 @@ struct BurnDriver BurnDrvsnes_Simcity2e = {
 	512, 448, 4, 3
 };
 
-// SimCity 2000 - The Ultimate City Simulator (Japan)
+// SimCity 2000: The Ultimate City Simulator (Japan)
 
 static struct BurnRomInfo snes_Simcity2jRomDesc[] = {
 	{ "SimCity 2000 - The Ultimate City Simulator (J)(1995)(Imagineer).sfc", 2097152, 0xb0e89cc6, BRF_ESS | BRF_PRG },
@@ -33628,7 +34351,7 @@ STD_ROM_FN(snes_Simcity2j)
 
 struct BurnDriver BurnDrvsnes_Simcity2j = {
 	"snes_simcity2j", "snes_simcity2", NULL, NULL, "1995",
-	"SimCity 2000 - The Ultimate City Simulator (Japan)\0", NULL, "Imagineer", "SNES / Super Famicom",
+	"SimCity 2000: The Ultimate City Simulator (Japan)\0", NULL, "Imagineer", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_STRATEGY, 0,
 	SNESGetZipName, snes_Simcity2jRomInfo, snes_Simcity2jRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -33636,7 +34359,45 @@ struct BurnDriver BurnDrvsnes_Simcity2j = {
 	512, 448, 4, 3
 };
 
-// SimEarth - The Living Planet (USA)
+// SimCity Jr. (Japan)
+
+static struct BurnRomInfo snes_SimcityjrjRomDesc[] = {
+	{ "SimCity Jr. (Japan)(1996)(Imagineer).sfc", 2097152, 0x03503a0b, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Simcityjrj)
+STD_ROM_FN(snes_Simcityjrj)
+
+struct BurnDriver BurnDrvsnes_Simcityjrj = {
+	"snes_simcityjrj", "snes_simcityjrte", NULL, NULL, "1996",
+	"SimCity Jr. (Japan)\0", NULL, "Imagineer", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_STRATEGY, 0,
+	SNESGetZipName, snes_SimcityjrjRomInfo, snes_SimcityjrjRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// SimCity Jr. (Hack, English)
+// https://www.romhacking.net/translations/8423/
+static struct BurnRomInfo snes_SimcityjrteRomDesc[] = {
+	{ "SimCity Jr. T-Eng (2026)(XeroShinobi).sfc", 2097152, 0xf332c7bb, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Simcityjrte)
+STD_ROM_FN(snes_Simcityjrte)
+
+struct BurnDriver BurnDrvsnes_Simcityjrte = {
+	"snes_simcityjrte", NULL, NULL, NULL, "2026",
+	"SimCity Jr. (Hack, English)\0", NULL, "XeroShinobi", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HACK, 1, HARDWARE_SNES, GBF_STRATEGY, 0,
+	SNESGetZipName, snes_SimcityjrteRomInfo, snes_SimcityjrteRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// SimEarth: The Living Planet (USA)
 
 static struct BurnRomInfo snes_SimearthRomDesc[] = {
 	{ "SimEarth - The Living Planet (U)(1993)(FCI).sfc", 1048576, 0x7fa5b218, BRF_ESS | BRF_PRG },
@@ -33655,7 +34416,7 @@ struct BurnDriver BurnDrvsnes_Simearth = {
 	512, 448, 4, 3
 };
 
-// Simpsons, The - Bart's Nightmare (USA)
+// Simpsons, The: Bart's Nightmare (USA)
 
 static struct BurnRomInfo snes_SimpsonsbnRomDesc[] = {
 	{ "Simpsons, The - Bart's Nightmare (U)(1992)(Acclaim Entertainment).sfc", 1048576, 0xed1c03c2, BRF_ESS | BRF_PRG },
@@ -33666,7 +34427,7 @@ STD_ROM_FN(snes_Simpsonsbn)
 
 struct BurnDriver BurnDrvsnes_Simpsonsbn = {
 	"snes_simpsonsbn", NULL, NULL, NULL, "1992",
-	"Simpsons, The - Bart's Nightmare (USA)\0", NULL, "Acclaim Entertainment", "SNES / Super Famicom",
+	"Simpsons, The: Bart's Nightmare (USA)\0", NULL, "Acclaim Entertainment", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING, 1, HARDWARE_SNES, GBF_ACTION, 0,
 	SNESGetZipName, snes_SimpsonsbnRomInfo, snes_SimpsonsbnRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -33674,7 +34435,7 @@ struct BurnDriver BurnDrvsnes_Simpsonsbn = {
 	512, 448, 4, 3
 };
 
-// S.O.S - Sink or Swim (USA)
+// S.O.S: Sink or Swim (USA)
 
 static struct BurnRomInfo snes_SinkorswimRomDesc[] = {
 	{ "S.O.S - Sink or Swim (U)(1994)(Titus).sfc", 524288, 0xdd329f85, BRF_ESS | BRF_PRG },
@@ -33685,7 +34446,7 @@ STD_ROM_FN(snes_Sinkorswim)
 
 struct BurnDriver BurnDrvsnes_Sinkorswim = {
 	"snes_sinkorswim", NULL, NULL, NULL, "1994",
-	"S.O.S - Sink or Swim (USA)\0", NULL, "Titus", "SNES / Super Famicom",
+	"S.O.S: Sink or Swim (USA)\0", NULL, "Titus", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING, 1, HARDWARE_SNES, GBF_PLATFORM | GBF_PUZZLE, 0,
 	SNESGetZipName, snes_SinkorswimRomInfo, snes_SinkorswimRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -33807,7 +34568,7 @@ struct BurnDriver BurnDrvsnes_Skiparadise = {
 	512, 448, 4, 3
 };
 
-// From TV Animation Slam Dunk - SD Heat Up!! (Japan)
+// From TV Animation Slam Dunk: SD Heat Up!! (Japan)
 
 static struct BurnRomInfo snes_SlamdunksdjRomDesc[] = {
 	{ "From TV Animation Slam Dunk - SD Heat Up!! (J)(1995)(Bandai).sfc", 1572864, 0xd05114c0, BRF_ESS | BRF_PRG },
@@ -33818,10 +34579,29 @@ STD_ROM_FN(snes_Slamdunksdj)
 
 struct BurnDriver BurnDrvsnes_Slamdunksdj = {
 	"snes_slamdunksdj", NULL, NULL, NULL, "1995",
-	"From TV Animation Slam Dunk - SD Heat Up!! (Japan)\0", NULL, "Bandai", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	"From TV Animation Slam Dunk: SD Heat Up!! (Japan)\0", NULL, "Bandai", "SNES / Super Famicom",
+	L"From TV Animation Slam Dunk: SD Heat Up!! (Japan)\0From TV Animation Slam Dunk SD\u30d2\u30fc\u30c8\u30a2\u30c3\u30d7!!\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING, 2, HARDWARE_SNES, GBF_SPORTSMISC, 0,
 	SNESGetZipName, snes_SlamdunksdjRomInfo, snes_SlamdunksdjRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// From TV Animation Slam Dunk: Shikyou Gekitotsu!! (Japan)
+
+static struct BurnRomInfo snes_SlamdunksgjRomDesc[] = {
+	{ "From TV Animation Slam Dunk - Shikyou Gekitotsu!! (J)(1994)(Bandai).sfc", 1572864, 0x35b21bba, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Slamdunksgj)
+STD_ROM_FN(snes_Slamdunksgj)
+
+struct BurnDriver BurnDrvsnes_Slamdunksgj = {
+	"snes_slamdunksgj", NULL, NULL, NULL, "1994",
+	"From TV Animation Slam Dunk: Shikyou Gekitotsu!! (Japan)\0", NULL, "Bandai", "Nintendo",
+	L"From TV Animation Slam Dunk: Shikyou Gekitotsu!! (Japan)\0From TV Animation Slam Dunk \u56db\u5f37\u6fc0\u7a81!!\0", NULL, NULL, NULL,
+	BDF_GAME_WORKING, 2, HARDWARE_SNES, GBF_ADV | GBF_SPORTSMISC, 0,
+	SNESGetZipName, snes_SlamdunksgjRomInfo, snes_SlamdunksgjRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -33857,7 +34637,7 @@ STD_ROM_FN(snes_Slapstick)
 struct BurnDriver BurnDrvsnes_Slapstick = {
 	"snes_slapstick", "snes_robotrek", NULL, NULL, "1994",
 	"Slap Stick (Japan)\0", NULL, "Quintet-Enix", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	L"Slap Stick (Japan)\0\u30b9\u30e9\u30c3\u30d7\u30b9\u30c6\u30a3\u30c3\u30af\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_RPG, 0,
 	SNESGetZipName, snes_SlapstickRomInfo, snes_SlapstickRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
@@ -33876,7 +34656,7 @@ STD_ROM_FN(snes_Slayersj)
 struct BurnDriver BurnDrvsnes_Slayersj = {
 	"snes_slayersj", "snes_slayerste", NULL, NULL, "1994",
 	"Slayers (Japan)\0", NULL, "Banpresto", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	L"Slayers (Japan)\0\u30b9\u30ec\u30a4\u30e4\u30fc\u30ba\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_RPG, 0,
 	SNESGetZipName, snes_SlayersjRomInfo, snes_SlayersjRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
@@ -34149,6 +34929,25 @@ struct BurnDriver BurnDrvsnes_Smallstarse = {
 	512, 478, 4, 3
 };
 
+// Super Mario Só Estrelas (Hack, Portuguese v1.11)
+// https://www.romhacking.net/translations/6690/
+static struct BurnRomInfo snes_SmallstarstpRomDesc[] = {
+	{ "Super Mario So Estrelas PT-BR v1.11 (2022)(bMatSantos).sfc", 2097152, 0xc0df4bd8, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Smallstarstp)
+STD_ROM_FN(snes_Smallstarstp)
+
+struct BurnDriver BurnDrvsnes_Smallstarstp = {
+	"snes_smallstarstp", "snes_smallstars", NULL, NULL, "2022",
+	"Super Mario So Estrelas (Hack, Portuguese v1.11)\0", NULL, "bMatSantos", "SNES / Super Famicom",
+	L"Super Mario S\u00f3 Estrelas (Hack, Portuguese v1.11)\0", NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_PLATFORM, 0,
+	SNESGetZipName, snes_SmallstarstpRomInfo, snes_SmallstarstpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Super Mario All-Stars + Super Mario World (USA)
 
 static struct BurnRomInfo snes_SmallstarsworldRomDesc[] = {
@@ -34187,9 +34986,8 @@ struct BurnDriver BurnDrvsnes_Smallstarsworlde = {
 	512, 478, 4, 3
 };
 
-// Super Mario So estrelas + Super Mundo Mario (Hack, Portuguese v1.12)
+// Super Mario Só Estrelas + Super Mundo Mario (Hack, Portuguese v1.12)
 // https://www.romhacking.net.br/index.php?topic=2279.0
-
 static struct BurnRomInfo snes_SmallstarswldtpRomDesc[] = {
 	{ "Super Mario So Estrelas + Super Mundo Mario PT-BR v1.12 (2022)(bMatSantos).sfc", 2621440, 0x9ad38083, BRF_ESS | BRF_PRG },
 };
@@ -35538,6 +36336,26 @@ struct BurnDriver BurnDrvsnes_Sprigganpow = {
 	512, 448, 4, 3
 };
 
+// Spriggan Powered (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3664.0
+
+static struct BurnRomInfo snes_SprigganpowtpRomDesc[] = {
+	{ "Spriggan Powered PT-BR (2026)(ByFTR).sfc", 2097152, 0x6ffd2802, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Sprigganpowtp)
+STD_ROM_FN(snes_Sprigganpowtp)
+
+struct BurnDriver BurnDrvsnes_Sprigganpowtp = {
+	"snes_sprigganpowtp", "snes_sprigganpow", NULL, NULL, "2026",
+	"Spriggan Powered (Hack, Portuguese)\0", NULL, "ByFTR", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_HORSHOOT, 0,
+	SNESGetZipName, snes_SprigganpowtpRomInfo, snes_SprigganpowtpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Super Probotector - Alien Rebels (Euro)
 
 static struct BurnRomInfo snes_SprobotectorRomDesc[] = {
@@ -36602,6 +37420,26 @@ struct BurnDriver BurnDrvsnes_Sunsetriders = {
 	512, 448, 4, 3
 };
 
+// Sunset Riders (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3661.0
+
+static struct BurnRomInfo snes_SunsetriderstpRomDesc[] = {
+	{ "Sunset Riders PT-BR (2026)(Diegoshark).sfc", 2097152, 0x85277ba6, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Sunsetriderstp)
+STD_ROM_FN(snes_Sunsetriderstp)
+
+struct BurnDriver BurnDrvsnes_Sunsetriderstp = {
+	"snes_sunsetriderstp", "snes_sunsetriders", NULL, NULL, "2026",
+	"Sunset Riders (Hack, Portuguese)\0", NULL, "Diegoshark", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_RUNGUN | GBF_PLATFORM, 0,
+	SNESGetZipName, snes_SunsetriderstpRomInfo, snes_SunsetriderstpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Super Alfred Chicken (USA)
 
 static struct BurnRomInfo snes_SupalfchicRomDesc[] = {
@@ -36830,6 +37668,26 @@ struct BurnDriver BurnDrvsnes_Supbombj = {
 	512, 448, 4, 3
 };
 
+// Super Bomberman (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3625.0
+
+static struct BurnRomInfo snes_SupbombtpRomDesc[] = {
+	{ "Super Bomberman PT-BR (2026)(Diegoshark).sfc", 1048576, 0xb85f5734, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Supbombtp)
+STD_ROM_FN(snes_Supbombtp)
+
+struct BurnDriver BurnDrvsnes_Supbombtp = {
+	"snes_supbombtp", "snes_supbomb", NULL, NULL, "2026",
+	"Super Bomberman (Hack, Portuguese)\0", NULL, "Hudson Soft", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_ACTION | GBF_MAZE, 0,
+	SNESGetZipName, snes_SupbombtpRomInfo, snes_SupbombtpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Super Bomberman 2 (USA)
 
 static struct BurnRomInfo snes_Supbomb2RomDesc[] = {
@@ -36883,6 +37741,26 @@ struct BurnDriver BurnDrvsnes_Supbomb2j = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_ACTION | GBF_MAZE, 0,
 	SNESGetZipName, snes_Supbomb2jRomInfo, snes_Supbomb2jRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Super Bomberman 2 (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3631.0
+
+static struct BurnRomInfo snes_Supbomb2tpRomDesc[] = {
+	{ "Super Bomberman 2 PT-BR (2026)(Diegoshark).sfc", 2097152, 0xdf4c239d, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Supbomb2tp)
+STD_ROM_FN(snes_Supbomb2tp)
+
+struct BurnDriver BurnDrvsnes_Supbomb2tp = {
+	"snes_supbomb2tp", "snes_supbomb2", NULL, NULL, "2026",
+	"Super Bomberman 2 (Hack, Portuguese)\0", NULL, "Diegoshark", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_ACTION | GBF_MAZE, 0,
+	SNESGetZipName, snes_Supbomb2tpRomInfo, snes_Supbomb2tpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -36944,6 +37822,26 @@ struct BurnDriver BurnDrvsnes_Supbomb3j = {
 	512, 448, 4, 3
 };
 
+// Super Bomberman 3 (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3643.0
+
+static struct BurnRomInfo snes_Supbomb3tpRomDesc[] = {
+	{ "Super Bomberman 3 PT-BR (2026)(Diegoshark).sfc", 2097152, 0x33875013, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Supbomb3tp)
+STD_ROM_FN(snes_Supbomb3tp)
+
+struct BurnDriver BurnDrvsnes_Supbomb3tp = {
+	"snes_supbomb3tp", "snes_supbomb3", NULL, NULL, "2026",
+	"Super Bomberman 3 (Hack, Portuguese)\0", NULL, "Diegoshark", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_ACTION | GBF_MAZE, 0,
+	SNESGetZipName, snes_Supbomb3tpRomInfo, snes_Supbomb3tpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Super Bomberman 4 (USA)
 
 static struct BurnRomInfo snes_Supbomb4RomDesc[] = {
@@ -37001,6 +37899,26 @@ struct BurnDriver BurnDrvsnes_Supbomb4te = {
 	512, 448, 4, 3
 };
 
+// Super Bomberman 4 (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3650.0
+
+static struct BurnRomInfo snes_Supbomb4tpRomDesc[] = {
+	{ "Super Bomberman 4 PT-BR (2026)(Diegoshark).sfc", 4194304, 0xc9056fe1, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Supbomb4tp)
+STD_ROM_FN(snes_Supbomb4tp)
+
+struct BurnDriver BurnDrvsnes_Supbomb4tp = {
+	"snes_supbomb4tp", "snes_supbomb4", NULL, NULL, "2026",
+	"Super Bomberman 4 (Hack, Portuguese)\0", NULL, "Diegoshark", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_ACTION | GBF_MAZE, 0,
+	SNESGetZipName, snes_Supbomb4tpRomInfo, snes_Supbomb4tpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Super Bomberman 5 (USA)
 
 static struct BurnRomInfo snes_Supbomb5RomDesc[] = {
@@ -37035,6 +37953,26 @@ struct BurnDriver BurnDrvsnes_Supbomb5j = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_ACTION | GBF_MAZE, 0,
 	SNESGetZipName, snes_Supbomb5jRomInfo, snes_Supbomb5jRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Super Bomberman 5 (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3653.0
+
+static struct BurnRomInfo snes_Supbomb5tpRomDesc[] = {
+	{ "Super Bomberman 5 PT-BR (2026)(Diegoshark).sfc", 4194304, 0x69b9edc6, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Supbomb5tp)
+STD_ROM_FN(snes_Supbomb5tp)
+
+struct BurnDriver BurnDrvsnes_Supbomb5tp = {
+	"snes_supbomb5tp", "snes_supbomb5", NULL, NULL, "2026",
+	"Super Bomberman 5 (Hack, Portuguese)\0", NULL, "Diegoshark", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_ACTION | GBF_MAZE, 0,
+	SNESGetZipName, snes_Supbomb5tpRomInfo, snes_Supbomb5tpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -37852,6 +38790,26 @@ struct BurnDriver BurnDrvsnes_Supercastlevania4e = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_SCRFIGHT | GBF_PLATFORM, 0,
 	SNESGetZipName, snes_Supercastlevania4eRomInfo, snes_Supercastlevania4eRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Super Castlevania IV (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3617.0
+
+static struct BurnRomInfo snes_Supercastlevania4tpRomDesc[] = {
+	{ "Super Castlevania IV PT-BR (2026)(Diegoshark).sfc", 3145728, 0xe44d2aaa, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Supercastlevania4tp)
+STD_ROM_FN(snes_Supercastlevania4tp)
+
+struct BurnDriver BurnDrvsnes_Supercastlevania4tp = {
+	"snes_supercastlevania4tp", "snes_supercastlevania4", NULL, NULL, "2026",
+	"Super Castlevania IV (Hack, Portuguese)\0", NULL, "Konami", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_SCRFIGHT | GBF_PLATFORM, 0,
+	SNESGetZipName, snes_Supercastlevania4tpRomInfo, snes_Supercastlevania4tpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -39700,6 +40658,26 @@ struct BurnDriver BurnDrvsnes_Supervalisj = {
 	512, 448, 4, 3
 };
 
+// Super Valis IV (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3673.0
+
+static struct BurnRomInfo snes_SupervalisivtpRomDesc[] = {
+	{ "Super Valis IV PT-BR (2026)(Diegoshark).sfc", 2097152, 0x76f4a2c0, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Supervalisivtp)
+STD_ROM_FN(snes_Supervalisivtp)
+
+struct BurnDriver BurnDrvsnes_Supervalisivtp = {
+	"snes_supervalisivtp", "snes_supervalisiv", NULL, NULL, "2026",
+	"Super Valis IV (Hack, Portuguese)\0", NULL, "Diegoshark", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
+	SNESGetZipName, snes_SupervalisivtpRomInfo, snes_SupervalisivtpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Super SWIV (Euro)
 
 static struct BurnRomInfo snes_SuperswiveRomDesc[] = {
@@ -40057,6 +41035,26 @@ struct BurnDriver BurnDrvsnes_Supninjakun = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_PLATFORM, 0,
 	SNESGetZipName, snes_SupninjakunRomInfo, snes_SupninjakunRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Super Ninja-kun (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3626.0
+
+static struct BurnRomInfo snes_SupninjakuntpRomDesc[] = {
+	{ "Super Ninja-kun PT-BR (2026)(Diegoshark).sfc", 1048576, 0x671dd02d, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Supninjakuntp)
+STD_ROM_FN(snes_Supninjakuntp)
+
+struct BurnDriver BurnDrvsnes_Supninjakuntp = {
+	"snes_supninjakuntp", "snes_supninjakid", NULL, NULL, "2026",
+	"Super Ninja-kun (Hack, Portuguese)\0", NULL, "Diegoshark", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_PLATFORM, 0,
+	SNESGetZipName, snes_SupninjakuntpRomInfo, snes_SupninjakuntpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -40460,6 +41458,25 @@ struct BurnDriver BurnDrvsnes_Svgeo = {
 	512, 448, 4, 3
 };
 
+// Super Variable Geo (Japan)
+
+static struct BurnRomInfo snes_SvgeotpRomDesc[] = {
+	{ "Super Variable Geo PT-BR v1.1 (2026)(FL_LOKO).sfc", 3145728, 0x5f21cbae, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Svgeotp)
+STD_ROM_FN(snes_Svgeotp)
+
+struct BurnDriver BurnDrvsnes_Svgeotp = {
+	"snes_svgeotp", "snes_svgeo", NULL, NULL, "2026",
+	"Super Variable Geo (Hack, Portuguese v1.1)\0", NULL, "FL_LOKO", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
+	SNESGetZipName, snes_SvgeotpRomInfo, snes_SvgeotpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // SWAT Kats - The Radical Squadron (USA)
 
 static struct BurnRomInfo snes_SwatkatsRomDesc[] = {
@@ -40631,25 +41648,6 @@ struct BurnDriver BurnDrvsnes_T2arcadej = {
 	512, 448, 4, 3
 };
 
-// Taekwon-Do (Hack, English & Spanish)
-// https://romhackplaza.org/translations/taekwon-do-english-spanish-translation-super-nintendo
-static struct BurnRomInfo snes_TaekwondoteRomDesc[] = {
-	{ "Taekwon-Do T-Eng T-Spa (2026)(Patch Clan).sfc", 2097152, 0x124d0ab1, BRF_ESS | BRF_PRG },
-};
-
-STD_ROM_PICK(snes_Taekwondote)
-STD_ROM_FN(snes_Taekwondote)
-
-struct BurnDriver BurnDrvsnes_Taekwondote = {
-	"snes_taekwondote", NULL, NULL, NULL, "2026",
-	"Taekwon-Do (Hack, English & Spanish)\0", NULL, "Patch Clan", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING | BDF_HACK, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
-	SNESGetZipName, snes_TaekwondoteRomInfo, snes_TaekwondoteRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
-	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
-	512, 448, 4, 3
-};
-
 // Taekwon-Do (Japan)
 
 static struct BurnRomInfo snes_TaekwondojRomDesc[] = {
@@ -40684,6 +41682,45 @@ struct BurnDriver BurnDrvsnes_Taekwondok = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_TaekwondokRomInfo, snes_TaekwondokRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Taekwon-Do (Hack, English & Spanish)
+// https://romhackplaza.org/translations/taekwon-do-english-spanish-translation-super-nintendo
+static struct BurnRomInfo snes_TaekwondoteRomDesc[] = {
+	{ "Taekwon-Do T-Eng T-Spa (2026)(Patch Clan).sfc", 2097152, 0x124d0ab1, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Taekwondote)
+STD_ROM_FN(snes_Taekwondote)
+
+struct BurnDriver BurnDrvsnes_Taekwondote = {
+	"snes_taekwondote", NULL, NULL, NULL, "2026",
+	"Taekwon-Do (Hack, English & Spanish)\0", NULL, "Patch Clan", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HACK, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
+	SNESGetZipName, snes_TaekwondoteRomInfo, snes_TaekwondoteRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Taekwon-Do (Hack, English & Portuguese v1.1)
+// https://www.romhacking.net.br/index.php?topic=3533.0
+
+static struct BurnRomInfo snes_TaekwondotpRomDesc[] = {
+	{ "Taekwon-Do T-Eng T-Por v1.1 (2026)(Patch Clan).sfc", 2097152, 0x9a1afca0, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Taekwondotp)
+STD_ROM_FN(snes_Taekwondotp)
+
+struct BurnDriver BurnDrvsnes_Taekwondotp = {
+	"snes_taekwondotp", "snes_taekwondote", NULL, NULL, "2026",
+	"Taekwon-Do (Hack, English & Portuguese v1.1)\0", NULL, "Patch Clan", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
+	SNESGetZipName, snes_TaekwondotpRomInfo, snes_TaekwondotpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -42704,6 +43741,26 @@ struct BurnDriver BurnDrvsnes_Toystory = {
 	512, 448, 4, 3
 };
 
+// Disney's Toy Story (Hack, Portuguese v1.1)
+// https://www.romhacking.net.br/index.php?topic=3576.0
+
+static struct BurnRomInfo snes_ToystorytpRomDesc[] = {
+	{ "Toy Story PT-BR v1.1 (2026)(eki2008).sfc", 4194304, 0x8e817f4b, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Toystorytp)
+STD_ROM_FN(snes_Toystorytp)
+
+struct BurnDriver BurnDrvsnes_Toystorytp = {
+	"snes_toystorytp", "snes_toystory", NULL, NULL, "2026",
+	"Disney's Toy Story (Hack, Portuguese v1.1)\0", NULL, "eki2008", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
+	SNESGetZipName, snes_ToystorytpRomInfo, snes_ToystorytpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Toys - Let the Toy Wars begin! (USA)
 
 static struct BurnRomInfo snes_ToysRomDesc[] = {
@@ -42776,101 +43833,6 @@ struct BurnDriver BurnDrvsnes_Treashuntgtsc = {
 	L"Treasure Hunter G (Hack, Simplified Chinese v1.0)\0\u8d22\u5b9d\u730e\u4eba G\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_RPG | GBF_STRATEGY, 0,
 	SNESGetZipName, snes_TreashuntgtscRomInfo, snes_TreashuntgtscRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
-	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
-	512, 448, 4, 3
-};
-
-// Trials of Mana (World, English, Rev 1, Collection of Mana)
-
-static struct BurnRomInfo snes_TrialsmanaenRomDesc[] = {
-	{ "Trials of Mana (W, English, Rev 1)(1995-2019)(Square Enix).sfc", 6291456, 0x173e6097, BRF_ESS | BRF_PRG },
-};
-
-STD_ROM_PICK(snes_Trialsmanaen)
-STD_ROM_FN(snes_Trialsmanaen)
-
-struct BurnDriver BurnDrvsnes_Trialsmanaen = {
-	"snes_trialsmanaen", NULL, NULL, NULL, "1995-2019",
-	"Trials of Mana (World, English, Rev 1, Collection of Mana)\0", NULL, "Square Enix", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING, 1, HARDWARE_SNES, GBF_ACTION | GBF_RPG, 0,
-	SNESGetZipName, snes_TrialsmanaenRomInfo, snes_TrialsmanaenRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
-	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
-	512, 448, 4, 3
-};
-
-// Trials of Mana (World, German, Rev 1, Collection of Mana)
-
-static struct BurnRomInfo snes_TrialsmanadeRomDesc[] = {
-	{ "Trials of Mana (W, German, Rev 1)(1995-2019)(Square Enix).sfc", 6291456, 0x534df838, BRF_ESS | BRF_PRG },
-};
-
-STD_ROM_PICK(snes_Trialsmanade)
-STD_ROM_FN(snes_Trialsmanade)
-
-struct BurnDriver BurnDrvsnes_Trialsmanade = {
-	"snes_trialsmanade", "snes_trialsmanaen", NULL, NULL, "1995-2019",
-	"Trials of Mana (World, German, Rev 1, Collection of Mana)\0", NULL, "Square Enix", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_ACTION | GBF_RPG, 0,
-	SNESGetZipName, snes_TrialsmanadeRomInfo, snes_TrialsmanadeRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
-	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
-	512, 448, 4, 3
-};
-
-// Trials of Mana (World, Spanish, Rev 1, Collection of Mana)
-
-static struct BurnRomInfo snes_TrialsmanaesRomDesc[] = {
-	{ "Trials of Mana (W, Spanish, Rev 1)(1995-2019)(Square Enix).sfc", 6291456, 0x593cd548, BRF_ESS | BRF_PRG },
-};
-
-STD_ROM_PICK(snes_Trialsmanaes)
-STD_ROM_FN(snes_Trialsmanaes)
-
-struct BurnDriver BurnDrvsnes_Trialsmanaes = {
-	"snes_trialsmanaes", "snes_trialsmanaen", NULL, NULL, "1995-2019",
-	"Trials of Mana (World, Spanish, Rev 1, Collection of Mana)\0", NULL, "Square Enix", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_ACTION | GBF_RPG, 0,
-	SNESGetZipName, snes_TrialsmanaesRomInfo, snes_TrialsmanaesRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
-	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
-	512, 448, 4, 3
-};
-
-// Trials of Mana (World, French, Rev 1, Collection of Mana)
-
-static struct BurnRomInfo snes_TrialsmanafrRomDesc[] = {
-	{ "Trials of Mana (W, French, Rev 1)(1995-2019)(Square Enix).sfc", 6291456, 0x3d09832a, BRF_ESS | BRF_PRG },
-};
-
-STD_ROM_PICK(snes_Trialsmanafr)
-STD_ROM_FN(snes_Trialsmanafr)
-
-struct BurnDriver BurnDrvsnes_Trialsmanafr = {
-	"snes_trialsmanafr", "snes_trialsmanaen", NULL, NULL, "1995-2019",
-	"Trials of Mana (World, French, Rev 1, Collection of Mana)\0", NULL, "Square Enix", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_ACTION | GBF_RPG, 0,
-	SNESGetZipName, snes_TrialsmanafrRomInfo, snes_TrialsmanafrRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
-	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
-	512, 448, 4, 3
-};
-
-// Trials of Mana (Hack, Portuguese v1.03)
-// https://www.romhacking.net.br/index.php?topic=2536.0
-static struct BurnRomInfo snes_TrialsmanatpRomDesc[] = {
-	{ "Trials of Mana PT-BR v1.03 (2024)(Dindo).sfc", 4194304, 0x0c61a7bf, BRF_ESS | BRF_PRG },
-};
-
-STD_ROM_PICK(snes_Trialsmanatp)
-STD_ROM_FN(snes_Trialsmanatp)
-
-struct BurnDriver BurnDrvsnes_Trialsmanatp = {
-	"snes_trialsmanatp", "snes_trialsmanaen", NULL, NULL, "2024",
-	"Trials of Mana (Hack, Portuguese v1.03)\0", NULL, "Dindo", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_ACTION | GBF_RPG, 0,
-	SNESGetZipName, snes_TrialsmanatpRomInfo, snes_TrialsmanatpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -43294,6 +44256,26 @@ struct BurnDriver BurnDrvsnes_Ultimavij = {
 	512, 448, 4, 3
 };
 
+// Ultima VI: The False Prophet (Hack, Portuguese v.Pilot 0.52)
+// https://www.romhacking.net.br/index.php?topic=3714.0
+
+static struct BurnRomInfo snes_UltimavitpRomDesc[] = {
+	{ "Ultima VI - The False Prophet PT-BR v.Piloto 0.52 (2026)(Arlesson Urameshy).sfc", 1048576, 0xd07ac969, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Ultimavitp)
+STD_ROM_FN(snes_Ultimavitp)
+
+struct BurnDriver BurnDrvsnes_Ultimavitp = {
+	"snes_ultimavitp", "snes_ultimavi", NULL, NULL, "2026",
+	"Ultima VI: The False Prophet (Hack, Portuguese v.Piloto 0.52)\0", NULL, "Arlesson Urameshy", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_RPG, 0,
+	SNESGetZipName, snes_UltimavitpRomInfo, snes_UltimavitpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Ultima VII: The Black Gate (USA)
 
 static struct BurnRomInfo snes_UltimaviiRomDesc[] = {
@@ -43406,6 +44388,26 @@ struct BurnDriver BurnDrvsnes_Umikawate = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HACK, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
 	SNESGetZipName, snes_UmikawateRomInfo, snes_UmikawateRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Umihara Kawase (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3703.0
+
+static struct BurnRomInfo snes_UmikawatpRomDesc[] = {
+	{ "Umihara Kawase PT-BR (2026)(Hawksd).sfc", 1048576, 0x952303c5, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Umikawatp)
+STD_ROM_FN(snes_Umikawatp)
+
+struct BurnDriver BurnDrvsnes_Umikawatp = {
+	"snes_umikawatp", "snes_umikawate", NULL, NULL, "2026",
+	"Umihara Kawase (Hack, Portuguese)\0", NULL, "Hawksd", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
+	SNESGetZipName, snes_UmikawatpRomInfo, snes_UmikawatpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -44848,16 +45850,16 @@ struct BurnDriver BurnDrvsnes_Wolf3d = {
 	"snes_wolf3d", NULL, NULL, NULL, "1993",
 	"Wolfenstein 3-D (USA)\0", NULL, "Imagineer", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING, 1, HARDWARE_SNES, GBF_SHOOT | GBF_MAZE, 0,
+	BDF_GAME_WORKING, 1, HARDWARE_SNES, GBF_MAZE | GBF_SHOOT, 0,
 	SNESGetZipName, snes_Wolf3dRomInfo, snes_Wolf3dRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
 
-// Wolfenstein 3D - The Claw of Eisenfaust (Japan)
+// Wolfenstein 3-D: The Claw of Eisenfaust (Japan)
 
 static struct BurnRomInfo snes_Wolf3djRomDesc[] = {
-	{ "Wolfenstein 3D - The Claw of Eisenfaust (J)(1993)(Imagineer).sfc", 1048576, 0xcc47b8f9, BRF_ESS | BRF_PRG },
+	{ "Wolfenstein 3-D - The Claw of Eisenfaust (J)(1993)(Imagineer).sfc", 1048576, 0xcc47b8f9, BRF_ESS | BRF_PRG },
 };
 
 STD_ROM_PICK(snes_Wolf3dj)
@@ -44865,9 +45867,9 @@ STD_ROM_FN(snes_Wolf3dj)
 
 struct BurnDriver BurnDrvsnes_Wolf3dj = {
 	"snes_wolf3dj", "snes_wolf3d", NULL, NULL, "1993",
-	"Wolfenstein 3D - The Claw of Eisenfaust (Japan)\0", NULL, "Imagineer", "SNES / Super Famicom",
+	"Wolfenstein 3-D: The Claw of Eisenfaust (Japan)\0", NULL, "Imagineer", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_SHOOT | GBF_MAZE, 0,
+	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_MAZE | GBF_SHOOT, 0,
 	SNESGetZipName, snes_Wolf3djRomInfo, snes_Wolf3djRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
@@ -44892,7 +45894,7 @@ struct BurnDriver BurnDrvsnes_Wolfchild = {
 	512, 448, 4, 3
 };
 
-// Wolverine - Adamantium Rage (USA)
+// Wolverine: Adamantium Rage (USA)
 
 static struct BurnRomInfo snes_WolverineRomDesc[] = {
 	{ "Wolverine - Adamantium Rage (U)(1994)(Ljn).sfc", 2097152, 0x4e62d6bf, BRF_ESS | BRF_PRG },
@@ -44903,7 +45905,7 @@ STD_ROM_FN(snes_Wolverine)
 
 struct BurnDriver BurnDrvsnes_Wolverine = {
 	"snes_wolverine", NULL, NULL, NULL, "1994",
-	"Wolverine - Adamantium Rage (USA)\0", NULL, "Ljn", "SNES / Super Famicom",
+	"Wolverine: Adamantium Rage (USA)\0", NULL, "Ljn", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING, 1, HARDWARE_SNES, GBF_SCRFIGHT | GBF_PLATFORM, 0,
 	SNESGetZipName, snes_WolverineRomInfo, snes_WolverineRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -44911,7 +45913,7 @@ struct BurnDriver BurnDrvsnes_Wolverine = {
 	512, 448, 4, 3
 };
 
-// Wolverine - Adamantium Rage (Euro)
+// Wolverine: Adamantium Rage (Euro)
 
 static struct BurnRomInfo snes_WolverineeRomDesc[] = {
 	{ "Wolverine - Adamantium Rage (E)(1994)(Ljn).sfc", 2097152, 0x78fc0d86, BRF_ESS | BRF_PRG },
@@ -44922,7 +45924,7 @@ STD_ROM_FN(snes_Wolverinee)
 
 struct BurnDriver BurnDrvsnes_Wolverinee = {
 	"snes_wolverinee", "snes_wolverine", NULL, NULL, "1994",
-	"Wolverine - Adamantium Rage (Euro)\0", NULL, "Ljn", "SNES / Super Famicom",
+	"Wolverine: Adamantium Rage (Euro)\0", NULL, "Ljn", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_SCRFIGHT | GBF_PLATFORM, 0,
 	SNESGetZipName, snes_WolverineeRomInfo, snes_WolverineeRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -44930,7 +45932,7 @@ struct BurnDriver BurnDrvsnes_Wolverinee = {
 	512, 448, 4, 3
 };
 
-// Wolverine - Adamantium Rage (Japan)
+// Wolverine: Adamantium Rage (Japan)
 
 static struct BurnRomInfo snes_WolverinejRomDesc[] = {
 	{ "Wolverine - Adamantium Rage (J)(1994)(Ljn).sfc", 2097152, 0xd9119d9b, BRF_ESS | BRF_PRG },
@@ -44941,7 +45943,7 @@ STD_ROM_FN(snes_Wolverinej)
 
 struct BurnDriver BurnDrvsnes_Wolverinej = {
 	"snes_wolverinej", "snes_wolverine", NULL, NULL, "1994",
-	"Wolverine - Adamantium Rage (Japan)\0", NULL, "Ljn", "SNES / Super Famicom",
+	"Wolverine: Adamantium Rage (Japan)\0", NULL, "Ljn", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_SCRFIGHT | GBF_PLATFORM, 0,
 	SNESGetZipName, snes_WolverinejRomInfo, snes_WolverinejRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -45576,6 +46578,26 @@ struct BurnDriver BurnDrvsnes_Yogibeare = {
 	512, 448, 4, 3
 };
 
+// Yogi Bear ~ Ze Colmeia (Hack, Portuguese)
+// https://www.romhacking.net.br/index.php?topic=3549.0
+
+static struct BurnRomInfo snes_YogibeartpRomDesc[] = {
+	{ "Ze Colmeia PT-BR (2026)(Diegoshark).sfc", 2097152, 0xcf993734, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Yogibeartp)
+STD_ROM_FN(snes_Yogibeartp)
+
+struct BurnDriver BurnDrvsnes_Yogibeartp = {
+	"snes_yogibeartp", "snes_yogibear", NULL, NULL, "2026",
+	"Yogi Bear ~ Ze Colmeia (Hack, Portuguese)\0", NULL, "Diegoshark", "SNES / Super Famicom",
+	L"Yogi Bear ~ Z\u00e9 Colmeia (Hack, Portuguese)\0", NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
+	SNESGetZipName, snes_YogibeartpRomInfo, snes_YogibeartpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Yoshi's Cookie (USA)
 
 static struct BurnRomInfo snes_YoshicookieRomDesc[] = {
@@ -45690,7 +46712,7 @@ struct BurnDriver BurnDrvsnes_Yoshisafarie = {
 	512, 448, 4, 3
 };
 
-// Youkai Buster - Ruka no Daibouken (Japan)
+// Youkai Buster: Ruka no Daibouken (Japan)
 
 static struct BurnRomInfo snes_YoukaibustRomDesc[] = {
 	{ "Youkai Buster - Ruka no Daibouken (J)(1995)(Kadokawa Digital Ent.).sfc", 1048576, 0xe6d19429, BRF_ESS | BRF_PRG },
@@ -45701,8 +46723,8 @@ STD_ROM_FN(snes_Youkaibust)
 
 struct BurnDriver BurnDrvsnes_Youkaibust = {
 	"snes_youkaibust", "snes_jetsons", NULL, NULL, "1995",
-	"Youkai Buster - Ruka no Daibouken (Japan)\0", NULL, "Kadokawa Digital Ent.", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	"Youkai Buster: Ruka no Daibouken (Japan)\0", NULL, "Kadokawa Digital Ent.", "SNES / Super Famicom",
+	L"Youkai Buster: Ruka no Daibouken (Japan)\0\u5996\u602a\u30d0\u30b9\u30bf\u30fc \u30eb\u30ab\u306e\u5927\u5192\u967a\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
 	SNESGetZipName, snes_YoukaibustRomInfo, snes_YoukaibustRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
@@ -45747,7 +46769,7 @@ struct BurnDriver BurnDrvsnes_Youngmerline = {
 	512, 448, 4, 3
 };
 
-// Ys III - Wanderers from Ys (USA)
+// Ys III: Wanderers from Ys (USA)
 
 static struct BurnRomInfo snes_Ys3RomDesc[] = {
 	{ "Ys III - Wanderers from Ys (U)(1991)(Sammy).sfc", 1048576, 0x64a91e64, BRF_ESS | BRF_PRG },
@@ -45758,7 +46780,7 @@ STD_ROM_FN(snes_Ys3)
 
 struct BurnDriver BurnDrvsnes_Ys3 = {
 	"snes_ys3", NULL, NULL, NULL, "1991",
-	"Ys III - Wanderers from Ys (USA)\0", NULL, "Sammy", "SNES / Super Famicom",
+	"Ys III: Wanderers from Ys (USA)\0", NULL, "Sammy", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING, 1, HARDWARE_SNES, GBF_RPG, 0,
 	SNESGetZipName, snes_Ys3RomInfo, snes_Ys3RomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -45766,7 +46788,7 @@ struct BurnDriver BurnDrvsnes_Ys3 = {
 	512, 448, 4, 3
 };
 
-// Ys III - Wanderers from Ys (Japan)
+// Ys III: Wanderers from Ys (Japan)
 
 static struct BurnRomInfo snes_Ys3jRomDesc[] = {
 	{ "Ys III - Wanderers from Ys (J)(1991)(Tonkin House).sfc", 1048576, 0x8e39a006, BRF_ESS | BRF_PRG },
@@ -45777,7 +46799,7 @@ STD_ROM_FN(snes_Ys3j)
 
 struct BurnDriver BurnDrvsnes_Ys3j = {
 	"snes_ys3j", "snes_ys3", NULL, NULL, "1991",
-	"Ys III - Wanderers from Ys (Japan)\0", NULL, "Tonkin House", "SNES / Super Famicom",
+	"Ys III: Wanderers from Ys (Japan)\0", NULL, "Tonkin House", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_RPG, 0,
 	SNESGetZipName, snes_Ys3jRomInfo, snes_Ys3jRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -45785,7 +46807,26 @@ struct BurnDriver BurnDrvsnes_Ys3j = {
 	512, 448, 4, 3
 };
 
-// Ys IV - Mask of the Sun (Japan)
+// Ys III: Wanderers from Ys (Hack, Portuguese v1.4)
+// https://www.romhacking.net.br/index.php?topic=3615.0
+static struct BurnRomInfo snes_Ys3tpRomDesc[] = {
+	{ "Ys III - Wanderers from Ys PT-BR v1.4 (2026)(Hawksd).sfc", 1048576, 0x412df6ae, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Ys3tp)
+STD_ROM_FN(snes_Ys3tp)
+
+struct BurnDriver BurnDrvsnes_Ys3tp = {
+	"snes_ys3tp", "snes_ys3", NULL, NULL, "2026",
+	"Ys III: Wanderers from Ys (Hack, Portuguese v1.4)\0", NULL, "Hawksd", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_RPG, 0,
+	SNESGetZipName, snes_Ys3tpRomInfo, snes_Ys3tpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Ys IV: Mask of the Sun (Japan)
 
 static struct BurnRomInfo snes_Ys4jRomDesc[] = {
 	{ "Ys IV - Mask of the Sun (J)(1993)(Nihon Falcom).sfc", 1572864, 0xca7b4db9, BRF_ESS | BRF_PRG },
@@ -45796,7 +46837,7 @@ STD_ROM_FN(snes_Ys4j)
 
 struct BurnDriver BurnDrvsnes_Ys4j = {
 	"snes_ys4j", "snes_ys4te", NULL, NULL, "1993",
-	"Ys IV - Mask of the Sun\0", NULL, "Nihon Falcom", "SNES / Super Famicom",
+	"Ys IV: Mask of the Sun (Japan)\0", NULL, "Nihon Falcom", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_RPG, 0,
 	SNESGetZipName, snes_Ys4jRomInfo, snes_Ys4jRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -45804,7 +46845,7 @@ struct BurnDriver BurnDrvsnes_Ys4j = {
 	512, 448, 4, 3
 };
 
-// Ys IV - Mask of the Sun (Hack, English V2.10)
+// Ys IV: Mask of the Sun (Hack, English V2.10)
 // https://www.romhacking.net/translations/498/
 static struct BurnRomInfo snes_Ys4teRomDesc[] = {
 	{ "Ys IV - Mask of the Sun T-Eng V2.10 (2013)(Aeon Genesis).sfc", 1572864, 0x27577ec8, BRF_ESS | BRF_PRG },
@@ -45815,10 +46856,29 @@ STD_ROM_FN(snes_Ys4te)
 
 struct BurnDriver BurnDrvsnes_Ys4te = {
 	"snes_ys4te", NULL, NULL, NULL, "2013",
-	"Ys IV - Mask of the Sun (Hack, English V2.10)\0", NULL, "Aeon Genesis", "SNES / Super Famicom",
+	"Ys IV: Mask of the Sun (Hack, English V2.10)\0", NULL, "Aeon Genesis", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HACK, 1, HARDWARE_SNES, GBF_RPG, 0,
 	SNESGetZipName, snes_Ys4teRomInfo, snes_Ys4teRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Ys IV: Mask of the Sun (Hack, Portuguese v1.1)
+// https://www.romhacking.net.br/index.php?topic=3692.0
+static struct BurnRomInfo snes_Ys4tpRomDesc[] = {
+	{ "Ys IV - Mask of the Sun PT-BR v1.1 (2026)(Hawksd).sfc", 2097152, 0x90399682, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Ys4tp)
+STD_ROM_FN(snes_Ys4tp)
+
+struct BurnDriver BurnDrvsnes_Ys4tp = {
+	"snes_ys4tp", "snes_ys4te", NULL, NULL, "2026",
+	"Ys IV: Mask of the Sun (Hack, Portuguese v1.1)\0", NULL, "Hawksd", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_RPG, 0,
+	SNESGetZipName, snes_Ys4tpRomInfo, snes_Ys4tpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -45901,19 +46961,57 @@ struct BurnDriver BurnDrvsnes_Yuuyuuhak2tp = {
 
 // Yuu Yuu Hakusho: Tokubetsu Hen (Japan)
 
-static struct BurnRomInfo snes_YuuyuutokuRomDesc[] = {
+static struct BurnRomInfo snes_YuuyuutokujRomDesc[] = {
 	{ "Yuu Yuu Hakusho - Tokubetsu Hen (J)(1994)(Namcot).sfc", 2097152, 0x535cccac, BRF_ESS | BRF_PRG },
 };
 
-STD_ROM_PICK(snes_Yuuyuutoku)
-STD_ROM_FN(snes_Yuuyuutoku)
+STD_ROM_PICK(snes_Yuuyuutokuj)
+STD_ROM_FN(snes_Yuuyuutokuj)
 
-struct BurnDriver BurnDrvsnes_Yuuyuutoku = {
-	"snes_yuuyuutoku", NULL, NULL, NULL, "1994",
+struct BurnDriver BurnDrvsnes_Yuuyuutokuj = {
+	"snes_yuuyuutokuj", "snes_yuuyuutokute", NULL, NULL, "1994",
 	"Yuu Yuu Hakusho: Tokubetsu Hen (Japan)\0", NULL, "Namcot", "SNES / Super Famicom",
 	L"Yuu Yuu Hakusho: Tokubetsu Hen (Japan)\0\u5E7d\u904a\u767d\u66f8 \u7279\u5225\u7bc7\0", NULL, NULL, NULL,
-	BDF_GAME_WORKING, 2, HARDWARE_SNES, GBF_ADV | GBF_VSFIGHT, 0,
-	SNESGetZipName, snes_YuuyuutokuRomInfo, snes_YuuyuutokuRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_ADV | GBF_VSFIGHT, 0,
+	SNESGetZipName, snes_YuuyuutokujRomInfo, snes_YuuyuutokujRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Yu Yu Hakusho: Special Edition (Hack, English v1.1)
+
+static struct BurnRomInfo snes_YuuyuutokuteRomDesc[] = {
+	{ "Yu Yu Hakusho - Special Edition T-Eng v1.1 (2026)(maioni).sfc", 3678976, 0x735bbf45, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Yuuyuutokute)
+STD_ROM_FN(snes_Yuuyuutokute)
+
+struct BurnDriver BurnDrvsnes_Yuuyuutokute = {
+	"snes_yuuyuutokute", NULL, NULL, NULL, "2026",
+	"Yu Yu Hakusho: Special Edition (Hack, English v1.1)\0", NULL, "maioni", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HACK, 2, HARDWARE_SNES, GBF_ADV | GBF_VSFIGHT, 0,
+	SNESGetZipName, snes_YuuyuutokuteRomInfo, snes_YuuyuutokuteRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Yu Yu Hakusho: Edição Especial (Hack, Portuguese v2.2)
+// https://www.romhacking.net.br/index.php?topic=3497.0
+static struct BurnRomInfo snes_YuuyuutokutpRomDesc[] = {
+	{ "Yu Yu Hakusho - Edicao Especial PT-BR v2.2 (2026)(anondaniel).sfc", 4194304, 0x26cd3e45, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Yuuyuutokutp)
+STD_ROM_FN(snes_Yuuyuutokutp)
+
+struct BurnDriver BurnDrvsnes_Yuuyuutokutp = {
+	"snes_yuuyuutokutp", "snes_yuuyuutokute", NULL, NULL, "2026",
+	"Yu Yu Hakusho: Edicao Especial (Hack, Portuguese v2.2)\0", NULL, "anondaniel", "SNES / Super Famicom",
+	L"Yu Yu Hakusho: Edi\u00e7\u00e3o Especial (Hack, Portuguese v2.2)\0", NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_ADV | GBF_VSFIGHT, 0,
+	SNESGetZipName, snes_YuuyuutokutpRomInfo, snes_YuuyuutokutpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -45933,6 +47031,44 @@ struct BurnDriver BurnDrvsnes_Zeldanodensetsu = {
 	L"Zelda no Densetsu: Kamigami no Triforce (Japan)\0\u30bc\u30eb\u30c0\u306e\u4f1d\u8aac \u795e\u3005\u306e\u30c8\u30e9\u30a4\u30d5\u30a9\u30fc\u30b9\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_ACTION | GBF_ADV, 0,
 	SNESGetZipName, snes_ZeldanodensetsuRomInfo, snes_ZeldanodensetsuRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Zero 4 Champ RR (Japan)
+
+static struct BurnRomInfo snes_Zero4rrjRomDesc[] = {
+	{ "Zero 4 Champ RR (Japan)(1994)(Media Rings).sfc", 2097152, 0x48e9887f, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Zero4rrj)
+STD_ROM_FN(snes_Zero4rrj)
+
+struct BurnDriver BurnDrvsnes_Zero4rrj = {
+	"snes_zero4rrj", "snes_zero4rrte", NULL, NULL, "1994",
+	"Zero 4 Champ RR (Japan)\0", NULL, "Media Rings Corp.", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_ADV | GBF_RACING, 0,
+	SNESGetZipName, snes_Zero4rrjRomInfo, snes_Zero4rrjRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Zero 4 Champ RR (Hack, English)
+// https://github.com/lasombra49/zero4-champ-rr-english
+static struct BurnRomInfo snes_Zero4rrteRomDesc[] = {
+	{ "Zero 4 Champ RR T-Eng (2026)(lasombra49).sfc", 3145728, 0x11721198, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Zero4rrte)
+STD_ROM_FN(snes_Zero4rrte)
+
+struct BurnDriver BurnDrvsnes_Zero4rrte = {
+	"snes_zero4rrte", NULL, NULL, NULL, "2026",
+	"Zero 4 Champ RR (Hack, English)\0", NULL, "lasombra49", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HACK, 2, HARDWARE_SNES, GBF_ADV | GBF_RACING, 0,
+	SNESGetZipName, snes_Zero4rrteRomInfo, snes_Zero4rrteRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -46032,7 +47168,7 @@ struct BurnDriver BurnDrvsnes_Zombiese = {
 	512, 448, 4, 3
 };
 
-// Zool - Ninja of the Nth Dimension (USA)
+// Zool: Ninja of the Nth Dimension (USA)
 
 static struct BurnRomInfo snes_ZoolRomDesc[] = {
 	{ "Zool - Ninja of the Nth Dimension (U)(1993)(GameTek - Gremlin Graphics).sfc", 1048576, 0x3c10daf1, BRF_ESS | BRF_PRG },
@@ -46043,7 +47179,7 @@ STD_ROM_FN(snes_Zool)
 
 struct BurnDriver BurnDrvsnes_Zool = {
 	"snes_zool", NULL, NULL, NULL, "1993",
-	"Zool - Ninja of the Nth Dimension (USA)\0", NULL, "GameTek - Gremlin Graphics", "SNES / Super Famicom",
+	"Zool: Ninja of the Nth Dimension (USA)\0", NULL, "GameTek - Gremlin Graphics", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
 	SNESGetZipName, snes_ZoolRomInfo, snes_ZoolRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -46051,7 +47187,7 @@ struct BurnDriver BurnDrvsnes_Zool = {
 	512, 448, 4, 3
 };
 
-// Zool - Ninja of the Nth Dimension (Euro)
+// Zool: Ninja of the Nth Dimension (Euro)
 
 static struct BurnRomInfo snes_ZooleRomDesc[] = {
 	{ "Zool - Ninja of the Nth Dimension (E)(1993)(Gremlin Graphics).sfc", 1048576, 0x1188c64e, BRF_ESS | BRF_PRG },
@@ -46062,7 +47198,7 @@ STD_ROM_FN(snes_Zoole)
 
 struct BurnDriver BurnDrvsnes_Zoole = {
 	"snes_zoole", "snes_zool", NULL, NULL, "1993",
-	"Zool - Ninja of the Nth Dimension (Euro)\0", NULL, "Gremlin Graphics", "SNES / Super Famicom",
+	"Zool: Ninja of the Nth Dimension (Euro)\0", NULL, "Gremlin Graphics", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
 	SNESGetZipName, snes_ZooleRomInfo, snes_ZooleRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -46082,7 +47218,7 @@ STD_ROM_FN(snes_Zoolj)
 struct BurnDriver BurnDrvsnes_Zoolj = {
 	"snes_zoolj", "snes_zool", NULL, NULL, "1993",
 	"Zool no Yume Bouken (Japan)\0", NULL, "Infocom - Gremlin Graphics", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
+	L"Zool no Yume Bouken (Japan)\0\u30ba\u30fc\u30eb\u306e\u3086\u3081\u307c\u3046\u3051\u3093\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
 	SNESGetZipName, snes_ZooljRomInfo, snes_ZooljRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
@@ -46709,6 +47845,25 @@ struct BurnDriver BurnDrvsnes_2048 = {
 	512, 448, 4, 3
 };
 
+// 2048 Fibo+ (HB)
+// https://ditnera.itch.io/2048-fibo-plus
+static struct BurnRomInfo snes_2048fpRomDesc[] = {
+	{ "2048 Fibo+ (2026)(DiTnera).sfc", 131072, 0xa3e5b01c, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_2048fp)
+STD_ROM_FN(snes_2048fp)
+
+struct BurnDriver BurnDrvsnes_2048fp = {
+	"snes_2048fp", NULL, NULL, NULL, "2026",
+	"2048 Fibo+ (HB)\0", NULL, "DiTnera", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_PUZZLE, 0,
+	SNESGetZipName, snes_2048fpRomInfo, snes_2048fpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Alien Cat 2 Enhanced Edition (HB, v1.1)
 
 static struct BurnRomInfo snes_Aliencat2RomDesc[] = {
@@ -46914,6 +48069,44 @@ struct BurnDriver BurnDrvsnes_Badapple = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_DEMO | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_MISC, 0,
 	SNESGetZipName, snes_BadappleRomInfo, snes_BadappleRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Balance 67 (HB)
+// https://ditnera.itch.io/balance-67
+static struct BurnRomInfo snes_Balance67RomDesc[] = {
+	{ "Balance 67 (2026)(DiTnera).sfc", 131072, 0x1eca7b04, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Balance67)
+STD_ROM_FN(snes_Balance67)
+
+struct BurnDriver BurnDrvsnes_Balance67 = {
+	"snes_balance67", NULL, NULL, NULL, "2026",
+	"Balance 67 (HB)\0", NULL, "DiTnera", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_PUZZLE, 0,
+	SNESGetZipName, snes_Balance67RomInfo, snes_Balance67RomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Batida (HB)
+// https://ditnera.itch.io/batida
+static struct BurnRomInfo snes_BatidaRomDesc[] = {
+	{ "Batida (2026)(DiTnera).sfc", 262144, 0x379caf5f, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Batida)
+STD_ROM_FN(snes_Batida)
+
+struct BurnDriver BurnDrvsnes_Batida = {
+	"snes_batida", NULL, NULL, NULL, "2026",
+	"Batida (HB)\0", NULL, "DiTnera", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_PUZZLE, 0,
+	SNESGetZipName, snes_BatidaRomInfo, snes_BatidaRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -47127,6 +48320,25 @@ struct BurnDriver BurnDrvsnes_Chipschlg = {
 	512, 448, 4, 3
 };
 
+// Chivi Panic (HB)
+
+static struct BurnRomInfo snes_ChivipanicRomDesc[] = {
+	{ "Chivi Panic (2026)(Frosties).sfc", 2097152, 0xe125ff64, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Chivipanic)
+STD_ROM_FN(snes_Chivipanic)
+
+struct BurnDriver BurnDrvsnes_Chivipanic = {
+	"snes_chivipanic", NULL, NULL, NULL, "2026",
+	"Chivi Panic (HB)\0", NULL, "Frosties", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_ACTION | GBF_PUZZLE, 0,
+	SNESGetZipName, snes_ChivipanicRomInfo, snes_ChivipanicRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Chou Makaimura - Knight Artoria Edition (Hack, v1.2)
 // https://www.romhacking.net/hacks/9094/
 static struct BurnRomInfo snes_ChomakmurknightRomDesc[] = {
@@ -47203,7 +48415,26 @@ struct BurnDriver BurnDrvsnes_Classickong = {
 	512, 448, 4, 3
 };
 
-// Contra III - The Alien Wars - SA-1 (Hack, v1.2)
+// Cobra's Arc (English/Spanish) (HB, v0.6.1)
+
+static struct BurnRomInfo snes_CobrarcRomDesc[] = {
+	{ "Cobra's Arc EN-ES v0.6.1 (2026)(MaGic GaMes).sfc", 4194304, 0x49d484a6, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Cobrarc)
+STD_ROM_FN(snes_Cobrarc)
+
+struct BurnDriver BurnDrvsnes_Cobrarc = {
+	"snes_cobrarc", NULL, NULL, NULL, "2026",
+	"Cobra's Arc (English/Spanish) (HB, v0.6.1)\0", NULL, "MaGic GaMes", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_ADV, 0,
+	SNESGetZipName, snes_CobrarcRomInfo, snes_CobrarcRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Contra III: The Alien Wars - SA-1 (Hack, v1.2)
 // https://github.com/VitorVilela7/SA1-Root/tree/master/Contra-III
 static struct BurnRomInfo snes_Contraiiisa1RomDesc[] = {
 	{ "Contra III - The Alien Wars - SA-1 v1.2 (2022)(Vitor Vilela).sfc", 1048576, 0xff3ee176, BRF_ESS | BRF_PRG },
@@ -47214,7 +48445,7 @@ STD_ROM_FN(snes_Contraiiisa1)
 
 struct BurnDriver BurnDrvsnes_Contraiiisa1 = {
 	"snes_contraiiisa1", "snes_contraiii", NULL, NULL, "2022",
-	"Contra III - The Alien Wars - SA-1 (Hack, v1.2)\0", "SA-1 enhancement CPU", "Vitor Vilela", "SNES / Super Famicom",
+	"Contra III: The Alien Wars - SA-1 (Hack, v1.2)\0", "SA-1 enhancement CPU", "Vitor Vilela", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_PLATFORM | GBF_RUNGUN, 0,
 	SNESGetZipName, snes_Contraiiisa1RomInfo, snes_Contraiiisa1RomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -47241,7 +48472,7 @@ struct BurnDriver BurnDrvsnes_Cornbustpiko = {
 	512, 448, 4, 3
 };
 
-// Cosmo Gang - The Puzzle - Double Rotation (Hack)
+// Cosmo Gang: The Puzzle - Double Rotation (Hack)
 // https://www.romhacking.net/hacks/8158/
 static struct BurnRomInfo snes_CosmogangpzlhRomDesc[] = {
 	{ "Cosmo Gang - The Puzzle - Double Rotation (2023)(bankbank).sfc", 524288, 0x524ee83b, BRF_ESS | BRF_PRG },
@@ -47252,7 +48483,7 @@ STD_ROM_FN(snes_Cosmogangpzlh)
 
 struct BurnDriver BurnDrvsnes_Cosmogangpzlh = {
 	"snes_cosmogangpzlh", "snes_cosmogangpzlj", NULL, NULL, "2023",
-	"Cosmo Gang - The Puzzle - Double Rotation (Hack)\0", NULL, "bankbank", "SNES / Super Famicom",
+	"Cosmo Gang: The Puzzle - Double Rotation (Hack)\0", NULL, "bankbank", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_PUZZLE, 0,
 	SNESGetZipName, snes_CosmogangpzlhRomInfo, snes_CosmogangpzlhRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -47370,6 +48601,25 @@ struct BurnDriver BurnDrvsnes_Ccshockman0 = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE, 2, HARDWARE_SNES, GBF_SCRFIGHT | GBF_PLATFORM, 0,
 	SNESGetZipName, snes_Ccshockman0RomInfo, snes_Ccshockman0RomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Dangerous Dave (HB, v0.1)
+// https://ludufre.com/ports/
+static struct BurnRomInfo snes_DangdaveRomDesc[] = {
+	{ "Dangerous Dave v0.1 (2026)(ludufre).sfc", 1048576, 0x11333e54, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Dangdave)
+STD_ROM_FN(snes_Dangdave)
+
+struct BurnDriver BurnDrvsnes_Dangdave = {
+	"snes_dangdave", NULL, NULL, NULL, "2026",
+	"Dangerous Dave (HB, v0.1)\0", NULL, "ludufre", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
+	SNESGetZipName, snes_DangdaveRomInfo, snes_DangdaveRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -47621,6 +48871,44 @@ struct BurnDriver BurnDrvsnes_Dottieflowers = {
 	512, 448, 4, 3
 };
 
+// Dragon Ball Z: Super Butouden 3 - Story Mode (Hack, v1.1)
+// https://www.romhacking.net/hacks/10423/
+static struct BurnRomInfo snes_Dragballz3storyRomDesc[] = {
+	{ "Dragon Ball Z - Super Butouden 3 - Story Mode v1.1 (2026)(Midtown Games).sfc", 4194304, 0x9f29d899, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Dragballz3story)
+STD_ROM_FN(snes_Dragballz3story)
+
+struct BurnDriver BurnDrvsnes_Dragballz3story = {
+	"snes_dragballz3story", "snes_dragballz3ef", NULL, NULL, "2026",
+	"Dragon Ball Z: Super Butouden 3 - Story Mode (Hack, v1.1)\0", "Dual Language: English/Japanese", "Midtown Games", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_ADV | GBF_VSFIGHT, 0,
+	SNESGetZipName, snes_Dragballz3storyRomInfo, snes_Dragballz3storyRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Dreadroll (HB, v0.9.1)
+
+static struct BurnRomInfo snes_DreadrollRomDesc[] = {
+	{ "Dreadroll v0.9.1 (2026)(Moonlit Soft).sfc", 262144, 0xca07e02f, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Dreadroll)
+STD_ROM_FN(snes_Dreadroll)
+
+struct BurnDriver BurnDrvsnes_Dreadroll = {
+	"snes_dreadroll", NULL, NULL, NULL, "2026",
+	"Dreadroll (HB, v0.9.1)\0", NULL, "Moonlit Soft", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_PUZZLE, 0,
+	SNESGetZipName, snes_DreadrollRomInfo, snes_DreadrollRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // EarthBound Beginnings Remake (Hack, v1.2)
 // https://ebbr.neocities.org/
 static struct BurnRomInfo snes_EarthboundbrRomDesc[] = {
@@ -47655,6 +48943,25 @@ struct BurnDriver BurnDrvsnes_Earthboundgsb = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_RPG, 0,
 	SNESGetZipName, snes_EarthboundgsbRomInfo, snes_EarthboundgsbRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// ECHO (HB)
+// https://ditnera.itch.io/echo
+static struct BurnRomInfo snes_EchoRomDesc[] = {
+	{ "ECHO (2026)(DiTnera).sfc", 131072, 0x684427f6, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Echo)
+STD_ROM_FN(snes_Echo)
+
+struct BurnDriver BurnDrvsnes_Echo = {
+	"snes_echo", NULL, NULL, NULL, "2026",
+	"ECHO (HB)\0", NULL, "DiTnera", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_ACTION | GBF_MAZE, 0,
+	SNESGetZipName, snes_EchoRomInfo, snes_EchoRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -47888,6 +49195,63 @@ struct BurnDriver BurnDrvsnes_Ffight3te = {
 	512, 448, 4, 3
 };
 
+// Find 87 (HB, v3)
+// https://ditnera.itch.io/find87
+static struct BurnRomInfo snes_Find87RomDesc[] = {
+	{ "Find 87 v3 (2026)(DiTnera).sfc", 262144, 0x973cc7a2, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Find87)
+STD_ROM_FN(snes_Find87)
+
+struct BurnDriver BurnDrvsnes_Find87 = {
+	"snes_find87", NULL, NULL, NULL, "2026",
+	"Find 87 (HB, v3)\0", NULL, "DiTnera", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_PUZZLE, 0,
+	SNESGetZipName, snes_Find87RomInfo, snes_Find87RomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Find 87 (HB, v2)
+// https://ditnera.itch.io/find-87
+static struct BurnRomInfo snes_Find87v2RomDesc[] = {
+	{ "Find 87 v2 (2026)(DiTnera).sfc", 262144, 0x797eb82b, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Find87v2)
+STD_ROM_FN(snes_Find87v2)
+
+struct BurnDriver BurnDrvsnes_Find87v2 = {
+	"snes_find87v2", "snes_find87", NULL, NULL, "2026",
+	"Find 87 (HB, v2)\0", NULL, "DiTnera", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_PUZZLE, 0,
+	SNESGetZipName, snes_Find87v2RomInfo, snes_Find87v2RomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// FIO (HB)
+// https://ditnera.itch.io/fio
+static struct BurnRomInfo snes_FioRomDesc[] = {
+	{ "FIO (2026)(DiTnera).sfc", 262144, 0xc7f21be4, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Fio)
+STD_ROM_FN(snes_Fio)
+
+struct BurnDriver BurnDrvsnes_Fio = {
+	"snes_fio", NULL, NULL, NULL, "2026",
+	"FIO (HB)\0", NULL, "DiTnera", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
+	SNESGetZipName, snes_FioRomInfo, snes_FioRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Firewall (HB)
 // https://colpanic.itch.io/firewall-snes
 static struct BurnRomInfo snes_FirewallRomDesc[] = {
@@ -47979,6 +49343,45 @@ struct BurnDriver BurnDrvsnes_Fzeroml = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_RACING, 0,
 	SNESGetZipName, snes_FzeromlRomInfo, snes_FzeromlRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Ganbare! Daiku no Gen-san - FastROM (Hack)
+// https://www.patreon.com/Kandowontu/posts/ganbare-daiku-no-82033798
+static struct BurnRomInfo snes_DaikugensanfrRomDesc[] = {
+	{ "Ganbare! Daiku no Gen-san - FastROM (2023)(kandowontu).sfc", 1048576, 0xb6cc7c94, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Daikugensanfr)
+STD_ROM_FN(snes_Daikugensanfr)
+
+struct BurnDriver BurnDrvsnes_Daikugensanfr = {
+	"snes_daikugensanfr", "snes_daikugensante", NULL, NULL, "2023",
+	"Ganbare! Daiku no Gen-san - FastROM (Hack)\0", NULL, "kandowontu", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
+	SNESGetZipName, snes_DaikugensanfrRomInfo, snes_DaikugensanfrRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Ganbare! Daiku no Gen-san - FastROM (Hack, English)
+// https://www.patreon.com/Kandowontu/posts/ganbare-daiku-no-82033798
+// https://github.com/Retroplayingbcn/gen-san-sfc-english
+static struct BurnRomInfo snes_DaikugensanfrteRomDesc[] = {
+	{ "Ganbare! Daiku no Gen-san - FastROM T-Eng (2023-26)(kandowontu & Retroplaying BCN).sfc", 2097152, 0x579ba3de, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Daikugensanfrte)
+STD_ROM_FN(snes_Daikugensanfrte)
+
+struct BurnDriver BurnDrvsnes_Daikugensanfrte = {
+	"snes_daikugensanfrte", "snes_daikugensante", NULL, NULL, "2023-26",
+	"Ganbare! Daiku no Gen-san - FastROM (Hack, English)\0", NULL, "kandowontu & Retroplaying BCN", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
+	SNESGetZipName, snes_DaikugensanfrteRomInfo, snes_DaikugensanfrteRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -48382,18 +49785,18 @@ struct BurnDriver BurnDrvsnes_Jpark2redux = {
 	512, 448, 4, 3
 };
 
-// Jurl (HB, v0.5a)
+// Jurl (HB, v0.6a)
 // https://tonsomo.itch.io/jurl-super-nintendofamicom-edition
 static struct BurnRomInfo snes_JurlRomDesc[] = {
-	{ "Jurl v0.5a (2025)(Tonsomo Entertainment).sfc", 262144, 0xeccff965, BRF_ESS | BRF_PRG },
+	{ "Jurl v0.6a (2025-26)(Tonsomo Entertainment).sfc", 262144, 0xd38977f9, BRF_ESS | BRF_PRG },
 };
 
 STD_ROM_PICK(snes_Jurl)
 STD_ROM_FN(snes_Jurl)
 
 struct BurnDriver BurnDrvsnes_Jurl = {
-	"snes_jurl", NULL, NULL, NULL, "2025",
-	"Jurl (HB, v0.5a)\0", NULL, "Tonsomo Entertainment", "SNES / Super Famicom",
+	"snes_jurl", NULL, NULL, NULL, "2025-26",
+	"Jurl (HB, v0.6a)\0", NULL, "Tonsomo Entertainment", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_ACTION, 0,
 	SNESGetZipName, snes_JurlRomInfo, snes_JurlRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -48511,6 +49914,25 @@ struct BurnDriver BurnDrvsnes_Killinstee = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_KillinsteeRomInfo, snes_KillinsteeRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// KonKon Last Light (HB)
+
+static struct BurnRomInfo snes_KonkonRomDesc[] = {
+	{ "KonKon Last Light (2026)(Alex Herrity).sfc", 2097152, 0xe4d6d24c, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Konkon)
+STD_ROM_FN(snes_Konkon)
+
+struct BurnDriver BurnDrvsnes_Konkon = {
+	"snes_konkon", NULL, NULL, NULL, "2026",
+	"KonKon Last Light (HB)\0", "Super FX GSU-2 enhancement chip", "Alex Herrity", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
+	SNESGetZipName, snes_KonkonRomInfo, snes_KonkonRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -48762,6 +50184,25 @@ struct BurnDriver BurnDrvsnes_Magicalquestfr = {
 	512, 448, 4, 3
 };
 
+// Mars Lander (HB)
+
+static struct BurnRomInfo snes_MarslanderRomDesc[] = {
+	{ "Mars Lander (2026)(Frosties).sfc", 262144, 0xf384ead3, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Marslander)
+STD_ROM_FN(snes_Marslander)
+
+struct BurnDriver BurnDrvsnes_Marslander = {
+	"snes_marslander", NULL, NULL, NULL, "2026",
+	"Mars Lander (HB)\0", "Super FX GSU-2 enhancement chip", "Frosties", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_ACTION, 0,
+	SNESGetZipName, snes_MarslanderRomInfo, snes_MarslanderRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Marvel Super Heroes: War of the Gems Redux (Hack, v2.1)
 // https://romhackplaza.org/romhacks/marvel-super-heroes-in-war-of-the-gems-redux-super-nintendo-romhack
 static struct BurnRomInfo snes_MshwargemsrRomDesc[] = {
@@ -48777,6 +50218,25 @@ struct BurnDriver BurnDrvsnes_Mshwargemsr = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_SCRFIGHT | GBF_PLATFORM, 0,
 	SNESGetZipName, snes_MshwargemsrRomInfo, snes_MshwargemsrRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Mask, The - Definitive Edition (Hack, v1.1)
+// https://www.romhacking.net/hacks/10630/
+static struct BurnRomInfo snes_MaskdefedRomDesc[] = {
+	{ "Mask, The - Definitive Edition v1.1 (2026)(videogueime).sfc", 8388608, 0x47dc4c30, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Maskdefed)
+STD_ROM_FN(snes_Maskdefed)
+
+struct BurnDriver BurnDrvsnes_Maskdefed = {
+	"snes_maskdefed", "snes_mask", NULL, NULL, "2026",
+	"Mask, The - Definitive Edition (Hack, v1.1)\0", NULL, "videogueime", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
+	SNESGetZipName, snes_MaskdefedRomInfo, snes_MaskdefedRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -48872,6 +50332,25 @@ struct BurnDriver BurnDrvsnes_Megaman7re = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
 	SNESGetZipName, snes_Megaman7reRomInfo, snes_Megaman7reRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Mega Man VII: Ultimate Warriors (Hack, v2.4)
+// https://www.romhacking.net/hacks/10282/
+static struct BurnRomInfo snes_Megaman7uwRomDesc[] = {
+	{ "Mega Man VII - Ultimate Warriors v2.4 (2026)(Shadow501).sfc", 4194304, 0x1cf4f48e, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Megaman7uw)
+STD_ROM_FN(snes_Megaman7uw)
+
+struct BurnDriver BurnDrvsnes_Megaman7uw = {
+	"snes_megaman7uw", "snes_megaman7", NULL, NULL, "2026",
+	"Mega Man VII: Ultimate Warriors (Hack, v2.4)\0", NULL, "Shadow501", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
+	SNESGetZipName, snes_Megaman7uwRomInfo, snes_Megaman7uwRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -49085,6 +50564,25 @@ struct BurnDriver BurnDrvsnes_Miniquest = {
 	512, 448, 4, 3
 };
 
+// Mortal Kombat Arcade Edition (Hack, v1.2)
+// https://www.romhacking.net/hacks/10286/
+static struct BurnRomInfo snes_MkaeRomDesc[] = {
+	{ "Mortal Kombat Arcade Edition v1.2 (2026)(lord-amd).sfc", 4194304, 0x8a939c7b, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Mkae)
+STD_ROM_FN(snes_Mkae)
+
+struct BurnDriver BurnDrvsnes_Mkae = {
+	"snes_mkae", "snes_mk", NULL, NULL, "2026",
+	"Mortal Kombat Arcade Edition (Hack, v1.2)\0", NULL, "lord-amd", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
+	SNESGetZipName, snes_MkaeRomInfo, snes_MkaeRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Mortal Kombat - Blood Color Fix (Hack)
 // https://www.romhacking.net/hacks/2885/
 static struct BurnRomInfo snes_MkbcfRomDesc[] = {
@@ -49100,6 +50598,25 @@ struct BurnDriver BurnDrvsnes_Mkbcf = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_MkbcfRomInfo, snes_MkbcfRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Mortal Kombat II - Super Arcade Edition (Hack)
+// https://romhackplaza.org/romhacks/mortal-kombat-2-super-arcade-edition-snes-2
+static struct BurnRomInfo snes_MkiisaeRomDesc[] = {
+	{ "Mortal Kombat II - Super Arcade Edition (2026)(B-Zero TV).sfc", 4194304, 0x2faab208, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Mkiisae)
+STD_ROM_FN(snes_Mkiisae)
+
+struct BurnDriver BurnDrvsnes_Mkiisae = {
+	"snes_mkiisae", "snes_mkii", NULL, NULL, "2026",
+	"Mortal Kombat II - Super Arcade Edition (Hack)\0", NULL, "B-Zero TV", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
+	SNESGetZipName, snes_MkiisaeRomInfo, snes_MkiisaeRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -49138,6 +50655,25 @@ struct BurnDriver BurnDrvsnes_Mk3ne = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_Mk3neRomInfo, snes_Mk3neRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Mighty Morphin Power Rangers - Green Ranger Edition (Hack, v1.8)
+// https://www.romhacking.net/hacks/10237/
+static struct BurnRomInfo snes_MmprgreRomDesc[] = {
+	{ "Mighty Morphin Power Rangers - Green Ranger Edition v1.8 (2026)(matchaman).sfc", 4194304, 0x6a78f4bc, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Mmprgre)
+STD_ROM_FN(snes_Mmprgre)
+
+struct BurnDriver BurnDrvsnes_Mmprgre = {
+	"snes_mmprgre", "snes_mmpr", NULL, NULL, "2026",
+	"Mighty Morphin Power Rangers - Green Ranger Edition (Hack, v1.8)\0", NULL, "matchaman", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_SCRFIGHT, 0,
+	SNESGetZipName, snes_MmprgreRomInfo, snes_MmprgreRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -49237,6 +50773,25 @@ struct BurnDriver BurnDrvsnes_Musclebomberac = {
 	512, 448, 4, 3
 };
 
+// Navy Seals (HB)
+
+static struct BurnRomInfo snes_NavysealsRomDesc[] = {
+	{ "Navy Seals (2026)(MaGic GaMes).sfc", 2097152, 0xdfce6f09, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Navyseals)
+STD_ROM_FN(snes_Navyseals)
+
+struct BurnDriver BurnDrvsnes_Navyseals = {
+	"snes_navyseals", NULL, NULL, NULL, "2026",
+	"Navy Seals (HB)\0", NULL, "MaGic GaMes", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_PLATFORM | GBF_RUNGUN, 0,
+	SNESGetZipName, snes_NavysealsRomInfo, snes_NavysealsRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Neko Tako (HB)
 
 static struct BurnRomInfo snes_NekotacoRomDesc[] = {
@@ -49252,6 +50807,25 @@ struct BurnDriver BurnDrvsnes_Nekotaco = {
 	L"Neko Tako (HB)\0\u306d\u3053\u305f\u3053\0", NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
 	SNESGetZipName, snes_NekotacoRomInfo, snes_NekotacoRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Nemeshit (HB)
+// https://keefbaker.itch.io/nemeshit
+static struct BurnRomInfo snes_NemeshitRomDesc[] = {
+	{ "Nemeshit (2026)(Clankerbast Software).sfc", 4194304, 0x388fea7c, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Nemeshit)
+STD_ROM_FN(snes_Nemeshit)
+
+struct BurnDriver BurnDrvsnes_Nemeshit = {
+	"snes_nemeshit", NULL, NULL, NULL, "2026",
+	"Nemeshit (HB)\0", NULL, "Clankerbast Software", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_HORSHOOT, 0,
+	SNESGetZipName, snes_NemeshitRomInfo, snes_NemeshitRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -49407,6 +50981,25 @@ struct BurnDriver BurnDrvsnes_Othercastle2 = {
 	512, 448, 4, 3
 };
 
+// Outlander - SA-1 improvement (Hack)
+// https://github.com/satelliteoflove/outlander-improvement/releases/tag/v1.0
+static struct BurnRomInfo snes_Outlandersa1RomDesc[] = {
+	{ "Outlander - SA-1 improvement (2026)(Satellite of Love).sfc", 4194304, 0x6f701fee, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Outlandersa1)
+STD_ROM_FN(snes_Outlandersa1)
+
+struct BurnDriver BurnDrvsnes_Outlandersa1 = {
+	"snes_outlandersa1", "snes_outlander", NULL, NULL, "2026",
+	"Outlander - SA-1 improvement (Hack)\0", "SA-1 enhancement CPU", "Satellite of Love", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_RACING | GBF_RUNGUN, 0,
+	SNESGetZipName, snes_Outlandersa1RomInfo, snes_Outlandersa1RomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Parodius: Non-Sense Fantasy - FastROM (Euro) (Hack, v1.04)
 // https://www.patreon.com/posts/parodius-non-e-80296776
 static struct BurnRomInfo snes_ParodiusefrRomDesc[] = {
@@ -49483,6 +51076,25 @@ struct BurnDriver BurnDrvsnes_Pitfallvcs = {
 	512, 448, 4, 3
 };
 
+// Pocket Gravity (HB)
+// https://ditnera.itch.io/pocket-gravity
+static struct BurnRomInfo snes_PocketgravityRomDesc[] = {
+	{ "Pocket Gravity (2026)(DiTnera).sfc", 131072, 0x1f174fa8, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Pocketgravity)
+STD_ROM_FN(snes_Pocketgravity)
+
+struct BurnDriver BurnDrvsnes_Pocketgravity = {
+	"snes_pocketgravity", NULL, NULL, NULL, "2026",
+	"Pocket Gravity (HB)\0", NULL, "DiTnera", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_PUZZLE, 0,
+	SNESGetZipName, snes_PocketgravityRomInfo, snes_PocketgravityRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Prince of Persia Restoration (Hack)
 // https://www.romhacking.net/hacks/3603/
 static struct BurnRomInfo snes_PrincepersiarRomDesc[] = {
@@ -49496,7 +51108,7 @@ struct BurnDriver BurnDrvsnes_Princepersiar = {
 	"snes_princepersiar", "snes_princepersia", NULL, NULL, "2017",
 	"Prince of Persia Restoration (Hack)\0", NULL, "SCD", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_PLATFORM | GBF_ADV, 0,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_ADV | GBF_PLATFORM, 0,
 	SNESGetZipName, snes_PrincepersiarRomInfo, snes_PrincepersiarRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
@@ -49578,7 +51190,7 @@ struct BurnDriver BurnDrvsnes_Rambisrevenge = {
 	512, 448, 4, 3
 };
 
-// Ranma 1/2 - Chougi Ranbu Hen (Hack, Framerate Imp. v1.4)
+// Ranma 1/2: Chougi Ranbu Hen (Hack, Framerate Imp. v1.4)
 // https://romhackplaza.org/romhacks/ranma-1-2-chougi-ranbu-hen-big-framerate-improvement-snes/
 static struct BurnRomInfo snes_Ranmahb2jfrRomDesc[] = {
 	{ "Ranma 1-2 - Chougi Ranbu Hen frameratehack v1.4 (2024)(Upsilandre).sfc", 4194304, 0x1705415f, BRF_ESS | BRF_PRG },
@@ -49589,7 +51201,7 @@ STD_ROM_FN(snes_Ranmahb2jfr)
 
 struct BurnDriver BurnDrvsnes_Ranmahb2jfr = {
 	"snes_ranmahb2jfr", "snes_ranmahb2te", NULL, NULL, "2024",
-	"Ranma 1/2 - Chougi Ranbu Hen (Hack, Framerate Imp. v1.4)\0", NULL, "Upsilandre", "SNES / Super Famicom",
+	"Ranma 1/2: Chougi Ranbu Hen (Hack, Framerate Imp. v1.4)\0", NULL, "Upsilandre", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_Ranmahb2jfrRomInfo, snes_Ranmahb2jfrRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -49597,7 +51209,7 @@ struct BurnDriver BurnDrvsnes_Ranmahb2jfr = {
 	512, 448, 4, 3
 };
 
-// Ranma 1/2 - Hard Battle II - Super Move Hustle (Hack, English v1.10 + Framerate Imp. v1.4)
+// Ranma 1/2: Hard Battle II - Super Move Hustle (Hack, English v1.10 + Framerate Imp. v1.4)
 // https://www.romhacking.net/translations/3516/
 // https://romhackplaza.org/romhacks/ranma-1-2-chougi-ranbu-hen-big-framerate-improvement-snes/
 static struct BurnRomInfo snes_Ranmahb2tefrRomDesc[] = {
@@ -49609,10 +51221,29 @@ STD_ROM_FN(snes_Ranmahb2tefr)
 
 struct BurnDriver BurnDrvsnes_Ranmahb2tefr = {
 	"snes_ranmahb2tefr", "snes_ranmahb2te", NULL, NULL, "2024",
-	"Ranma 1/2 - Hard Battle II - Super Move Hustle (Hack, English v1.10 + Framerate Imp. v1.4)\0", NULL, "Dynamic-Designs - Upsilandre", "SNES / Super Famicom",
+	"Ranma 1/2: Hard Battle II - Super Move Hustle (Hack, English v1.10 + Framerate Imp. v1.4)\0", NULL, "Dynamic-Designs - Upsilandre", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_Ranmahb2tefrRomInfo, snes_Ranmahb2tefrRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Rastan (HB)
+
+static struct BurnRomInfo snes_RastanRomDesc[] = {
+	{ "Rastan (2026)(MaGic GaMes).sfc", 4194304, 0x080ce3d6, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Rastan)
+STD_ROM_FN(snes_Rastan)
+
+struct BurnDriver BurnDrvsnes_Rastan = {
+	"snes_rastan", NULL, NULL, NULL, "2026",
+	"Rastan (HB)\0", NULL, "MaGic GaMes", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_PLATFORM | GBF_SCRFIGHT, 0,
+	SNESGetZipName, snes_RastanRomInfo, snes_RastanRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -49651,6 +51282,25 @@ struct BurnDriver BurnDrvsnes_Returndoubledragonev = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING, 2, HARDWARE_SNES, GBF_SCRFIGHT, 0,
 	SNESGetZipName, snes_ReturndoubledragonevRomInfo, snes_ReturndoubledragonevRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Return of Double Dragon PLUS (Hack, v0.9)
+// https://romhackplaza.org/romhacks/super-double-dragon-return-of-the-double-dragon-plus-super-nintendo-romhack
+static struct BurnRomInfo snes_ReturndoubledragonpRomDesc[] = {
+	{ "Return of Double Dragon PLUS v0.9 (2026)(Jackic).sfc", 2097152, 0x62d3188c, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Returndoubledragonp)
+STD_ROM_FN(snes_Returndoubledragonp)
+
+struct BurnDriver BurnDrvsnes_Returndoubledragonp = {
+	"snes_returndoubledragonp", "snes_returndoubledragonev", NULL, NULL, "2026",
+	"Return of Double Dragon PLUS (Hack, v0.9)\0", NULL, "Jackic", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_SCRFIGHT, 0,
+	SNESGetZipName, snes_ReturndoubledragonpRomInfo, snes_ReturndoubledragonpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -50054,10 +51704,48 @@ struct BurnDriver BurnDrvsnes_Secretmanaplus = {
 	512, 448, 4, 3
 };
 
+// Street Fighter Alpha (HB, v0.979)
+
+static struct BurnRomInfo snes_SfalphaRomDesc[] = {
+	{ "Street Fighter Alpha v0.979 (2026)(Retro.Refactor).sfc", 8388608, 0x76e8ffab, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Sfalpha)
+STD_ROM_FN(snes_Sfalpha)
+
+struct BurnDriver BurnDrvsnes_Sfalpha = {
+	"snes_sfalpha", NULL, NULL, NULL, "2026",
+	"Street Fighter Alpha (HB, v0.979)\0", "S-DD1 enhancement chip", "Retro.Refactor", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW | BDF_HACK, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
+	SNESGetZipName, snes_SfalphaRomInfo, snes_SfalphaRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Street Fighter Alpha 2 (Hack, Lightweight Freeze Fix)
+// https://www.romhacking.net/hacks/9837/
+static struct BurnRomInfo snes_Sfalpha2lffRomDesc[] = {
+	{ "Street Fighter Alpha 2 (Lightweight Freeze Fix)(2026)(Gizaha & Grom).sfc", 4194304, 0x7ea8cf67, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Sfalpha2lff)
+STD_ROM_FN(snes_Sfalpha2lff)
+
+struct BurnDriver BurnDrvsnes_Sfalpha2lff = {
+	"snes_sfalpha2lff", "snes_sfalpha2", NULL, NULL, "2026",
+	"Street Fighter Alpha 2 (Hack, Lightweight Freeze Fix)\0", "S-DD1 enhancement chip", "Gizaha & Grom", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HACK | BDF_CLONE, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
+	SNESGetZipName, snes_Sfalpha2lffRomInfo, snes_Sfalpha2lffRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Shockman Zero (World)
 
 static struct BurnRomInfo snes_Shockman0RomDesc[] = {
-	{ "Shockman Zero (W) (1997-2024)(Extreme - Retro-bit).sfc", 2097152, 0xfcb661e6, BRF_ESS | BRF_PRG },
+	{ "Shockman Zero (W)(1997-2024)(Extreme - Retro-bit).sfc", 2097152, 0xfcb661e6, BRF_ESS | BRF_PRG },
 };
 
 STD_ROM_PICK(snes_Shockman0)
@@ -50455,6 +52143,25 @@ struct BurnDriver BurnDrvsnes_Squawksedition = {
 	512, 448, 4, 3
 };
 
+// Super Street Fighter II Turbo (Hack, v1.3)
+// https://www.romhacking.net/reviews/13954
+static struct BurnRomInfo snes_Ssf2turboRomDesc[] = {
+	{ "Super Street Fighter II Turbo v1.3 (2026)(richpimp).sfc", 8388608, 0x412e6d7f, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Ssf2turbo)
+STD_ROM_FN(snes_Ssf2turbo)
+
+struct BurnDriver BurnDrvsnes_Ssf2turbo = {
+	"snes_ssf2turbo", "snes_ssf2", NULL, NULL, "2026",
+	"Super Street Fighter II Turbo (Hack, v1.3)\0", NULL, "richpimp", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HOMEBREW, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
+	SNESGetZipName, snes_Ssf2turboRomInfo, snes_Ssf2turboRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Star Fox EX (Hack, v1.11.02b)
 // https://romhackplaza.org/romhacks/star-fox-ex-super-nintendo-romhack
 static struct BurnRomInfo snes_starfoxexRomDesc[] = {
@@ -50607,6 +52314,26 @@ struct BurnDriver BurnDrvsnes_starfox2fx3j = {
 	512, 448, 4, 3
 };
 
+// Star Fox Collection FX3 (Hack, v1.0.1)
+// https://romhackplaza.org/romhacks/starfox-collection-sf12exweekend-super-nintendo-romhack
+// GSU‑3
+static struct BurnRomInfo snes_starfoxcfx3RomDesc[] = {
+	{ "Star Fox Collection FX3 v1.0.1 (2026)(kandowontu).sfc", 4194304, 0x97b253ab, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_starfoxcfx3)
+STD_ROM_FN(snes_starfoxcfx3)
+
+struct BurnDriver BurnDrvsnes_starfoxcfx3 = {
+	"snes_starfoxcfx3", NULL, NULL, NULL, "2026",
+	"Star Fox Collection FX3 (Hack, v1.0.1)\0", "Super FX GSU-3 enhancement chip", "kandowontu", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HACK, 1, HARDWARE_SNES, GBF_SHOOT, 0,
+	SNESGetZipName, snes_starfoxcfx3RomInfo, snes_starfoxcfx3RomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Steel Talons - FastROM (Hack)
 // https://www.patreon.com/posts/steel-talons-fix-79800713
 static struct BurnRomInfo snes_SteeltalonsfrRomDesc[] = {
@@ -50645,21 +52372,21 @@ struct BurnDriver BurnDrvsnes_Stoneprotpiko = {
 	512, 448, 4, 3
 };
 
-// Street Fighter Alpha 2 (Lightweight Freeze Fix) (Hack)
-// https://www.romhacking.net/hacks/9837/
-static struct BurnRomInfo snes_Sfalpha2lffRomDesc[] = {
-	{ "Street Fighter Alpha 2 (Lightweight Freeze Fix) (2026)(Gizaha & Grom).sfc", 4194304, 0x7ea8cf67, BRF_ESS | BRF_PRG },
+// Supaplex (HB, v0.4)
+// https://ludufre.com/ports/
+static struct BurnRomInfo snes_SupaplexRomDesc[] = {
+	{ "Supaplex v0.4 (2026)(ludufre).sfc", 4194304, 0x53ac956d, BRF_ESS | BRF_PRG },
 };
 
-STD_ROM_PICK(snes_Sfalpha2lff)
-STD_ROM_FN(snes_Sfalpha2lff)
+STD_ROM_PICK(snes_Supaplex)
+STD_ROM_FN(snes_Supaplex)
 
-struct BurnDriver BurnDrvsnes_Sfalpha2lff = {
-	"snes_sfalpha2lff", "snes_sfalpha2", NULL, NULL, "2026",
-	"Street Fighter Alpha 2 (Lightweight Freeze Fix) (Hack)\0", "S-DD1 enhancement chip", "Gizaha & Grom", "SNES / Super Famicom",
+struct BurnDriver BurnDrvsnes_Supaplex = {
+	"snes_supaplex", NULL, NULL, NULL, "2026",
+	"Supaplex (HB, v0.4)\0", "SA-1 enhancement CPU", "ludufre", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING | BDF_HACK | BDF_CLONE, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
-	SNESGetZipName, snes_Sfalpha2lffRomInfo, snes_Sfalpha2lffRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_ACTION | GBF_MAZE, 0,
+	SNESGetZipName, snes_SupaplexRomInfo, snes_SupaplexRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -50698,6 +52425,25 @@ struct BurnDriver BurnDrvsnes_Supblocksock = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_PUZZLE, 0,
 	SNESGetZipName, snes_SupblocksockRomInfo, snes_SupblocksockRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Super Castlevania IV Co-Op (Hack, v1.01)
+// https://www.romhacking.net/hacks/10249/
+static struct BurnRomInfo snes_Supercastlevania4coRomDesc[] = {
+	{ "Super Castlevania IV Co-Op - SA-1 v1.01 (2026)(MateriaShrine).sfc", 3145728, 0x3ccc0afc, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Supercastlevania4co)
+STD_ROM_FN(snes_Supercastlevania4co)
+
+struct BurnDriver BurnDrvsnes_Supercastlevania4co = {
+	"snes_supercastlevania4co", "snes_supercastlevania4", NULL, NULL, "2026",
+	"Super Castlevania IV Co-Op (Hack, v1.01)\0", "SA-1 enhancement CPU", "MateriaShrine", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_PLATFORM | GBF_SCRFIGHT, 0,
+	SNESGetZipName, snes_Supercastlevania4coRomInfo, snes_Supercastlevania4coRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -50755,6 +52501,44 @@ struct BurnDriver BurnDrvsnes_Supercastlevania4uh = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_SCRFIGHT | GBF_PLATFORM, 0,
 	SNESGetZipName, snes_Supercastlevania4uhRomInfo, snes_Supercastlevania4uhRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Super Digger (HB)
+
+static struct BurnRomInfo snes_SuperdiggerRomDesc[] = {
+	{ "Super Digger (2026)(MaGic GaMes).sfc", 4194304, 0xb7db83a8, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Superdigger)
+STD_ROM_FN(snes_Superdigger)
+
+struct BurnDriver BurnDrvsnes_Superdigger = {
+	"snes_superdigger", NULL, NULL, NULL, "2026",
+	"Super Digger (HB)\0", NULL, "MaGic GaMes", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 2, HARDWARE_SNES, GBF_ACTION | GBF_MAZE, 0,
+	SNESGetZipName, snes_SuperdiggerRomInfo, snes_SuperdiggerRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Super Double Dragon PLUS (Hack, v0.9)
+// https://romhackplaza.org/romhacks/super-double-dragon-return-of-the-double-dragon-plus-super-nintendo-romhack
+static struct BurnRomInfo snes_SuperdoubledragonpRomDesc[] = {
+	{ "Super Double Dragon PLUS v0.9 (2026)(Jackic).sfc", 2097152, 0x60e7aa93, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Superdoubledragonp)
+STD_ROM_FN(snes_Superdoubledragonp)
+
+struct BurnDriver BurnDrvsnes_Superdoubledragonp = {
+	"snes_superdoubledragonp", "snes_returndoubledragonev", NULL, NULL, "2026",
+	"Super Double Dragon PLUS (Hack, v0.9)\0", NULL, "Jackic", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_SCRFIGHT, 0,
+	SNESGetZipName, snes_SuperdoubledragonpRomInfo, snes_SuperdoubledragonpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -50949,10 +52733,10 @@ struct BurnDriver BurnDrvsnes_Supermetroidxf = {
 	512, 448, 4, 3
 };
 
-// Super Mario Kart - Fullscreen Edition (Hack, v1.5)
+// Super Mario Kart - Fullscreen Edition (Hack, v2.0)
 // https://www.romhacking.net/hacks/10083/
 static struct BurnRomInfo snes_SupermkartfseRomDesc[] = {
-	{ "Super Mario Kart - Fullscreen Edition v1.5 (2026)(Psicopompo).sfc", 1048576, 0x6af5145e, BRF_ESS | BRF_PRG },
+	{ "Super Mario Kart - Fullscreen Edition v2.0 (2026)(Psicopompo).sfc", 1048576, 0xe9b8c210, BRF_ESS | BRF_PRG },
 };
 
 STDROMPICKEXT(snes_Supermkartfse, snes_Supermkartfse, snes_dsp1b)
@@ -50960,7 +52744,7 @@ STD_ROM_FN(snes_Supermkartfse)
 
 struct BurnDriver BurnDrvsnes_Supermkartfse = {
 	"snes_supermkartfse", "snes_supermkart", "snes_dsp1b", NULL, "2026",
-	"Super Mario Kart - Fullscreen Edition (Hack, v1.5)\0", "DSP-1B enhancement chip", "Psicopompo", "SNES / Super Famicom",
+	"Super Mario Kart - Fullscreen Edition (Hack, v2.0)\0", "DSP-1B enhancement chip", "Psicopompo", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_RACING, 0,
 	SNESGetZipName, snes_SupermkartfseRomInfo, snes_SupermkartfseRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
@@ -51021,25 +52805,6 @@ struct BurnDriver BurnDrvsnes_Superspongekart = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_RACING, 0,
 	SNESGetZipName, snes_SuperspongekartRomInfo, snes_SuperspongekartRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
-	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
-	512, 448, 4, 3
-};
-
-// Super Ninja Kid 'Legendary Ninja Collection' (USA)
-
-static struct BurnRomInfo snes_SupninjakidRomDesc[] = {
-	{ "Super Ninja Kid - Legendary Ninja Collection (U)(2023)(Jaleco).sfc", 1048576, 0x8e122404, BRF_ESS | BRF_PRG },
-};
-
-STD_ROM_PICK(snes_Supninjakid)
-STD_ROM_FN(snes_Supninjakid)
-
-struct BurnDriver BurnDrvsnes_Supninjakid = {
-	"snes_supninjakid", NULL, NULL, NULL, "2023",
-	"Super Ninja Kid 'Legendary Ninja Collection' (USA)\0", NULL, "Jaleco", "SNES / Super Famicom",
-	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING, 2, HARDWARE_SNES, GBF_PLATFORM, 0,
-	SNESGetZipName, snes_SupninjakidRomInfo, snes_SupninjakidRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -51139,6 +52904,25 @@ struct BurnDriver BurnDrvsnes_Superthor = {
 	512, 448, 4, 3
 };
 
+// Super Tourmalet (HB)
+
+static struct BurnRomInfo snes_SupertourRomDesc[] = {
+	{ "Super Tourmalet (2026)(Frosties).sfc", 524288, 0x0786718b, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Supertour)
+STD_ROM_FN(snes_Supertour)
+
+struct BurnDriver BurnDrvsnes_Supertour = {
+	"snes_supertour", NULL, NULL, NULL, "2026",
+	"Super Tourmalet (HB)\0", NULL, "Frosties", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_SPORTSMISC, 0,
+	SNESGetZipName, snes_SupertourRomInfo, snes_SupertourRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Super Turrican 2 Special Edition (USA)
 
 static struct BurnRomInfo snes_Superturrican2seRomDesc[] = {
@@ -51177,6 +52961,25 @@ struct BurnDriver BurnDrvsnes_Superturricandc = {
 	512, 448, 4, 3
 };
 
+// Super Ninja Kid 'Legendary Ninja Collection' (USA)
+
+static struct BurnRomInfo snes_SupninjakidRomDesc[] = {
+	{ "Super Ninja Kid - Legendary Ninja Collection (U)(2023)(Jaleco).sfc", 1048576, 0x8e122404, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Supninjakid)
+STD_ROM_FN(snes_Supninjakid)
+
+struct BurnDriver BurnDrvsnes_Supninjakid = {
+	"snes_supninjakid", NULL, NULL, NULL, "2023",
+	"Super Ninja Kid 'Legendary Ninja Collection' (USA)\0", NULL, "Jaleco", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING, 2, HARDWARE_SNES, GBF_PLATFORM, 0,
+	SNESGetZipName, snes_SupninjakidRomInfo, snes_SupninjakidRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Super Sudoku World (HB, v1.1)
 
 static struct BurnRomInfo snes_SupsudokuRomDesc[] = {
@@ -51192,6 +52995,25 @@ struct BurnDriver BurnDrvsnes_Supsudoku = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_PUZZLE, 0,
 	SNESGetZipName, snes_SupsudokuRomInfo, snes_SupsudokuRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Super Virtua Fighter (HB, v2.1)
+
+static struct BurnRomInfo snes_SupvirtuafightRomDesc[] = {
+	{ "Super Virtua Fighter v2.1 (2026)(Retro Lab).sfc", 2097152, 0xf7f07820, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Supvirtuafight)
+STD_ROM_FN(snes_Supvirtuafight)
+
+struct BurnDriver BurnDrvsnes_Supvirtuafight = {
+	"snes_supvirtuafight", NULL, NULL, NULL, "2026",
+	"Super Virtua Fighter (HB, v2.1)\0", "Super FX GSU-2 enhancement chip", "Retro Lab", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
+	SNESGetZipName, snes_SupvirtuafightRomInfo, snes_SupvirtuafightRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -51425,6 +53247,158 @@ struct BurnDriver BurnDrvsnes_Tmntsf2t = {
 	512, 448, 4, 3
 };
 
+// Toki - Arcade Conversion (HB)
+
+static struct BurnRomInfo snes_TokiacRomDesc[] = {
+	{ "Toki - Arcade Conversion (2026)(MaGic GaMes).sfc", 4194304, 0x7cd33f27, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Tokiac)
+STD_ROM_FN(snes_Tokiac)
+
+struct BurnDriver BurnDrvsnes_Tokiac = {
+	"snes_tokiac", NULL, NULL, NULL, "2026",
+	"Toki - Arcade Conversion (HB)\0", NULL, "MaGic GaMes", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
+	SNESGetZipName, snes_TokiacRomInfo, snes_TokiacRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Top Gear - Fullscreen Edition (Hack, v1.2)
+// https://www.romhacking.net/hacks/10367/
+static struct BurnRomInfo snes_TopgearfeRomDesc[] = {
+	{ "Top Gear - Fullscreen Edition - SA-1 v1.2 (2026)(Psicopompo).sfc", 1048576, 0xcdf8fc04, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Topgearfe)
+STD_ROM_FN(snes_Topgearfe)
+
+struct BurnDriver BurnDrvsnes_Topgearfe = {
+	"snes_topgearfe", "snes_topgear", NULL, NULL, "2026",
+	"Top Gear - Fullscreen Edition (Hack, v1.2)\0", "SA-1 enhancement CPU", "Psicopompo", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_RACING, 0,
+	SNESGetZipName, snes_TopgearfeRomInfo, snes_TopgearfeRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Trials of Mana (English) (World, Rev. 1)
+
+static struct BurnRomInfo snes_TrialsmanaenRomDesc[] = {
+	{ "Trials of Mana (W, EN)(Rev 1)(1995-2019)(Square).sfc", 6291456, 0x173e6097, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Trialsmanaen)
+STD_ROM_FN(snes_Trialsmanaen)
+
+struct BurnDriver BurnDrvsnes_Trialsmanaen = {
+	"snes_trialsmanaen", NULL, NULL, NULL, "1995-2019",
+	"Trials of Mana (English) (World, Rev. 1)\0", "Collection of Mana", "Square", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING, 1, HARDWARE_SNES, GBF_ACTION | GBF_RPG, 0,
+	SNESGetZipName, snes_TrialsmanaenRomInfo, snes_TrialsmanaenRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Trials of Mana (German) (World, Rev. 1)
+
+static struct BurnRomInfo snes_TrialsmanadeRomDesc[] = {
+	{ "Trials of Mana (W, DE)(Rev 1)(1995-2019)(Square).sfc", 6291456, 0x534df838, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Trialsmanade)
+STD_ROM_FN(snes_Trialsmanade)
+
+struct BurnDriver BurnDrvsnes_Trialsmanade = {
+	"snes_trialsmanade", "snes_trialsmanaen", NULL, NULL, "1995-2019",
+	"Trials of Mana (German) (World, Rev. 1)\0", "Collection of Mana", "Square", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_ACTION | GBF_RPG, 0,
+	SNESGetZipName, snes_TrialsmanadeRomInfo, snes_TrialsmanadeRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Trials of Mana (Spanish) (World, Rev. 1)
+
+static struct BurnRomInfo snes_TrialsmanaesRomDesc[] = {
+	{ "Trials of Mana (W, ES)(Rev 1)(1995-2019)(Square).sfc", 6291456, 0x593cd548, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Trialsmanaes)
+STD_ROM_FN(snes_Trialsmanaes)
+
+struct BurnDriver BurnDrvsnes_Trialsmanaes = {
+	"snes_trialsmanaes", "snes_trialsmanaen", NULL, NULL, "1995-2019",
+	"Trials of Mana (Spanish) (World, Rev. 1)\0", "Collection of Mana", "Square", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_ACTION | GBF_RPG, 0,
+	SNESGetZipName, snes_TrialsmanaesRomInfo, snes_TrialsmanaesRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Trials of Mana (French) (World, Rev. 1)
+
+static struct BurnRomInfo snes_TrialsmanafrRomDesc[] = {
+	{ "Trials of Mana (W, FR)(Rev 1)(1995-2019)(Square).sfc", 6291456, 0x3d09832a, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Trialsmanafr)
+STD_ROM_FN(snes_Trialsmanafr)
+
+struct BurnDriver BurnDrvsnes_Trialsmanafr = {
+	"snes_trialsmanafr", "snes_trialsmanaen", NULL, NULL, "1995-2019",
+	"Trials of Mana (French) (World, Rev. 1)\0", "Collection of Mana", "Square", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE, 1, HARDWARE_SNES, GBF_ACTION | GBF_RPG, 0,
+	SNESGetZipName, snes_TrialsmanafrRomInfo, snes_TrialsmanafrRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Trials of Mana (Hack, Portuguese v1.03)
+// https://www.romhacking.net.br/index.php?topic=2536.0
+static struct BurnRomInfo snes_TrialsmanatpRomDesc[] = {
+	{ "Trials of Mana PT-BR v1.03 (2024)(Dindo).sfc", 4194304, 0x0c61a7bf, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Trialsmanatp)
+STD_ROM_FN(snes_Trialsmanatp)
+
+struct BurnDriver BurnDrvsnes_Trialsmanatp = {
+	"snes_trialsmanatp", "snes_trialsmanaen", NULL, NULL, "2024",
+	"Trials of Mana (Hack, Portuguese v1.03)\0", "Collection of Mana", "Dindo", "SNES / Super Famicom",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_ACTION | GBF_RPG, 0,
+	SNESGetZipName, snes_TrialsmanatpRomInfo, snes_TrialsmanatpRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Turquoise Weekend (HB)
+
+static struct BurnRomInfo snes_TurquoiseRomDesc[] = {
+	{ "Turquoise Weekend (2026)(Gonzarufu).sfc", 4194304, 0x969ecb20, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Turquoise)
+STD_ROM_FN(snes_Turquoise)
+
+struct BurnDriver BurnDrvsnes_Turquoise = {
+	"snes_turquoise", NULL, NULL, NULL, "2026",
+	"Turquoise Weekend (HB)\0", NULL, "Gonzarufu", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_SIM, 0,
+	SNESGetZipName, snes_TurquoiseRomInfo, snes_TurquoiseRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Turrican 1.5 (HB)
 
 static struct BurnRomInfo snes_Turrican15RomDesc[] = {
@@ -51444,10 +53418,10 @@ struct BurnDriver BurnDrvsnes_Turrican15 = {
 	512, 448, 4, 3
 };
 
-// Ultimate Mortal Kombat 3 BZero Edition (Hack, v1.1)
+// Ultimate Mortal Kombat 3 - BZero Edition (Hack, v1.1)
 // https://www.romhacking.net/hacks/9151/
 static struct BurnRomInfo snes_Umk3bzeroRomDesc[] = {
-	{ "Ultimate Mortal Kombat 3 BZero Edition v1.1 (2025)(B-Zero TV).sfc", 8388608, 0x4ae4d7ad, BRF_ESS | BRF_PRG },
+	{ "Ultimate Mortal Kombat 3 - BZero Edition v1.1 (2025)(B-Zero TV).sfc", 8388608, 0x4ae4d7ad, BRF_ESS | BRF_PRG },
 };
 
 STD_ROM_PICK(snes_Umk3bzero)
@@ -51455,10 +53429,29 @@ STD_ROM_FN(snes_Umk3bzero)
 
 struct BurnDriver BurnDrvsnes_Umk3bzero = {
 	"snes_umk3bzero", "snes_umk3", NULL, NULL, "2025",
-	"Ultimate Mortal Kombat 3 BZero Edition (Hack, v1.1)\0", NULL, "B-Zero TV", "SNES / Super Famicom",
+	"Ultimate Mortal Kombat 3 - BZero Edition (Hack, v1.1)\0", NULL, "B-Zero TV", "SNES / Super Famicom",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
 	SNESGetZipName, snes_Umk3bzeroRomInfo, snes_Umk3bzeroRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// Ultimate Mortal Kombat 3 - Extended Edition (Hack, Beta103)
+// https://www.romhacking.net/hacks/10290/
+static struct BurnRomInfo snes_Umk3eeRomDesc[] = {
+	{ "UMK3 - Extended Edition Beta103 (2026)(VrepliroidV).sfc", 8388608, 0x06dcd1c2, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Umk3ee)
+STD_ROM_FN(snes_Umk3ee)
+
+struct BurnDriver BurnDrvsnes_Umk3ee = {
+	"snes_umk3ee", "snes_umk3", NULL, NULL, "2026",
+	"Ultimate Mortal Kombat 3 - Extended Edition (Hack, Beta103)\0", NULL, "VrepliroidV", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_SNES, GBF_VSFIGHT, 0,
+	SNESGetZipName, snes_Umk3eeRomInfo, snes_Umk3eeRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };
@@ -51596,6 +53589,25 @@ struct BurnDriver BurnDrvsnes_Uwol = {
 	512, 448, 4, 3
 };
 
+// Vector Dawn (HB, v2.0)
+
+static struct BurnRomInfo snes_VectordawnRomDesc[] = {
+	{ "Vector Dawn v2.0 (2026)(Frosties).sfc", 2097152, 0xc0c7a0bc, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Vectordawn)
+STD_ROM_FN(snes_Vectordawn)
+
+struct BurnDriver BurnDrvsnes_Vectordawn = {
+	"snes_vectordawn", NULL, NULL, NULL, "2026",
+	"Vector Dawn (HB, v2.0)\0", NULL, "Frosties", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_VERSHOOT, 0,
+	SNESGetZipName, snes_VectordawnRomInfo, snes_VectordawnRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
 // Waluigi's Road to Glory: Horlogic will go on (GlobalHack, v1.2)
 // https://www.smwcentral.net/?p=section&a=details&id=27018
 static struct BurnRomInfo snes_Waluigirg1RomDesc[] = {
@@ -51668,6 +53680,25 @@ struct BurnDriver BurnDrvsnes_Wolfchildfr = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 1, HARDWARE_SNES, GBF_PLATFORM, 0,
 	SNESGetZipName, snes_WolfchildfrRomInfo, snes_WolfchildfrRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
+	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
+	512, 448, 4, 3
+};
+
+// WolfSNenstein 3-D (HB)
+
+static struct BurnRomInfo snes_Wolf3dhRomDesc[] = {
+	{ "WolfSNenstein 3-D (2026)(Harry Ordyne).sfc", 2097152, 0x215638f7, BRF_ESS | BRF_PRG },
+};
+
+STD_ROM_PICK(snes_Wolf3dh)
+STD_ROM_FN(snes_Wolf3dh)
+
+struct BurnDriver BurnDrvsnes_Wolf3dh = {
+	"snes_wolf3dh", NULL, NULL, NULL, "2026",
+	"WolfSNenstein 3-D (HB)\0", NULL, "Harry Ordyne", "Nintendo",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SNES, GBF_MAZE | GBF_SHOOT, 0,
+	SNESGetZipName, snes_Wolf3dhRomInfo, snes_Wolf3dhRomName, NULL, NULL, NULL, NULL, SNESInputInfo, SNESDIPInfo,
 	DrvInit, DrvExit, DrvFrame, DrvDraw, DrvScan, &DrvRecalc, 0x8000,
 	512, 448, 4, 3
 };

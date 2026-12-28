@@ -122,39 +122,23 @@ struct multi_chip {
 };
 
 // dink was here! feb 2020
-// FBNeo PS5 2.3: up to two chips (the Model 1 sound board of Sega Model 2's Daytona USA has two). Each one's state is
-// an instance below; the functions work on the instance "mpcm" points at, which the ...Chip() calls choose (the
-// calls without a chip number are chip 0's, as before: the state of a one-chip driver is the same as it was).
-#define MULTIPCM_CHIPS 2
-struct multipcm_instance {
-	multi_chip chip;
-	UINT8 *m_ROM;
-	INT16 *mixer_buffer_left;
-	INT16 *mixer_buffer_right;
-	INT32 samples_from; // "re"sampler
-	INT32 add_to_stream;
-	double volume;
-	// 1: as MAME's multipcm (gew_pcm_device, mamedev/mame b7f483f) in two things, for Sega Model 2: a key on starts
-	// the sample again (FBNeo's: only writing the sample number does), and the left output is the left pan levels'
-	// sum (FBNeo's has them swapped). 0 (after init): FBNeo's own, as Sega System 32 has always had it.
-	INT32 mame_mode;
-	// FBNeo PS5 2.3 (Model 2): the chip's samples made so far this frame (MultiPCMSyncChip: as MAME's stream update
-	// before each write), and the last sample of the last frame (the linear resampler of mame_mode)
-	INT32 rendered;
-	INT16 last_l, last_r;
-};
-static multipcm_instance mpcm_inst[MULTIPCM_CHIPS];
-static multipcm_instance *mpcm = &mpcm_inst[0];
-#define chip (mpcm->chip)
-#define m_ROM (mpcm->m_ROM)
-#define mixer_buffer_left (mpcm->mixer_buffer_left)
-#define mixer_buffer_right (mpcm->mixer_buffer_right)
-#define samples_from (mpcm->samples_from)
-#define add_to_stream (mpcm->add_to_stream)
+#define MULTIPCM_MAX_CHIPS	2
 
-static void MultiPCMSelect(INT32 nChip)
+static multi_chip chips[MULTIPCM_MAX_CHIPS];
+static multi_chip *pchip = &chips[0];
+#define chip (*pchip)
+
+static INT32 nNumChips = 0;
+static UINT8 *ROMs[MULTIPCM_MAX_CHIPS];
+static INT16 *mixer_buffer_lefts[MULTIPCM_MAX_CHIPS];
+static INT16 *mixer_buffer_rights[MULTIPCM_MAX_CHIPS];
+static INT32 samples_froms[MULTIPCM_MAX_CHIPS]; // "re"sampler
+static INT32 add_to_streams[MULTIPCM_MAX_CHIPS];
+static double volumes[MULTIPCM_MAX_CHIPS];
+
+static void select_chip(INT32 nChip)
 {
-	mpcm = &mpcm_inst[(nChip >= 0 && nChip < MULTIPCM_CHIPS) ? nChip : 0];
+	pchip = &chips[nChip];
 }
 
 /*******************************
@@ -397,23 +381,6 @@ static void WriteSlot(SLOT *slot,int reg,unsigned char data)
 			{
 				if(data&0x80)       //KeyOn
 				{
-					if (mpcm->mame_mode) {
-						// MAME's retrigger_sample()
-						slot->Base=slot->Sample->Start;
-						if(slot->Base>=0x100000)
-						{
-							if(slot->Pan&8)
-								slot->Base=(slot->Base&0xfffff)|(chip.BankL);
-							else
-								slot->Base=(slot->Base&0xfffff)|(chip.BankR);
-						}
-						slot->offset=0;
-						slot->Prev=0;
-						slot->TL=slot->DstTL<<SHIFT;
-						EG_Calc(slot);
-						slot->EG.state=ATTACK;
-						slot->EG.volume=(0x3ff-0x2a0)<<EG_SHIFT;
-					}
 					slot->Playing=1;
 				}
 				else
@@ -468,19 +435,25 @@ UINT8 MultiPCMRead()
 	return 0;
 }
 
-void MultiPCMWriteChip(INT32 nChip, INT32 offset, UINT8 data)
+UINT8 MultiPCMRead(INT32 /*nChip*/)
 {
-	MultiPCMSelect(nChip);
-	MultiPCMWrite(offset, data);
-	MultiPCMSelect(0);
+	return 0;
 }
 
 void MultiPCMWrite(INT32 offset, UINT8 data)
 {
+	MultiPCMWrite(0, offset, data);
+}
+
+void MultiPCMWrite(INT32 nChip, INT32 offset, UINT8 data)
+{
+	select_chip(nChip);
+
 	switch(offset)
 	{
 		case 0:     //Data write
-			WriteSlot(chip.Slots+chip.CurSlot,chip.Address,data);
+			if (chip.CurSlot < 28)	// every 8th slot number maps to no channel (-1)
+				WriteSlot(chip.Slots+chip.CurSlot,chip.Address,data);
 			break;
 
 		case 1:
@@ -495,17 +468,15 @@ void MultiPCMWrite(INT32 offset, UINT8 data)
 
 /* MAME/M1 access functions */
 
-void MultiPCMSetBankChip(INT32 nChip, UINT32 leftoffs, UINT32 rightoffs)
-{
-	MultiPCMSelect(nChip);
-	MultiPCMSetBank(leftoffs, rightoffs);
-	MultiPCMSelect(0);
-}
-
 void MultiPCMSetBank(UINT32 leftoffs, UINT32 rightoffs)
 {
-	chip.BankL = leftoffs;
-	chip.BankR = rightoffs;
+	MultiPCMSetBank(0, leftoffs, rightoffs);
+}
+
+void MultiPCMSetBank(INT32 nChip, UINT32 leftoffs, UINT32 rightoffs)
+{
+	chips[nChip].BankL = leftoffs;
+	chips[nChip].BankR = rightoffs;
 }
 
 //	AM_RANGE(0x000000, 0x3fffff) AM_ROM
@@ -516,16 +487,17 @@ void MultiPCMSetBank(UINT32 leftoffs, UINT32 rightoffs)
 
 void MultiPCMExit()
 {
-	for (INT32 i = 0; i < MULTIPCM_CHIPS; i++) {
-		MultiPCMSelect(i);
-		if (mixer_buffer_left) {
-			BurnFree(mixer_buffer_left);
-			mixer_buffer_left = NULL;
-			mixer_buffer_right = NULL;
-			m_ROM = NULL;
+	for (INT32 i = 0; i < MULTIPCM_MAX_CHIPS; i++) {
+		if (mixer_buffer_lefts[i]) {
+			BurnFree(mixer_buffer_lefts[i]);
 		}
+		mixer_buffer_lefts[i] = NULL;
+		mixer_buffer_rights[i] = NULL;
+		ROMs[i] = NULL;
 	}
-	MultiPCMSelect(0);
+
+	nNumChips = 0;
+	select_chip(0);
 }
 
 // The slot pointers (sample, LFO tables) are only valid in the process that set
@@ -559,96 +531,59 @@ static void RebuildSlotPointers()
 
 void MultiPCMScan(INT32 nAction, INT32 *pnMin)
 {
-	MultiPCMScanChip(0, nAction, pnMin);
-}
-
-void MultiPCMScanChip(INT32 nChip, INT32 nAction, INT32 *pnMin)
-{
-	MultiPCMSelect(nChip);
-	ClearSlotPointers();
-	{
-		// SCAN_VAR(chip), with the name it always had
-		struct BurnArea ba;
-		ba.Data = &chip;
-		ba.nLen = sizeof(chip);
-		ba.nAddress = 0;
-		ba.szName = "chip";
-		BurnAcb(&ba);
+	for (INT32 i = 0; i < nNumChips; i++) {
+		select_chip(i);
+		ClearSlotPointers();
+		SCAN_VAR(chip);
+		RebuildSlotPointers();
 	}
-	if (mpcm->mame_mode) {
-		// (Model 2 only: the resampler's last samples; a frame boundary, so nothing was made of this frame yet)
-		SCAN_VAR(mpcm->last_l);
-		SCAN_VAR(mpcm->last_r);
-		if (nAction & ACB_WRITE) mpcm->rendered = 0;
-	}
-	RebuildSlotPointers();
-	MultiPCMSelect(0);
-}
-
-void MultiPCMResetChip(INT32 nChip)
-{
-	MultiPCMSelect(nChip);
-	MultiPCMReset();
-	MultiPCMSelect(0);
 }
 
 void MultiPCMReset()
 {
-	for(INT32 i=0; i < 28; i++) {
-		chip.Slots[i].Num = i;
-		chip.Slots[i].Playing = 0;
-		// FBNeo PS5 2.3: a slot keyed on before its sample number is written plays the sample its register says
-		// (0 after init) instead of reading through a null pointer -- what a state load rebuilds it as, too
-		// (RebuildSlotPointers); the state itself is unchanged
-		chip.Slots[i].Sample = chip.Samples + chip.Slots[i].Regs[1];
+	for (INT32 c = 0; c < nNumChips; c++) {
+		select_chip(c);
+		for(INT32 i=0; i < 28; i++) {
+			chip.Slots[i].Num = i;
+			chip.Slots[i].Playing = 0;
+		}
 	}
-}
-
-void MultiPCMSetVolumeChip(INT32 nChip, double vol)
-{
-	MultiPCMSelect(nChip);
-	MultiPCMSetVolume(vol);
-	MultiPCMSelect(0);
-}
-
-void MultiPCMSetMameModeChip(INT32 nChip, INT32 on)
-{
-	MultiPCMSelect(nChip);
-	mpcm->mame_mode = on ? 1 : 0;
-	MultiPCMSelect(0);
 }
 
 void MultiPCMSetVolume(double vol)
 {
-	mpcm->volume = vol;
+	volumes[0] = vol;
 }
 
-void MultiPCMInitChip(INT32 nChip, INT32 clock, UINT8 *SndROM, INT32 bAdd)
+void MultiPCMSetVolume(INT32 nChip, double vol)
 {
-	MultiPCMSelect(nChip);
-	MultiPCMInit(clock, SndROM, bAdd);
-	MultiPCMSelect(0);
+	volumes[nChip] = vol;
 }
 
 void MultiPCMInit(INT32 clock, UINT8 *SndROM, INT32 bAdd)
 {
+	MultiPCMInit(0, clock, SndROM, bAdd);
+}
+
+void MultiPCMInit(INT32 nChip, INT32 clock, UINT8 *SndROM, INT32 bAdd)
+{
 	int i;
+
+	select_chip(nChip);
+	if (nChip >= nNumChips) nNumChips = nChip + 1;
 
 	memset(&chip, 0, sizeof(chip)); // start fresh
 
-	m_ROM = SndROM;
+	UINT8 *m_ROM = ROMs[nChip] = SndROM;
 	chip.Rate=(float) clock / MULTIPCM_CLOCKDIV;
-	samples_from = (INT32)((double)((chip.Rate * 100) / nBurnFPS) + 0.5);
+	samples_froms[nChip] = (INT32)((double)((chip.Rate * 100) / nBurnFPS) + 0.5);
 
-	add_to_stream = bAdd;
+	add_to_streams[nChip] = bAdd;
 
-	mixer_buffer_left = (INT16*)BurnMalloc(2 * sizeof(INT16) * chip.Rate);
-	mixer_buffer_right = mixer_buffer_left + ((INT32)chip.Rate);
+	mixer_buffer_lefts[nChip] = (INT16*)BurnMalloc(2 * sizeof(INT16) * chip.Rate);
+	mixer_buffer_rights[nChip] = mixer_buffer_lefts[nChip] + ((INT32)chip.Rate);
 
-	mpcm->volume = 1.00;
-	mpcm->mame_mode = 0;
-	mpcm->rendered = 0;
-	mpcm->last_l = mpcm->last_r = 0;
+	volumes[nChip] = 1.00;
 
 	//Volume+pan table
 	for(i=0;i<0x800;++i)
@@ -759,32 +694,43 @@ void MultiPCMInit(INT32 clock, UINT8 *SndROM, INT32 bAdd)
 
 	LFO_Init();
 
-	MultiPCMReset();
+	for(i=0; i < 28; i++) {
+		chip.Slots[i].Num = i;
+		chip.Slots[i].Playing = 0;
+	}
 }
 
 void MultiPCMSetMonoMode(INT32 monomode)
 {
-	chip.mono = monomode & 3; // 0, 1, 2
+	MultiPCMSetMonoMode(0, monomode);
+}
+
+void MultiPCMSetMonoMode(INT32 nChip, INT32 monomode)
+{
+	chips[nChip].mono = monomode & 3; // 0, 1, 2
 }
 
 //-------------------------------------------------
 //  sound_stream_update - handle a stream update
 //-------------------------------------------------
 
-void MultiPCMUpdateChip(INT32 nChip, INT16 *buffer, INT32 samples_len)
+static void MultiPCMUpdateChip(INT32 nChip, INT16 *buffer, INT32 samples_len)
 {
-	MultiPCMSelect(nChip);
-	MultiPCMUpdate(buffer, samples_len);
-	MultiPCMSelect(0);
-}
+	select_chip(nChip);
 
-// the chip's samples [from, to) of this frame, into the mixer buffer
-static void MultiPCMRender(INT32 from, INT32 to)
-{
-	INT16 *lmix = mixer_buffer_left + from;
-	INT16 *rmix = mixer_buffer_right + from;
+	UINT8 *m_ROM = ROMs[nChip];
+	INT16 *mixer_buffer_left = mixer_buffer_lefts[nChip];
+	INT16 *mixer_buffer_right = mixer_buffer_rights[nChip];
+	INT32 samples_from = samples_froms[nChip];
+	INT32 add_to_stream = add_to_streams[nChip];
+	double volume = volumes[nChip];
 
-	for (INT32 i = from; i < to; i++)
+	INT32 samples = (samples_from * samples_len) / nBurnSoundLen;
+
+	INT16 *lmix = mixer_buffer_left;
+	INT16 *rmix = mixer_buffer_right;
+
+	for (INT32 i = 0; i < samples; i++)
 	{
 		signed int smpl=0;
 		signed int smpr=0;
@@ -845,77 +791,29 @@ static void MultiPCMRender(INT32 from, INT32 to)
 				break;
 		}
 
-		if (mpcm->mame_mode) {
-			*lmix++ = BURN_SND_CLIP(smpl); // (MAME's gew_pcm_device clamps each output too)
-			*rmix++ = BURN_SND_CLIP(smpr);
-		} else {
-			*lmix++ = BURN_SND_CLIP(smpr); // why are these swapped??
-			*rmix++ = BURN_SND_CLIP(smpl);
-		}
-	}
-
-}
-
-// FBNeo PS5 2.3: the chip brought up to pos / frame_len of this frame before a write, as MAME's
-// multipcm_device::write_slot updates its stream first: the writes then take effect where they happen in the frame,
-// not all at its start. The chip's sample is worked out from the caller's time at once (not through nBurnSoundLen):
-// the chip's sound is the same at any output rate.
-void MultiPCMSyncChip(INT32 nChip, INT64 pos, INT64 frame_len)
-{
-	MultiPCMSelect(nChip);
-	if (pBurnSoundOut && nBurnSoundLen > 0 && frame_len > 0) {
-		if (pos < 0) pos = 0;
-		if (pos > frame_len) pos = frame_len;
-		const INT32 target = (INT32)((samples_from * pos) / frame_len);
-		if (target > mpcm->rendered) {
-			MultiPCMRender(mpcm->rendered, target);
-			mpcm->rendered = target;
-		}
-	}
-	MultiPCMSelect(0);
-}
-
-void MultiPCMUpdate(INT16 *buffer, INT32 samples_len)
-{
-	INT32 samples = (samples_from * samples_len) / nBurnSoundLen;
-
-	if (mpcm->rendered < samples)
-		MultiPCMRender(mpcm->rendered, samples);
-	mpcm->rendered = 0;
-
-	INT16 *lmix = mixer_buffer_left;
-	INT16 *rmix = mixer_buffer_right;
-
-	if (mpcm->mame_mode && samples > 0) {
-		// FBNeo PS5 2.3 (Model 2): linear between the chip's samples (the last frame's last one before the first),
-		// where FBNeo's resampler takes the nearest one -- MAME's sound system resamples too, it doesn't repeat samples
-		for (INT32 j = 0; j < samples_len; j++)
-		{
-			const INT32 pos = (INT32)(((INT64)samples * j * 256) / samples_len);
-			const INT32 k = pos >> 8, f = pos & 0xff;
-			const INT32 l0 = k ? lmix[k - 1] : mpcm->last_l, r0 = k ? rmix[k - 1] : mpcm->last_r;
-			const INT32 lv = (l0 * (256 - f) + lmix[k] * f) >> 8;
-			const INT32 rv = (r0 * (256 - f) + rmix[k] * f) >> 8;
-			INT32 l = (add_to_stream) ? (lv * mpcm->volume) + buffer[0] : (lv * mpcm->volume);
-			INT32 r = (add_to_stream) ? (rv * mpcm->volume) + buffer[1] : (rv * mpcm->volume);
-			buffer[0] = BURN_SND_CLIP(l);
-			buffer[1] = BURN_SND_CLIP(r);
-			buffer += 2;
-		}
-		mpcm->last_l = lmix[samples - 1];
-		mpcm->last_r = rmix[samples - 1];
-		return;
+		*lmix++ = BURN_SND_CLIP(smpr); // why are these swapped??
+		*rmix++ = BURN_SND_CLIP(smpl);
 	}
 
 	// ghetto-tek resampler, #1 in the hood, g!
+	lmix = mixer_buffer_left;
+	rmix = mixer_buffer_right;
+
 	for (INT32 j = 0; j < samples_len; j++)
 	{
 		INT32 k = (samples_from * j) / nBurnSoundLen;
 
-		INT32 l = (add_to_stream) ? (lmix[k] * mpcm->volume) + buffer[0] : (lmix[k] * mpcm->volume);
-		INT32 r = (add_to_stream) ? (rmix[k] * mpcm->volume) + buffer[1] : (rmix[k] * mpcm->volume);
+		INT32 l = (add_to_stream) ? (lmix[k] * volume) + buffer[0] : (lmix[k] * volume);
+		INT32 r = (add_to_stream) ? (rmix[k] * volume) + buffer[1] : (rmix[k] * volume);
 		buffer[0] = BURN_SND_CLIP(l);
 		buffer[1] = BURN_SND_CLIP(r);
 		buffer += 2;
+	}
+}
+
+void MultiPCMUpdate(INT16 *buffer, INT32 samples_len)
+{
+	for (INT32 i = 0; i < nNumChips; i++) {
+		MultiPCMUpdateChip(i, buffer, samples_len);
 	}
 }

@@ -296,6 +296,7 @@ int ConfigAppLoad()
 		VAR(bVidDX9WinFullscreen);
 		VAR(bVidVSync);
 		VAR(bVidDWMSync);
+		VAR(bVidVRR);
 
 		VAR(bVidScanlines);
 		VAR(nVidScanIntensity);
@@ -310,6 +311,16 @@ int ConfigAppLoad()
 		VAR(nVidBlitterOpt[2]);
 		VAR(nVidBlitterOpt[3]);
 		VAR(nVidBlitterOpt[4]);
+		VAR(nVidBlitterOpt[5]);
+		STR(szVidD3D11Shader);
+		STR(szVidD3D11ShaderMRU[0]);
+		STR(szVidD3D11ShaderMRU[1]);
+		STR(szVidD3D11ShaderMRU[2]);
+		STR(szVidD3D11ShaderMRU[3]);
+		STR(szVidD3D11ShaderMRU[4]);
+		STR(szVidD3D11ShaderMRU[5]);
+		STR(szVidD3D11ShaderMRU[6]);
+		STR(szVidD3D11ShaderMRU[7]);
 
 		// DirectDraw blitter
 		VAR(bVidScanHalf);
@@ -353,6 +364,10 @@ int ConfigAppLoad()
 			}
 		}
 
+		// Input
+		VAR(nInputSelect);
+		VAR(bInputRumble);
+
 		// Sound
 		VAR(nAudSelect);
 		VAR(nAudVolume);
@@ -363,6 +378,8 @@ int ConfigAppLoad()
 		VAR(nAudDSPModule[0]);
 		VAR(nAudSampleRate[1]);
 		VAR(nAudDSPModule[1]);
+		VAR(nAudSampleRate[2]);
+		VAR(nAudDSPModule[2]);
 
 		// Other
 		STR(szPlaceHolder);
@@ -371,6 +388,7 @@ int ConfigAppLoad()
 		VAR(nGamelistLocalisationActive);
 
 		VAR(nVidSDisplayStatus);
+		VAR(bShowFrameTime);
 		VAR(nMinChatFontSize);
 		VAR(nMaxChatFontSize);
 
@@ -404,6 +422,15 @@ int ConfigAppLoad()
 		VAR(nSelDlgWidth);
 		VAR(nSelDlgHeight);
 		VARI64(nLoadMenuShowX);
+		VARI64(nLoadMenuHwButton[0]);
+		VARI64(nLoadMenuHwButton[1]);
+		VARI64(nLoadMenuHwButton[2]);
+		VARI64(nLoadMenuHwButton[3]);
+		STR(szLoadMenuHwButtonName[0]);
+		STR(szLoadMenuHwButtonName[1]);
+		STR(szLoadMenuHwButtonName[2]);
+		STR(szLoadMenuHwButtonName[3]);
+		VAR(nLoadMenuHwActiveBtn);
 		VAR(nLoadMenuShowY);
 		VAR(nLoadMenuExpand);
 		VAR(nLoadMenuBoardTypeFilter);
@@ -431,6 +458,8 @@ int ConfigAppLoad()
 		STR(szAppRomPaths[17]);
 		STR(szAppRomPaths[18]);
 		STR(szAppRomPaths[19]);
+		STR(szAppRomPaths[20]);
+		STR(szAppRomPaths[21]);
 
 		STR(szNeoCDGamesDir);
 
@@ -439,6 +468,7 @@ int ConfigAppLoad()
 		STR(szAppCheatsPath);
 		STR(szAppHiscorePath);
 		STR(szAppSamplesPath);
+		STR(szAppArtworkPath);
 		STR(szAppHDDPath);
 		STR(szAppIpsPath);
 		STR(szAppRomdataPath);
@@ -473,6 +503,13 @@ int ConfigAppLoad()
 
 		VAR(EnableHiscores);
 		VAR(bBurnUseBlend);
+		VAR(bBurnUseRecompiler);
+		VAR(bBurnArtworkEnable);
+		VAR(nBurnArtworkView);
+		VAR(nBurnArtworkMaxHeight);
+		VAR(nBurnArtworkScale);
+		VAR(nBurnArtworkDefaults);
+		VAR(bBurnArtworkLayered);
 		VAR(BurnShiftEnabled);
 		VAR(bBurnGunDrawReticles);
 		VAR(bBurnGunPositionalMode);
@@ -487,6 +524,8 @@ int ConfigAppLoad()
 		VAR(nIpsSelectedLanguage);
 
 		VAR(bEnableIcons);
+		VAR(uiOwnerDrawActive);
+		VAR(nUiColorTheme);
 		VAR(bIconsOnlyParents);
 		VAR(nIconsSize);
 		VAR(bIconsByHardwares);
@@ -532,6 +571,9 @@ int ConfigAppLoad()
 		VAR(nSocd[4]);
 		VAR(nSocd[5]);
 
+		// Emulator hotkeys
+		HotkeysConfigLoadLine(szLine);
+
 #undef DRV
 #undef PAT
 #undef STR
@@ -542,6 +584,8 @@ int ConfigAppLoad()
 	}
 
 	fclose(h);
+
+	HotkeysApply();
 
 	return 0;
 }
@@ -665,6 +709,8 @@ int ConfigAppSave()
 	VAR(bVidVSync);
 	_ftprintf(h, _T("\n// If non-zero, try to synchronise to DWM on Windows 7+, this fixes frame stuttering problems.\n"));
 	VAR(bVidDWMSync);
+	_ftprintf(h, _T("\n// If non-zero, use variable refresh rate (G-Sync/FreeSync) with the DX11 blitter on Windows 10+\n"));
+	VAR(bVidVRR);
 	_ftprintf(h, _T("\n// Transfer method:  0 = blit from system memory / use driver/DirectX texture management;\n"));
 	_ftprintf(h, _T("//                   1 = copy to a video memory surface, then use bltfast();\n"));
 	_ftprintf(h, _T("//                  -1 = autodetect for DirectDraw, equals 1 for Direct3D\n"));
@@ -683,6 +729,17 @@ int ConfigAppSave()
 	VAR(nVidBlitterOpt[2]);
 	VAR(nVidBlitterOpt[3]);
 	VAR(nVidBlitterOpt[4]);
+	VAR(nVidBlitterOpt[5]);
+	_ftprintf(h, _T("\n// Direct3D 11 blitter: shader / preset, and recently used shaders\n"));
+	STR(szVidD3D11Shader);
+	STR(szVidD3D11ShaderMRU[0]);
+	STR(szVidD3D11ShaderMRU[1]);
+	STR(szVidD3D11ShaderMRU[2]);
+	STR(szVidD3D11ShaderMRU[3]);
+	STR(szVidD3D11ShaderMRU[4]);
+	STR(szVidD3D11ShaderMRU[5]);
+	STR(szVidD3D11ShaderMRU[6]);
+	STR(szVidD3D11ShaderMRU[7]);
 	_ftprintf(h, _T("\n// If non-zero, attempt to auto-detect the monitor resolution and aspect ratio\n"));
 	VAR(bMonitorAutoCheck);
 	_ftprintf(h, _T("\n// If non-zero, force all games to use a 60Hz refresh rate\n"));
@@ -748,8 +805,14 @@ int ConfigAppSave()
 	}
 
 	_ftprintf(h, _T("\n\n\n"));
+	_ftprintf(h, _T("// --- Input ------------------------------------------------------------------\n"));
+	_ftprintf(h, _T("\n// The selected input plugin (0 = DirectInput, 1 = XInput + DirectInput)\n"));
+	VAR(nInputSelect);
+	_ftprintf(h, _T("\n// If non-zero, allow games to use gamepad rumble (XInput plugin only)\n"));
+	VAR(bInputRumble);
+	_ftprintf(h, _T("\n"));
 	_ftprintf(h, _T("// --- Sound ------------------------------------------------------------------\n"));
-	_ftprintf(h, _T("\n// The selected audio plugin\n"));
+	_ftprintf(h, _T("\n// The selected audio plugin (0 = DirectSound, 1 = XAudio2, 2 = WASAPI)\n"));
 	VAR(nAudSelect);
 	_ftprintf(h, _T("\n// Audio Volume\n"));
 	VAR(nAudVolume);
@@ -771,6 +834,12 @@ int ConfigAppSave()
 	VAR(nAudSampleRate[1]);
 	_ftprintf(h, _T("\n// DSP module to use for sound enhancement: 0 = none, 1 = low-pass filter, 2 = reverb\n"));
 	VAR(nAudDSPModule[1]);
+	_ftprintf(h, _T("\n"));
+	_ftprintf(h, _T("// --- WASAPI plugin settings -------------------------------------------------\n"));
+	_ftprintf(h, _T("\n// Sample rate\n"));
+	VAR(nAudSampleRate[2]);
+	_ftprintf(h, _T("\n// DSP module to use for sound enhancement: 0 = none, 1 = low-pass filter\n"));
+	VAR(nAudDSPModule[2]);
 
 	_ftprintf(h, _T("\n\n\n"));
 	_ftprintf(h, _T("// --- UI ---------------------------------------------------------------------\n"));
@@ -789,6 +858,8 @@ int ConfigAppSave()
 
 	_ftprintf(h, _T("\n// 1 = display pause/record/replay/kaillera icons in the upper right corner of the display\n"));
 	VAR(nVidSDisplayStatus);
+	_ftprintf(h, _T("\n// If non-zero, show the frame time (average/worst ms) next to the fps counter\n"));
+	VAR(bShowFrameTime);
 	_ftprintf(h, _T("\n// Minimum height (in pixels) of the font used for the Kaillera chat function (used for arcade resolution)\n"));
 	VAR(nMinChatFontSize);
 	_ftprintf(h, _T("\n// Maximum height (in pixels) of the font used for the Kaillera chat function (used for 1280x960 or higher).\n"));
@@ -848,6 +919,15 @@ int ConfigAppSave()
 
 	_ftprintf(h, _T("\n// Load game dialog options\n"));
 	VARI64(nLoadMenuShowX);
+	VARI64(nLoadMenuHwButton[0]);
+	VARI64(nLoadMenuHwButton[1]);
+	VARI64(nLoadMenuHwButton[2]);
+	VARI64(nLoadMenuHwButton[3]);
+	STR(szLoadMenuHwButtonName[0]);
+	STR(szLoadMenuHwButtonName[1]);
+	STR(szLoadMenuHwButtonName[2]);
+	STR(szLoadMenuHwButtonName[3]);
+	VAR(nLoadMenuHwActiveBtn);
 	VAR(nLoadMenuShowY);
 	VAR(nLoadMenuExpand);
 
@@ -884,6 +964,8 @@ int ConfigAppSave()
 	STR(szAppRomPaths[17]);
 	STR(szAppRomPaths[18]);
 	STR(szAppRomPaths[19]);
+	STR(szAppRomPaths[20]);
+	STR(szAppRomPaths[21]);
 
 	_ftprintf(h, _T("\n// The path to search for Neo Geo CDZ isos\n"));
 	STR(szNeoCDGamesDir);
@@ -894,6 +976,7 @@ int ConfigAppSave()
 	STR(szAppCheatsPath);
 	STR(szAppHiscorePath);
 	STR(szAppSamplesPath);
+	STR(szAppArtworkPath);
 	STR(szAppHDDPath);
 	STR(szAppIpsPath);
 	STR(szAppRomdataPath);
@@ -960,6 +1043,21 @@ int ConfigAppSave()
 	_ftprintf(h, _T("\n// If non-zero, enable alpha blending support.\n"));
 	VAR(bBurnUseBlend);
 
+	_ftprintf(h, _T("\n// If non-zero, CPU cores with a recompiler use it (MIPS III/IV on x86-64; FBNEO_DRC=1/0 overrides it).\n"));
+	VAR(bBurnUseRecompiler);
+
+	_ftprintf(h, _T("\n// If non-zero, load MAME-style artwork packs (drvname.zip w/default.lay) from szAppArtworkPath.\n"));
+	VAR(bBurnArtworkEnable);
+	_ftprintf(h, _T("// Artwork view to use (0 = first view with a screen), and max. height of the composited image (if slow: lower value).\n"));
+	VAR(nBurnArtworkView);
+	VAR(nBurnArtworkMaxHeight);
+	_ftprintf(h, _T("// Artwork render size: -1 = match the window / fullscreen size (sharpest), 1 = game screen at the game's own\n// resolution, 2-4 = game screen at 2x-4x, 0 = largest integer size that fits nBurnArtworkMaxHeight.\n"));
+	VAR(nBurnArtworkScale);
+	_ftprintf(h, _T("// Artwork defaults menu bitmask (1 = marquee, 2 = overlay, 4 = backdrop, 8 = bezel, 16 = control panel [31 = all])\n"));
+	VAR(nBurnArtworkDefaults);
+	_ftprintf(h, _T("// If non-zero, Direct3D 11 / DirectX9 Alt / DirectX9 Experimental / Enhanced D3D7 draw the artwork themselves, so\n// shaders, HardFX, scanlines and other effects only apply to the game screen. 0 = composite everything on the CPU.\n"));
+	VAR(bBurnArtworkLayered);
+
 	_ftprintf(h, _T("\n// If non-zero, enable gear shifter display support.\n"));
 	VAR(BurnShiftEnabled);
 
@@ -982,6 +1080,12 @@ int ConfigAppSave()
 
 	_ftprintf(h, _T("\n// The language index to use for the IPS Patch Manager dialog.\n"));
 	VAR(nIpsSelectedLanguage);
+
+	_ftprintf(h, _T("\n// The reference to determine which ui Mode is being used True (1) activates the Owner Draw menus False (0) lets Windows handle them\n"));
+	VAR(uiOwnerDrawActive);
+
+	_ftprintf(h, _T("\n// The reference to determine which ui color mode is to be used 0 - Light Mode and 1 - Dark Mode\n"));
+	VAR(nUiColorTheme);
 
 	_ftprintf(h, _T("\n// If non-zero, display drivers icons.\n"));
 	VAR(bEnableIcons);
@@ -1024,6 +1128,8 @@ int ConfigAppSave()
 	VAR(nSocd[3]);
 	VAR(nSocd[4]);
 	VAR(nSocd[5]);
+
+	HotkeysConfigSave(h);
 
 	_ftprintf(h, _T("\n\n\n"));
 

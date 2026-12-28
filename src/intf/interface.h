@@ -43,13 +43,20 @@ struct InputInOut {
 	// Get plugin info
 	INT32   (*GetPluginSettings)(InterfaceInfo* pInfo);
 	const TCHAR* szModuleName;
+	// Optional: set the rumble motors of a joystick (0..0xffff), nJoy = -1 for all joysticks
+	// Leave out (NULL) if the plugin has no rumble support
+	INT32   (*SetRumble)(INT32 nJoy, INT32 nStrong, INT32 nWeak);
 };
 
 INT32 InputInit();
 INT32 InputExit();
+INT32 InputSelect(UINT32 nPlugIn);
+INT32 InputSetRumble(INT32 nPlayer, INT32 nStrong, INT32 nWeak);
+void InputStopRumble();
 INT32 InputSetCooperativeLevel(const bool bExclusive, const bool bForeGround);
 INT32 InputMake(bool bCopy);
 INT32 InputFind(const INT32 nFlags);
+INT32 InputGetSwitchState(INT32 nCode);
 INT32 InputGetControlName(INT32 nCode, TCHAR* pszDeviceName, TCHAR* pszControlName);
 InterfaceInfo* InputGetInfo();
 
@@ -59,6 +66,7 @@ std::vector<const InputInOut *> InputGetInterfaces();  // this & include @ top i
 
 extern bool bInputOkay;
 extern UINT32 nInputSelect;
+extern bool bInputRumble; // user-interface setting for rumble
 
 // CD emulation module
 
@@ -75,6 +83,9 @@ struct CDEmuDo {
 	INT32			   (*CDEmuGetCurrentLBA)();
 	INT32			   (*CDEmuGetSoundBuffer)(INT16* buffer, INT32 samples);
 	INT32              (*CDEmuScan)(INT32 nAction, INT32 *pnMin);
+	INT32              (*CDEmuReadRawSector)(INT32 nLba, UINT8* pBuffer);
+	INT32              (*CDEmuGetTrackInfo)(INT32 nTrack, INT32* pnStartLBA, INT32* pnAudio, INT32* pnPregap);
+	INT32              (*CDEmuGetSectorCount)();
 	// Get plugin info
 	INT32			   (*GetPluginSettings)(InterfaceInfo* pInfo);
 	const TCHAR*	 szModuleName;
@@ -240,6 +251,7 @@ extern INT64 nVidBlitterOpt[];
 extern INT32 bVidFullStretch;
 extern INT32 bVidTripleBuffer;
 extern INT32 bVidVSync;
+extern INT32 bVidVRR;
 extern double dVidCubicB;
 extern double dVidCubicC;
 extern INT32 bVidDX9Bilinear;

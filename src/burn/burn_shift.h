@@ -18,7 +18,9 @@ void BurnShiftReset();
 void BurnShiftSetFlipscreen(INT32 flip);
 void BurnShiftRender();
 void BurnShiftRenderDoubleSize();
+void BurnShiftRenderScaled(INT32 scale);
 void BurnShiftSetStatus(UINT32 status);
+void BurnShiftSetGear(INT32 gear, INT32 flash = 1); // 0 = neutral, 1 - 6 = gear (the driver saves the gear, call this without the flash after BurnShiftScan() when loading a state)
 void BurnShiftScreenSizeChanged();
 INT32 BurnShiftInputCheckToggle(UINT8 shiftinput);
 void BurnShiftExit();

@@ -51,6 +51,9 @@ static INT32 bradley = 0;
 static INT32 redbaron = 0;
 static INT32 redbarona = 0;
 
+static INT32 bzone_gel = 0;	// BzoneInit's games: bzone_pix_cb()'s split is their color gel
+static INT32 gel_hud, gel_w, gel_h;	// the split and screen size BurnArtwork has the gel for
+
 static struct BurnInputInfo BzoneInputList[] = {
 	{"P1 Coin",				BIT_DIGITAL,	DrvJoy1 + 0,		"p1 coin"	},
 	{"P2 Coin",				BIT_DIGITAL,	DrvJoy1 + 1,		"p2 coin"	},
@@ -134,7 +137,7 @@ STDINPUTINFO(Bradley)
 #define RESO_DIP
 #else
 #define RESO_DIP \
-	{0   , 0xfe, 0   ,    2, "Hires Mode"			}, \
+	{0   , 0xfd, 0   ,    2, "Hires Mode"			}, \
 	{0x03, 0x01, 0x01, 0x00, "No"					}, \
 	{0x03, 0x01, 0x01, 0x01, "Yes"					},
 #endif
@@ -654,10 +657,17 @@ static void DrvM6502NewFrame()
 	drv_cycles = M6502TotalCycles();
 }
 
-static UINT32 bzone_pix_cb(INT32 x, INT32 y, UINT32 color)
+static INT32 bzone_hud()
 {
 	const INT32 hud_end[2] = { 92, 92 * 1080 / 480 }; // hud_end[1] is 100pix scaled to the new size
-	INT32 hud = hud_end[DrvDips[3] & 1];
+	return hud_end[DrvDips[3] & 1];
+}
+
+static UINT32 bzone_pix_cb(INT32 x, INT32 y, UINT32 color)
+{
+	if (BurnArtworkActive()) return color; // BurnArtwork draws the gel (or an artwork file replaces it)
+
+	INT32 hud = bzone_hud();
 
 	if (y < hud) {
 		color &= 0x00ff0000;    // mask out all but red
@@ -666,6 +676,23 @@ static UINT32 bzone_pix_cb(INT32 x, INT32 y, UINT32 color)
 		color &= 0x0000ff00;    // mask out all but green
 	}
 	return color;
+}
+
+// with artwork on and no artwork file for the game, BurnArtwork draws bzone_pix_cb()'s split as a
+// gel over the game, so a frontend can composite it like a .lay overlay. the HUD line's own row is in
+// neither rect, as bzone_pix_cb() leaves it alone
+static void bzone_gel_register()
+{
+	gel_hud = bzone_hud();
+	gel_w = nScreenWidth;
+	gel_h = nScreenHeight;
+
+	BurnArtworkShape shapes[2] = {
+		{ BURN_ARTWORK_SHAPE_RECT, 0.0f, 0.0f, (float)gel_w, (float)gel_hud, 0xff0000 },
+		{ BURN_ARTWORK_SHAPE_RECT, 0.0f, (float)(gel_hud + 1), (float)gel_w, (float)gel_h, 0x00ff00 }
+	};
+
+	BurnArtworkSetBuiltinOverlay(shapes, 2, 0.0f, 0.0f, (float)gel_w, (float)gel_h);	// burn keeps a copy
 }
 
 static INT32 BzoneInit()
@@ -715,6 +742,8 @@ static INT32 BzoneInit()
 
 	avgdvg_init(USE_AVG_BZONE, DrvVectorRAM, 0x5000, M6502TotalCycles, 580, 400);
 	vector_set_pix_cb(bzone_pix_cb);
+	bzone_gel = 1;
+	bzone_gel_register();
 
 	DrvDoReset(1);
 
@@ -851,6 +880,7 @@ static INT32 DrvExit()
 
 	redbarona = 0;
 	bradley = 0;
+	bzone_gel = 0;
 
 	return 0;
 }
@@ -884,6 +914,11 @@ static INT32 DrvDraw()
 	}
 
 	if (res_check()) return 0; // resolution was changed
+
+	// the gel is in screen pixels: a new one when the Hires Mode DIP moves the HUD line or the screen is resized
+	if (bzone_gel && (bzone_hud() != gel_hud || nScreenWidth != gel_w || nScreenHeight != gel_h)) {
+		bzone_gel_register();
+	}
 
 	vector_set_clip(0x20, nScreenWidth-0x20, 0, nScreenHeight);
 
@@ -1036,7 +1071,7 @@ static INT32 DrvScan(INT32 nAction, INT32 *pnMin)
 }
 
 
-// Battle Zone (rev 2)
+// Battlezone (rev 2)
 
 static struct BurnRomInfo bzoneRomDesc[] = {
 	{ "036414-02.e1",	0x0800, 0x13de36d5, 1 | BRF_PRG | BRF_ESS }, //  0 M6502 Code
@@ -1066,7 +1101,7 @@ STD_ROM_FN(bzone)
 
 struct BurnDriver BurnDrvBzone = {
 	"bzone", NULL, NULL, NULL, "1980",
-	"Battle Zone (rev 2)\0", "GFX/Sound Issues", "Atari", "Miscellaneous",
+	"Battlezone (rev 2)\0", "GFX/Sound Issues", "Atari", "Miscellaneous",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HISCORE_SUPPORTED, 2, HARDWARE_MISC_PRE90S, GBF_SHOOT | GBF_VECTOR, 0,
 	NULL, bzoneRomInfo, bzoneRomName, NULL, NULL, NULL, NULL, BzoneInputInfo, BzoneDIPInfo,
@@ -1075,7 +1110,7 @@ struct BurnDriver BurnDrvBzone = {
 };
 
 
-// Battle Zone (rev 1)
+// Battlezone (rev 1)
 
 static struct BurnRomInfo bzoneaRomDesc[] = {
 	{ "036414-01.e1",	0x0800, 0xefbc3fa0, 1 | BRF_PRG | BRF_ESS }, //  0 M6502 Code
@@ -1105,7 +1140,7 @@ STD_ROM_FN(bzonea)
 
 struct BurnDriver BurnDrvBzonea = {
 	"bzonea", "bzone", NULL, NULL, "1980",
-	"Battle Zone (rev 1)\0", "GFX/Sound Issues", "Atari", "Miscellaneous",
+	"Battlezone (rev 1)\0", "GFX/Sound Issues", "Atari", "Miscellaneous",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HISCORE_SUPPORTED, 2, HARDWARE_MISC_PRE90S, GBF_SHOOT | GBF_VECTOR, 0,
 	NULL, bzoneaRomInfo, bzoneaRomName, NULL, NULL, NULL, NULL, BzoneInputInfo, BzoneDIPInfo,
@@ -1114,7 +1149,7 @@ struct BurnDriver BurnDrvBzonea = {
 };
 
 
-// Battle Zone (cocktail)
+// Battlezone (cocktail)
 
 static struct BurnRomInfo bzonecRomDesc[] = {
 	{ "bz1g4800",		0x0800, 0xe228dd64, 1 | BRF_PRG | BRF_ESS }, //  0 M6502 Code
@@ -1145,7 +1180,7 @@ STD_ROM_FN(bzonec)
 
 struct BurnDriver BurnDrvBzonec = {
 	"bzonec", "bzone", NULL, NULL, "1980",
-	"Battle Zone (cocktail)\0", "GFX/Sound Issues", "Atari", "Miscellaneous",
+	"Battlezone (cocktail)\0", "GFX/Sound Issues", "Atari", "Miscellaneous",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HISCORE_SUPPORTED, 2, HARDWARE_MISC_PRE90S, GBF_SHOOT | GBF_VECTOR, 0,
 	NULL, bzonecRomInfo, bzonecRomName, NULL, NULL, NULL, NULL, BzoneInputInfo, BzoneDIPInfo,

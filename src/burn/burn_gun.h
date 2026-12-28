@@ -24,6 +24,7 @@ void BurnGunExit();
 void BurnGunScan();
 void BurnGunResolutionChanged();
 extern void BurnGunDrawTarget(INT32 num, INT32 x, INT32 y);
+void BurnGunSetTargetScale(INT32 nScale); // deprecated: the reticle is auto-sized from the game resolution
 extern void BurnGunMakeInputs(INT32 num, INT16 x, INT16 y);
 void BurnGunDrawTargets(); // call this after BurnTransferCopy();
 INT32 BurnGunIsActive(); // is the gun system active?
@@ -94,3 +95,70 @@ void BurnTrackballSetResetDefault(INT32 nDefault); // default is 0
 
 #define BurnTrackballExit BurnGunExit
 #define BurnTrackballScan BurnGunScan
+
+// ---------------------------------------------------------------------------
+// Gun recoil (force feedback through BurnRumble)
+//
+// Usage:
+//   Init:   BurnRecoilInit(2, RECOIL_MACHINEGUN);     (players 0..3, default profile for all)
+//           BurnRecoilSetProfile(1, RECOIL_SHOTGUN);   (optional, per player)
+//   Reset:  BurnRecoilReset();
+//   Fire:   BurnRecoilLine(player, state)   - feed a recoil solenoid / piston output line from
+//                                             the hardware, at write time. A shot fires on the
+//                                             rising edge, and machine guns keep cycling at the
+//                                             profile's rate while the line is held.
+//           BurnRecoilFire(player)          - fire one shot of the player's profile
+//           BurnRecoilFireEx(player, prof)  - fire one shot of a given profile (grenade, etc)
+//   Frame:  BurnRecoilUpdate();             - once per frame, at the end of the frame function
+//   Scan:   BurnRecoilScan(nAction);        - in the driver's scan function
+//   Exit:   BurnRecoilExit();
+// All functions are safe to call when BurnRecoilInit() wasn't called (they do nothing),
+// so shared driver code can call Update / Scan / Reset / Exit unconditionally.
+
+enum BurnRecoilProfile {
+	RECOIL_HANDGUN = 0,		// 9mm pistol: sharp, short snap
+	RECOIL_MAGNUM,			// heavy revolver: big kick, short tail
+	RECOIL_SHOTGUN,			// huge shove, long rolling tail
+	RECOIL_RIFLE,			// crisp crack with a medium thump
+	RECOIL_MACHINEGUN,		// Uzi / SMG / MG: short punches, cycles ~20 shots/sec while held
+	RECOIL_LASER,			// sci-fi blaster: high-frequency zap, little thump
+	RECOIL_ROCKET,			// rocket / grenade launcher: heavy launch thump and long rumble
+	RECOIL_PROFILE_COUNT
+};
+
+void BurnRecoilInit(INT32 nNumPlayers, INT32 nDefaultProfile);
+void BurnRecoilSetProfile(INT32 nPlayer, INT32 nProfile);
+void BurnRecoilExit();
+void BurnRecoilReset();
+void BurnRecoilScan(INT32 nAction);
+void BurnRecoilLine(INT32 nPlayer, INT32 nState);
+void BurnRecoilFire(INT32 nPlayer);
+void BurnRecoilFireEx(INT32 nPlayer, INT32 nProfile);
+void BurnRecoilUpdate();
+
+// ---------------------------------------------------------------------------
+// Steering wheel feedback (force feedback through BurnRumble)
+//
+// Usage:
+//   Init:   BurnWheelFeedbackInit(1);                 (players 0..3)
+//   Reset:  BurnWheelFeedbackReset();
+//   Feed:   BurnWheelForce(player, force)       - the wheel motor's drive level from the hardware,
+//                                                 -0x7fff .. 0x7fff, held until changed (a rumble
+//                                                 motor has no direction, so only the size is used)
+//           BurnWheelVibration(player, level)   - road / engine vibration, 0 .. 0xffff, held until changed
+//           BurnWheelJolt(player, strength)     - a knock through the wheel (crash, kerb), 0 .. 0xffff,
+//                                                 decays over a few frames
+//   Frame:  BurnWheelFeedbackUpdate();          - once per frame, at the end of the frame function
+//   Scan:   BurnWheelFeedbackScan(nAction);     - in the driver's scan function
+//   Exit:   BurnWheelFeedbackExit();
+// All functions are safe to call when BurnWheelFeedbackInit() wasn't called (they do nothing).
+// Recoil and wheel feedback both drive BurnRumble, use one of them per player.
+
+void BurnWheelFeedbackInit(INT32 nNumPlayers);
+void BurnWheelFeedbackExit();
+void BurnWheelFeedbackReset();
+void BurnWheelFeedbackScan(INT32 nAction);
+void BurnWheelForce(INT32 nPlayer, INT32 nForce);
+void BurnWheelVibration(INT32 nPlayer, INT32 nLevel);
+void BurnWheelJolt(INT32 nPlayer, INT32 nStrength);
+void BurnWheelFeedbackUpdate();

@@ -2,6 +2,10 @@
 #include "burnint.h"
 #include "midtunit.h"
 
+// note: MAME has a "Block 2" input, but it's not a fully functional alt
+//       of the normal "Block" (specials using blocks won't work with it),
+//       and it doesn't even seem to exist on the original cabinet's panel.
+//       It is misleading, so let's not keep it.
 static struct BurnInputInfo MkInputList[] = {
 	{ "P1 Coin",		BIT_DIGITAL,	nTUnitJoy2 + 0,	 "p1 coin"   },
 	{ "P1 Start",		BIT_DIGITAL,	nTUnitJoy2 + 2,	 "p1 start"  },
@@ -14,7 +18,6 @@ static struct BurnInputInfo MkInputList[] = {
 	{ "P1 High Kick",	BIT_DIGITAL,	nTUnitJoy1 + 6,	 "p1 fire 3" },
 	{ "P1 Low Punch",	BIT_DIGITAL,	nTUnitJoy2 + 12, "p1 fire 4" },
 	{ "P1 Low Kick",	BIT_DIGITAL,	nTUnitJoy2 + 13, "p1 fire 5" },
-	{ "P1 Block 2",		BIT_DIGITAL,	nTUnitJoy2 + 15, "p1 fire 6" },
 	
 	{ "P2 Coin",		BIT_DIGITAL,	nTUnitJoy2 + 1,	 "p2 coin"   },
 	{ "P2 Start",		BIT_DIGITAL,	nTUnitJoy2 + 5,	 "p2 start"  },
@@ -27,7 +30,6 @@ static struct BurnInputInfo MkInputList[] = {
 	{ "P2 High Kick",	BIT_DIGITAL,	nTUnitJoy1 + 14, "p2 fire 3" },
 	{ "P2 Low Punch",	BIT_DIGITAL,	nTUnitJoy2 + 9,  "p2 fire 4" },
 	{ "P2 Low Kick",	BIT_DIGITAL,	nTUnitJoy2 + 10, "p2 fire 5" },
-	{ "P2 Block 2",		BIT_DIGITAL,	nTUnitJoy2 + 11, "p2 fire 6" },
 
 	{ "P3 Coin",		BIT_DIGITAL,	nTUnitJoy2 + 7,	 "p3 coin"   },
 	{ "P4 Coin",		BIT_DIGITAL,	nTUnitJoy2 + 8,	 "p4 coin"   },
@@ -187,65 +189,67 @@ STDINPUTINFO(Jdreddp)
 
 static struct BurnDIPInfo MkDIPList[]=
 {
-	{0x1e, 0xff, 0xff, 0x7d, NULL                },
-	{0x1f, 0xff, 0xff, 0xf0, NULL                },
+	DIP_OFFSET(0x1c)
+
+	{0x00, 0xff, 0xff, 0x7d, NULL                },
+	{0x01, 0xff, 0xff, 0xf0, NULL                },
 	
 	{0   , 0xfe, 0   ,    2, "Test Switch"       },
-	{0x1e, 0x01, 0x01, 0x01, "Off"               },
-	{0x1e, 0x01, 0x01, 0x00, "On"                },
+	{0x00, 0x01, 0x01, 0x01, "Off"               },
+	{0x00, 0x01, 0x01, 0x00, "On"                },
 
 	{0   , 0xfe, 0   ,    2, "Counters"          },
-	{0x1e, 0x01, 0x02, 0x02, "One"               },
-	{0x1e, 0x01, 0x02, 0x00, "Two"               },
+	{0x00, 0x01, 0x02, 0x02, "One"               },
+	{0x00, 0x01, 0x02, 0x00, "Two"               },
 
 	{0   , 0xfe, 0   ,   19, "Coinage"           },
-	{0x1e, 0x01, 0x7c, 0x7c, "USA-1"             },
-	{0x1e, 0x01, 0x7c, 0x3c, "USA-2"             },
-	{0x1e, 0x01, 0x7c, 0x5c, "USA-3"             },
-	{0x1e, 0x01, 0x7c, 0x1c, "USA-4"             },
-	{0x1e, 0x01, 0x7c, 0x6c, "USA-ECA"           },
-	{0x1e, 0x01, 0x7c, 0x0c, "USA-Free Play"     },
-	{0x1e, 0x01, 0x7c, 0x74, "German-1"          },
-	{0x1e, 0x01, 0x7c, 0x34, "German-2"          },
-	{0x1e, 0x01, 0x7c, 0x54, "German-3"          },
-	{0x1e, 0x01, 0x7c, 0x14, "German-4"          },
-	{0x1e, 0x01, 0x7c, 0x64, "German-5"          },
-	{0x1e, 0x01, 0x7c, 0x24, "German-ECA"        },
-	{0x1e, 0x01, 0x7c, 0x04, "German-Free Play"  },
-	{0x1e, 0x01, 0x7c, 0x78, "French-1"          },
-	{0x1e, 0x01, 0x7c, 0x38, "French-2"          },
-	{0x1e, 0x01, 0x7c, 0x58, "French-3"          },
-	{0x1e, 0x01, 0x7c, 0x18, "French-4"          },
-	{0x1e, 0x01, 0x7c, 0x68, "French-ECA"        },
-	{0x1e, 0x01, 0x7c, 0x08, "French-Free Play"  },
+	{0x00, 0x01, 0x7c, 0x7c, "USA-1"             },
+	{0x00, 0x01, 0x7c, 0x3c, "USA-2"             },
+	{0x00, 0x01, 0x7c, 0x5c, "USA-3"             },
+	{0x00, 0x01, 0x7c, 0x1c, "USA-4"             },
+	{0x00, 0x01, 0x7c, 0x6c, "USA-ECA"           },
+	{0x00, 0x01, 0x7c, 0x0c, "USA-Free Play"     },
+	{0x00, 0x01, 0x7c, 0x74, "German-1"          },
+	{0x00, 0x01, 0x7c, 0x34, "German-2"          },
+	{0x00, 0x01, 0x7c, 0x54, "German-3"          },
+	{0x00, 0x01, 0x7c, 0x14, "German-4"          },
+	{0x00, 0x01, 0x7c, 0x64, "German-5"          },
+	{0x00, 0x01, 0x7c, 0x24, "German-ECA"        },
+	{0x00, 0x01, 0x7c, 0x04, "German-Free Play"  },
+	{0x00, 0x01, 0x7c, 0x78, "French-1"          },
+	{0x00, 0x01, 0x7c, 0x38, "French-2"          },
+	{0x00, 0x01, 0x7c, 0x58, "French-3"          },
+	{0x00, 0x01, 0x7c, 0x18, "French-4"          },
+	{0x00, 0x01, 0x7c, 0x68, "French-ECA"        },
+	{0x00, 0x01, 0x7c, 0x08, "French-Free Play"  },
 
 	{0   , 0xfe, 0   ,    2, "Coinage Source"    },
-	{0x1e, 0x01, 0x80, 0x80, "Dipswitch"         },
-	{0x1e, 0x01, 0x80, 0x00, "CMOS"              },
+	{0x00, 0x01, 0x80, 0x80, "Dipswitch"         },
+	{0x00, 0x01, 0x80, 0x00, "CMOS"              },
 
 	{0   , 0xfe, 0   ,    2, "Skip Powerup Test" },
-	{0x1f, 0x01, 0x01, 0x01, "Off"               },
-	{0x1f, 0x01, 0x01, 0x00, "On"                },
+	{0x01, 0x01, 0x01, 0x01, "Off"               },
+	{0x01, 0x01, 0x01, 0x00, "On"                },
 	
 	{0   , 0xfe, 0   ,    2, "Comic Book Offer"  },
-	{0x1f, 0x01, 0x08, 0x00, "Off"               },
-	{0x1f, 0x01, 0x08, 0x08, "On"                },
+	{0x01, 0x01, 0x08, 0x00, "Off"               },
+	{0x01, 0x01, 0x08, 0x08, "On"                },
 	
 	{0   , 0xfe, 0   ,    2, "Attract Sound"     },
-	{0x1f, 0x01, 0x10, 0x00, "Off"               },
-	{0x1f, 0x01, 0x10, 0x10, "On"                },
+	{0x01, 0x01, 0x10, 0x00, "Off"               },
+	{0x01, 0x01, 0x10, 0x10, "On"                },
 	
 	{0   , 0xfe, 0   ,    2, "Low Blows"         },
-	{0x1f, 0x01, 0x20, 0x00, "Off"               },
-	{0x1f, 0x01, 0x20, 0x20, "On"                },
+	{0x01, 0x01, 0x20, 0x00, "Off"               },
+	{0x01, 0x01, 0x20, 0x20, "On"                },
 
 	{0   , 0xfe, 0   ,    2, "Blood"             },
-	{0x1f, 0x01, 0x40, 0x00, "Off"               },
-	{0x1f, 0x01, 0x40, 0x40, "On"                },
+	{0x01, 0x01, 0x40, 0x00, "Off"               },
+	{0x01, 0x01, 0x40, 0x40, "On"                },
 
 	{0   , 0xfe, 0   ,    2, "Violence"          },
-	{0x1f, 0x01, 0x80, 0x00, "Off"               },
-	{0x1f, 0x01, 0x80, 0x80, "On"                },
+	{0x01, 0x01, 0x80, 0x00, "Off"               },
+	{0x01, 0x01, 0x80, 0x80, "On"                },
 };
 
 STDDIPINFO(Mk)
@@ -1113,6 +1117,44 @@ struct BurnDriver BurnDrvMk2ute = {
 	NULL, mk2uteRomInfo, mk2uteRomName, NULL, NULL, NULL, NULL, Mk2InputInfo, Mk2DIPInfo,
     Mk2Init, TUnitExit, TUnitFrame, TUnitDraw, TUnitScan, &nTUnitRecalc, 0x8000,
     TUNIT_SCREEN_WIDTH, TUNIT_SCREEN_HEIGHT, 4, 3
+};
+
+static struct BurnRomInfo mk2rev4RomDesc[] = {
+	{ "mk2rev4.uj12",                              0x080000, 0xfd23dd93, 1 | BRF_PRG | BRF_ESS }, //  0 TMS34010
+	{ "mk2rev4.ug12",                              0x080000, 0xd40d34fd, 1 | BRF_PRG | BRF_ESS }, //  1
+
+	{ "mk2rev4.u2",                                0x080000, 0xfff86ce6, 2 | BRF_PRG | BRF_ESS }, //  2 DCS sound banks
+	{ "mk2rev4.u3",                                0x080000, 0xa5d9baa8, 2 | BRF_PRG | BRF_ESS }, //  3
+	{ "mk2rev4.u4",                                0x080000, 0x51ef6866, 2 | BRF_PRG | BRF_ESS }, //  4
+	{ "mk2rev4.u5",                                0x080000, 0x373de0e7, 2 | BRF_PRG | BRF_ESS }, //  5
+	{ "mk2rev4.u6",                                0x080000, 0xb05d11bf, 2 | BRF_PRG | BRF_ESS }, //  6
+	{ "mk2rev4.u7",                                0x080000, 0xa51de7aa, 2 | BRF_PRG | BRF_ESS }, //  7
+
+	{ "mk2rev4.ug14",                              0x100000, 0x9c864f0f, 3 | BRF_GRA | BRF_ESS | TUNIT_GFX(0x00, 0) }, //  8 GFX
+	{ "mk2rev4.uj14",                              0x100000, 0x3314f622, 3 | BRF_GRA | BRF_ESS | TUNIT_GFX(0x00, 1) }, //  9
+	{ "mk2rev4.ug19",                              0x100000, 0xe768a4ce, 3 | BRF_GRA | BRF_ESS | TUNIT_GFX(0x00, 2) }, //  10
+	{ "mk2rev4.uj19",                              0x100000, 0x04305b16, 3 | BRF_GRA | BRF_ESS | TUNIT_GFX(0x00, 3) }, //  11
+	{ "mk2rev4.ug16",                              0x100000, 0x1e5325f3, 3 | BRF_GRA | BRF_ESS | TUNIT_GFX(0x04, 0) }, //  12
+	{ "mk2rev4.uj16",                              0x100000, 0x8004a3b6, 3 | BRF_GRA | BRF_ESS | TUNIT_GFX(0x04, 1) }, //  13
+	{ "mk2rev4.ug20",                              0x100000, 0x0c929fba, 3 | BRF_GRA | BRF_ESS | TUNIT_GFX(0x04, 2) }, //  14
+	{ "mk2rev4.uj20",                              0x100000, 0x7ed4ba0d, 3 | BRF_GRA | BRF_ESS | TUNIT_GFX(0x04, 3) }, //  15
+	{ "mk2rev4.ug17",                              0x100000, 0x3924479e, 3 | BRF_GRA | BRF_ESS | TUNIT_GFX(0x08, 0) }, //  16
+	{ "mk2rev4.uj17",                              0x100000, 0xa1af4391, 3 | BRF_GRA | BRF_ESS | TUNIT_GFX(0x08, 1) }, //  17
+	{ "mk2rev4.ug22",                              0x100000, 0xd7bd61c3, 3 | BRF_GRA | BRF_ESS | TUNIT_GFX(0x08, 2) }, //  18
+	{ "mk2rev4.uj22",                              0x100000, 0x53dc6b89, 3 | BRF_GRA | BRF_ESS | TUNIT_GFX(0x08, 3) }, //  19
+};
+
+STD_ROM_PICK(mk2rev4)
+STD_ROM_FN(mk2rev4)
+
+struct BurnDriver BurnDrvMk2rev4 = {
+	"mk2rev4", "mk2", NULL, NULL, "2026",
+	"Mortal Kombat II (rev 4.0)\0", NULL, "Midway (recompiled from source)", "Midway T-Unit",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_MIDWAY_TUNIT, GBF_VSFIGHT, 0,
+	NULL, mk2rev4RomInfo, mk2rev4RomName, NULL, NULL, NULL, NULL, Mk2InputInfo, Mk2DIPInfo,
+	Mk2Init, TUnitExit, TUnitFrame, TUnitDraw, TUnitScan, &nTUnitRecalc, 0x8000,
+	TUNIT_SCREEN_WIDTH, TUNIT_SCREEN_HEIGHT, 4, 3
 };
 
 static struct BurnRomInfo mk2pRomDesc[] = {

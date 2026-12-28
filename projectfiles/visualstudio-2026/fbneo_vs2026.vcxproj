@@ -48,6 +48,7 @@
     <ClCompile Include="..\..\src\burn\tiles_generic.cpp" />
     <ClCompile Include="..\..\src\burn\timer.cpp" />
     <ClCompile Include="..\..\src\burn\vector.cpp" />
+    <ClCompile Include="..\..\src\burn\burn_hdd.cpp" />
     <ClCompile Include="..\..\src\burn\devices\6821pia.cpp" />
     <ClCompile Include="..\..\src\burn\devices\6840ptm.cpp" />
     <ClCompile Include="..\..\src\burn\devices\74259.cpp" />
@@ -55,6 +56,7 @@
     <ClCompile Include="..\..\src\burn\devices\8257dma.cpp" />
     <ClCompile Include="..\..\src\burn\devices\ad59mc07.cpp" />
     <ClCompile Include="..\..\src\burn\devices\alpha8201.cpp" />
+    <ClCompile Include="..\..\src\burn\devices\asic65.cpp" />
     <ClCompile Include="..\..\src\burn\devices\atariic.cpp" />
     <ClCompile Include="..\..\src\burn\devices\atarijsa.cpp" />
     <ClCompile Include="..\..\src\burn\devices\atarimo.cpp" />
@@ -83,6 +85,7 @@
     <ClCompile Include="..\..\src\burn\devices\kaneko_tmap.cpp" />
     <ClCompile Include="..\..\src\burn\devices\mathbox.cpp" />
     <ClCompile Include="..\..\src\burn\devices\mb87078.cpp" />
+    <ClCompile Include="..\..\src\burn\devices\mc68681.cpp" />
     <ClCompile Include="..\..\src\burn\devices\mc8123.cpp" />
     <ClCompile Include="..\..\src\burn\devices\mermaid.cpp" />
     <ClCompile Include="..\..\src\burn\devices\midcsd.cpp" />
@@ -104,6 +107,7 @@
     <ClCompile Include="..\..\src\burn\devices\qs1000.cpp" />
     <ClCompile Include="..\..\src\burn\devices\resnet.cpp" />
     <ClCompile Include="..\..\src\burn\devices\rtc9701.cpp" />
+    <ClCompile Include="..\..\src\burn\devices\s2636.cpp" />
     <ClCompile Include="..\..\src\burn\devices\seibucop.cpp" />
     <ClCompile Include="..\..\src\burn\devices\seibusnd.cpp" />
     <ClCompile Include="..\..\src\burn\devices\serflash.cpp" />
@@ -118,6 +122,7 @@
     <ClCompile Include="..\..\src\burn\devices\tms9928a.cpp" />
     <ClCompile Include="..\..\src\burn\devices\v3021.cpp" />
     <ClCompile Include="..\..\src\burn\devices\vdc.cpp" />
+    <ClCompile Include="..\..\src\burn\devices\via6522.cpp" />
     <ClCompile Include="..\..\src\burn\devices\watchdog.cpp" />
     <ClCompile Include="..\..\src\burn\devices\x2212.cpp" />
     <ClCompile Include="..\..\src\burn\devices\cxd1095.cpp" />
@@ -125,6 +130,9 @@
     <ClCompile Include="..\..\src\burn\drv\atari\d_akkaarrh.cpp" />
     <ClCompile Include="..\..\src\burn\drv\atari\d_arcadecl.cpp" />
     <ClCompile Include="..\..\src\burn\drv\atari\d_atarig1.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\atari\d_atarig42.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\atari\d_atarigt.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\atari\d_atarigx2.cpp" />
     <ClCompile Include="..\..\src\burn\drv\atari\d_atarisy1.cpp" />
     <ClCompile Include="..\..\src\burn\drv\atari\d_atarisy2.cpp" />
     <ClCompile Include="..\..\src\burn\drv\atari\d_badlands.cpp" />
@@ -133,6 +141,7 @@
     <ClCompile Include="..\..\src\burn\drv\atari\d_eprom.cpp" />
     <ClCompile Include="..\..\src\burn\drv\atari\d_gauntlet.cpp" />
     <ClCompile Include="..\..\src\burn\drv\atari\d_klax.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\atari\d_liberatr.cpp" />
     <ClCompile Include="..\..\src\burn\drv\atari\d_marblmd2.cpp" />
     <ClCompile Include="..\..\src\burn\drv\atari\d_missile.cpp" />
     <ClCompile Include="..\..\src\burn\drv\atari\d_offtwall.cpp" />
@@ -160,6 +169,7 @@
     <ClCompile Include="..\..\src\burn\drv\capcom\ctv.cpp" />
     <ClCompile Include="..\..\src\burn\drv\capcom\d_cps1.cpp" />
     <ClCompile Include="..\..\src\burn\drv\capcom\d_cps2.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\capcom\d_cps2_custom.cpp" />
     <ClCompile Include="..\..\src\burn\drv\capcom\d_mitchell.cpp" />
     <ClCompile Include="..\..\src\burn\drv\capcom\fcrash_snd.cpp" />
     <ClCompile Include="..\..\src\burn\drv\capcom\kabuki.cpp" />
@@ -246,6 +256,7 @@
     <ClCompile Include="..\..\src\burn\drv\galaxian\gal_stars.cpp" />
     <ClCompile Include="..\..\src\burn\drv\gba\d_gba.cpp" />
     <ClCompile Include="..\..\src\burn\drv\gba\gba.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\irem\d_bkungfu.cpp" />
     <ClCompile Include="..\..\src\burn\drv\irem\d_m107.cpp" />
     <ClCompile Include="..\..\src\burn\drv\irem\d_m52.cpp" />
     <ClCompile Include="..\..\src\burn\drv\irem\d_m57.cpp" />
@@ -346,6 +357,7 @@
     <ClCompile Include="..\..\src\burn\drv\megadrive\d_mdarcbl.cpp" />
     <ClCompile Include="..\..\src\burn\drv\megadrive\d_megadrive.cpp" />
     <ClCompile Include="..\..\src\burn\drv\megadrive\megadrive.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\megadrive\segacd.cpp" />
     <ClCompile Include="..\..\src\burn\drv\megadrive\stm95.cpp" />
     <ClCompile Include="..\..\src\burn\drv\midway\d_kinst.cpp" />
     <ClCompile Include="..\..\src\burn\drv\midway\d_tunit.cpp" />
@@ -359,7 +371,6 @@
     <ClCompile Include="..\..\src\burn\drv\midway\midwunit.cpp" />
     <ClCompile Include="..\..\src\burn\drv\midway\narc_sound.cpp" />
     <ClCompile Include="..\..\src\burn\drv\midway\williams_adpcm.cpp" />
-    <ClCompile Include="..\..\src\burn\drv\midway\williams_cvsd.cpp" />
     <ClCompile Include="..\..\src\burn\drv\midway\yawdim_sound.cpp" />
     <ClCompile Include="..\..\src\burn\drv\msx\d_msx.cpp" />
     <ClCompile Include="..\..\src\burn\drv\neogeo\d_neogeo.cpp" />
@@ -399,6 +410,7 @@
     <ClCompile Include="..\..\src\burn\drv\pre90s\d_alpha68k2.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pre90s\d_ambush.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pre90s\d_amspdwy.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\pre90s\d_apache3.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pre90s\d_arabian.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pre90s\d_argus.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pre90s\d_armedf.cpp" />
@@ -430,6 +442,7 @@
     <ClCompile Include="..\..\src\burn\drv\pre90s\d_carjmbre.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pre90s\d_cbasebal.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pre90s\d_ccastles.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\pre90s\d_cchasm.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pre90s\d_cclimber.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pre90s\d_champbas.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pre90s\d_cheekyms.cpp" />
@@ -442,6 +455,7 @@
     <ClCompile Include="..\..\src\burn\drv\pre90s\d_commando.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pre90s\d_cop01.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pre90s\d_copsnrob.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\pre90s\d_cvs.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pre90s\d_cybertnk.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pre90s\d_dacholer.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pre90s\d_darkmist.cpp" />
@@ -665,6 +679,7 @@
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_crospang.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_crshrace.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_cultures.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\pst90s\d_cyclwarr.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_dcon.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_ddragon3.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_deniam.cpp" />
@@ -681,6 +696,7 @@
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_expro02.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_f-32.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_f1gp.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\pst90s\d_fearless.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_funybubl.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_fuukifg2.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_fuukifg3.cpp" />
@@ -724,6 +740,9 @@
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_namcona1.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_namconb1.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_namcos2.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\pst90s\d_namcos10.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\pst90s\d_namcos11.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\pst90s\d_namcos12.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_news.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_ngp.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_nmg5.cpp" />
@@ -741,6 +760,8 @@
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_powerbal.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_powerins.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_ppmast93.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\psx\d_psx.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\psx\psx_cdrom.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_pushman.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_rabbit.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_raiden.cpp" />
@@ -780,11 +801,14 @@
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_yunsun16.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_yunsung8.cpp" />
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_zerozone.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\pst90s\d_zn.cpp" />
     <ClCompile Include="..\..\src\burn\drv\sega\d_angelkds.cpp" />
     <ClCompile Include="..\..\src\burn\drv\sega\d_appoooh.cpp" />
     <ClCompile Include="..\..\src\burn\drv\sega\d_bankp.cpp" />
     <ClCompile Include="..\..\src\burn\drv\sega\d_dotrikun.cpp" />
     <ClCompile Include="..\..\src\burn\drv\sega\d_hangon.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\sega\d_model1.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\sega\d_model2.cpp" />
     <ClCompile Include="..\..\src\burn\drv\sega\d_outrun.cpp" />
     <ClCompile Include="..\..\src\burn\drv\sega\d_segac2.cpp" />
     <ClCompile Include="..\..\src\burn\drv\sega\d_segae.cpp" />
@@ -799,6 +823,7 @@
     <ClCompile Include="..\..\src\burn\drv\sega\d_sys24.cpp" />
     <ClCompile Include="..\..\src\burn\drv\sega\d_turbo.cpp" />
     <ClCompile Include="..\..\src\burn\drv\sega\d_xbrd.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\sega\d_y2.cpp" />
     <ClCompile Include="..\..\src\burn\drv\sega\d_ybrd.cpp" />
     <ClCompile Include="..\..\src\burn\drv\sega\d_zaxxon.cpp" />
     <ClCompile Include="..\..\src\burn\drv\sega\fd1089.cpp" />
@@ -806,8 +831,13 @@
     <ClCompile Include="..\..\src\burn\drv\sega\fd1094_intf.cpp" />
     <ClCompile Include="..\..\src\burn\drv\sega\genesis_vid.cpp" />
     <ClCompile Include="..\..\src\burn\drv\sega\sega_315_5195.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\sega\sega_315_5292.cpp" />
+    <ClCompile Include="..\..\src\burn\devices\sega_315_5881.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\sega\sega_dsb.cpp" />
     <ClCompile Include="..\..\src\burn\drv\sega\sega_speech.cpp" />
     <ClCompile Include="..\..\src\burn\drv\sega\sys16_fd1094.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\sega\model1_io.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\sega\model1_snd.cpp" />
     <ClCompile Include="..\..\src\burn\drv\sega\sys16_gfx.cpp" />
     <ClCompile Include="..\..\src\burn\drv\sega\sys16_run.cpp" />
     <ClCompile Include="..\..\src\burn\drv\sega\usb_snd.cpp" />
@@ -955,10 +985,21 @@
     <ClCompile Include="..\..\src\burn\snd\burn_ymf262.cpp" />
     <ClCompile Include="..\..\src\burn\snd\burn_ymf271.cpp" />
     <ClCompile Include="..\..\src\burn\snd\burn_ymf278b.cpp" />
+    <ClCompile Include="..\..\src\burn\snd\burn_ymfm.cpp" />
+    <ClCompile Include="..\..\src\burn\snd\ymfm_adpcm.cpp" />
+    <ClCompile Include="..\..\src\burn\snd\ymfm_misc.cpp" />
+    <ClCompile Include="..\..\src\burn\snd\ymfm_opl.cpp" />
+    <ClCompile Include="..\..\src\burn\snd\ymfm_opm.cpp" />
+    <ClCompile Include="..\..\src\burn\snd\ymfm_opn.cpp" />
+    <ClCompile Include="..\..\src\burn\snd\ymfm_opq.cpp" />
+    <ClCompile Include="..\..\src\burn\snd\ymfm_opz.cpp" />
+    <ClCompile Include="..\..\src\burn\snd\ymfm_pcm.cpp" />
+    <ClCompile Include="..\..\src\burn\snd\ymfm_ssg.cpp" />
     <ClCompile Include="..\..\src\burn\snd\bzone.cpp" />
     <ClCompile Include="..\..\src\burn\snd\c140.cpp" />
     <ClCompile Include="..\..\src\burn\snd\c352.cpp" />
     <ClCompile Include="..\..\src\burn\snd\c6280.cpp" />
+    <ClCompile Include="..\..\src\burn\snd\cage.cpp" />
     <ClCompile Include="..\..\src\burn\snd\dac.cpp" />
     <ClCompile Include="..\..\src\burn\snd\digitalk.cpp" />
     <ClCompile Include="..\..\src\burn\snd\es5506.cpp" />
@@ -984,6 +1025,7 @@
     <ClCompile Include="..\..\src\burn\snd\msm5232.cpp" />
     <ClCompile Include="..\..\src\burn\snd\msm6295.cpp" />
     <ClCompile Include="..\..\src\burn\snd\multipcm.cpp" />
+    <ClCompile Include="..\..\src\burn\snd\scsp.cpp" />
     <ClCompile Include="..\..\src\burn\snd\namco_snd.cpp" />
     <ClCompile Include="..\..\src\burn\snd\nes_apu.cpp" />
     <ClCompile Include="..\..\src\burn\snd\phoenixsound.cpp" />
@@ -1024,16 +1066,19 @@
     <ClCompile Include="..\..\src\burn\snd\ymf278b.c" />
     <ClCompile Include="..\..\src\burn\snd\ymz280b.cpp" />
     <ClCompile Include="..\..\src\burn\snd\ymz770.cpp" />
+    <ClCompile Include="..\..\src\burn\snd\rpp324.cpp" />
     <ClCompile Include="..\..\src\burner\conc.cpp" />
     <ClCompile Include="..\..\src\burner\cong.cpp" />
     <ClCompile Include="..\..\src\burner\dat.cpp" />
-    <ClCompile Include="..\..\src\burner\dynhuff.cpp" />
     <ClCompile Include="..\..\src\burner\gamc.cpp" />
-    <ClCompile Include="..\..\src\burner\gami.cpp" />
+    <ClCompile Include="..\..\src\burner\gami.cpp">
+      <AdditionalOptions>/source-charset:utf-8 /execution-charset:.936</AdditionalOptions>
+    </ClCompile>
     <ClCompile Include="..\..\src\burner\image.cpp" />
     <ClCompile Include="..\..\src\burner\inputbuf.cpp" />
     <ClCompile Include="..\..\src\burner\ioapi.c" />
     <ClCompile Include="..\..\src\burner\luaengine.cpp" />
+    <ClCompile Include="..\..\src\burner\luagd.cpp" />
     <ClCompile Include="..\..\src\burner\luasav.cpp" />
     <ClCompile Include="..\..\src\burner\misc.cpp" />
     <ClCompile Include="..\..\src\burner\nvram.cpp" />
@@ -1049,6 +1094,7 @@
     <ClCompile Include="..\..\src\burner\win32\bzip.cpp" />
     <ClCompile Include="..\..\src\burner\win32\choose_monitor.cpp" />
     <ClCompile Include="..\..\src\burner\win32\cona.cpp" />
+    <ClCompile Include="..\..\src\burner\win32\d3d11shaderparams.cpp" />
     <ClCompile Include="..\..\src\burner\win32\d3dkmt_sync.cpp" />
     <ClCompile Include="..\..\src\burner\win32\debugger.cpp" />
     <ClCompile Include="..\..\src\burner\win32\drv.cpp" />
@@ -1065,6 +1111,7 @@
     <ClCompile Include="..\..\src\burner\win32\localise_download.cpp" />
     <ClCompile Include="..\..\src\burner\win32\localise_gamelist.cpp" />
     <ClCompile Include="..\..\src\burner\win32\luaconsole.cpp" />
+    <ClCompile Include="..\..\src\burner\win32\macrorec.cpp" />
     <ClCompile Include="..\..\src\burner\win32\main.cpp" />
     <ClCompile Include="..\..\src\burner\win32\mbtwc.cpp" />
     <ClCompile Include="..\..\src\burner\win32\media.cpp" />
@@ -1138,18 +1185,42 @@
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</ExcludedFromBuild>
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">true</ExcludedFromBuild>
     </ClCompile>
+    <ClCompile Include="..\..\src\cpu\i960\i960.cpp" />
+    <ClCompile Include="..\..\src\cpu\mb86233\mb86233.cpp" />
+    <ClCompile Include="..\..\src\cpu\mb86235\mb86235.cpp" />
+    <ClCompile Include="..\..\src\cpu\sharc\sharc.cpp" />
     <ClCompile Include="..\..\src\cpu\mb88xx\mb88xx.cpp" />
-    <ClCompile Include="..\..\src\cpu\mips3\cop0.cpp" />
-    <ClCompile Include="..\..\src\cpu\mips3\cop1.cpp" />
     <ClCompile Include="..\..\src\cpu\mips3\mips3.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</ExcludedFromBuild>
+      <PreprocessorDefinitions>MIPS3_FBDRC;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ClCompile>
+    <ClCompile Include="..\..\src\cpu\drc\core\ir.cpp" />
+    <ClCompile Include="..\..\src\cpu\drc\core\builder.cpp" />
+    <ClCompile Include="..\..\src\cpu\drc\core\opt.cpp" />
+    <ClCompile Include="..\..\src\cpu\drc\backend\irinterp\irinterp.cpp" />
+    <ClCompile Include="..\..\src\cpu\drc\backend\backend.cpp" />
+    <ClCompile Include="..\..\src\cpu\drc\backend\x64\x64.cpp" />
+    <ClCompile Include="..\..\src\cpu\drc\runtime\code_cache.cpp" />
+    <ClCompile Include="..\..\src\cpu\drc\runtime\mirror.cpp" />
+    <ClCompile Include="..\..\src\cpu\drc\runtime\fast_memory.cpp" />
+    <ClCompile Include="..\..\src\cpu\drc\runtime\log.cpp" />
+    <ClCompile Include="..\..\src\cpu\drc\runtime\crash_report.cpp" />
+    <ClCompile Include="..\..\src\cpu\drc\runtime\sampler.cpp" />
+    <ClCompile Include="..\..\src\cpu\drc\test\drc_selftest.cpp" />
+    <ClCompile Include="..\..\src\cpu\drc\frontends\mips3\mips3_jit.cpp" />
+    <ClCompile Include="..\..\src\cpu\drc\frontends\mips3\mips3_runtime.cpp" />
     <ClCompile Include="..\..\src\cpu\nec\nec.cpp" />
     <ClCompile Include="..\..\src\cpu\nec\v25.cpp" />
     <ClCompile Include="..\..\src\cpu\pic16c5x\pic16c5x.cpp" />
+    <ClCompile Include="..\..\src\cpu\psx\psx.cpp" />
+    <ClCompile Include="..\..\src\cpu\psx\psx_gte.cpp" />
+    <ClCompile Include="..\..\src\cpu\psx\psx_gpu.cpp" />
+    <ClCompile Include="..\..\src\cpu\psx\psx_mdec.cpp" />
+    <ClCompile Include="..\..\src\cpu\psx\psx_spu.cpp" />
     <ClCompile Include="..\..\src\cpu\s2650\s2650.cpp" />
     <ClCompile Include="..\..\src\cpu\sh2\sh2.cpp" />
     <ClCompile Include="..\..\src\cpu\sh4\sh4.cpp" />
+    <ClCompile Include="..\..\src\cpu\rv32\rv32.cpp" />
     <ClCompile Include="..\..\src\cpu\tlcs90\tlcs90.cpp" />
     <ClCompile Include="..\..\src\cpu\tlcs900\tlcs900.cpp" />
     <ClCompile Include="..\..\src\cpu\tms32010\tms32010.cpp" />
@@ -1163,7 +1234,6 @@
     <ClCompile Include="..\..\src\cpu\z80\z80daisy.cpp" />
     <ClCompile Include="..\..\src\cpu\z80\z80pio.cpp" />
     <ClCompile Include="..\..\src\dep\kaillera\client\net.cpp" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\7zAlloc.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\7zArcIn.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\7zBuf.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\7zBuf2.c" />
@@ -1172,58 +1242,29 @@
     <ClCompile Include="..\..\src\dep\libs\lib7z\7zDec.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\7zFile.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\7zStream.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Aes.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\AesOpt.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\Alloc.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\Bcj2.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Bcj2Enc.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Blake2s.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\Bra.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\Bra86.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\BraIA64.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\BwtSort.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\CpuArch.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\Delta.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\DllSecur.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\HuffEnc.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\LzFind.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\LzFindMt.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\LzFindOpt.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\Lzma2Dec.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Lzma2DecMt.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Lzma2Enc.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Lzma86Dec.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Lzma86Enc.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\LzmaDec.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\LzmaEnc.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\LzmaLib.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Md5.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\MtCoder.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\MtDec.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\Ppmd7.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\Ppmd7aDec.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\Ppmd7Dec.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Ppmd7Enc.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Ppmd8.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Ppmd8Dec.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Ppmd8Enc.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Sha1.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\Sha1Opt.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\Sha256.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\Sha256Opt.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Sha3.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Sha512.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Sha512Opt.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Sort.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\SwapBytes.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\Threads.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\Xxh64.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\Xz.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\XzCrc64.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\XzCrc64Opt.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\XzDec.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\XzEnc.c" />
-    <ClCompile Include="..\..\src\dep\libs\lib7z\XzIn.c" />
     <ClCompile Include="..\..\src\dep\libs\lib7z\ZstdDec.c" />
     <ClCompile Include="..\..\src\dep\libs\libchdr\libchdr_bitstream.c" />
     <ClCompile Include="..\..\src\dep\libs\libchdr\libchdr_cdrom.c" />
@@ -1266,7 +1307,6 @@
     <ClCompile Include="..\..\src\dep\libs\lua\ltable.c" />
     <ClCompile Include="..\..\src\dep\libs\lua\ltablib.c" />
     <ClCompile Include="..\..\src\dep\libs\lua\ltm.c" />
-    <ClCompile Include="..\..\src\dep\libs\lua\luac.c" />
     <ClCompile Include="..\..\src\dep\libs\lua\lundump.c" />
     <ClCompile Include="..\..\src\dep\libs\lua\lvm.c" />
     <ClCompile Include="..\..\src\dep\libs\lua\lzio.c" />
@@ -1302,6 +1342,7 @@
     <ClCompile Include="..\..\src\intf\input\inp_interface.cpp" />
     <ClCompile Include="..\..\src\intf\input\win32\dinput_core.cpp" />
     <ClCompile Include="..\..\src\intf\input\win32\inp_dinput.cpp" />
+    <ClCompile Include="..\..\src\intf\input\win32\inp_xinput.cpp" />
     <ClCompile Include="..\..\src\intf\perfcount\prf_interface.cpp" />
     <ClCompile Include="..\..\src\intf\perfcount\win32\prf_performance_counter.cpp" />
     <ClCompile Include="..\..\src\intf\video\vid_interface.cpp" />
@@ -1314,23 +1355,15 @@
     <ClCompile Include="..\..\src\intf\video\scalers\epx.cpp" />
     <ClCompile Include="..\..\src\intf\video\scalers\hq2xs.cpp" />
     <ClCompile Include="..\..\src\intf\video\scalers\hq2xs_16.cpp" />
-    <ClCompile Include="..\..\src\intf\video\scalers\hq3xs.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">true</ExcludedFromBuild>
-    </ClCompile>
-    <ClCompile Include="..\..\src\intf\video\scalers\hq_shared32.cpp">
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|ARM64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|ARM64'">true</ExcludedFromBuild>
-    </ClCompile>
+    <ClCompile Include="..\..\src\intf\video\scalers\hq3xs.cpp" />
+    <ClCompile Include="..\..\src\intf\video\scalers\hq_shared32.cpp" />
     <ClCompile Include="..\..\src\intf\video\scalers\xbr.cpp" />
     <ClCompile Include="..\..\src\intf\video\scalers\xbr32.cpp" />
     <ClCompile Include="..\..\src\intf\video\win32\ddraw_core.cpp" />
     <ClCompile Include="..\..\src\intf\video\win32\directx9_core.cpp" />
     <ClCompile Include="..\..\src\intf\video\win32\vid_d3d.cpp" />
+    <ClCompile Include="..\..\src\intf\video\win32\vid_d3d11.cpp" />
+    <ClCompile Include="..\..\src\intf\video\win32\vid_d3d11_shader.cpp" />
     <ClCompile Include="..\..\src\intf\video\win32\vid_ddraw.cpp" />
     <ClCompile Include="..\..\src\intf\video\win32\vid_ddrawfx.cpp" />
     <ClCompile Include="..\..\src\intf\video\win32\vid_directx9.cpp" />
@@ -1344,7 +1377,7 @@
 del %(Filename).obj
 
 del %(Filename).exe</Command>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\generated\ctv.h</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">generated\ctv.h</Outputs>
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</DeploymentContent>
       <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">cl ..\..\src\burn\drv\capcom\%(Filename).cpp
 .\%(Filename).exe &gt; generated\ctv.h
@@ -1352,7 +1385,7 @@ del %(Filename).exe</Command>
 del %(Filename).obj
 
 del %(Filename).exe</Command>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\generated\ctv.h</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">generated\ctv.h</Outputs>
       <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">cl ..\..\src\burn\drv\capcom\%(Filename).cpp
 .\%(Filename).exe &gt; generated\ctv.h
 
@@ -1365,8 +1398,8 @@ del %(Filename).exe</Command>
 del %(Filename).obj
 
 del %(Filename).exe</Command>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">..\generated\ctv.h</Outputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">..\generated\ctv.h</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">generated\ctv.h</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">generated\ctv.h</Outputs>
     </CustomBuild>
     <CustomBuild Include="..\..\src\burn\drv\pgm\pgm_sprite_create.cpp">
       <ExcludedFromBuild Condition="'$(Platform)'=='ARM64'">true</ExcludedFromBuild>
@@ -1375,26 +1408,27 @@ del %(Filename).exe</Command>
 del %(Filename).obj
 del %(Filename).exe
 </Command>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">pgm_sprite.h</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">generated\pgm_sprite.h</Outputs>
       <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">cl ..\..\src\burn\drv\pgm\%(Filename).cpp
 .\%(Filename).exe &gt; generated\pgm_sprite.h
 del %(Filename).obj
 del %(Filename).exe</Command>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">pgm_sprite.h</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">generated\pgm_sprite.h</Outputs>
       <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">cl ..\..\src\burn\drv\pgm\%(Filename).cpp
 .\%(Filename).exe &gt; generated\pgm_sprite.h
 del %(Filename).obj
 del %(Filename).exe</Command>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">pgm_sprite.h</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">generated\pgm_sprite.h</Outputs>
       <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">cl ..\..\src\burn\drv\pgm\%(Filename).cpp
 .\%(Filename).exe &gt; generated\pgm_sprite.h
 del %(Filename).obj
 del %(Filename).exe</Command>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">pgm_sprite.h</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">generated\pgm_sprite.h</Outputs>
     </CustomBuild>
     <CustomBuild Include="..\..\src\cpu\m68k\m68kmake.c">
       <ExcludedFromBuild Condition="'$(Platform)'=='ARM64'">true</ExcludedFromBuild>
       <FileType>CppCode</FileType>
+      <AdditionalInputs>..\..\src\cpu\m68k\m68k_in.c;%(AdditionalInputs)</AdditionalInputs>
       <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">cl /DINLINE="__inline static" ..\..\src\cpu\m68k\%(Filename).c
 
 .\%(Filename).exe generated/ ..\..\src\cpu\m68k\m68k_in.c
@@ -1402,7 +1436,7 @@ del %(Filename).obj
 del %(Filename).exe
 
 </Command>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">m68kmake.exe</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">generated\m68kops.c;generated\m68kops.h</Outputs>
       <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">cl /DINLINE="__inline static" ..\..\src\cpu\m68k\%(Filename).c
 
 .\%(Filename).exe generated/ ..\..\src\cpu\m68k\m68k_in.c
@@ -1410,7 +1444,7 @@ del %(Filename).obj
 del %(Filename).exe
 
 </Command>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">m68kmake.exe</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">generated\m68kops.c;generated\m68kops.h</Outputs>
       <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">cl /DINLINE="__inline static" ..\..\src\cpu\m68k\%(Filename).c
 
 .\%(Filename).exe generated/ ..\..\src\cpu\m68k\m68k_in.c
@@ -1425,11 +1459,12 @@ del %(Filename).obj
 del %(Filename).exe
 
 </Command>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">m68kmake.exe</Outputs>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">m68kmake.exe</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">generated\m68kops.c;generated\m68kops.h</Outputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">generated\m68kops.c;generated\m68kops.h</Outputs>
     </CustomBuild>
     <CustomBuild Include="..\..\src\dep\scripts\build_details.cpp">
       <ExcludedFromBuild Condition="'$(Platform)'=='ARM64'">true</ExcludedFromBuild>
+      <Outputs>generated\$(Platform)\build_details.h</Outputs>
       <DeploymentContent Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</DeploymentContent>
       <Command Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">cd ..
 
@@ -1443,13 +1478,12 @@ cd scripts
 
 cl.exe /D "_UNICODE" %(Filename).cpp
 
-.\%(Filename).exe &gt;../../../projectfiles/visualstudio-2026/generated/%(Filename).h
+.\%(Filename).exe &gt;../../../projectfiles/visualstudio-2026/generated/$(Platform)/%(Filename).h
 
 del %(Filename).obj
 
 del %(Filename).exe
 </Command>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">build_details.h</Outputs>
       <Command Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">cd ..
 
 cd ..
@@ -1462,13 +1496,12 @@ cd scripts
 
 cl.exe /D "_UNICODE" %(Filename).cpp
 
-.\%(Filename).exe &gt;../../../projectfiles/visualstudio-2026/generated/%(Filename).h
+.\%(Filename).exe &gt;../../../projectfiles/visualstudio-2026/generated/$(Platform)/%(Filename).h
 
 del %(Filename).obj
 
 del %(Filename).exe
 </Command>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">build_details.h</Outputs>
       <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">cd ..
 
 cd ..
@@ -1481,13 +1514,12 @@ cd scripts
 
 cl.exe /D "_UNICODE" /D "BUILD_X64_EXE" %(Filename).cpp
 
-.\%(Filename).exe &gt;../../../projectfiles/visualstudio-2026/generated/%(Filename).h
+.\%(Filename).exe &gt;../../../projectfiles/visualstudio-2026/generated/$(Platform)/%(Filename).h
 
 del %(Filename).obj
 
 del %(Filename).exe
 </Command>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">build_details.h</Outputs>
       <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">cd ..
 
 cd ..
@@ -1500,67 +1532,68 @@ cd scripts
 
 cl.exe /D "_UNICODE" /D "BUILD_X64_EXE" %(Filename).cpp
 
-.\%(Filename).exe &gt;../../../projectfiles/visualstudio-2026/generated/%(Filename).h
+.\%(Filename).exe &gt;../../../projectfiles/visualstudio-2026/generated/$(Platform)/%(Filename).h
 
 del %(Filename).obj
 
 del %(Filename).exe
 </Command>
-      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">build_details.h</Outputs>
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
-    <NASM Include="..\..\src\burn\burn_sound_a.asm">
-      <FileType>asm</FileType>
-      <ExcludedFromBuild Condition="'$(Platform)'=='ARM64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </NASM>
-    <NASM Include="..\..\src\intf\video\scalers\2xsaimmx.asm">
-      <FileType>asm</FileType>
-      <ExcludedFromBuild Condition="'$(Platform)'=='ARM64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </NASM>
-    <NASM Include="..\..\src\intf\video\scalers\eagle_fm.asm">
-      <FileType>asm</FileType>
-      <ExcludedFromBuild Condition="'$(Platform)'=='ARM64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </NASM>
-    <NASM Include="..\..\src\intf\video\scalers\hq2x32.asm">
-      <FileType>asm</FileType>
-      <ExcludedFromBuild Condition="'$(Platform)'=='ARM64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </NASM>
-    <NASM Include="..\..\src\intf\video\scalers\hq3x32.asm">
-      <FileType>asm</FileType>
-      <ExcludedFromBuild Condition="'$(Platform)'=='ARM64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </NASM>
-    <NASM Include="..\..\src\intf\video\scalers\hq4x32.asm">
-      <FileType>asm</FileType>
-      <ExcludedFromBuild Condition="'$(Platform)'=='ARM64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </NASM>
-    <NASM Include="..\..\src\intf\video\scalers\superscale.asm">
-      <FileType>asm</FileType>
-      <ExcludedFromBuild Condition="'$(Platform)'=='ARM64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
-      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
-    </NASM>
+    <ClCompile Include="..\..\src\burn\burn_artwork.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\atari\d_atari2600.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\atari\d_tunhunt.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\atari\d_videopin.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\konami\d_konamigx.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\megadrive\d_sega32x.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\megadrive\s32x.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\megadrive\svp.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\pre90s\d_cinemat.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\pre90s\d_cosmic.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\pre90s\d_leland.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\pre90s\d_polepos.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\pre90s\d_shougi.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\pre90s\d_tx1.cpp" />
+    <ClCompile Include="..\..\src\burn\drv\pst90s\d_namcos22.cpp" />
+    <ClCompile Include="..\..\src\burn\snd\burn_ost.cpp" />
+    <ClCompile Include="..\..\src\burn\snd\cem3394.cpp" />
+    <ClCompile Include="..\..\src\burn\snd\rax.cpp" />
+    <ClCompile Include="..\..\src\burn\snd\taito_zoom.cpp" />
+    <ClCompile Include="..\..\src\burn\snd\zsg2.cpp" />
+    <ClCompile Include="..\..\src\burner\win32\hotkeys.cpp" />
+    <ClCompile Include="..\..\src\cpu\ccpu\ccpu.cpp" />
+    <ClCompile Include="..\..\src\cpu\h8\h83002.cpp" />
+    <ClCompile Include="..\..\src\cpu\mn10200\mn10200.cpp" />
+    <ClCompile Include="..\..\src\cpu\tms32025\tms32025.cpp" />
+    <ClCompile Include="..\..\src\cpu\tms32031\tms32031.cpp" />
+    <ClCompile Include="..\..\src\cpu\tms57002\tms57002.cpp" />
+    <ClCompile Include="..\..\src\cpu\tms57002\tms57kdec.cpp" />
+    <ClCompile Include="..\..\src\cpu\tms9900\tms9900.cpp" />
+    <ClCompile Include="..\..\src\cpu\xa\xa.cpp" />
+    <ClCompile Include="..\..\src\cpu\xa\xa_ops.cpp" />
+    <ClCompile Include="..\..\src\cpu\xa_intf.cpp" />
+    <ClCompile Include="..\..\src\cpu\z8000\z8000.cpp" />
+    <ClCompile Include="..\..\src\dep\libs\plutosvg\plutosvg_all.c" />
+    <ClCompile Include="..\..\src\intf\audio\win32\aud_wasapi.cpp" />
+    <ClCompile Include="..\..\src\intf\video\scalers\2xsai16.cpp" />
+    <ClCompile Include="..\..\src\intf\video\scalers\eagle.cpp" />
+    <ClCompile Include="..\..\src\intf\video\scalers\hq2x.cpp" />
+    <ClCompile Include="..\..\src\intf\video\scalers\hq3x.cpp" />
+    <ClCompile Include="..\..\src\intf\video\scalers\hq4x.cpp" />
+    <ClCompile Include="..\..\src\intf\video\scalers\hqx.cpp" />
+    <ClCompile Include="..\..\src\intf\video\scalers\superscale.cpp" />
+  </ItemGroup>
+  <ItemGroup>
     <None Include="..\..\src\intf\video\win32\resource\bicubic.fx" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="..\..\src\burner\win32\resource.rc">
-      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">..\..\src\burn;..\..\src\burner;..\..\src\dep\generated;..\..\src\intf\video\win32;generated</AdditionalIncludeDirectories>
-      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">..\..\src\burn;..\..\src\burner;..\..\src\dep\generated;..\..\src\intf\video\win32;generated</AdditionalIncludeDirectories>
-      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|x64'">..\..\src\burn;..\..\src\burner;..\..\src\dep\generated;..\..\src\intf\video\win32;generated</AdditionalIncludeDirectories>
-      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">..\..\src\burn;..\..\src\burner;..\..\src\dep\generated;..\..\src\intf\video\win32;generated</AdditionalIncludeDirectories>
-      <AdditionalIncludeDirectories Condition="'$(Platform)'=='ARM64'">..\..\src\burn;..\..\src\burner;..\..\src\dep\generated;..\..\src\intf\video\win32;generated</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">generated\$(Platform);..\..\src\burn;..\..\src\burner;..\..\src\dep\generated;..\..\src\intf\video\win32;generated</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">generated\$(Platform);..\..\src\burn;..\..\src\burner;..\..\src\dep\generated;..\..\src\intf\video\win32;generated</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Release|x64'">generated\$(Platform);..\..\src\burn;..\..\src\burner;..\..\src\dep\generated;..\..\src\intf\video\win32;generated</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">generated\$(Platform);..\..\src\burn;..\..\src\burner;..\..\src\dep\generated;..\..\src\intf\video\win32;generated</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories Condition="'$(Platform)'=='ARM64'">generated\$(Platform);..\..\src\burn;..\..\src\burner;..\..\src\dep\generated;..\..\src\intf\video\win32;generated</AdditionalIncludeDirectories>
     </ResourceCompile>
     <ResourceCompile Include="..\..\src\dep\libs\lib7z\7zVersion.rc" />
   </ItemGroup>
@@ -1615,7 +1648,6 @@ del %(Filename).exe
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
-    <Import Project="$(ProjectDir)\nasm.props" Condition="'$(Platform)'=='Win32' or '$(Platform)'=='x64'" />
     <Import Project="$(ProjectDir)\perl.props" />
   </ImportGroup>
   <ImportGroup Label="PropertySheets" Condition="'$(Platform)'=='ARM64'">
@@ -1692,7 +1724,7 @@ del %(Filename).exe
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
-      <AdditionalIncludeDirectories>..\..\src\cpu\t11;..\..\src\cpu\f8;..\..\src\dep\libs\lib7z;..\..\src\dep\libs\dr_libs;..\..\src\dep\libs\stb_vorbis;..\..\src\dep\libs\r8brain;..\..\src\dep\libs\r8brain\fft;..\..\src\dep\libs\libchdr;..\..\src\dep\libs\libchdr\include;..\..\src\burner\win32\resource;..\..\src\burn\drv\pce;..\..\src\burn\drv\taito;..\..\src\dep\libs\lua;..\..\src\burn\devices;generated;..\..\src\intf\audio\win32;..\..\src\intf\audio;..\..\src\intf\;..\..\src\intf\video\scalers;..\..\src\intf\video\win32;..\..\src\intf\video;..\..\src\intf\perfcount\win32;..\..\src\intf\perfcount;..\..\src\intf\input\win32;..\..\src\intf\input;..\..\src\intf\cd;..\..\src\intf;..\..\src\burner\win32;..\..\src\dep\libs\zlib;..\..\src\dep\libs\libspng;..\..\src\dep\libs\zip;..\..\src\dep\libs;..\..\src\dep\kaillera\client;..\..\src\dep\kaillera;..\..\src\burn\snd;..\..\src\cpu;..\..\src\burner;..\..\src\burn;..\..\src\cpu\z80;..\..\src\cpu\sh2;..\..\src\cpu\s2650;..\..\src\cpu\nec;..\..\src\cpu\m6809;..\..\src\cpu\m6805;..\..\src\cpu\m6800;..\..\src\cpu\m6502;..\..\src\cpu\m68k;..\..\src\cpu\i8039;..\..\src\cpu\konami;..\..\src\cpu\hd6309;..\..\src\cpu\h6280;..\..\src\cpu\arm7;..\..\src\cpu\arm9;..\..\src\burn\drv\pgm2;..\..\src\cpu\arm;..\..\src\cpu\g65816;..\..\src\cpu\spc700;..\..\src\cpu\i8085;..\..\src\cpu\i8051;..\..\src\cpu\tms32010;..\..\src\cpu\tms34;..\..\src\cpu\i8x41;..\..\src\burn\drv\sega;..\..\src\burn\drv\dataeast;..\..\src\burn\drv\konami;..\..\src\cpu\z180;..\..\src\burn\drv\irem;..\..\src\cpu\upd7810;..\..\src\cpu\v60;..\..\src\cpu\upd7725;..\..\src\cpu\tlcs900;..\..\src\cpu\m377;..\..\src\cpu\sh4;..\..\src\cpu\hmcs40;..\..\src\cpu\pic16c5x;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\..\src\cpu\t11;..\..\src\cpu\f8;..\..\src\dep\libs\lib7z;..\..\src\dep\libs\dr_libs;..\..\src\dep\libs\stb_vorbis;..\..\src\dep\libs\r8brain;..\..\src\dep\libs\r8brain\fft;..\..\src\dep\libs\libchdr;..\..\src\dep\libs\libchdr\include;..\..\src\burner\win32\resource;..\..\src\burn\drv\pce;..\..\src\burn\drv\taito;..\..\src\dep\libs\lua;..\..\src\burn\devices;generated;..\..\src\intf\audio\win32;..\..\src\intf\audio;..\..\src\intf\;..\..\src\intf\video\scalers;..\..\src\intf\video\win32;..\..\src\intf\video;..\..\src\intf\perfcount\win32;..\..\src\intf\perfcount;..\..\src\intf\input\win32;..\..\src\intf\input;..\..\src\intf\cd;..\..\src\intf;..\..\src\burner\win32;..\..\src\dep\libs\zlib;..\..\src\dep\libs\libspng;..\..\src\dep\libs\zip;..\..\src\dep\libs;..\..\src\dep\kaillera\client;..\..\src\dep\kaillera;..\..\src\burn\snd;..\..\src\cpu;..\..\src\burner;..\..\src\burn;..\..\src\cpu\z80;..\..\src\cpu\sh2;..\..\src\cpu\s2650;..\..\src\cpu\nec;..\..\src\cpu\m6809;..\..\src\cpu\m6805;..\..\src\cpu\m6800;..\..\src\cpu\m6502;..\..\src\cpu\m68k;..\..\src\cpu\i8039;..\..\src\cpu\konami;..\..\src\cpu\hd6309;..\..\src\cpu\h6280;..\..\src\cpu\arm7;..\..\src\cpu\arm9;..\..\src\burn\drv\pgm2;..\..\src\cpu\arm;..\..\src\cpu\g65816;..\..\src\cpu\spc700;..\..\src\cpu\i8085;..\..\src\cpu\i8051;..\..\src\cpu\tms32010;..\..\src\cpu\tms34;..\..\src\cpu\i8x41;..\..\src\burn\drv\sega;..\..\src\burn\drv\dataeast;..\..\src\burn\drv\konami;..\..\src\cpu\z180;..\..\src\burn\drv\irem;..\..\src\cpu\upd7810;..\..\src\cpu\v60;..\..\src\cpu\upd7725;..\..\src\cpu\tlcs900;..\..\src\cpu\m377;..\..\src\cpu\sh4;..\..\src\cpu\rv32;..\..\src\cpu\hmcs40;..\..\src\cpu\pic16c5x;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <CompileAs>Default</CompileAs>
       <PreprocessorDefinitions>BUILD_WIN32;FASTCALL;FBNEO_DEBUG;LSB_FIRST;INLINE=__inline static;INCLUDE_LIB_PNGH;C_INLINE=__inline;MAME_INLINE=__inline static;_CRT_SECURE_NO_WARNINGS;WINAPI_FAMILY=WINAPI_FAMILY_DESKTOP_APP;INCLUDE_7Z_SUPPORT;CHDR_SYSTEM_ZLIB;_7ZIP_PPMD_SUPPPORT;_7ZIP_ST;INCLUDE_AVI_RECORDING;USE_SPEEDHACKS;BUILD_X86_ASM;MMX;_USE_MATH_DEFINES;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <EnablePREfast>false</EnablePREfast>
@@ -1713,7 +1745,7 @@ del %(Filename).exe
       <IgnoreSpecificDefaultLibraries>winspool.lib;oleaut32.lib;uuid.lib;odbc32.lib;odbccp32.lib</IgnoreSpecificDefaultLibraries>
     </Link>
     <PreBuildEvent>
-      <Command>set PATH=%PATH%;$(PerlPath)&#xA;call "$(MSBuildProjectDirectory)\..\..\src\dep\visualstudio\pre2026.bat" "$(VCInstallDir)"</Command>
+      <Command>set PATH=%PATH%;$(PerlPath)&#xA;call "$(MSBuildProjectDirectory)\..\..\src\dep\visualstudio\pre2026.bat" "$(VCInstallDir)" "$(Platform)"</Command>
     </PreBuildEvent>
     <ResourceCompile>
       <PreprocessorDefinitions>FBNEO_DEBUG;INCLUDE_AVI_RECORDING;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -1730,7 +1762,7 @@ del %(Filename).exe
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
-      <AdditionalIncludeDirectories>..\..\src\cpu\t11;..\..\src\cpu\f8;..\..\src\dep\libs\lib7z;..\..\src\dep\libs\dr_libs;..\..\src\dep\libs\stb_vorbis;..\..\src\dep\libs\r8brain;..\..\src\dep\libs\r8brain\fft;..\..\src\dep\libs\libchdr;..\..\src\dep\libs\libchdr\include;..\..\src\burner\win32\resource;..\..\src\burn\drv\pce;..\..\src\burn\drv\taito;..\..\src\dep\libs\lua;..\..\src\burn\devices;generated;..\..\src\intf\audio\win32;..\..\src\intf\audio;..\..\src\intf\;..\..\src\intf\video\scalers;..\..\src\intf\video\win32;..\..\src\intf\video;..\..\src\intf\perfcount\win32;..\..\src\intf\perfcount;..\..\src\intf\input\win32;..\..\src\intf\input;..\..\src\intf\cd;..\..\src\intf;..\..\src\burner\win32;..\..\src\dep\libs\zlib;..\..\src\dep\libs\libspng;..\..\src\dep\libs\zip;..\..\src\dep\libs;..\..\src\dep\kaillera\client;..\..\src\dep\kaillera;..\..\src\burn\snd;..\..\src\cpu;..\..\src\burner;..\..\src\burn;..\..\src\cpu\z80;..\..\src\cpu\sh2;..\..\src\cpu\s2650;..\..\src\cpu\nec;..\..\src\cpu\m6809;..\..\src\cpu\m6805;..\..\src\cpu\m6800;..\..\src\cpu\m6502;..\..\src\cpu\m68k;..\..\src\cpu\i8039;..\..\src\cpu\konami;..\..\src\cpu\hd6309;..\..\src\cpu\h6280;..\..\src\cpu\arm7;..\..\src\cpu\arm9;..\..\src\burn\drv\pgm2;..\..\src\cpu\arm;..\..\src\cpu\g65816;..\..\src\cpu\spc700;..\..\src\cpu\i8085;..\..\src\cpu\i8051;..\..\src\cpu\tms32010;..\..\src\cpu\tms34;..\..\src\cpu\i8x41;..\..\src\burn\drv\sega;..\..\src\burn\drv\dataeast;..\..\src\burn\drv\konami;..\..\src\cpu\z180;..\..\src\burn\drv\irem;..\..\src\cpu\upd7810;..\..\src\cpu\v60;..\..\src\cpu\upd7725;..\..\src\cpu\tlcs900;..\..\src\cpu\m377;..\..\src\cpu\sh4;..\..\src\cpu\hmcs40;..\..\src\cpu\pic16c5x;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\..\src\cpu\t11;..\..\src\cpu\f8;..\..\src\dep\libs\lib7z;..\..\src\dep\libs\dr_libs;..\..\src\dep\libs\stb_vorbis;..\..\src\dep\libs\r8brain;..\..\src\dep\libs\r8brain\fft;..\..\src\dep\libs\libchdr;..\..\src\dep\libs\libchdr\include;..\..\src\burner\win32\resource;..\..\src\burn\drv\pce;..\..\src\burn\drv\taito;..\..\src\dep\libs\lua;..\..\src\burn\devices;generated;..\..\src\intf\audio\win32;..\..\src\intf\audio;..\..\src\intf\;..\..\src\intf\video\scalers;..\..\src\intf\video\win32;..\..\src\intf\video;..\..\src\intf\perfcount\win32;..\..\src\intf\perfcount;..\..\src\intf\input\win32;..\..\src\intf\input;..\..\src\intf\cd;..\..\src\intf;..\..\src\burner\win32;..\..\src\dep\libs\zlib;..\..\src\dep\libs\libspng;..\..\src\dep\libs\zip;..\..\src\dep\libs;..\..\src\dep\kaillera\client;..\..\src\dep\kaillera;..\..\src\burn\snd;..\..\src\cpu;..\..\src\burner;..\..\src\burn;..\..\src\cpu\z80;..\..\src\cpu\sh2;..\..\src\cpu\s2650;..\..\src\cpu\nec;..\..\src\cpu\m6809;..\..\src\cpu\m6805;..\..\src\cpu\m6800;..\..\src\cpu\m6502;..\..\src\cpu\m68k;..\..\src\cpu\i8039;..\..\src\cpu\konami;..\..\src\cpu\hd6309;..\..\src\cpu\h6280;..\..\src\cpu\arm7;..\..\src\cpu\arm9;..\..\src\burn\drv\pgm2;..\..\src\cpu\arm;..\..\src\cpu\g65816;..\..\src\cpu\spc700;..\..\src\cpu\i8085;..\..\src\cpu\i8051;..\..\src\cpu\tms32010;..\..\src\cpu\tms34;..\..\src\cpu\i8x41;..\..\src\burn\drv\sega;..\..\src\burn\drv\dataeast;..\..\src\burn\drv\konami;..\..\src\cpu\z180;..\..\src\burn\drv\irem;..\..\src\cpu\upd7810;..\..\src\cpu\v60;..\..\src\cpu\upd7725;..\..\src\cpu\tlcs900;..\..\src\cpu\m377;..\..\src\cpu\sh4;..\..\src\cpu\rv32;..\..\src\cpu\hmcs40;..\..\src\cpu\pic16c5x;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <CompileAs>Default</CompileAs>
       <PreprocessorDefinitions>FBNEO_DEBUG;BUILD_WIN32;FASTCALL;LSB_FIRST;INLINE=__inline static;INCLUDE_LIB_PNGH;C_INLINE=__inline;MAME_INLINE=__inline static;_CRT_SECURE_NO_WARNINGS;WINAPI_FAMILY=WINAPI_FAMILY_DESKTOP_APP;INCLUDE_7Z_SUPPORT;CHDR_SYSTEM_ZLIB;_7ZIP_PPMD_SUPPPORT;_7ZIP_ST;INCLUDE_AVI_RECORDING;USE_SPEEDHACKS;_USE_MATH_DEFINES;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
@@ -1749,7 +1781,7 @@ del %(Filename).exe
       <SubSystem>Windows</SubSystem>
     </Link>
     <PreBuildEvent>
-      <Command>set PATH=%PATH%;$(PerlPath)&#xA;call "$(MSBuildProjectDirectory)\..\..\src\dep\visualstudio\pre2026.bat" "$(VCInstallDir)"</Command>
+      <Command>set PATH=%PATH%;$(PerlPath)&#xA;call "$(MSBuildProjectDirectory)\..\..\src\dep\visualstudio\pre2026.bat" "$(VCInstallDir)" "$(Platform)"</Command>
     </PreBuildEvent>
     <ResourceCompile>
       <PreprocessorDefinitions>FBNEO_DEBUG;INCLUDE_AVI_RECORDING;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -1764,7 +1796,7 @@ del %(Filename).exe
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
-      <AdditionalIncludeDirectories>..\..\src\cpu\t11;..\..\src\cpu\f8;..\..\src\dep\libs\lib7z;..\..\src\dep\libs\dr_libs;..\..\src\dep\libs\stb_vorbis;..\..\src\dep\libs\r8brain;..\..\src\dep\libs\r8brain\fft;..\..\src\dep\libs\libchdr;..\..\src\dep\libs\libchdr\include;..\..\src\burner\win32\resource;..\..\src\burn\drv\pce;..\..\src\burn\drv\taito;..\..\src\dep\libs\lua;..\..\src\burn\devices;generated;..\..\src\intf\audio\win32;..\..\src\intf\audio;..\..\src\intf\;..\..\src\intf\video\scalers;..\..\src\intf\video\win32;..\..\src\intf\video;..\..\src\intf\perfcount\win32;..\..\src\intf\perfcount;..\..\src\intf\input\win32;..\..\src\intf\input;..\..\src\intf\cd;..\..\src\intf;..\..\src\burner\win32;..\..\src\dep\libs\zlib;..\..\src\dep\libs\libspng;..\..\src\dep\libs\zip;..\..\src\dep\libs;..\..\src\dep\kaillera\client;..\..\src\dep\kaillera;..\..\src\burn\snd;..\..\src\cpu;..\..\src\burner;..\..\src\burn;..\..\src\cpu\z80;..\..\src\cpu\sh2;..\..\src\cpu\s2650;..\..\src\cpu\nec;..\..\src\cpu\m6809;..\..\src\cpu\m6805;..\..\src\cpu\m6800;..\..\src\cpu\m6502;..\..\src\cpu\m68k;..\..\src\cpu\i8039;..\..\src\cpu\konami;..\..\src\cpu\hd6309;..\..\src\cpu\h6280;..\..\src\cpu\arm7;..\..\src\cpu\arm9;..\..\src\burn\drv\pgm2;..\..\src\cpu\arm;..\..\src\cpu\g65816;..\..\src\cpu\spc700;..\..\src\cpu\i8085;..\..\src\cpu\i8051;..\..\src\cpu\tms32010;..\..\src\cpu\tms34;..\..\src\cpu\i8x41;..\..\src\burn\drv\sega;..\..\src\burn\drv\dataeast;..\..\src\burn\drv\konami;..\..\src\cpu\z180;..\..\src\burn\drv\irem;..\..\src\cpu\upd7810;..\..\src\cpu\v60;..\..\src\cpu\upd7725;..\..\src\cpu\tlcs900;..\..\src\cpu\m377;..\..\src\cpu\sh4;..\..\src\cpu\hmcs40;..\..\src\cpu\pic16c5x;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\..\src\cpu\t11;..\..\src\cpu\f8;..\..\src\dep\libs\lib7z;..\..\src\dep\libs\dr_libs;..\..\src\dep\libs\stb_vorbis;..\..\src\dep\libs\r8brain;..\..\src\dep\libs\r8brain\fft;..\..\src\dep\libs\libchdr;..\..\src\dep\libs\libchdr\include;..\..\src\burner\win32\resource;..\..\src\burn\drv\pce;..\..\src\burn\drv\taito;..\..\src\dep\libs\lua;..\..\src\burn\devices;generated;..\..\src\intf\audio\win32;..\..\src\intf\audio;..\..\src\intf\;..\..\src\intf\video\scalers;..\..\src\intf\video\win32;..\..\src\intf\video;..\..\src\intf\perfcount\win32;..\..\src\intf\perfcount;..\..\src\intf\input\win32;..\..\src\intf\input;..\..\src\intf\cd;..\..\src\intf;..\..\src\burner\win32;..\..\src\dep\libs\zlib;..\..\src\dep\libs\libspng;..\..\src\dep\libs\zip;..\..\src\dep\libs;..\..\src\dep\kaillera\client;..\..\src\dep\kaillera;..\..\src\burn\snd;..\..\src\cpu;..\..\src\burner;..\..\src\burn;..\..\src\cpu\z80;..\..\src\cpu\sh2;..\..\src\cpu\s2650;..\..\src\cpu\nec;..\..\src\cpu\m6809;..\..\src\cpu\m6805;..\..\src\cpu\m6800;..\..\src\cpu\m6502;..\..\src\cpu\m68k;..\..\src\cpu\i8039;..\..\src\cpu\konami;..\..\src\cpu\hd6309;..\..\src\cpu\h6280;..\..\src\cpu\arm7;..\..\src\cpu\arm9;..\..\src\burn\drv\pgm2;..\..\src\cpu\arm;..\..\src\cpu\g65816;..\..\src\cpu\spc700;..\..\src\cpu\i8085;..\..\src\cpu\i8051;..\..\src\cpu\tms32010;..\..\src\cpu\tms34;..\..\src\cpu\i8x41;..\..\src\burn\drv\sega;..\..\src\burn\drv\dataeast;..\..\src\burn\drv\konami;..\..\src\cpu\z180;..\..\src\burn\drv\irem;..\..\src\cpu\upd7810;..\..\src\cpu\v60;..\..\src\cpu\upd7725;..\..\src\cpu\tlcs900;..\..\src\cpu\m377;..\..\src\cpu\sh4;..\..\src\cpu\rv32;..\..\src\cpu\hmcs40;..\..\src\cpu\pic16c5x;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <CompileAs>Default</CompileAs>
       <PreprocessorDefinitions>FBNEO_DEBUG;BUILD_WIN32;FASTCALL;LSB_FIRST;INLINE=__inline static;INCLUDE_LIB_PNGH;C_INLINE=__inline;MAME_INLINE=__inline static;_CRT_SECURE_NO_WARNINGS;WINAPI_FAMILY=WINAPI_FAMILY_DESKTOP_APP;BUILD_X64_EXE;XBYAK_NO_OP_NAMES;INCLUDE_7Z_SUPPORT;CHDR_SYSTEM_ZLIB;_7ZIP_PPMD_SUPPPORT;_7ZIP_ST;INCLUDE_AVI_RECORDING;USE_SPEEDHACKS;_USE_MATH_DEFINES;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
@@ -1785,7 +1817,7 @@ del %(Filename).exe
       <SubSystem>Windows</SubSystem>
     </Link>
     <PreBuildEvent>
-      <Command>set PATH=%PATH%;$(PerlPath)&#xA;call "$(MSBuildProjectDirectory)\..\..\src\dep\visualstudio\pre2026.bat" "$(VCInstallDir)"</Command>
+      <Command>set PATH=%PATH%;$(PerlPath)&#xA;call "$(MSBuildProjectDirectory)\..\..\src\dep\visualstudio\pre2026.bat" "$(VCInstallDir)" "$(Platform)"</Command>
     </PreBuildEvent>
     <ResourceCompile>
       <PreprocessorDefinitions>FBNEO_DEBUG;INCLUDE_AVI_RECORDING;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -1799,7 +1831,7 @@ del %(Filename).exe
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <OmitFramePointers>true</OmitFramePointers>
       <StringPooling>true</StringPooling>
-      <AdditionalIncludeDirectories>..\..\src\cpu\t11;..\..\src\cpu\f8;..\..\src\dep\libs\lib7z;..\..\src\dep\libs\dr_libs;..\..\src\dep\libs\stb_vorbis;..\..\src\dep\libs\r8brain;..\..\src\dep\libs\r8brain\fft;..\..\src\dep\libs\libchdr;..\..\src\dep\libs\libchdr\include;..\..\src\burner\win32\resource;..\..\src\burn\drv\pce;..\..\src\burn\drv\taito;..\..\src\dep\libs\lua;..\..\src\burn\devices;generated;..\..\src\intf\audio\win32;..\..\src\intf\audio;..\..\src\intf\;..\..\src\intf\video\scalers;..\..\src\intf\video\win32;..\..\src\intf\video;..\..\src\intf\perfcount\win32;..\..\src\intf\perfcount;..\..\src\intf\input\win32;..\..\src\intf\input;..\..\src\intf\cd;..\..\src\intf;..\..\src\burner\win32;..\..\src\dep\libs\zlib;..\..\src\dep\libs\libspng;..\..\src\dep\libs\zip;..\..\src\dep\libs;..\..\src\dep\kaillera\client;..\..\src\dep\kaillera;..\..\src\burn\snd;..\..\src\cpu;..\..\src\burner;..\..\src\burn;..\..\src\cpu\z80;..\..\src\cpu\sh2;..\..\src\cpu\s2650;..\..\src\cpu\nec;..\..\src\cpu\m6809;..\..\src\cpu\m6805;..\..\src\cpu\m6800;..\..\src\cpu\m6502;..\..\src\cpu\m68k;..\..\src\cpu\i8039;..\..\src\cpu\konami;..\..\src\cpu\hd6309;..\..\src\cpu\h6280;..\..\src\cpu\arm7;..\..\src\cpu\arm9;..\..\src\burn\drv\pgm2;..\..\src\cpu\arm;..\..\src\cpu\g65816;..\..\src\cpu\spc700;..\..\src\cpu\i8085;..\..\src\cpu\i8051;..\..\src\cpu\tms32010;..\..\src\cpu\tms34;..\..\src\cpu\i8x41;..\..\src\burn\drv\sega;..\..\src\burn\drv\dataeast;..\..\src\burn\drv\konami;..\..\src\cpu\z180;..\..\src\burn\drv\irem;..\..\src\cpu\upd7810;..\..\src\cpu\v60;..\..\src\cpu\upd7725;..\..\src\cpu\tlcs900;..\..\src\cpu\m377;..\..\src\cpu\sh4;..\..\src\cpu\hmcs40;..\..\src\cpu\pic16c5x;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\..\src\cpu\t11;..\..\src\cpu\f8;..\..\src\dep\libs\lib7z;..\..\src\dep\libs\dr_libs;..\..\src\dep\libs\stb_vorbis;..\..\src\dep\libs\r8brain;..\..\src\dep\libs\r8brain\fft;..\..\src\dep\libs\libchdr;..\..\src\dep\libs\libchdr\include;..\..\src\burner\win32\resource;..\..\src\burn\drv\pce;..\..\src\burn\drv\taito;..\..\src\dep\libs\lua;..\..\src\burn\devices;generated;..\..\src\intf\audio\win32;..\..\src\intf\audio;..\..\src\intf\;..\..\src\intf\video\scalers;..\..\src\intf\video\win32;..\..\src\intf\video;..\..\src\intf\perfcount\win32;..\..\src\intf\perfcount;..\..\src\intf\input\win32;..\..\src\intf\input;..\..\src\intf\cd;..\..\src\intf;..\..\src\burner\win32;..\..\src\dep\libs\zlib;..\..\src\dep\libs\libspng;..\..\src\dep\libs\zip;..\..\src\dep\libs;..\..\src\dep\kaillera\client;..\..\src\dep\kaillera;..\..\src\burn\snd;..\..\src\cpu;..\..\src\burner;..\..\src\burn;..\..\src\cpu\z80;..\..\src\cpu\sh2;..\..\src\cpu\s2650;..\..\src\cpu\nec;..\..\src\cpu\m6809;..\..\src\cpu\m6805;..\..\src\cpu\m6800;..\..\src\cpu\m6502;..\..\src\cpu\m68k;..\..\src\cpu\i8039;..\..\src\cpu\konami;..\..\src\cpu\hd6309;..\..\src\cpu\h6280;..\..\src\cpu\arm7;..\..\src\cpu\arm9;..\..\src\burn\drv\pgm2;..\..\src\cpu\arm;..\..\src\cpu\g65816;..\..\src\cpu\spc700;..\..\src\cpu\i8085;..\..\src\cpu\i8051;..\..\src\cpu\tms32010;..\..\src\cpu\tms34;..\..\src\cpu\i8x41;..\..\src\burn\drv\sega;..\..\src\burn\drv\dataeast;..\..\src\burn\drv\konami;..\..\src\cpu\z180;..\..\src\burn\drv\irem;..\..\src\cpu\upd7810;..\..\src\cpu\v60;..\..\src\cpu\upd7725;..\..\src\cpu\tlcs900;..\..\src\cpu\m377;..\..\src\cpu\sh4;..\..\src\cpu\rv32;..\..\src\cpu\hmcs40;..\..\src\cpu\pic16c5x;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <PreprocessorDefinitions>NDEBUG;BUILD_WIN32;FASTCALL;LSB_FIRST;INLINE=__inline static;INCLUDE_LIB_PNGH;INCLUDE_7Z_SUPPORT;CHDR_SYSTEM_ZLIB;_7ZIP_PPMD_SUPPPORT;_7ZIP_ST;C_INLINE=__inline;MAME_INLINE=__inline static;_CRT_SECURE_NO_WARNINGS;WINAPI_FAMILY=WINAPI_FAMILY_DESKTOP_APP;INCLUDE_AVI_RECORDING;USE_SPEEDHACKS;BUILD_X86_ASM;MMX;_USE_MATH_DEFINES;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
@@ -1814,7 +1846,6 @@ del %(Filename).exe
       <GenerateDebugInformation>false</GenerateDebugInformation>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
-      <LinkTimeCodeGeneration>UseLinkTimeCodeGeneration</LinkTimeCodeGeneration>
       <AdditionalDependencies>user32.lib;gdi32.lib;comdlg32.lib;comctl32.lib;shell32.lib;winmm.lib;advapi32.lib;setupapi.lib;vfw32.lib;wininet.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <IgnoreAllDefaultLibraries>false</IgnoreAllDefaultLibraries>
@@ -1822,7 +1853,7 @@ del %(Filename).exe
       <SubSystem>Windows</SubSystem>
     </Link>
     <PreBuildEvent>
-      <Command>set PATH=%PATH%;$(PerlPath)&#xA;call "$(MSBuildProjectDirectory)\..\..\src\dep\visualstudio\pre2026.bat" "$(VCInstallDir)"</Command>
+      <Command>set PATH=%PATH%;$(PerlPath)&#xA;call "$(MSBuildProjectDirectory)\..\..\src\dep\visualstudio\pre2026.bat" "$(VCInstallDir)" "$(Platform)"</Command>
     </PreBuildEvent>
     <ResourceCompile>
       <PreprocessorDefinitions>INCLUDE_AVI_RECORDING;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -1835,7 +1866,7 @@ del %(Filename).exe
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
-      <AdditionalIncludeDirectories>..\..\src\cpu\t11;..\..\src\cpu\f8;..\..\src\dep\libs\lib7z;..\..\src\dep\libs\dr_libs;..\..\src\dep\libs\stb_vorbis;..\..\src\dep\libs\r8brain;..\..\src\dep\libs\r8brain\fft;..\..\src\dep\libs\libchdr;..\..\src\dep\libs\libchdr\include;..\..\src\burner\win32\resource;..\..\src\burn\drv\pce;..\..\src\burn\drv\taito;..\..\src\dep\libs\lua;..\..\src\burn\devices;generated;..\..\src\intf\audio\win32;..\..\src\intf\audio;..\..\src\intf\;..\..\src\intf\video\scalers;..\..\src\intf\video\win32;..\..\src\intf\video;..\..\src\intf\perfcount\win32;..\..\src\intf\perfcount;..\..\src\intf\input\win32;..\..\src\intf\input;..\..\src\intf\cd;..\..\src\intf;..\..\src\burner\win32;..\..\src\dep\libs\zlib;..\..\src\dep\libs\libspng;..\..\src\dep\libs\zip;..\..\src\dep\libs;..\..\src\dep\kaillera\client;..\..\src\dep\kaillera;..\..\src\burn\snd;..\..\src\cpu;..\..\src\burner;..\..\src\burn;..\..\src\cpu\z80;..\..\src\cpu\sh2;..\..\src\cpu\s2650;..\..\src\cpu\nec;..\..\src\cpu\m6809;..\..\src\cpu\m6805;..\..\src\cpu\m6800;..\..\src\cpu\m6502;..\..\src\cpu\m68k;..\..\src\cpu\i8039;..\..\src\cpu\konami;..\..\src\cpu\hd6309;..\..\src\cpu\h6280;..\..\src\cpu\arm7;..\..\src\cpu\arm9;..\..\src\burn\drv\pgm2;..\..\src\cpu\arm;..\..\src\cpu\g65816;..\..\src\cpu\spc700;..\..\src\cpu\i8085;..\..\src\cpu\i8051;..\..\src\cpu\tms32010;..\..\src\cpu\tms34;..\..\src\cpu\i8x41;..\..\src\burn\drv\sega;..\..\src\burn\drv\dataeast;..\..\src\burn\drv\konami;..\..\src\cpu\z180;..\..\src\burn\drv\irem;..\..\src\cpu\upd7810;..\..\src\cpu\v60;..\..\src\cpu\upd7725;..\..\src\cpu\tlcs900;..\..\src\cpu\m377;..\..\src\cpu\sh4;..\..\src\cpu\hmcs40;..\..\src\cpu\pic16c5x;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\..\src\cpu\t11;..\..\src\cpu\f8;..\..\src\dep\libs\lib7z;..\..\src\dep\libs\dr_libs;..\..\src\dep\libs\stb_vorbis;..\..\src\dep\libs\r8brain;..\..\src\dep\libs\r8brain\fft;..\..\src\dep\libs\libchdr;..\..\src\dep\libs\libchdr\include;..\..\src\burner\win32\resource;..\..\src\burn\drv\pce;..\..\src\burn\drv\taito;..\..\src\dep\libs\lua;..\..\src\burn\devices;generated;..\..\src\intf\audio\win32;..\..\src\intf\audio;..\..\src\intf\;..\..\src\intf\video\scalers;..\..\src\intf\video\win32;..\..\src\intf\video;..\..\src\intf\perfcount\win32;..\..\src\intf\perfcount;..\..\src\intf\input\win32;..\..\src\intf\input;..\..\src\intf\cd;..\..\src\intf;..\..\src\burner\win32;..\..\src\dep\libs\zlib;..\..\src\dep\libs\libspng;..\..\src\dep\libs\zip;..\..\src\dep\libs;..\..\src\dep\kaillera\client;..\..\src\dep\kaillera;..\..\src\burn\snd;..\..\src\cpu;..\..\src\burner;..\..\src\burn;..\..\src\cpu\z80;..\..\src\cpu\sh2;..\..\src\cpu\s2650;..\..\src\cpu\nec;..\..\src\cpu\m6809;..\..\src\cpu\m6805;..\..\src\cpu\m6800;..\..\src\cpu\m6502;..\..\src\cpu\m68k;..\..\src\cpu\i8039;..\..\src\cpu\konami;..\..\src\cpu\hd6309;..\..\src\cpu\h6280;..\..\src\cpu\arm7;..\..\src\cpu\arm9;..\..\src\burn\drv\pgm2;..\..\src\cpu\arm;..\..\src\cpu\g65816;..\..\src\cpu\spc700;..\..\src\cpu\i8085;..\..\src\cpu\i8051;..\..\src\cpu\tms32010;..\..\src\cpu\tms34;..\..\src\cpu\i8x41;..\..\src\burn\drv\sega;..\..\src\burn\drv\dataeast;..\..\src\burn\drv\konami;..\..\src\cpu\z180;..\..\src\burn\drv\irem;..\..\src\cpu\upd7810;..\..\src\cpu\v60;..\..\src\cpu\upd7725;..\..\src\cpu\tlcs900;..\..\src\cpu\m377;..\..\src\cpu\sh4;..\..\src\cpu\rv32;..\..\src\cpu\hmcs40;..\..\src\cpu\pic16c5x;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>NDEBUG;BUILD_WIN32;FASTCALL;LSB_FIRST;INLINE=__inline static;INCLUDE_LIB_PNGH;C_INLINE=__inline;MAME_INLINE=__inline static;_CRT_SECURE_NO_WARNINGS;WINAPI_FAMILY=WINAPI_FAMILY_DESKTOP_APP;INCLUDE_7Z_SUPPORT;CHDR_SYSTEM_ZLIB;_7ZIP_PPMD_SUPPPORT;_7ZIP_ST;INCLUDE_AVI_RECORDING;USE_SPEEDHACKS;_USE_MATH_DEFINES;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <EnablePREfast>false</EnablePREfast>
@@ -1854,7 +1885,7 @@ del %(Filename).exe
       <SubSystem>Windows</SubSystem>
     </Link>
     <PreBuildEvent>
-      <Command>set PATH=%PATH%;$(PerlPath)&#xA;call "$(MSBuildProjectDirectory)\..\..\src\dep\visualstudio\pre2026.bat" "$(VCInstallDir)"</Command>
+      <Command>set PATH=%PATH%;$(PerlPath)&#xA;call "$(MSBuildProjectDirectory)\..\..\src\dep\visualstudio\pre2026.bat" "$(VCInstallDir)" "$(Platform)"</Command>
     </PreBuildEvent>
     <ResourceCompile>
       <PreprocessorDefinitions>INCLUDE_AVI_RECORDING;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -1868,7 +1899,7 @@ del %(Filename).exe
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <OmitFramePointers>true</OmitFramePointers>
       <StringPooling>true</StringPooling>
-      <AdditionalIncludeDirectories>..\..\src\cpu\t11;..\..\src\cpu\f8;..\..\src\dep\libs\lib7z;..\..\src\dep\libs\dr_libs;..\..\src\dep\libs\stb_vorbis;..\..\src\dep\libs\r8brain;..\..\src\dep\libs\r8brain\fft;..\..\src\dep\libs\libchdr;..\..\src\dep\libs\libchdr\include;..\..\src\burner\win32\resource;..\..\src\burn\drv\pce;..\..\src\burn\drv\taito;..\..\src\dep\libs\lua;..\..\src\burn\devices;generated;..\..\src\intf\audio\win32;..\..\src\intf\audio;..\..\src\intf\;..\..\src\intf\video\scalers;..\..\src\intf\video\win32;..\..\src\intf\video;..\..\src\intf\perfcount\win32;..\..\src\intf\perfcount;..\..\src\intf\input\win32;..\..\src\intf\input;..\..\src\intf\cd;..\..\src\intf;..\..\src\burner\win32;..\..\src\dep\libs\zlib;..\..\src\dep\libs\libspng;..\..\src\dep\libs\zip;..\..\src\dep\libs;..\..\src\dep\kaillera\client;..\..\src\dep\kaillera;..\..\src\burn\snd;..\..\src\cpu;..\..\src\burner;..\..\src\burn;..\..\src\cpu\z80;..\..\src\cpu\sh2;..\..\src\cpu\s2650;..\..\src\cpu\nec;..\..\src\cpu\m6809;..\..\src\cpu\m6805;..\..\src\cpu\m6800;..\..\src\cpu\m6502;..\..\src\cpu\m68k;..\..\src\cpu\i8039;..\..\src\cpu\konami;..\..\src\cpu\hd6309;..\..\src\cpu\h6280;..\..\src\cpu\arm7;..\..\src\cpu\arm9;..\..\src\burn\drv\pgm2;..\..\src\cpu\arm;..\..\src\cpu\g65816;..\..\src\cpu\spc700;..\..\src\cpu\i8085;..\..\src\cpu\i8051;..\..\src\cpu\tms32010;..\..\src\cpu\tms34;..\..\src\cpu\i8x41;..\..\src\burn\drv\sega;..\..\src\burn\drv\dataeast;..\..\src\burn\drv\konami;..\..\src\cpu\z180;..\..\src\burn\drv\irem;..\..\src\cpu\upd7810;..\..\src\cpu\v60;..\..\src\cpu\upd7725;..\..\src\cpu\tlcs900;..\..\src\cpu\m377;..\..\src\cpu\sh4;..\..\src\cpu\hmcs40;..\..\src\cpu\pic16c5x;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\..\src\cpu\t11;..\..\src\cpu\f8;..\..\src\dep\libs\lib7z;..\..\src\dep\libs\dr_libs;..\..\src\dep\libs\stb_vorbis;..\..\src\dep\libs\r8brain;..\..\src\dep\libs\r8brain\fft;..\..\src\dep\libs\libchdr;..\..\src\dep\libs\libchdr\include;..\..\src\burner\win32\resource;..\..\src\burn\drv\pce;..\..\src\burn\drv\taito;..\..\src\dep\libs\lua;..\..\src\burn\devices;generated;..\..\src\intf\audio\win32;..\..\src\intf\audio;..\..\src\intf\;..\..\src\intf\video\scalers;..\..\src\intf\video\win32;..\..\src\intf\video;..\..\src\intf\perfcount\win32;..\..\src\intf\perfcount;..\..\src\intf\input\win32;..\..\src\intf\input;..\..\src\intf\cd;..\..\src\intf;..\..\src\burner\win32;..\..\src\dep\libs\zlib;..\..\src\dep\libs\libspng;..\..\src\dep\libs\zip;..\..\src\dep\libs;..\..\src\dep\kaillera\client;..\..\src\dep\kaillera;..\..\src\burn\snd;..\..\src\cpu;..\..\src\burner;..\..\src\burn;..\..\src\cpu\z80;..\..\src\cpu\sh2;..\..\src\cpu\s2650;..\..\src\cpu\nec;..\..\src\cpu\m6809;..\..\src\cpu\m6805;..\..\src\cpu\m6800;..\..\src\cpu\m6502;..\..\src\cpu\m68k;..\..\src\cpu\i8039;..\..\src\cpu\konami;..\..\src\cpu\hd6309;..\..\src\cpu\h6280;..\..\src\cpu\arm7;..\..\src\cpu\arm9;..\..\src\burn\drv\pgm2;..\..\src\cpu\arm;..\..\src\cpu\g65816;..\..\src\cpu\spc700;..\..\src\cpu\i8085;..\..\src\cpu\i8051;..\..\src\cpu\tms32010;..\..\src\cpu\tms34;..\..\src\cpu\i8x41;..\..\src\burn\drv\sega;..\..\src\burn\drv\dataeast;..\..\src\burn\drv\konami;..\..\src\cpu\z180;..\..\src\burn\drv\irem;..\..\src\cpu\upd7810;..\..\src\cpu\v60;..\..\src\cpu\upd7725;..\..\src\cpu\tlcs900;..\..\src\cpu\m377;..\..\src\cpu\sh4;..\..\src\cpu\rv32;..\..\src\cpu\hmcs40;..\..\src\cpu\pic16c5x;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
       <PreprocessorDefinitions>NDEBUG;BUILD_WIN32;FASTCALL;LSB_FIRST;INLINE=__inline static;INCLUDE_LIB_PNGH;C_INLINE=__inline;MAME_INLINE=__inline static;_CRT_SECURE_NO_WARNINGS;WINAPI_FAMILY=WINAPI_FAMILY_DESKTOP_APP;BUILD_X64_EXE;XBYAK_NO_OP_NAMES;INCLUDE_7Z_SUPPORT;CHDR_SYSTEM_ZLIB;_7ZIP_PPMD_SUPPPORT;_7ZIP_ST;INCLUDE_AVI_RECORDING;USE_SPEEDHACKS;_USE_MATH_DEFINES;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
@@ -1888,21 +1919,24 @@ del %(Filename).exe
       <SubSystem>Windows</SubSystem>
     </Link>
     <PreBuildEvent>
-      <Command>set PATH=%PATH%;$(PerlPath)&#xA;call "$(MSBuildProjectDirectory)\..\..\src\dep\visualstudio\pre2026.bat" "$(VCInstallDir)"</Command>
+      <Command>set PATH=%PATH%;$(PerlPath)&#xA;call "$(MSBuildProjectDirectory)\..\..\src\dep\visualstudio\pre2026.bat" "$(VCInstallDir)" "$(Platform)"</Command>
     </PreBuildEvent>
     <ResourceCompile>
       <PreprocessorDefinitions>INCLUDE_AVI_RECORDING;%(PreprocessorDefinitions)</PreprocessorDefinitions>
     </ResourceCompile>
   </ItemDefinitionGroup>
-  <ItemDefinitionGroup Condition="'$(Platform)'=='ARM64'">
-    <Link>
-      <EnableCOMDATFolding>true</EnableCOMDATFolding>
-      <OptimizeReferences>true</OptimizeReferences>
-    </Link>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>generated\$(Platform);..\..\src\cpu\xa;..\..\src\cpu\tms32025;..\..\src\cpu\tms57002;..\..\src\dep\libs\plutosvg;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalOptions>/source-charset:utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <DisableSpecificWarnings>4005;4018;4060;4065;4090;4101;4102;4146;4244;4267;4309;4312;4319;4333;4334;4390;4477;4552;4566;4804;4805;4828;4838;4996;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+    </ClCompile>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>generated\$(Platform);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
   </ItemDefinitionGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
-    <Import Project="$(ProjectDir)nasm.targets" Condition="'$(Platform)'=='Win32' or '$(Platform)'=='x64'" />
     <Import Project="$(ProjectDir)fbneo_arm64_codegen.targets" Condition="'$(Platform)'=='ARM64'" />
   </ImportGroup>
 </Project>

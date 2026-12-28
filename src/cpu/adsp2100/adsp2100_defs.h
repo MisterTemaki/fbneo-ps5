@@ -30,9 +30,6 @@
 #endif
 #define INLINE inline
 
-#define logerror(...)
-#define fatalerror(...)
-
 typedef int (*cpu_irq_callback)(int state);
 
 /* register definitions */
@@ -198,6 +195,11 @@ typedef struct ADSP2100STATE
 
 
 	int			chip_type;
+
+    /* ADSP-2181: overlay registers and the BDMA interrupt latch (scanned separately) */
+    UINT16		pmovlay;
+    UINT16		dmovlay;
+    UINT8		bdma_latch;
     int			mstat_mask;
     int			imask_mask;
 

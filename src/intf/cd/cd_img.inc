@@ -1756,6 +1756,18 @@ static UINT8* cdimgReadTOC(INT32 track)
 		return TOCEntry;
 	}
 
+	if (track & CDEmuTOC_TRACKEND) {
+		track = bcd(track & 0xff);
+		if (track >= cdimgTOC->FirstTrack && track <= cdimgTOC->LastTrack) {
+			TOCEntry[0] = cdimgTOC->TrackData[track - 1].EndAddress[1];
+			TOCEntry[1] = cdimgTOC->TrackData[track - 1].EndAddress[2];
+			TOCEntry[2] = cdimgTOC->TrackData[track - 1].EndAddress[3];
+			TOCEntry[3] = cdimgTOC->TrackData[track - 1].Control >> 4;
+		}
+
+		return TOCEntry;
+	}
+
 	track = bcd(track);
 	if (track >= cdimgTOC->FirstTrack && track <= cdimgTOC->LastTrack) {
 		TOCEntry[0] = cdimgTOC->TrackData[track - 1].Address[1];
@@ -1946,4 +1958,42 @@ static INT32 cdimgScan(INT32 nAction, INT32 *pnMin)
 	}
 
 	return 0;
+}
+
+// whole sector, as on the disc: CD audio comes out LE
+static INT32 cdimgReadRawSectorAbs(INT32 nLba, UINT8* pBuffer)
+{
+	if (!cdimgImage || CDImageReadRawSector(cdimgImage, nLba, pBuffer))
+		return 1;
+
+	if (cdimgImage->pChd) { // convert BE -> LE
+		INT32 nTrack = CDImageFindTrack(cdimgImage, nLba);
+		if (nTrack >= 0 && cdimgImage->Tracks[nTrack].nType == CDIMAGE_TRACK_AUDIO) {
+			for (INT32 i = 0; i < 2352; i += 2) {
+				UINT8 t = pBuffer[i];
+				pBuffer[i] = pBuffer[i + 1];
+				pBuffer[i + 1] = t;
+			}
+		}
+	}
+
+	return 0;
+}
+
+static INT32 cdimgGetTrackInfo(INT32 nTrack, INT32* pnStartLBA, INT32* pnAudio, INT32* pnPregap)
+{
+	if (!cdimgImage || nTrack < 0 || nTrack >= CDImageGetTrackCount(cdimgImage))
+		return 1;
+
+	const CDImageTrack* pTrack = CDImageGetTrack(cdimgImage, nTrack);
+	if (pnStartLBA) *pnStartLBA = pTrack->nIndex1LBA;
+	if (pnAudio) *pnAudio = (pTrack->nType == CDIMAGE_TRACK_AUDIO) ? 1 : 0;
+	if (pnPregap) *pnPregap = pTrack->nIndex1LBA - pTrack->nIndex0LBA;
+
+	return 0;
+}
+
+static INT32 cdimgGetSectorCountAbs()
+{
+	return cdimgImage ? CDImageGetSectorCount(cdimgImage) : 0;
 }

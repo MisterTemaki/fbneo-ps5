@@ -1,40 +1,45 @@
-#ifndef MB86233_INTF
-#define MB86233_INTF
+// Fujitsu MB86233 (TGP) interface
 
-// Fujitsu MB86233 / MB86234 "TGP" (MAME's interpreter, src/cpu/mb86233). One chip (Sega Model 2's geometrizer DSP).
-// MAME counts its clock / 3 as cycles: an instruction is one cycle (two for the floating point ALU operations), so
-// Model 2's 50 MHz chip runs 16.67 M cycles a second.
-//
-// Its four spaces are 32-bit words addressed by word: program (fetch and "mov mem (o)"), data, io (external), and
-// the register file (16 words: Model 2's FIFOs and bank register). Program, data and io are mapped in pages of 256
-// words (memory, or the space's handler); the register file always goes to its handler.
+#ifndef MB86233_INTF_H
+#define MB86233_INTF_H
 
-typedef UINT32 (*pMb86233ReadHandler)(UINT32 a);
-typedef void (*pMb86233WriteHandler)(UINT32 a, UINT32 d);
+void mb86233Init();
+void mb86233Exit();
+void mb86233Reset();
+void mb86233Open(INT32 nCpu);
+void mb86233Close();
+INT32 mb86233GetActive();
 
-#define MB86233_PROGRAM 0
-#define MB86233_DATA    1
-#define MB86233_IO      2
+INT32 mb86233Run(INT32 nCycles);
+void mb86233RunEnd();
+INT32 mb86233Idle(INT32 nCycles);
+INT32 mb86233TotalCycles();
+void mb86233NewFrame();
+INT32 mb86233Scan(INT32 nAction);
 
-void Mb86233Init();
-void Mb86233Exit();
-void Mb86233Reset();                   // MAME's device_reset (INPUT_LINE_RESET pulsed)
-INT32 Mb86233Run(INT32 cycles);
-void Mb86233RunEnd();
-INT32 Mb86233Idle(INT32 cycles);
-INT64 Mb86233TotalCycles();
-void Mb86233NewFrame();
-void Mb86233Stall();                   // MAME's stall(): the instruction reading is made again
-void Mb86233SetHalt(INT32 halt);       // INPUT_LINE_HALT
-INT32 Mb86233GetHalt();
-void Mb86233SetGpio(INT32 n, INT32 state); // gpio0..3 (branch conditions)
-UINT32 Mb86233GetPC();
-INT32 Mb86233Scan(INT32 nAction);
+// program: 32-bit words in host endianness, nMask is the word index mask
+void mb86233SetProgram(UINT32 *pRom, UINT32 nMask);
 
-// a page of 256 words (nStart, nEnd: word numbers)
-INT32 Mb86233MapMemory(INT32 nSpace, UINT32* pMemory, UINT32 nStart, UINT32 nEnd, INT32 nType);
-void Mb86233SetReadHandler(INT32 nSpace, pMb86233ReadHandler pHandler);
-void Mb86233SetWriteHandler(INT32 nSpace, pMb86233WriteHandler pHandler);
-void Mb86233SetRfHandlers(pMb86233ReadHandler pRead, pMb86233WriteHandler pWrite);
+// external data space (everything outside the internal RAM at 0x000-0x0ff / 0x200-0x3ff)
+void mb86233SetDataHandlers(UINT32 (*read)(UINT32), void (*write)(UINT32, UINT32));
+void mb86233SetIOHandlers(UINT32 (*read)(UINT32), void (*write)(UINT32, UINT32));
+void mb86233SetRFHandlers(UINT32 (*read)(UINT32), void (*write)(UINT32, UINT32));
+
+// direct access to the internal RAM (0x000-0x3ff, dword addressed)
+UINT32 mb86233ReadRAM(UINT32 nAddress);
+void mb86233WriteRAM(UINT32 nAddress, UINT32 nData);
+
+// called from a handler when an access can't complete (empty/full fifo): the
+// instruction is retried once the core runs again
+void mb86233Stall();
+
+// a halted core only burns cycles
+void mb86233SetHalt(INT32 nState);
+INT32 mb86233GetHalt();
+
+void mb86233SetGPIO(INT32 nLine, INT32 nState);
+UINT32 mb86233GetPC();
+
+extern struct cpu_core_config mb86233Config;
 
 #endif

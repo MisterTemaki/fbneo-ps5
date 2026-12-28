@@ -11,11 +11,7 @@ static InterfaceInfo CDEmuInfo = { NULL, NULL, NULL };
 
 static struct CDEmuDo* pCDEmuDo[] =
 {
-#if defined BUILD_WIN32
-	&cdimgDo,
-#elif defined BUILD_SDL2 || defined BUILD_SDL
-	&cdimgDo,
-#elif defined (_XBOX)
+#if defined BUILD_WIN32 ||defined BUILD_SDL2 || defined BUILD_SDL || defined BUILD_QT || defined (_XBOX)
 	&cdimgDo,
 #endif
 };
@@ -24,6 +20,11 @@ static struct CDEmuDo* pCDEmuDo[] =
 
 TCHAR CDEmuImage[MAX_PATH] = _T("");
 UINT8 CDEmuImageTOCSHA1[MAX_PATH] = { 0, };
+
+static INT32 bCDEmuTraySupported = 0;
+static INT32 bCDEmuTrayOpen = 0;
+static INT32 bCDEmuChanging = 0;
+static UINT32 nCDEmuDiscChanges = 0;
 
 
 // ----------------------------------------------------------------------------
@@ -53,6 +54,11 @@ INT32 CDEmuInit()
 	}
 
 	CDEmuStatus = idle;
+
+	if (!bCDEmuChanging) {
+		bCDEmuTraySupported = 0;
+		bCDEmuTrayOpen = 0;
+	}
 
 	if ((nRet = pCDEmuDo[nCDEmuSelect]->CDEmuInit()) == 0) {
 		bCDEmuOkay = true;
@@ -149,6 +155,100 @@ INT32 CDEmuScan(INT32 nAction, INT32 *pnMin)
 	}
 
 	return pCDEmuDo[nCDEmuSelect]->CDEmuScan(nAction, pnMin);
+}
+
+INT32 CDEmuReadRawSector(INT32 nLba, UINT8* pBuffer)
+{
+	if (!bCDEmuOkay || nCDEmuSelect >= CDEMU_LEN || !pCDEmuDo[nCDEmuSelect]->CDEmuReadRawSector) {
+		return 1;
+	}
+
+	return pCDEmuDo[nCDEmuSelect]->CDEmuReadRawSector(nLba, pBuffer);
+}
+
+INT32 CDEmuGetTrackInfo(INT32 nTrack, INT32* pnStartLBA, INT32* pnAudio, INT32* pnPregap)
+{
+	if (!bCDEmuOkay || nCDEmuSelect >= CDEMU_LEN || !pCDEmuDo[nCDEmuSelect]->CDEmuGetTrackInfo) {
+		return 1;
+	}
+
+	return pCDEmuDo[nCDEmuSelect]->CDEmuGetTrackInfo(nTrack, pnStartLBA, pnAudio, pnPregap);
+}
+
+INT32 CDEmuGetTrackCount()
+{
+	INT32 nCount = 0;
+	while (nCount < 99 && CDEmuGetTrackInfo(nCount, NULL, NULL) == 0) {
+		nCount++;
+	}
+
+	return nCount;
+}
+
+INT32 CDEmuGetSectorCount()
+{
+	if (!bCDEmuOkay || nCDEmuSelect >= CDEMU_LEN || !pCDEmuDo[nCDEmuSelect]->CDEmuGetSectorCount) {
+		return 0;
+	}
+
+	return pCDEmuDo[nCDEmuSelect]->CDEmuGetSectorCount();
+}
+
+// ----------------------------------------------------------------------------
+// disc swapping
+
+void CDEmuSetTraySupported(INT32 bSupported)
+{
+	bCDEmuTraySupported = bSupported ? 1 : 0;
+}
+
+INT32 CDEmuIsTraySupported()
+{
+	return bCDEmuTraySupported;
+}
+
+// replaces the image, the previous one is opened again on failure
+INT32 CDEmuChangeImage(const TCHAR* pszImage)
+{
+	TCHAR szPrevious[MAX_PATH];
+
+	if (pszImage == NULL || _tcslen(pszImage) >= MAX_PATH) {
+		return 1;
+	}
+
+	_tcscpy(szPrevious, CDEmuImage);
+
+	bCDEmuChanging = 1;
+	CDEmuExit();
+	_tcscpy(CDEmuImage, pszImage);
+
+	if (CDEmuInit()) {
+		_tcscpy(CDEmuImage, szPrevious);
+		CDEmuInit();
+		bCDEmuChanging = 0;
+		return 1;
+	}
+	bCDEmuChanging = 0;
+
+	nCDEmuDiscChanges++;
+
+	return 0;
+}
+
+// the tray stays open until closed again, a change without opening it is seen as a quick open/close by the driver
+void CDEmuSetTrayOpen(INT32 bOpen)
+{
+	bCDEmuTrayOpen = bOpen ? 1 : 0;
+}
+
+INT32 CDEmuIsTrayOpen()
+{
+	return bCDEmuTrayOpen;
+}
+
+UINT32 CDEmuGetDiscChanges()
+{
+	return nCDEmuDiscChanges;
 }
 
 InterfaceInfo* CDEmuGetInfo()

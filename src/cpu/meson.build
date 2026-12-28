@@ -17,9 +17,11 @@ all_cpu = {
     'arm': {'desc': 'ARM (ARM2 / ARM6)', 'sources': ['arm/arm.cpp', 'arm_intf.cpp'], 'inc': ['arm']},
     'arm7': {'desc': 'ARM7 (ARM7TDMI)', 'sources': ['arm7/arm7.cpp', 'arm7_intf.cpp'], 'inc': ['arm7']},
     'arm9': {'desc': 'ARM9', 'sources': ['arm9/arm9.cpp', 'arm9_intf.cpp'], 'inc': ['arm9']},
+    'ccpu': {'desc': 'Cinematronics CCPU', 'sources': ['ccpu/ccpu.cpp'], 'inc': ['ccpu']},
     'e132xs': {'desc': 'NEC E132XS RISC', 'sources': ['e132xs/e132xs.cpp'], 'inc': ['e132xs']},
     'f8': {'desc': 'Fairchild F8', 'sources': ['f8/f8.cpp'], 'inc': ['f8']},
     'h6280': {'desc': 'Hudson H6280', 'sources': ['h6280/h6280.cpp', 'h6280_intf.cpp'], 'inc': ['h6280']},
+    'h8': {'desc': 'Hitachi H8/3002', 'sources': ['h8/h83002.cpp'], 'inc': ['h8']},
     'hd6309': {'desc': 'Hitachi HD6309', 'sources': ['hd6309/hd6309.cpp', 'hd6309_intf.cpp'], 'inc': ['hd6309']},
     'hmcs40': {'desc': 'Hitachi HMCS40 4-bit MCU', 'sources': ['hmcs40/hmcs40.cpp'], 'inc': ['hmcs40']},
     'i386': {'desc': 'Intel 386', 'sources': ['i386/i386.cpp'], 'inc': ['i386']},
@@ -34,22 +36,36 @@ all_cpu = {
     'm68000': {'desc': 'Motorola 68000 (Musashi core)', 'sources': ['m68000_intf.cpp', 'm68k/m68kcpu.c', 'm68k/m68kdasm.c'], 'inc': ['m68k']},
     'm6805': {'desc': 'Motorola 6805', 'sources': ['m6805/m6805.cpp', 'm6805_intf.cpp'], 'inc': ['m6805']},
     'm6809': {'desc': 'Motorola 6809', 'sources': ['m6809/m6809.cpp', 'm6809_intf.cpp'], 'inc': ['m6809']},
+    'i960': {'desc': 'Intel i960', 'sources': ['i960/i960.cpp'], 'inc': ['i960']},
+    'mb86233': {'desc': 'Fujitsu MB86233 (TGP)', 'sources': ['mb86233/mb86233.cpp'], 'inc': ['mb86233']},
+    'mb86235': {'desc': 'Fujitsu MB86235 (TGPx4)', 'sources': ['mb86235/mb86235.cpp'], 'inc': ['mb86235']},
     'mb88xx': {'desc': 'Fujitsu MB88xx', 'sources': ['mb88xx/mb88xx.cpp'], 'inc': ['mb88xx']},
-    'mips3': {'desc': 'MIPS III', 'sources': ['mips3/cop0.cpp', 'mips3/cop1.cpp', 'mips3/mips3.cpp', 'mips3_intf.cpp'], 'inc': ['mips3']},
+    'mips3': {'desc': 'MIPS III', 'sources': ['mips3/mips3.cpp', 'mips3_intf.cpp', 'drc/frontends/mips3/mips3_jit.cpp', 'drc/frontends/mips3/mips3_runtime.cpp'], 'inc': ['mips3']},
+    'mn10200': {'desc': 'Panasonic MN10200', 'sources': ['mn10200/mn10200.cpp'], 'inc': ['mn10200']},
     'nec': {'desc': 'NEC V30 / V33', 'sources': ['nec/nec.cpp', 'nec/v25.cpp', 'nec_intf.cpp'], 'inc': ['nec']},
     'pic16c5x': {'desc': 'Microchip PIC16C5x', 'sources': ['pic16c5x/pic16c5x.cpp', 'pic16c5x_intf.cpp'], 'inc': ['pic16c5x']},
+    'psx': {'desc': 'Sony PlayStation (R3000A, GTE, GPU, MDEC, SPU)', 'sources': ['psx/psx.cpp', 'psx/psx_gpu.cpp', 'psx/psx_gte.cpp', 'psx/psx_mdec.cpp', 'psx/psx_spu.cpp'], 'inc': ['psx']},
+    'rv32': {'desc': 'RISC-V RV32IM', 'sources': ['rv32/rv32.cpp'], 'inc': ['rv32']},
     's2650': {'desc': 'Signetics S2650', 'sources': ['s2650/s2650.cpp', 's2650_intf.cpp'], 'inc': ['s2650']},
     'sh2': {'desc': 'Hitachi SH-2', 'sources': ['sh2/sh2.cpp'], 'inc': ['sh2']},
     'sh4': {'desc': 'Hitachi SH-4', 'sources': ['sh4/sh4.cpp'], 'inc': ['sh4']},
+    'sharc': {'desc': 'Analog Devices ADSP-21062 SHARC', 'sources': ['sharc/sharc.cpp'], 'inc': ['sharc']},
+    't11': {'desc': 'DEC T11', 'sources': ['t11/t11.cpp', 't11_intf.cpp'], 'inc': ['t11']},
     'tlcs90': {'desc': 'Toshiba TLCS-90', 'sources': ['tlcs90/tlcs90.cpp', 'tlcs90_intf.cpp'], 'inc': ['tlcs90']},
     'tlcs900': {'desc': 'Toshiba TLCS-900', 'sources': ['tlcs900/tlcs900.cpp'], 'inc': ['tlcs900']},
     'tms32010': {'desc': 'TI TMS32010 DSP', 'sources': ['tms32010/tms32010.cpp'], 'inc': ['tms32010']},
+    'tms32025': {'desc': 'TI TMS32025 DSP', 'sources': ['tms32025/tms32025.cpp'], 'inc': ['tms32025']},
+    'tms32031': {'desc': 'TI TMS32031 DSP', 'sources': ['tms32031/tms32031.cpp'], 'inc': ['tms32031']},
     'tms34010': {'desc': 'TI TMS34010 GSP', 'sources': ['tms34/tms34010.cpp', 'tms34_intf.cpp'], 'inc': ['tms34']},
+    'tms57002': {'desc': 'TI TMS57002 audio DSP', 'sources': ['tms57002/tms57002.cpp', 'tms57002/tms57kdec.cpp'], 'inc': ['tms57002']},
+    'tms9900': {'desc': 'TI TMS9900 / TMS9980A / TMS9995', 'sources': ['tms9900/tms9900.cpp'], 'inc': ['tms9900']},
     'upd7725': {'desc': 'NEC uPD7725 DSP', 'sources': ['upd7725/upd7725.cpp'], 'inc': ['upd7725']},
     'upd7810': {'desc': 'NEC uPD7810', 'sources': ['upd7810/upd7810.cpp'], 'inc': ['upd7810']},
+    'z8000': {'desc': 'Zilog Z8000 / Z8002', 'sources': ['z8000/z8000.cpp'], 'inc': ['z8000']},
     'v60': {'desc': 'NEC V60', 'sources': ['v60/v60.cpp'], 'inc': ['v60']},
     'z80': {'desc': 'Zilog Z80', 'sources': ['z80/z80.cpp', 'z80/z80ctc.cpp', 'z80/z80daisy.cpp', 'z80/z80pio.cpp', 'z80_intf.cpp'], 'inc': ['z80']},
     'z180': {'desc': 'Zilog Z180', 'sources': ['z180/z180.cpp', 'z180_intf.cpp'], 'inc': ['z180']},
+    'xa': {'desc': 'XA', 'sources': ['xa/xa.cpp', 'xa/xa_ops.cpp', 'xa_intf.cpp'], 'inc': ['xa']},
 }
 
 # ---------------------------------------------------------------------------
@@ -95,10 +111,18 @@ endif
 # Static library — all enabled CPU core objects go here
 # =============================================================================
 
+# the dynamic recompiler framework (src/cpu/drc): a library of its own
+subdir('drc')
+
 cpu_lib_inc = ['..', '../burn'] + cpu_include_dirs
 
 cpu_defs = platform_math_defs
 cpu_cpp_args = cpu_defs + common_cpp_warning_args
+# the MIPS3 core with its recompiler, used when bBurnUseRecompiler asks
+if enabled_components.contains('mips3')
+    cpu_cpp_args += ['-DMIPS3_FBDRC']
+    cpu_cpp_args += drc_cpp_args
+endif
 cpu_lib = static_library(
     'cpu',
     cpu_sources,
@@ -111,6 +135,6 @@ cpu_lib = static_library(
 # Dependency object — consumers get the library + all CPU public and
 # internal include directories so they can include <hmcs40.h> etc.
 cpu_dep = declare_dependency(
-    link_with: cpu_lib,
+    link_with: [cpu_lib, drc_lib],
     include_directories: include_directories(cpu_include_dirs),
 )

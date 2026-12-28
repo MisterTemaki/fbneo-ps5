@@ -7348,6 +7348,62 @@ static struct BurnRomInfo DynwarjrRomDesc[] = {
 STD_ROM_PICK(Dynwarjr)
 STD_ROM_FN(Dynwarjr)
 
+// https://arcadepatches.com/projects/final-fight-ex/ (RC4)
+static struct BurnRomInfo Ffightus01RomDesc[] = {
+	{ "c07.p1", 0x020000, 0x1bbe6639, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_BYTESWAP },
+	{ "c07.p2", 0x020000, 0x9a9fe4f3, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_BYTESWAP },
+	{ "c07.p3", 0x020000, 0xd3c9e580, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_BYTESWAP },
+	{ "c07u.p4", 0x020000, 0x55a29283, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_BYTESWAP },
+	{ "c07.p5", 0x080000, 0x1c9b1b36, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_NO_BYTESWAP },
+	{ "c07us01.p7", 0x100000, 0xe6e4df5f, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_NO_BYTESWAP },
+	{ "c07.c01", 0x080000, 0x7b4aad16, BRF_GRA | CPS1_TILES },
+	{ "c07.c03", 0x080000, 0x28192faf, BRF_GRA | CPS1_TILES },
+	{ "c07.c05", 0x080000, 0xdeff8c10, BRF_GRA | CPS1_TILES },
+	{ "c07.c07", 0x080000, 0x4b532b36, BRF_GRA | CPS1_TILES },
+	{ "c07us01.c09", 0x080000, 0x3365bae7, BRF_GRA | CPS1_TILES },
+	{ "c07us01.c11", 0x080000, 0x9f53c8e0, BRF_GRA | CPS1_TILES },
+	{ "c07us01.c13", 0x080000, 0xcf35f998, BRF_GRA | CPS1_TILES },
+	{ "c07us01.c15", 0x080000, 0xd65f25ed, BRF_GRA | CPS1_TILES },
+	{ "c07us01.c17", 0x080000, 0xc9dbe31e, BRF_GRA | CPS1_TILES },
+	{ "c07us01.c19", 0x080000, 0x30c802e6, BRF_GRA | CPS1_TILES },
+	{ "c07us01.c21", 0x080000, 0x936c49c4, BRF_GRA | CPS1_TILES },
+	{ "c07us01.c23", 0x080000, 0xce2427a3, BRF_GRA | CPS1_TILES },
+	{ "c07.m1", 0x010000, 0x87eca9ec, BRF_PRG | CPS1_Z80_PROGRAM },
+	{ "c07.v1", 0x020000, 0x375c66e7, BRF_SND | CPS1_OKIM6295_SAMPLES },
+	{ "c07.v2", 0x020000, 0x1ef137f9, BRF_SND | CPS1_OKIM6295_SAMPLES },
+};
+
+STD_ROM_PICK(Ffightus01)
+STD_ROM_FN(Ffightus01)
+
+// https://arcadepatches.com/projects/final-fight-ex/ (RC4)
+static struct BurnRomInfo Ffightjs01RomDesc[] = {
+	{ "c07.p1", 0x020000, 0x4dcd780e, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_BYTESWAP },
+	{ "c07.p2", 0x020000, 0xfd0623ca, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_BYTESWAP },
+	{ "c07.p3", 0x020000, 0x4d30793c, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_BYTESWAP },
+	{ "c07j.p4", 0x020000, 0xdabe8850, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_BYTESWAP },
+	{ "c07.p5", 0x080000, 0xf9e7b052, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_NO_BYTESWAP },
+	{ "c07js01.p7", 0x100000, 0x8bdfd316, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_NO_BYTESWAP },
+	{ "c07.c01", 0x080000, 0x976bcfbb, BRF_GRA | CPS1_TILES },
+	{ "c07.c03", 0x080000, 0xcfeb60c6, BRF_GRA | CPS1_TILES },
+	{ "c07.c05", 0x080000, 0x32deeebd, BRF_GRA | CPS1_TILES },
+	{ "c07.c07", 0x080000, 0xaca1645f, BRF_GRA | CPS1_TILES },
+	{ "c07js01.c09", 0x080000, 0x923bfeba, BRF_GRA | CPS1_TILES },
+	{ "c07js01.c11", 0x080000, 0x2699067e, BRF_GRA | CPS1_TILES },
+	{ "c07js01.c13", 0x080000, 0xed5833cb, BRF_GRA | CPS1_TILES },
+	{ "c07js01.c15", 0x080000, 0xbed965c8, BRF_GRA | CPS1_TILES },
+	{ "c07js01.c17", 0x080000, 0x7d0a63fa, BRF_GRA | CPS1_TILES },
+	{ "c07js01.c19", 0x080000, 0xb61bca08, BRF_GRA | CPS1_TILES },
+	{ "c07js01.c21", 0x080000, 0x8e33931b, BRF_GRA | CPS1_TILES },
+	{ "c07js01.c23", 0x080000, 0xd60af261, BRF_GRA | CPS1_TILES },
+	{ "c07.m1", 0x010000, 0x57a4cf41, BRF_PRG | CPS1_Z80_PROGRAM },
+	{ "c07.v1", 0x020000, 0x375c66e7, BRF_SND | CPS1_OKIM6295_SAMPLES },
+	{ "c07.v2", 0x020000, 0x1ef137f9, BRF_SND | CPS1_OKIM6295_SAMPLES },
+};
+
+STD_ROM_PICK(Ffightjs01)
+STD_ROM_FN(Ffightjs01)
+
 static struct BurnRomInfo FfightRomDesc[] = {
 	{ "ff_36.11f",     0x020000, 0xf9a5ce83, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_BYTESWAP },
 	{ "ff_42.11h",     0x020000, 0x65f11215, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_BYTESWAP },
@@ -16387,6 +16443,57 @@ static struct BurnRomInfo StriderfixRomDesc[] = {
 STD_ROM_PICK(Striderfix)
 STD_ROM_FN(Striderfix)
 
+static struct BurnRomInfo Striderus01RomDesc[] = {
+	{ "c03us01.p1",	0x020000, 0x457395b9, CPS1_68K_PROGRAM_BYTESWAP | BRF_ESS | BRF_PRG },
+	{ "c03us01.p2",	0x020000, 0x118f8690, CPS1_68K_PROGRAM_BYTESWAP | BRF_ESS | BRF_PRG },
+	{ "c03us01.p3",	0x020000, 0x3306fd0f, CPS1_68K_PROGRAM_BYTESWAP | BRF_ESS | BRF_PRG },
+	{ "c03us01.p4",	0x020000, 0x1ac8cad9, CPS1_68K_PROGRAM_BYTESWAP | BRF_ESS | BRF_PRG },
+	{ "c03us01.p5",	0x080000, 0x06edfbaf, CPS1_68K_PROGRAM_NO_BYTESWAP | BRF_ESS | BRF_PRG },
+	{ "c03us01.p6",	0x100000, 0x075dfc39, CPS1_68K_PROGRAM_NO_BYTESWAP | BRF_ESS | BRF_PRG },
+	{ "c03us01.c01",	0x080000, 0xf92cc010, CPS1_TILES | BRF_GRA },
+	{ "c03us01.c03",	0x080000, 0x9abd7b1e, CPS1_TILES | BRF_GRA },
+	{ "c03us01.c05",	0x080000, 0x085ec243, CPS1_TILES | BRF_GRA },
+	{ "c03us01.c07",	0x080000, 0x2443df27, CPS1_TILES | BRF_GRA },
+	{ "c03.c17",	0x080000, 0x005f000b, CPS1_TILES | BRF_GRA },
+	{ "c03.c19",	0x080000, 0xb9441519, CPS1_TILES | BRF_GRA },
+	{ "c03.c21",	0x080000, 0xb7d04e8b, CPS1_TILES | BRF_GRA },
+	{ "c03.c23",	0x080000, 0x6b4713b4, CPS1_TILES | BRF_GRA },
+	{ "c03us01.c25",	0x100000, 0xe8507e5b, CPS1_TILES | BRF_GRA },
+	{ "c03us01.c27",	0x100000, 0x1120f48d, CPS1_TILES | BRF_GRA },
+	{ "c03us01.c29",	0x100000, 0xf7a36cd4, CPS1_TILES | BRF_GRA },
+	{ "c03us01.c31",	0x100000, 0xb0ef929a, CPS1_TILES | BRF_GRA },
+	{ "c03us01.m1",	0x010000, 0xa08e24b9, CPS1_Z80_PROGRAM | BRF_ESS | BRF_PRG },
+	{ "c03us01.v1",	0x020000, 0x897269dd, CPS1_OKIM6295_SAMPLES | BRF_SND },
+	{ "c03us01.v2",	0x020000, 0x3f56c8cc, CPS1_OKIM6295_SAMPLES | BRF_SND },
+};
+
+STD_ROM_PICK(Striderus01)
+STD_ROM_FN(Striderus01)
+
+static struct BurnRomInfo Striderjs01RomDesc[] = {
+	{ "c03js01.p1",	0x080000, 0x39260f46, CPS1_68K_PROGRAM_NO_BYTESWAP | BRF_ESS | BRF_PRG },
+	{ "c03js01.p5",	0x080000, 0xabc6d8ff, CPS1_68K_PROGRAM_NO_BYTESWAP | BRF_ESS | BRF_PRG },
+	{ "c03js01.p6",	0x100000, 0x150e1549, CPS1_68K_PROGRAM_NO_BYTESWAP | BRF_ESS | BRF_PRG },
+	{ "c03js01.c01",	0x080000, 0xf92cc010, CPS1_TILES | BRF_GRA },
+	{ "c03js01.c03",	0x080000, 0x9abd7b1e, CPS1_TILES | BRF_GRA },
+	{ "c03js01.c05",	0x080000, 0x085ec243, CPS1_TILES | BRF_GRA },
+	{ "c03js01.c07",	0x080000, 0x2443df27, CPS1_TILES | BRF_GRA },
+	{ "c03.c17",	0x080000, 0x005f000b, CPS1_TILES | BRF_GRA },
+	{ "c03.c19",	0x080000, 0xb9441519, CPS1_TILES | BRF_GRA },
+	{ "c03.c21",	0x080000, 0xb7d04e8b, CPS1_TILES | BRF_GRA },
+	{ "c03.c23",	0x080000, 0x6b4713b4, CPS1_TILES | BRF_GRA },
+	{ "c03js01.c25",	0x100000, 0xe8507e5b, CPS1_TILES | BRF_GRA },
+	{ "c03js01.c27",	0x100000, 0x1120f48d, CPS1_TILES | BRF_GRA },
+	{ "c03js01.c29",	0x100000, 0xf7a36cd4, CPS1_TILES | BRF_GRA },
+	{ "c03js01.c31",	0x100000, 0xb0ef929a, CPS1_TILES | BRF_GRA },
+	{ "c03js01.m1",	0x010000, 0xa08e24b9, CPS1_Z80_PROGRAM | BRF_ESS | BRF_PRG },
+	{ "c03js01.v1",	0x020000, 0x897269dd, CPS1_OKIM6295_SAMPLES | BRF_SND },
+	{ "c03js01.v2",	0x020000, 0x3f56c8cc, CPS1_OKIM6295_SAMPLES | BRF_SND },
+};
+
+STD_ROM_PICK(Striderjs01)
+STD_ROM_FN(Striderjs01)
+
 static struct BurnRomInfo UnsquadRomDesc[] = {
 	{ "aru_30.11f",    0x020000, 0x24d8f88d, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_BYTESWAP },
 	{ "aru_35.11h",    0x020000, 0x8b954b59, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_BYTESWAP },
@@ -17602,6 +17709,7 @@ static const struct GameConfig ConfigTable[] =
 	{ "3wondersha"    , CPS_B_21_BT1, mapper_RT24B , 0, NULL                },
 	{ "3wondersb"     , CPS_B_21_BT1, mapper_RT24B , 0, NULL                },
 	{ "captcomm"      , CPS_B_21_BT3, mapper_CC63B , 0, NULL                },
+	{ "captcommc"     , CPS_B_21_BT3, mapper_CC63B , 0, NULL                },	
 	{ "captcommr1"    , CPS_B_21_BT3, mapper_CC63B , 0, NULL                },
 	{ "captcommu"     , CPS_B_21_BT3, mapper_CC63B , 0, NULL                },
 	{ "captcommj"     , CPS_B_21_BT3, mapper_CC63B , 0, NULL                },
@@ -17646,6 +17754,8 @@ static const struct GameConfig ConfigTable[] =
 	{ "ffightae"      , CPS_B_21_DEF, mapper_S224B , 0, NULL                },
 	{ "ffightaemgc"   , CPS_B_21_DEF, mapper_S224B , 0, NULL                },
 	{ "ffighta"       , CPS_B_04    , mapper_S224B , 0, NULL                },
+	{ "ffightus01"    , CPS_B_04    , mapper_FFIGHTEX, 0, NULL             },
+	{ "ffightjs01"    , CPS_B_04    , mapper_FFIGHTEX, 0, NULL             },
 	{ "ffightu"       , CPS_B_04    , mapper_S224B , 0, NULL                },
 	{ "ffightu1"      , CPS_B_04    , mapper_S224B , 0, NULL                },
 	{ "ffightu2"      , CPS_B_04    , mapper_S224B , 0, NULL                },
@@ -17808,6 +17918,7 @@ static const struct GameConfig ConfigTable[] =
 	{ "sf2cejc"       , CPS_B_21_DEF, mapper_S9263B, 0, NULL                },
 	{ "sf2hfsce"      , CPS_B_21_DEF, mapper_S9263B, 0, NULL                },
 	{ "sf2mix"        , CPS_B_21_DEF, mapper_S9263B, 0, NULL                },
+	{ "sf2me"        , CPS_B_21_DEF, mapper_S9263B, 0, NULL                },
 	{ "sf2pp"         , CPS_B_11    , mapper_STF29 , 0, NULL                },
 	{ "sf2rb"         , CPS_B_21_DEF, mapper_S9263B, 0, NULL                },
 	{ "sf2rb2"        , CPS_B_21_DEF, mapper_S9263B, 0, NULL                },
@@ -17907,6 +18018,8 @@ static const struct GameConfig ConfigTable[] =
 	{ "slampic"       , CPS_B_21_QS4, mapper_MB63B , 0, slammast_patch		},
 	{ "slampic2"      , CPS_B_21_QS4, mapper_MB63B , 0, NULL                },
 	{ "strider"       , CPS_B_01    , mapper_ST24M1, 1, NULL                },
+	{ "striderus01"  , CPS_B_01    , mapper_STRIDEREX, 1, NULL             },
+	{ "striderjs01"  , CPS_B_21_DEF, mapper_STRIDEREX, 1, NULL             },
 	{ "striderua"     , CPS_B_01    , mapper_ST24M1, 1, NULL                },
 	{ "strideruc"     , CPS_B_17    , mapper_ST24M1, 1, NULL                },
 	{ "striderjr"     , CPS_B_21_DEF, mapper_ST24M1, 1, NULL                },
@@ -18472,8 +18585,6 @@ static INT32 KnightshInit()
 
 static INT32 Cps1RasterInit()
 {
-	Cps1DrawAtVblank = 1;
-
 	return DrvInit();
 }
 
@@ -19301,10 +19412,6 @@ void __fastcall GanbareTimeKeeperWriteWord(UINT32 a, UINT16 d)
 static void GanabareTimeKeeperTick()
 {
 	if ((GetCurrentFrame() % 60) == 0) TimeKeeperTick(); // refresh is 59.61
-	
-	SekOpen(0);
-	SekSetIRQLine(4, CPU_IRQSTATUS_AUTO);
-	SekClose();
 }
 
 static INT32 GanbareScanCallback(INT32 nAction, INT32*)
@@ -19321,6 +19428,8 @@ static INT32 GanbareInit()
 	
 	INT32 nRet = DrvInit();
 	if (nRet) return nRet;
+
+	bCpsRasterCounters = 1;					// irq4 comes from the CPS-B-21 raster counters
 	
 	SekOpen(0);
 	SekMapHandler(1, 0xff0000, 0xffffff, MAP_RAM);
@@ -22079,10 +22188,30 @@ static INT32 StriderjrInit()
 		CpsStar = CpsGfx + nCpsGfxLen - 0x2000;
 
 		CpsLoadStars(CpsStar, 2);
-
-		Cps1DrawAtVblank = 1;
 	}
 
+	return nRet;
+}
+
+// EX adds a program ROM before the graphics; derive the star ROM index
+// from the loaded program inventory rather than the stock parent's index.
+static INT32 StriderusexInit()
+{
+	INT32 nRet = Cps1RasterInit();
+	if (!nRet) {
+		CpsStar = CpsGfx + nCpsGfxLen - 0x2000;
+		CpsLoadStars(CpsStar, nCps68KByteswapRomNum + nCps68KNoByteswapRomNum);
+	}
+	return nRet;
+}
+
+static INT32 StriderjexInit()
+{
+	INT32 nRet = TwelveMhzInit();
+	if (!nRet) {
+		CpsStar = CpsGfx + nCpsGfxLen - 0x2000;
+		CpsLoadStars(CpsStar, nCps68KByteswapRomNum + nCps68KNoByteswapRomNum);
+	}
 	return nRet;
 }
 
@@ -23184,7 +23313,6 @@ static INT32 WofsgzbScenarioPatch()
 static INT32 WofsgzbInit()
 {
 	Wofsgzb = 1;
-	Cps1DrawAtVblank = 1;
 //	CpsBootlegEEPROM = 1;
 
 	Cps1Qs = Cps1QSDip & 1;
@@ -23712,6 +23840,26 @@ struct BurnDriver BurnDrvCpsDynwarjr = {
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HISCORE_SUPPORTED, 2, HARDWARE_CAPCOM_CPS1, GBF_SCRFIGHT, 0,
 	NULL, DynwarjrRomInfo, DynwarjrRomName, NULL, NULL, NULL, NULL, DynwarInputInfo, DynwarDIPInfo,
 	TwelveMhzInit, DrvExit, Cps1Frame, CpsRedraw, CpsAreaScan,
+	&CpsRecalcPal, 0x1000, 384, 224, 4, 3
+};
+
+struct BurnDriver BurnDrvCpsFfightus01 = {
+	"ffightus01", "ffight", NULL, NULL, "2026",
+	"Final Fight EX (USA, Backport RC4)\0", NULL, "Strygo", "CPS1",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_CAPCOM_CPS1, GBF_SCRFIGHT, 0,
+	NULL, Ffightus01RomInfo, Ffightus01RomName, NULL, NULL, NULL, NULL, FfightInputInfo, FfightDIPInfo,
+	DrvInit, DrvExit, Cps1Frame, CpsRedraw, CpsAreaScan,
+	&CpsRecalcPal, 0x1000, 384, 224, 4, 3
+};
+
+struct BurnDriver BurnDrvCpsFfightjs01 = {
+	"ffightjs01", "ffight", NULL, NULL, "2026",
+	"Final Fight EX (Japan, Backport RC4)\0", NULL, "Strygo", "CPS1",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_CAPCOM_CPS1, GBF_SCRFIGHT, 0,
+	NULL, Ffightjs01RomInfo, Ffightjs01RomName, NULL, NULL, NULL, NULL, FfightInputInfo, FfightDIPInfo,
+	DrvInit, DrvExit, Cps1Frame, CpsRedraw, CpsAreaScan,
 	&CpsRecalcPal, 0x1000, 384, 224, 4, 3
 };
 
@@ -26335,6 +26483,26 @@ struct BurnDriver BurnDrvCpsStriderjr = {
 	&CpsRecalcPal, 0x1000, 384, 224, 4, 3
 };
 
+struct BurnDriver BurnDrvCpsStriderus01 = {
+	"striderus01", "strider", NULL, NULL, "2026",
+	"Strider EX (USA, Backport RC1)\0", NULL, "Strygo", "CPS1",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_CAPCOM_CPS1, GBF_PLATFORM | GBF_SCRFIGHT, 0,
+	NULL, Striderus01RomInfo, Striderus01RomName, NULL, NULL, NULL, NULL, StriderInputInfo, StrideruaDIPInfo,
+	StriderusexInit, DrvExit, Cps1Frame, CpsRedraw, CpsAreaScan,
+	&CpsRecalcPal, 0x1000, 384, 224, 4, 3
+};
+
+struct BurnDriver BurnDrvCpsStriderjs01 = {
+	"striderjs01", "strider", NULL, NULL, "2026",
+	"Strider Hiryu EX (Japan, Backport RC1)\0", NULL, "Strygo", "CPS1",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_CAPCOM_CPS1, GBF_PLATFORM | GBF_SCRFIGHT, 0,
+	NULL, Striderjs01RomInfo, Striderjs01RomName, NULL, NULL, NULL, NULL, StriderInputInfo, StriderDIPInfo,
+	StriderjexInit, DrvExit, Cps1Frame, CpsRedraw, CpsAreaScan,
+	&CpsRecalcPal, 0x1000, 384, 224, 4, 3
+};
+
 struct BurnDriver BurnDrvCpsStriderj = {
 	"striderj", "strider", NULL, NULL, "1989",
 	"Strider Hiryu (Japan)\0", NULL, "Capcom", "CPS1",
@@ -27484,22 +27652,22 @@ struct BurnDriver BurnDrvCpsSf2hfsce = {
 // For more infomation, please visit: https://sf2mix.github.io/
 
 static struct BurnRomInfo sf2mixRomDesc[] = {
-	{ "smxe_23b.8f",   0x080000, 0x60d0d40d, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_NO_BYTESWAP },
-	{ "smx_22b.7f",    0x080000, 0xf7bd54e7, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_NO_BYTESWAP },
-	{ "smx_21a.6f",    0x080000, 0xb580c709, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_NO_BYTESWAP },
+	{ "smxe_23b.8f",   0x080000, 0x215d7dea, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_NO_BYTESWAP },
+	{ "smx_22b.7f",    0x080000, 0x3e7d323b, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_NO_BYTESWAP },
+	{ "smx_21a.6f",    0x080000, 0xc6e902cc, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_NO_BYTESWAP },
 
-	{ "smx-1m.3a",     0x080000, 0xa8f70643, BRF_GRA | CPS1_TILES },
-	{ "smx-3m.5a",     0x080000, 0xf73f1913, BRF_GRA | CPS1_TILES },
-	{ "smx-2m.4a",     0x080000, 0xa80234b4, BRF_GRA | CPS1_TILES },
-	{ "smx-4m.6a",     0x080000, 0x4d910b53, BRF_GRA | CPS1_TILES },
-	{ "smx-5m.7a",     0x080000, 0x26a56c2c, BRF_GRA | CPS1_TILES },
-	{ "smx-7m.9a",     0x080000, 0x3a2c2e5f, BRF_GRA | CPS1_TILES },
-	{ "smx-6m.8a",     0x080000, 0xf71b978c, BRF_GRA | CPS1_TILES },
-	{ "smx-8m.10a",    0x080000, 0x8fe56540, BRF_GRA | CPS1_TILES },
-	{ "smx-10m.3c",    0x080000, 0xf352721f, BRF_GRA | CPS1_TILES },
-	{ "smx-12m.5c",    0x080000, 0x810c6499, BRF_GRA | CPS1_TILES },
-	{ "smx-11m.4c",    0x080000, 0x75d7c15c, BRF_GRA | CPS1_TILES },
-	{ "smx-13m.6c",    0x080000, 0x642c40e7, BRF_GRA | CPS1_TILES },
+	{ "smx-1m.3a",     0x080000, 0x924b2a5a, BRF_GRA | CPS1_TILES },
+	{ "smx-3m.5a",     0x080000, 0xd5e4bfb1, BRF_GRA | CPS1_TILES },
+	{ "smx-2m.4a",     0x080000, 0x020d4a6d, BRF_GRA | CPS1_TILES },
+	{ "smx-4m.6a",     0x080000, 0x67285c2f, BRF_GRA | CPS1_TILES },
+	{ "smx-5m.7a",     0x080000, 0x26ab12f9, BRF_GRA | CPS1_TILES },
+	{ "smx-7m.9a",     0x080000, 0xcb7e2920, BRF_GRA | CPS1_TILES },
+	{ "smx-6m.8a",     0x080000, 0x150d6df2, BRF_GRA | CPS1_TILES },
+	{ "smx-8m.10a",    0x080000, 0x74f6aea8, BRF_GRA | CPS1_TILES },
+	{ "smx-10m.3c",    0x080000, 0x7c7b5e88, BRF_GRA | CPS1_TILES },
+	{ "smx-12m.5c",    0x080000, 0x293929c8, BRF_GRA | CPS1_TILES },
+	{ "smx-11m.4c",    0x080000, 0xc59ba878, BRF_GRA | CPS1_TILES },
+	{ "smx-13m.6c",    0x080000, 0xeb8bfce9, BRF_GRA | CPS1_TILES },
 
 	{ "smx_09.11a",    0x010000, 0xa379fdc5, BRF_PRG | CPS1_Z80_PROGRAM },
 
@@ -27520,10 +27688,57 @@ STD_ROM_FN(sf2mix)
 
 struct BurnDriver BurnDrvCpsSf2mix = {
 	"sf2mix", "sf2ce", NULL, NULL, "2025-26",
-	"Street Fighter II Mix (v1.7)\0", NULL, "hack", "CPS1",
+	"Street Fighter II Mix (v1.8)\0", NULL, "hack", "CPS1",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_CAPCOM_CPS1, GBF_VSFIGHT, FBF_SF,
 	NULL, sf2mixRomInfo, sf2mixRomName, NULL, NULL, NULL, NULL, Sf2InputInfo, Sf2mixDIPInfo,
+	TwelveMhzInit, DrvExit, Cps1Frame, CpsRedraw, CpsAreaScan,
+	&CpsRecalcPal, 0x1000, 384, 224, 4, 3
+};
+
+// Street Fighter II Mix (v1.8, Easy Mode hack)
+
+static struct BurnRomInfo Sf2meRomDesc[] = {
+	{ "sf2me_23b.8f", 0x00080000, 0x4d57f454, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_NO_BYTESWAP },
+	{ "sf2me_22b.7f", 0x00080000, 0xf58c7afe, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_NO_BYTESWAP },
+	{ "sf2me_21a.6f", 0x00080000, 0x91690757, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_NO_BYTESWAP },
+
+	{ "smx-1m.3a",    0x00080000, 0x924b2a5a, BRF_GRA | CPS1_TILES },
+	{ "smx-3m.5a",    0x00080000, 0xd5e4bfb1, BRF_GRA | CPS1_TILES },
+	{ "smx-2m.4a",    0x00080000, 0x020d4a6d, BRF_GRA | CPS1_TILES },
+	{ "smx-4m.6a",    0x00080000, 0x67285c2f, BRF_GRA | CPS1_TILES },
+	{ "smx-5m.7a",    0x00080000, 0x26ab12f9, BRF_GRA | CPS1_TILES },
+	{ "smx-7m.9a",    0x00080000, 0xcb7e2920, BRF_GRA | CPS1_TILES },
+	{ "smx-6m.8a",    0x00080000, 0x150d6df2, BRF_GRA | CPS1_TILES },
+	{ "smx-8m.10a",   0x00080000, 0x74f6aea8, BRF_GRA | CPS1_TILES },
+	{ "smx-10m.3c",   0x00080000, 0x7c7b5e88, BRF_GRA | CPS1_TILES },
+	{ "smx-12m.5c",   0x00080000, 0x293929c8, BRF_GRA | CPS1_TILES },
+	{ "smx-11m.4c",   0x00080000, 0xc59ba878, BRF_GRA | CPS1_TILES },
+	{ "smx-13m.6c",   0x00080000, 0xeb8bfce9, BRF_GRA | CPS1_TILES },
+
+	{ "smx_09.11a",   0x00010000, 0xa379fdc5, BRF_PRG | CPS1_Z80_PROGRAM },
+
+	{ "smx_18.11c",   0x00020000, 0x6aa5d7fa, BRF_SND | CPS1_OKIM6295_SAMPLES },
+	{ "smx_19.12c",   0x00020000, 0xf92f5a4f, BRF_SND | CPS1_OKIM6295_SAMPLES },
+
+	A_BOARD_PLDS
+
+	{ "s9263b.1a",    0x00000117, 0x0a7ecfe0, BRF_OPT },
+	{ "iob1.12d",     0x00000117, 0x3abc0700, BRF_OPT },
+	{ "bprg1.11d",    0x00000117, 0x31793da7, BRF_OPT },
+	{ "ioc1.ic7",     0x00000104, 0xa399772d, BRF_OPT },
+	{ "c632.ic1",     0x00000117, 0x0fbd9270, BRF_OPT },
+};
+
+STD_ROM_PICK(Sf2me)
+STD_ROM_FN(Sf2me)
+
+struct BurnDriver BurnDrvCpsSf2me = {
+	"sf2me", "sf2ce", NULL, NULL, "2025-26",
+	"Street Fighter II Mix (v1.8, Easy Mode hack)\0", NULL, "hack", "CPS1",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK, 2, HARDWARE_CAPCOM_CPS1, GBF_VSFIGHT, FBF_SF,
+	NULL, Sf2meRomInfo, Sf2meRomName, NULL, NULL, NULL, NULL, Sf2InputInfo, Sf2mixDIPInfo,
 	TwelveMhzInit, DrvExit, Cps1Frame, CpsRedraw, CpsAreaScan,
 	&CpsRecalcPal, 0x1000, 384, 224, 4, 3
 };
@@ -27616,14 +27831,14 @@ struct BurnDriver BurnDrvCpsSf2gm = {
 	&CpsRecalcPal, 0x1000, 384, 224, 4, 3
 };
 
-// Street Fighter II': Champion Re-Edit (Hack, v0.29.7)
+// Street Fighter II': Champion Re-Edit (Hack, v0.32)
 // https://sf2cre.blogspot.com
 // Modified by Persona
 
 static struct BurnRomInfo Sf2creRomDesc[] = {
-	{ "sf2cre_23b.8f",	0x080000, 0xffa481c9, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_NO_BYTESWAP },
-	{ "sf2cre_22b.7f",	0x080000, 0xe2944558, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_NO_BYTESWAP },
-	{ "sf2cre_21a.6f",	0x080000, 0xc9c4acb8, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_NO_BYTESWAP },
+	{ "sf2cre_23b.8f",	0x080000, 0x94e91cd3, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_NO_BYTESWAP },
+	{ "sf2cre_22b.7f",	0x080000, 0x9d4dd0ef, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_NO_BYTESWAP },
+	{ "sf2cre_21a.6f",	0x080000, 0x6f87199e, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_NO_BYTESWAP },
 
 	{ "s92_01.3a",		0x080000, 0x03b0d852, BRF_GRA | CPS1_TILES },
 	{ "s92_02.4a",		0x080000, 0x840289ec, BRF_GRA | CPS1_TILES },
@@ -27656,8 +27871,8 @@ STD_ROM_PICK(Sf2cre)
 STD_ROM_FN(Sf2cre)
 
 struct BurnDriver BurnDrvCpsSf2cre = {
-	"sf2cre", "sf2ce", NULL, NULL, "2025",
-	"Street Fighter II': Champion Re-Edit (Hack, v0.29.7)\0", NULL, "Persona", "CPS1",
+	"sf2cre", "sf2ce", NULL, NULL, "2026",
+	"Street Fighter II': Champion Re-Edit (Hack, v0.32)\0", NULL, "Persona", "CPS1",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK | BDF_HISCORE_SUPPORTED, 2, HARDWARE_CAPCOM_CPS1, GBF_VSFIGHT, FBF_SF,
 	NULL, Sf2creRomInfo, Sf2creRomName, NULL, NULL, NULL, NULL, Sf2InputInfo, Sf2cejDIPInfo,
@@ -29186,7 +29401,6 @@ STD_ROM_FN(kod1v3)
 static INT32 KodInit()
 {
 	szGameName = "kod";
-	Cps1DrawAtVblank = 1;
 
 	return TwelveMhzInit();
 }
@@ -30123,6 +30337,51 @@ struct BurnDriver BurnDrvCpsPunishdw = {
 	PunisherInit, DrvExit, Cps1Frame, CpsRedraw, CpsAreaScan,
 	&CpsRecalcPal, 0x1000, 384, 224, 4, 3
 };
+
+
+static struct BurnRomInfo CaptcommcRomDesc[] = {
+	{ "ccc_23f.8f",    0x080000, 0xa5e73e49, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_NO_BYTESWAP },
+	{ "ccc_22f.7f",    0x080000, 0x919777c5, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_NO_BYTESWAP },
+	{ "ccc_24f.9e",    0x020000, 0xf3d6f147, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_BYTESWAP },
+	{ "ccc_28f.9f",    0x020000, 0xf1c9bf8a, BRF_ESS | BRF_PRG | CPS1_68K_PROGRAM_BYTESWAP },
+
+	{ "cc-5m.3a",      0x080000, 0x7261d8ba, BRF_GRA | CPS1_TILES },
+	{ "cc-7m.5a",      0x080000, 0x6a60f949, BRF_GRA | CPS1_TILES },
+	{ "cc-1m.4a",      0x080000, 0x00637302, BRF_GRA | CPS1_TILES },
+	{ "cc-3m.6a",      0x080000, 0xcc87cf61, BRF_GRA | CPS1_TILES },
+	{ "ccc-6m.7a",     0x080000, 0xe4282bc0, BRF_GRA | CPS1_TILES },
+	{ "ccc-8m.9a",     0x080000, 0x8b0ef34c, BRF_GRA | CPS1_TILES },
+	{ "ccc-2m.8a",     0x080000, 0x2d7bee50, BRF_GRA | CPS1_TILES },
+	{ "ccc-4m.10a",    0x080000, 0x0106bf6a, BRF_GRA | CPS1_TILES },
+
+	{ "cc_09.11a",     0x010000, 0x698e8b58, BRF_PRG | CPS1_Z80_PROGRAM },
+
+	{ "cc_18.11c",     0x020000, 0x6de2c2db, BRF_SND | CPS1_OKIM6295_SAMPLES },
+	{ "cc_19.12c",     0x020000, 0xb99091ae, BRF_SND | CPS1_OKIM6295_SAMPLES },
+	
+	A_BOARD_PLDS
+	
+	{ "cc63b.1a",      0x000117, 0xcae8f0f9, BRF_OPT },	// b-board PLDs
+	{ "iob1.12d",      0x000117, 0x3abc0700, BRF_OPT },
+	{ "ccprg1.11d",    0x000117, 0xe1c225c4, BRF_OPT },
+	{ "ioc1.ic7",      0x000104, 0xa399772d, BRF_OPT },	// c-board PLDs
+	{ "c632.ic1",      0x000117, 0x0fbd9270, BRF_OPT },
+};
+
+STD_ROM_PICK(Captcommc)
+STD_ROM_FN(Captcommc)
+
+// Captain Commando (hack, Chinese Translation)
+struct BurnDriver BurnDrvCpsCaptcommc = {
+	"captcommc", "captcomm", NULL, NULL, "1991",
+	"Captain Commando (hack, Chinese Translation)\0", NULL, "hack", "CPS1",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HACK | BDF_HISCORE_SUPPORTED, 4, HARDWARE_CAPCOM_CPS1, GBF_SCRFIGHT, 0,
+	NULL, CaptcommcRomInfo, CaptcommcRomName, NULL, NULL, NULL, NULL, CaptcommInputInfo, CaptcommDIPInfo,
+	Cps1RasterInit, DrvExit, Cps1Frame, CpsRedraw, CpsAreaScan,
+	&CpsRecalcPal, 0x1000, 384, 224, 4, 3
+};
+
 
 #undef PUNISHERJ_COMPONENTS
 #undef PUNISHERJ_TILE1

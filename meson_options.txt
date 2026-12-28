@@ -35,6 +35,7 @@ option('driver_list',
         'pre90s',
         'psikyo',
         'pst90s',
+        'psx',
         'sega',
         'sg1000',
         'sms',
@@ -44,3 +45,4 @@ option('driver_list',
         'toaplan',
     ],
     description: 'Drivers to build: group (capcom), driver (capcom/d_cps1.cpp), or exclusion (-capcom, -capcom/d_cps1.cpp)')
+option('drc_dev_tools', type: 'boolean', value: false, description: 'Build the DRC development tools: dumps, sampler, fuzz, trace (src/cpu/drc/README.md)')

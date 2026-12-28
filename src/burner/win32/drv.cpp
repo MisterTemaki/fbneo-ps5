@@ -2,6 +2,8 @@
 #include "burner.h"
 #include "neocdlist.h"
 #include "pcecdlist.h"
+#include "segacdlist.h"
+#include "psxcdlist.h"
 
 int bDrvOkay = 0;						// 1 if the Driver has been initted okay, and it's okay to use the BurnDrv functions
 
@@ -26,6 +28,8 @@ TCHAR szAppRomPaths[DIRS_MAX][MAX_PATH] = {
 	{ _T("roms/channelf/")	},
 	{ _T("roms/astrocade/")	},
 	{ _T("roms/romdata/")	},
+	{ _T("roms/atari2600/")	},
+	{ _T("roms/32x/")		},
 	{ _T("")				}
 };
 
@@ -173,7 +177,7 @@ static void NeoCDZRateChange()
 {
 	if (nAudSampleRate[nAudSelect] != 44100) {
 		nNeoCDZnAudSampleRateSave = nAudSampleRate[nAudSelect];
-		bprintf(PRINT_IMPORTANT, _T("Switching sound rate to 44100hz (from %dhz) as required by NeoGeo & PCE CD\n"), nNeoCDZnAudSampleRateSave);
+		bprintf(PRINT_IMPORTANT, _T("Switching sound rate to 44100hz (from %dhz) as required by NeoGeo, PCE & Sega CD\n"), nNeoCDZnAudSampleRateSave);
 		nAudSampleRate[nAudSelect] = 44100; // force 44100hz for CDDA
 	}
 }
@@ -200,7 +204,7 @@ int DrvInit(int nDrvNum, bool bRestore)
 	}
 
 	INT32 nHardware = BurnDrvGetHardwareCode() & HARDWARE_PUBLIC_MASK;
-	if (nHardware == HARDWARE_SNK_NEOCD || nHardware == HARDWARE_PCENGINE_PCE_CD) {
+	if (nHardware == HARDWARE_SNK_NEOCD || nHardware == HARDWARE_PCENGINE_PCE_CD || nHardware == HARDWARE_SEGA_MEGACD || nHardware == HARDWARE_SONY_PSX_CONSOLE) {
 		if (CDEmuInit()) {
 			FBAPopupAddText(PUF_TEXT_DEFAULT, MAKEINTRESOURCE(IDS_ERR_CDEMU_INI_FAIL));
 			FBAPopupDisplay(PUF_TYPE_ERROR);
@@ -215,6 +219,11 @@ int DrvInit(int nDrvNum, bool bRestore)
 		} else if (nHardware == HARDWARE_PCENGINE_PCE_CD) {
 			PceCDInfo_Init();
 			NeoCDZRateChange();
+		} else if (nHardware == HARDWARE_SEGA_MEGACD) {
+			SegaCDInfo_Init();
+			NeoCDZRateChange();
+		} else if (nHardware == HARDWARE_SONY_PSX_CONSOLE) {
+			PsxCDInfo_Init();		// (the CD audio goes through the SPU, no CD stream to set up)
 		}
 	}
 
@@ -269,6 +278,8 @@ int DrvInit(int nDrvNum, bool bRestore)
 
 	bDrvOkay = 1;						// Okay to use all BurnDrv functions
 
+	MacroRecInit();						// Load this game's input macros
+
 	if (BurnDrvGetFlags() & BDF_ORIENTATION_VERTICAL) {
 		nScreenSize = nScreenSizeVer;
 		bVidArcaderes = bVidArcaderesVer;
@@ -314,6 +325,7 @@ int DrvInitCallback()
 int DrvExit()
 {
 	if (bDrvOkay) {
+		ScrnExitLua();					// Stop Lua script & close console
 		NeoCDZRateChangeback();
 		StopReplay();
 		VidExit();
@@ -343,6 +355,7 @@ int DrvExit()
 				bSaveRAM = false;
 			}
 
+			MacroRecExit();				// Save input macros, close the macro editor
 			ConfigGameSave(bSaveInputs);
 			GameInpExit();				// Exit game input
 			BurnDrvExit();				// Exit the driver

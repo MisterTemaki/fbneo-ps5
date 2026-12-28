@@ -2,8 +2,8 @@
 #include "burner.h"
 
 // Player Default Controls
-INT32 nPlayerDefaultControls[8] = {0, 1, 2, 3, 8, 8, 8, 8};
-TCHAR szPlayerDefaultIni[5][MAX_PATH] = { _T(""), _T(""), _T(""), _T(""), _T("") };
+INT32 nPlayerDefaultControls[MAX_INPUT_PLAYERS] = {0, 1, 2, 3, 8, 8, 8, 8, 8, 8};
+TCHAR szPlayerDefaultIni[MAX_INPUT_PLAYERS][MAX_PATH] = { _T("") };
 
 // Mapping of PC inputs to game inputs
 struct GameInp* GameInp = NULL;
@@ -59,7 +59,8 @@ UINT8 *lua_hotkeys[] = {
 
 #define HW_NEOGEO ( ((BurnDrvGetHardwareCode() & HARDWARE_PUBLIC_MASK) == HARDWARE_SNK_NEOGEO) || ((BurnDrvGetHardwareCode() & HARDWARE_PUBLIC_MASK) == HARDWARE_SNK_NEOCD) )
 #define HW_NES ( ((BurnDrvGetHardwareCode() & HARDWARE_PUBLIC_MASK) == HARDWARE_NES) || ((BurnDrvGetHardwareCode() & HARDWARE_PUBLIC_MASK) == HARDWARE_FDS) )
-#define HW_MISC ( (! HW_NEOGEO) && (! HW_NES) && ((BurnDrvGetHardwareCode() & HARDWARE_PUBLIC_MASK) != HARDWARE_SEGA_MEGADRIVE) )
+#define HW_MEGADRIVE ( ((BurnDrvGetHardwareCode() & HARDWARE_PUBLIC_MASK) == HARDWARE_SEGA_MEGADRIVE) || ((BurnDrvGetHardwareCode() & HARDWARE_PUBLIC_MASK) == HARDWARE_SEGA_MEGACD) || ((BurnDrvGetHardwareCode() & HARDWARE_PUBLIC_MASK) == HARDWARE_SEGA_32X) )
+#define HW_MISC ( (! HW_NEOGEO) && (! HW_NES) && (! HW_MEGADRIVE) )
 #define SETS_VS ( (BurnDrvGetGenreFlags() & GBF_VSFIGHT) && ((BurnDrvGetFamilyFlags() & FBF_SF) || (BurnDrvGetFamilyFlags() & FBF_DSTLK) || (BurnDrvGetFamilyFlags() &FBF_PWRINST) || HW_NEOGEO) )
 
 #ifdef BUILD_MACOS
@@ -110,6 +111,13 @@ void GameInpCheckMouse()
 	bool bMouseMapped = false;
 	struct GameInp* pgi;
 	UINT32 i;
+
+#if defined (BUILD_WIN32)
+	if (hInpdDlg || hMacroRecDlg) {		// these read the keyboard while they have focus
+		InputSetCooperativeLevel(false, false);
+		return;
+	}
+#endif
 
 	for (i = 0, pgi = GameInp; i < (nGameInpCount + nMacroCount); i++, pgi++) {
 
@@ -198,31 +206,33 @@ INT32 GameInpBlank(INT32 bDipSwitch)
 			pgi->nIdent = GK_TILT;
 		}
 
-		if (toupper(bii.szInfo[0]) == 'P' && bii.szInfo[1] >= '1' && bii.szInfo[1] <= '8') {
-			int nPlayer = bii.szInfo[1] - '0';
+		INT32 nLen = 0;
+		INT32 nPlayer = InputNameToPlayer(bii.szInfo, &nLen);
+		if (nPlayer) {
+			const char* szAction = bii.szInfo + nLen + 1;
 
 			pgi->nIdent = gi_Player2nIdent(nPlayer);
 
-			if (0 == strcmp(bii.szInfo + 3, "coin")) {
+			if (0 == strcmp(szAction, "coin")) {
 				pgi->nIdent |= GK_COIN;
 			}
-			if (0 == strcmp(bii.szInfo + 3, "start")) {
+			if (0 == strcmp(szAction, "start")) {
 				pgi->nIdent |= GK_START;
 			}
-			if (0 == strcmp(bii.szInfo + 3, "up")) {
+			if (0 == strcmp(szAction, "up")) {
 				pgi->nIdent |= GK_UP;
 			}
-			if (0 == strcmp(bii.szInfo + 3, "down")) {
+			if (0 == strcmp(szAction, "down")) {
 				pgi->nIdent |= GK_DOWN;
 			}
-			if (0 == strcmp(bii.szInfo + 3, "left")) {
+			if (0 == strcmp(szAction, "left")) {
 				pgi->nIdent |= GK_LEFT;
 			}
-			if (0 == strcmp(bii.szInfo + 3, "right")) {
+			if (0 == strcmp(szAction, "right")) {
 				pgi->nIdent |= GK_RIGHT;
 			}
-			if (0 == strncmp(bii.szInfo + 3, "fire", 4)) {
-				int fire = atoi(bii.szInfo + 8);
+			if (0 == strncmp(szAction, "fire", 4)) {
+				int fire = atoi(szAction + 5);
 				pgi->nIdent |= gi_Button2nIdent(fire);
 			}
 		}
@@ -246,13 +256,13 @@ static void GameInpInitMacros()
 	struct GameInp* pgi;
 	struct BurnInputInfo bii;
 
-	INT32 nPunchx3[5] = {0, 0, 0, 0, 0};
-	INT32 nPunchInputs[5][3];
-	INT32 nKickx3[5] = {0, 0, 0, 0, 0};
-	INT32 nKickInputs[5][3];
+	INT32 nPunchx3[MAX_INPUT_PLAYERS] = { 0 };
+	INT32 nPunchInputs[MAX_INPUT_PLAYERS][3];
+	INT32 nKickx3[MAX_INPUT_PLAYERS] = { 0 };
+	INT32 nKickInputs[MAX_INPUT_PLAYERS][3];
 
-	INT32 nNeogeoButtons[5][4];
-	INT32 nPgmButtons[10][16];
+	INT32 nNeogeoButtons[MAX_INPUT_PLAYERS][4];
+	INT32 nPgmButtons[MAX_INPUT_PLAYERS][16];
 
 	bStreetFighterLayout = false;
 	nMacroCount = 0;
@@ -269,82 +279,85 @@ static void GameInpInitMacros()
 			bii.szName = "";
 		}
 
-		// Fix for 6 players (xmen6p ...)
-		bool bPlayerInInfo = (toupper(bii.szInfo[0]) == 'P' && bii.szInfo[1] >= '1' && bii.szInfo[1] <= '6'); // Because some of the older drivers don't use the standard input naming.
-		bool bPlayerInName = (bii.szName[0] == 'P' && bii.szName[1] >= '1' && bii.szName[1] <= '6');
+		INT32 nInfoLen = 0, nNameLen = 0;
+		INT32 nInfoPlayer = InputNameToPlayer(bii.szInfo, &nInfoLen); // Because some of the older drivers don't use the standard input naming.
+		INT32 nNamePlayer = (bii.szName[0] == 'P') ? InputNameToPlayer(bii.szName, &nNameLen) : 0;
 
-		if (bPlayerInInfo || bPlayerInName) {
+		if (nInfoPlayer || nNamePlayer) {
 			INT32 nPlayer = 0;
 
-			if (bPlayerInName)
-				nPlayer = bii.szName[1] - '1';
-			if (bPlayerInInfo && nPlayer == 0)
-				nPlayer = bii.szInfo[1] - '1';
+			if (nNamePlayer)
+				nPlayer = nNamePlayer - 1;
+			if (nInfoPlayer && nPlayer == 0)
+				nPlayer = nInfoPlayer - 1;
+
+			const char* szInfo = bii.szInfo + (nInfoLen ? nInfoLen : 2);
+			const char* szName = bii.szName + (nNameLen ? nNameLen : 2);
 
 			if (nPlayer == 0) {
-				if (strncmp(" fire", bii.szInfo + 2, 5) == 0) {
+				if (strncmp(" fire", szInfo, 5) == 0) {
 					nFireButtons++;
 				}
 			}
 
-			if (_stricmp(" Weak Punch", bii.szName + 2) == 0) {
+			if (_stricmp(" Weak Punch", szName) == 0) {
 				nPunchx3[nPlayer] |= 1;
 				nPunchInputs[nPlayer][0] = i;
 			}
-			if (_stricmp(" Medium Punch", bii.szName + 2) == 0) {
+			if (_stricmp(" Medium Punch", szName) == 0) {
 				nPunchx3[nPlayer] |= 2;
 				nPunchInputs[nPlayer][1] = i;
 			}
-			if (_stricmp(" Strong Punch", bii.szName + 2) == 0) {
+			if (_stricmp(" Strong Punch", szName) == 0) {
 				nPunchx3[nPlayer] |= 4;
 				nPunchInputs[nPlayer][2] = i;
 			}
-			if (_stricmp(" Weak Kick", bii.szName + 2) == 0) {
+			if (_stricmp(" Weak Kick", szName) == 0) {
 				nKickx3[nPlayer] |= 1;
 				nKickInputs[nPlayer][0] = i;
 			}
-			if (_stricmp(" Medium Kick", bii.szName + 2) == 0) {
+			if (_stricmp(" Medium Kick", szName) == 0) {
 				nKickx3[nPlayer] |= 2;
 				nKickInputs[nPlayer][1] = i;
 			}
-			if (_stricmp(" Strong Kick", bii.szName + 2) == 0) {
+			if (_stricmp(" Strong Kick", szName) == 0) {
 				nKickx3[nPlayer] |= 4;
 				nKickInputs[nPlayer][2] = i;
 			}
 
 			if (HW_NEOGEO) {
-				if (_stricmp(" Button A", bii.szName + 2) == 0) {
+				if (_stricmp(" Button A", szName) == 0) {
 					nNeogeoButtons[nPlayer][0] = i;
 				}
-				if (_stricmp(" Button B", bii.szName + 2) == 0) {
+				if (_stricmp(" Button B", szName) == 0) {
 					nNeogeoButtons[nPlayer][1] = i;
 				}
-				if (_stricmp(" Button C", bii.szName + 2) == 0) {
+				if (_stricmp(" Button C", szName) == 0) {
 					nNeogeoButtons[nPlayer][2] = i;
 				}
-				if (_stricmp(" Button D", bii.szName + 2) == 0) {
+				if (_stricmp(" Button D", szName) == 0) {
 					nNeogeoButtons[nPlayer][3] = i;
 				}
 			}
 
 			//if ((BurnDrvGetHardwareCode() & HARDWARE_PUBLIC_MASK) == HARDWARE_IGS_PGM) {
 			{ // Use nPgmButtons for Autofire too -dink
-				if ((_stricmp(" Button 1", bii.szName + 2) == 0) || (_stricmp(" fire 1", bii.szInfo + 2) == 0)) {
+				if ((_stricmp(" Button 1", szName) == 0) || (_stricmp(" fire 1", szInfo) == 0)) {
 					nPgmButtons[nPlayer][0] = i;
 				}
-				if ((_stricmp(" Button 2", bii.szName + 2) == 0) || (_stricmp(" fire 2", bii.szInfo + 2) == 0)) {
+				if ((_stricmp(" Button 2", szName) == 0) || (_stricmp(" fire 2", szInfo) == 0)) {
 					nPgmButtons[nPlayer][1] = i;
 				}
-				if ((_stricmp(" Button 3", bii.szName + 2) == 0) || (_stricmp(" fire 3", bii.szInfo + 2) == 0)) {
+				if ((_stricmp(" Button 3", szName) == 0) || (_stricmp(" fire 3", szInfo) == 0)) {
 					nPgmButtons[nPlayer][2] = i;
 				}
-				if ((_stricmp(" Button 4", bii.szName + 2) == 0) || (_stricmp(" fire 4", bii.szInfo + 2) == 0)) {
+				if ((_stricmp(" Button 4", szName) == 0) || (_stricmp(" fire 4", szInfo) == 0)) {
 					nPgmButtons[nPlayer][3] = i;
 				}
-				if ((_stricmp(" Button 5", bii.szName + 2) == 0) || (_stricmp(" fire 5", bii.szInfo + 2) == 0)) {
+				if ((_stricmp(" Button 5", szName) == 0) || (_stricmp(" fire 5", szInfo) == 0)) {
 					nPgmButtons[nPlayer][4] = i;
 				}
-				if ((_stricmp(" Button 6", bii.szName + 2) == 0) || (_stricmp(" fire 6", bii.szInfo + 2) == 0)) {
+				if ((_stricmp(" Button 6", szName) == 0) || (_stricmp(" fire 6", szInfo) == 0)) {
 					nPgmButtons[nPlayer][5] = i;
 				}
 			}
@@ -522,7 +535,8 @@ static void GameInpInitMacros()
 				bii.szName = "";
 			}
 			// Check if current input to be added matches player number to prevents duplicate macros
-			if ((UINT32) (bii.szName[1] - '0') == (nPlayer + 1))
+			INT32 nLen = 0;
+			if ((UINT32) InputNameToPlayer(bii.szName, &nLen) == (nPlayer + 1))
 			{
 				sprintf(pgi->Macro.szName, "%s", bii.szName);
 
@@ -535,13 +549,14 @@ static void GameInpInitMacros()
 				nMacroCount++;
 				pgi++;
 
-				if (_stricmp(" Up", bii.szName + 2) == 0) pArrow[0] = bii.pVal;
-				if (_stricmp(" Down", bii.szName + 2) == 0) pArrow[1] = bii.pVal;
-				if (_stricmp(" Left", bii.szName + 2) == 0) pArrow[2] = bii.pVal;
-				if (_stricmp(" Right", bii.szName + 2) == 0) pArrow[3] = bii.pVal;
+				if (_stricmp(" Up", bii.szName + nLen) == 0) pArrow[0] = bii.pVal;
+				if (_stricmp(" Down", bii.szName + nLen) == 0) pArrow[1] = bii.pVal;
+				if (_stricmp(" Left", bii.szName + nLen) == 0) pArrow[2] = bii.pVal;
+				if (_stricmp(" Right", bii.szName + nLen) == 0) pArrow[3] = bii.pVal;
 
+				// Diagonal Macros
 				if ((SETS_VS) && pArrow[0] && pArrow[1] && pArrow[2] && pArrow[3]) {
-					sprintf(pgi->Macro.szName, "P%d %s", nPlayer + 1, "¨I");
+					sprintf(pgi->Macro.szName, "P%d %s", nPlayer + 1, "Up + Left");
 					pgi->nInput = GIT_MACRO_AUTO;
 					pgi->nType = BIT_DIGITAL;
 					pgi->Macro.nMode = 0;
@@ -552,7 +567,7 @@ static void GameInpInitMacros()
 					nMacroCount++;
 					pgi++;
 
-					sprintf(pgi->Macro.szName, "P%d %s", nPlayer + 1, "¨J");
+					sprintf(pgi->Macro.szName, "P%d %s", nPlayer + 1, "Up + Right");
 					pgi->nInput = GIT_MACRO_AUTO;
 					pgi->nType = BIT_DIGITAL;
 					pgi->Macro.nMode = 0;
@@ -563,7 +578,7 @@ static void GameInpInitMacros()
 					nMacroCount++;
 					pgi++;
 
-					sprintf(pgi->Macro.szName, "P%d %s", nPlayer + 1, "¨L");
+					sprintf(pgi->Macro.szName, "P%d %s", nPlayer + 1, "Down + Left");
 					pgi->nInput = GIT_MACRO_AUTO;
 					pgi->nType = BIT_DIGITAL;
 					pgi->Macro.nMode = 0;
@@ -574,7 +589,7 @@ static void GameInpInitMacros()
 					nMacroCount++;
 					pgi++;
 
-					sprintf(pgi->Macro.szName, "P%d %s", nPlayer + 1, "¨K");
+					sprintf(pgi->Macro.szName, "P%d %s", nPlayer + 1, "Down + Right");
 					pgi->nInput = GIT_MACRO_AUTO;
 					pgi->nType = BIT_DIGITAL;
 					pgi->Macro.nMode = 0;
@@ -585,14 +600,16 @@ static void GameInpInitMacros()
 					nMacroCount++;
 					pgi++;
 				}
-				if (_stricmp(" Right", bii.szName + 2) == 0) {  // The last key value is ...
+				if (_stricmp(" Right", bii.szName + nLen) == 0) {  // The last key value is ...
 					nIndex++;
 					break;
 				}
 			}
 		}
 		for (INT32 i = 0; i < nRealButtons; i++) {
-			BurnDrvGetInputInfo(&bii, (HW_NEOGEO) ? nNeogeoButtons[nPlayer][i] : nPgmButtons[nPlayer][i]);
+			INT32 nButton = (HW_NEOGEO) ? nNeogeoButtons[nPlayer][i] : nPgmButtons[nPlayer][i];
+			if (i && nButton == 0) continue;	// no such button for this player
+			BurnDrvGetInputInfo(&bii, nButton);
 
 			// The appearance of "Px coin" caused by the asymmetric bond of shielding P1 --> Pn (no "Boom" button on P3 of jurassic99 ...)
 			if (_stricmp(" Coin", bii.szName + 2) != 0) {
@@ -1102,7 +1119,7 @@ static void GameInpInitMacros()
 			nMacroCount++;
 			pgi++;
 		}
-		if ((BurnDrvGetHardwareCode() & HARDWARE_PUBLIC_MASK) == HARDWARE_SEGA_MEGADRIVE) {
+		if (HW_MEGADRIVE) {
 			pgi->nInput = GIT_MACRO_AUTO;
 			pgi->nType = BIT_DIGITAL;
 			pgi->Macro.nMode = 0;
@@ -1135,13 +1152,13 @@ static void GameInpInitMacros()
 
 	// LUA Hotkeys
 	for (int hotkey_num = 0; lua_hotkeys[hotkey_num] != NULL; hotkey_num++) {
-		char hotkey_name[40];
+		char hotkey_name[33] = { 0, };
 		sprintf(hotkey_name, "Lua Hotkey %d", (hotkey_num + 1));
 		pgi->nInput = GIT_MACRO_AUTO;
 		pgi->nType = BIT_DIGITAL;
 		pgi->Macro.nMode = 0;
 		pgi->Macro.nSysMacro = 1;
-		sprintf(pgi->Macro.szName, hotkey_name);
+		strcpy(pgi->Macro.szName, hotkey_name);
 		pgi->Macro.pVal[0] = lua_hotkeys[hotkey_num];
 		pgi->Macro.nVal[0] = 1;
 		nMacroCount++;
@@ -2094,8 +2111,10 @@ INT32 GameInputAutoIni(INT32 nPlayer, TCHAR* lpszFile, bool bOverWrite)
 					continue;
 				}
 
-				if ((szQuote[0] == _T('p') || szQuote[0] == _T('P')) && szQuote[1] >= _T('1') && szQuote[1] <= _T('0') + nMaxPlayers && szQuote[2] == _T(' ')) {
-					if (szQuote[1] != _T('1') + nPlayer) {
+				INT32 nLen = 0;
+				INT32 nInpPlayer = InputNameToPlayer(szQuote, &nLen);
+				if (nInpPlayer && nInpPlayer <= nMaxPlayers && szQuote[nLen] == _T(' ')) {
+					if (nInpPlayer != nPlayer + 1) {
 						continue;
 					}
 				} else {
@@ -2179,6 +2198,8 @@ tIniStruct gamehw_cfg[] = {
 	{_T("MegaDrive hardware"),			_T("config/presets/megadrive.ini"),	true,	{ HARDWARE_SEGA_MEGADRIVE, 0 },		"\t\t\t<item list=\"megadriv\" name=\""		},
 	{_T("PCE/SGX hardware"),			_T("config/presets/pce.ini"),		true,	{ HARDWARE_PCENGINE_PCENGINE, HARDWARE_PCENGINE_SGX, 0 },	"\t\t\t<item list=\"pce\" name=\""			},
 	{_T("PCE CD hardware"),				_T("config/presets/pcecd.ini"),		true,	{ HARDWARE_PCENGINE_PCE_CD, 0 },	"\t\t\t<item list=\"pce_cd\" name=\""		},
+	{_T("Sega CD hardware"),			_T("config/presets/megadrive.ini"),	true,	{ HARDWARE_SEGA_MEGACD, 0 },		"\t\t\t<item list=\"segacd\" name=\""		},
+	{_T("Sega 32X hardware"),			_T("config/presets/megadrive.ini"),	true,	{ HARDWARE_SEGA_32X, 0 },			"\t\t\t<item list=\"32x\" name=\""			},
 	{_T("TG16 hardware"),				_T("config/presets/pce.ini"),		true,	{ HARDWARE_PCENGINE_TG16, 0 },		"\t\t\t<item list=\"tg16\" name=\""			},
 	{_T("MSX1 hardware"),				_T("config/presets/msx.ini"),		false,	{ HARDWARE_MSX, 0 },				"\t\t\t<item list=\"msx1_cart\" name=\""	},
 	{_T("Coleco hardware"),				_T("config/presets/coleco.ini"),	true,	{ HARDWARE_COLECO, 0 },				"\t\t\t<item list=\"coleco\" name=\""		},
@@ -2188,6 +2209,8 @@ tIniStruct gamehw_cfg[] = {
 	{_T("Sinclair Spectrum hardware"),	_T("config/presets/spectrum.ini"),	false,	{ HARDWARE_SPECTRUM, 0 },			"\t\t\t<item list=\"spectrum_cass\" name=\""},
 	{_T("Fairchild Channel F hardware"),_T("config/presets/channelf.ini"),	true,	{ HARDWARE_CHANNELF, 0 },			"\t\t\t<item list=\"channelf\" name=\""		},
 	{_T("Bally Astrocade hardware"),	_T("config/presets/astrocade.ini"),	true,	{ HARDWARE_ASTROHOME, 0 },			"\t\t\t<item list=\"astrocade\" name=\""	},
+	{_T("Atari 2600 hardware"),			_T("config/presets/atari2600.ini"),	true,	{ HARDWARE_ATARI2600, 0 },			"\t\t\t<item list=\"atari_2600\" name=\""	},
+	{_T("PSX hardware"),				_T("config/presets/psx.ini"),		true,	{ HARDWARE_SONY_PSX_CONSOLE, 0 },	"\t\t\t<item list=\"psx\" name=\""	},
 	{_T("\0"), _T("\0"), false, { 0 }, "" } // END of list
 };
 

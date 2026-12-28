@@ -9,6 +9,7 @@ static INT32 nBurnYM2610SoundRate;
 
 static INT16* pBuffer;
 static INT16* pYM2610Buffer[6];
+static INT32 bYM2610B = 0;		// YM2610B: all 6 FM channels
 
 static INT32* pAYBuffer;
 
@@ -67,7 +68,11 @@ static void YM2610Render(INT32 nSegmentLength)
 	pYM2610Buffer[0] = pBuffer + 0 * 4096 + 4 + nYM2610Position;
 	pYM2610Buffer[1] = pBuffer + 1 * 4096 + 4 + nYM2610Position;
 
-	YM2610UpdateOne(0, &pYM2610Buffer[0], nSegmentLength);
+	if (bYM2610B) {
+		YM2610BUpdateOne(0, &pYM2610Buffer[0], nSegmentLength);
+	} else {
+		YM2610UpdateOne(0, &pYM2610Buffer[0], nSegmentLength);
+	}
 
 	nYM2610Position += nSegmentLength;
 }
@@ -366,6 +371,7 @@ void BurnYM2610Reset()
 
 void BurnYM2610Exit()
 {
+	bYM2610B = 0;
 #if defined FBNEO_DEBUG
 	if (!DebugSnd_YM2610Initted) bprintf(PRINT_ERROR, _T("BurnYM2610Exit called without init\n"));
 #endif
@@ -504,5 +510,23 @@ void BurnYM2610Scan(INT32 nAction, INT32* pnMin)
 	if (nAction & ACB_DRIVER_DATA) {
 		SCAN_VAR(nYM2610Position);
 		SCAN_VAR(nAY8910Position);
+
+		// needed for deterministic state loads (rollback, runahead)
+		SCAN_VAR(nFractionalPosition);
+		if (pBuffer) {
+			char szCarry[] = "YM2610 carry";
+			for (INT32 c = 0; c < 5; c++) {
+				// past the carried samples: rendered again next frame
+				INT32 used = 4 + (c < 2 ? nYM2610Position : nAY8910Position);
+				if (used < 64) memset(pBuffer + c * 4096 + (used < 0 ? 0 : used), 0, (64 - (used < 0 ? 0 : used)) * sizeof(INT16));
+				ScanVar(pBuffer + c * 4096, 64 * sizeof(INT16), szCarry);
+			}
+		}
 	}
+}
+
+// call after BurnYM2610Init() for a YM2610B (6 FM channels instead of 4)
+void BurnYM2610SetYM2610B(INT32 bEnable)
+{
+	bYM2610B = bEnable ? 1 : 0;
 }

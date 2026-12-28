@@ -8,10 +8,13 @@ all_burn_sounds = {
     'burn_md2612': {'desc': 'Mega Drive YM2612 wrapper', 'sources': ['burn_md2612.cpp']},
     'burn_ymf262': {'desc': 'Yamaha YMF262 wrapper', 'sources': ['burn_ymf262.cpp']},
     'burn_ymf271': {'desc': 'Yamaha YMF271 wrapper', 'sources': ['burn_ymf271.cpp']},
+    'burn_ymfm': {'desc': 'ymfm sound cores wrapper', 'sources': []},
     'bzone': {'desc': 'Atari Battlezone discrete sound', 'sources': ['bzone.cpp']},
     'c140': {'desc': 'Namco C140 PCM', 'sources': ['c140.cpp']},
     'c352': {'desc': 'Namco C352 PCM', 'sources': ['c352.cpp']},
     'c6280': {'desc': 'Hudson C6280 PSG', 'sources': ['c6280.cpp']},
+    'cage': {'desc': 'Atari CAGE sound board', 'sources': ['cage.cpp']},
+    'cem3394': {'desc': 'Curtis CEM3394 synth voice', 'sources': ['cem3394.cpp']},
     'dac': {'desc': 'Generic DAC', 'sources': ['dac.cpp']},
     'digitalk': {'desc': 'Digitalker speech', 'sources': ['digitalk.cpp']},
     'es5506': {'desc': 'Ensoniq ES5506 wavetable', 'sources': ['es5506.cpp']},
@@ -44,11 +47,13 @@ all_burn_sounds = {
     'phoenixsound': {'desc': 'Phoenix sound hardware', 'sources': ['phoenixsound.cpp']},
     'pleiadssound': {'desc': 'Pleiads sound hardware', 'sources': ['pleiadssound.cpp']},
     'pokey': {'desc': 'Atari POKEY', 'sources': ['pokey.cpp']},
+    'rax': {'desc': 'Acclaim RAX sound board (needs adsp2100)', 'sources': ['rax.cpp']},
     'redbaron': {'desc': 'Atari Red Baron discrete sound', 'sources': ['redbaron.cpp']},
     'rf5c68': {'desc': 'Ricoh RF5C68 PCM', 'sources': ['rf5c68.cpp']},
     's14001a': {'desc': 'TMS/SI S14001A speech', 'sources': ['s14001a.cpp']},
     'saa1099': {'desc': 'Philips SAA1099 PSG', 'sources': ['saa1099.cpp']},
     'samples': {'desc': 'Sample playback', 'sources': ['samples.cpp']},
+    'scsp': {'desc': 'Yamaha YMF292 SCSP', 'sources': ['scsp.cpp']},
     'segapcm': {'desc': 'Sega PCM', 'sources': ['segapcm.cpp']},
     'sn76477': {
         'desc': 'TI SN76477 complex sound generator',
@@ -59,6 +64,7 @@ all_burn_sounds = {
     'sp0250': {'desc': 'GI SP0250 speech', 'sources': ['sp0250.cpp']},
     'sp0256': {'desc': 'GI SP0256 speech', 'sources': ['sp0256.cpp']},
     't6w28': {'desc': 'Toshiba T6W28 PSG', 'sources': ['t6w28.cpp']},
+    'taito_zoom': {'desc': 'Taito ZOOM sound board (needs mn10200, zsg2, tms57002)', 'sources': ['taito_zoom.cpp']},
     'tiamc1': {'desc': 'TI AMC1 sound hardware', 'sources': ['tiamc1_snd.cpp']},
     'timeplt_snd': {
         'desc': 'Time Pilot/Pooyan/Rally-X sound board',
@@ -87,6 +93,8 @@ all_burn_sounds = {
     'ymf278b': {'desc': 'Yamaha YMF278B core', 'sources': []},
     'ymz280b': {'desc': 'Yamaha YMZ280B PCM', 'sources': ['ymz280b.cpp']},
     'ymz770': {'desc': 'Yamaha YMZ770 sound', 'sources': []},
+    'zsg2': {'desc': 'Zoom ZSG-2 PCM', 'sources': ['zsg2.cpp']},
+    'rpp324': {'desc': 'Roland RPP-324 phrase player', 'sources': ['rpp324.cpp']},
 }
 
 # Enablement is derived from the parent's flat `enabled_components` set
@@ -207,6 +215,16 @@ endif
 if snd_ymf278b_enable
     burn_snd_sources += ['burn_ymf278b.cpp', 'ymf278b.c']
 endif
+
+snd_ymfm_sources = []
+if snd_ymf278b_enable or snd_burn_ymfm_enable
+    snd_ymfm_sources += ['ymfm_adpcm.cpp', 'ymfm_opl.cpp', 'ymfm_pcm.cpp']
+endif
+if snd_burn_ymfm_enable
+    snd_ymfm_sources += ['burn_ymfm.cpp', 'ymfm_misc.cpp', 'ymfm_opm.cpp', 'ymfm_opn.cpp', 'ymfm_opq.cpp', 'ymfm_opz.cpp', 'ymfm_ssg.cpp']
+    snd_fm_enable = true
+endif
+burn_snd_sources += snd_ymfm_sources
 
 # ---------------------------------------------------------------------------
 # Yamaha YMZ770

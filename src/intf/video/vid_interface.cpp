@@ -12,8 +12,11 @@
 	extern struct VidOut VidOutDDrawFX;
 	extern struct VidOut VidOutDX9;
 	extern struct VidOut VidOutDX9Alt;
+	extern struct VidOut VidOutD3D11;
 #elif defined (BUILD_MACOS)
 	extern struct VidOut VidOutMacOS;
+#elif defined (BUILD_HEADLESS)
+	extern struct VidOut VidOutHeadless;
 #elif defined (BUILD_PI)
 	extern struct VidOut VidOutPi;
 #elif defined (BUILD_SDL2)
@@ -25,7 +28,7 @@
 #elif defined (_XBOX)
 	extern struct VidOut VidOutD3D;
 #elif defined (BUILD_QT)
-    extern struct VidOut VidOutOGL;
+	extern struct VidOut VidOutQtGL;
 #endif
 
 static struct VidOut *pVidOut[] = {
@@ -35,8 +38,11 @@ static struct VidOut *pVidOut[] = {
 	&VidOutDDrawFX,
 	&VidOutDX9,
 	&VidOutDX9Alt,
+	&VidOutD3D11,
 #elif defined (BUILD_MACOS)
 	&VidOutMacOS,
+#elif defined (BUILD_HEADLESS)
+	&VidOutHeadless,
 #elif defined (BUILD_PI)
 	&VidOutPi,
 #elif defined (BUILD_SDL2)
@@ -48,7 +54,7 @@ static struct VidOut *pVidOut[] = {
 #elif defined (_XBOX)
 	&VidOutD3D,
 #elif defined (BUILD_QT)
-    &VidOutOGL,
+	&VidOutQtGL,
 #endif
 };
 
@@ -84,6 +90,7 @@ INT32 bVidFullStretch = 0;						// 1 = stretch to fill the entire window/screen
 INT32 bVidCorrectAspect = 1;						// 1 = stretch to fill the window/screen while maintaining the correct aspect ratio
 INT32 bVidIntegerScale = 0;						// Wants integer scaling
 INT32 bVidVSync = 0;								// 1 = sync blits/pageflips/presents to the screen
+INT32 bVidVRR = 0;									// 1 = variable refresh rate (G-Sync/FreeSync), DX11 blitter only
 INT32 bVidTripleBuffer = 0;						// 1 = use triple buffering
 INT32 bVidBilinear = 1;							// 1 = enable bi-linear filtering (D3D blitter)
 INT32 bVidScanlines = 0;							// 1 = draw scanlines
@@ -153,6 +160,11 @@ static UINT32* pVidTransPalette = NULL;
 
 TCHAR szPlaceHolder[MAX_PATH] = _T("");
 
+#if defined (BUILD_QT)
+bool QtSplashImage(UINT8** ppRGB, INT32* pnWidth, INT32* pnHeight);
+void QtVidWindowSize(INT32* pnWidth, INT32* pnHeight);
+#endif
+
 static UINT32 __cdecl HighCol15(INT32 r, INT32 g, INT32 b, INT32  /* i */)
 {
 	UINT32 t;
@@ -186,6 +198,12 @@ INT32 VidInit()
 
 	VidExit();
 
+	BurnArtworkSetLayered(0);	// MAME artwork: blitters that composite it themselves turn this back on
+
+#if defined (BUILD_WIN32) || defined (BUILD_QT)
+	ScrnSetArtworkTarget();		// Artwork: render at the window / fullscreen size
+#endif
+
 #if defined (BUILD_WIN32) && defined (ENABLE_PREVIEW)
 	if (!bDrvOkay) {
 		if (_tcslen(szPlaceHolder)) {
@@ -202,7 +220,22 @@ INT32 VidInit()
 				}
 			}
 		} else {
-			hbitmap = (HBITMAP)LoadImage(hAppInst, MAKEINTRESOURCE(BMP_SPLASH), IMAGE_BITMAP, 304, 224, 0);
+			if(uiOwnerDrawActive)
+			{
+				if(nUiColorTheme == uiLightModeCode)
+				{
+					hbitmap = (HBITMAP)LoadImage(hAppInst, MAKEINTRESOURCE(BMP_SPLASH), IMAGE_BITMAP, 304, 224, 0);
+				}
+				else
+				{
+					hbitmap = (HBITMAP)LoadImage(hAppInst, MAKEINTRESOURCE(BMP_DARK_MODE_SPLASH), IMAGE_BITMAP, 304, 224, 0);
+				}
+			}
+			else
+			{
+				hbitmap = (HBITMAP)LoadImage(hAppInst, MAKEINTRESOURCE(BMP_SPLASH), IMAGE_BITMAP, 304, 224, 0);
+			}
+
 		}
 
 		if (!hbitmap) hbitmap = (HBITMAP)LoadImage(hAppInst, MAKEINTRESOURCE(BMP_SPLASH), IMAGE_BITMAP, 304, 224, 0);
@@ -214,8 +247,21 @@ INT32 VidInit()
 	}
 #endif
 
+#if defined (BUILD_QT)
+	UINT8* pSplashRGB = NULL;
+	if (!bDrvOkay) {
+		INT32 nSplashWidth = 0, nSplashHeight = 0;
+		if (QtSplashImage(&pSplashRGB, &nSplashWidth, &nSplashHeight)) {
+			nVidImageWidth = nSplashWidth; nVidImageHeight = nSplashHeight;
+			nVidImageLeft = nVidImageTop = 0;
+		}
+	}
+#endif
+
 #if defined (BUILD_WIN32) && defined (ENABLE_PREVIEW)
 	if ((nVidSelect < VID_LEN) && (bDrvOkay || hbitmap)) {
+#elif defined (BUILD_QT)
+	if ((nVidSelect < VID_LEN) && (bDrvOkay || pSplashRGB)) {
 #else
 	if ((nVidSelect < VID_LEN) && bDrvOkay) {
 #endif
@@ -245,6 +291,28 @@ INT32 VidInit()
 			}
 		}
 	}
+
+#if defined (BUILD_QT)
+	if (pSplashRGB) {
+		if (bVidOkay) {
+			for (INT32 y = 0; y < nVidImageHeight; y++) {
+				UINT8* pd = pVidImage + y * nVidImagePitch;
+				const UINT8* ps = pSplashRGB + y * nVidImageWidth * 3;
+				for (INT32 x = 0; x < nVidImageWidth; x++, ps += 3) {
+					const UINT32 nColour = VidHighCol(ps[0], ps[1], ps[2], 0);
+					switch (nVidImageBPP) {
+						case 2: *((UINT16*)pd) = (UINT16)nColour; pd += 2; break;
+						case 3: pd[0] = (nColour >> 16) & 0xFF; pd[1] = (nColour >> 8) & 0xFF; pd[2] = nColour & 0xFF; pd += 3; break;
+						case 4: *((UINT32*)pd) = nColour; pd += 4; break;
+					}
+				}
+			}
+			VidPaint(1);
+		}
+		free(pSplashRGB);
+		pSplashRGB = NULL;
+	}
+#endif
 
 #if defined (BUILD_WIN32) && defined (ENABLE_PREVIEW)
 	if (bVidOkay && hbitmap) {
@@ -277,7 +345,7 @@ INT32 VidInit()
 							break;
 						case 3:
 							pd[0] = (nColour >> 16) & 0xFF;
-							ps[1] = (nColour >>  8) & 0xFF;
+							pd[1] = (nColour >>  8) & 0xFF;
 							pd[2] = (nColour >>  0) & 0xFF;
 							pd += 3;
 							break;
@@ -542,6 +610,16 @@ InterfaceInfo* VidGetInfo()
 		}
 #elif defined (BUILD_SDL)
 		_sntprintf(szString, MAX_PATH, _T("Filler for fullscreen/windowed mode & image size"));
+#elif defined (BUILD_QT)
+		{
+			INT32 nWidth = 0, nHeight = 0;
+			QtVidWindowSize(&nWidth, &nHeight);
+			if (nVidFullscreen == 0) {
+				_sntprintf(szString, MAX_PATH, _T("Running in windowed mode, %ix%i, %ibpp"), nWidth, nHeight, nVidScrnDepth);
+			} else {
+				_sntprintf(szString, MAX_PATH, _T("Running fullscreen, %ix%i, %ibpp"), nWidth, nHeight, nVidScrnDepth);
+			}
+		}
 #endif
 
 		IntInfoAddStringInterface(&VidInfo, szString);

@@ -4,7 +4,7 @@
 #include "m68000_intf.h"
 #include "m68000_debug.h"
 
-#if defined (BUILD_WIN32)
+#if defined (BUILD_WIN32) || defined (BUILD_QT)
 	enum LuaMemHookType
 	{
 		LUAMEMHOOK_WRITE,
@@ -240,11 +240,21 @@ DEFLONGHANDLERS(0)
 // Memory access functions
 
 // Mapped Memory lookup (               for read)
-#define FIND_R(x) pSekExt->MemMap[ x >> SEK_SHIFT]
+#define FIND_R(x) SekFindPage(x, 0)
 // Mapped Memory lookup (+ SEK_WADD     for write)
-#define FIND_W(x) pSekExt->MemMap[(x >> SEK_SHIFT) + SEK_WADD]
+#define FIND_W(x) SekFindPage(x, SEK_WADD)
 // Mapped Memory lookup (+ SEK_WADD * 2 for fetch)
-#define FIND_F(x) pSekExt->MemMap[(x >> SEK_SHIFT) + SEK_WADD * 2]
+#define FIND_F(x) SekFindPage(x, SEK_WADD * 2)
+
+// Addresses below 16MB (all cpus but the 68020) use the flat MemMap, anything above
+// goes through the 68020's per-top-byte page tables. Unmapped ranges return handler 0.
+inline static UINT8* SekFindPage(UINT32 a, INT32 nOffset)
+{
+	if (a < 0x1000000) return pSekExt->MemMap[(a >> SEK_SHIFT) + nOffset];
+
+	UINT8** pMap = pSekExt->MemMap32[a >> 24];
+	return pMap ? pMap[((a & 0xffffff) >> SEK_SHIFT) + nOffset] : NULL;
+}
 
 // Normal memory access functions
 inline static UINT8 ReadByte(UINT32 a)
@@ -254,7 +264,7 @@ inline static UINT8 ReadByte(UINT32 a)
 	a &= nSekAddressMaskActive;
 
 //	bprintf(PRINT_NORMAL, _T("read8 0x%08X\n"), a);
-	#if defined (BUILD_WIN32)
+	#if defined (BUILD_WIN32) || defined (BUILD_QT)
 		CallRegisteredLuaMemHook(a, 1, 0, LUAMEMHOOK_READ);
 	#endif
 	pr = FIND_R(a);
@@ -286,7 +296,7 @@ inline static void WriteByte(UINT32 a, UINT8 d)
 	UINT8* pr;
 
 	a &= nSekAddressMaskActive;
-	#if defined (BUILD_WIN32)
+	#if defined (BUILD_WIN32) || defined (BUILD_QT)
 		CallRegisteredLuaMemHook(a, 1, d, LUAMEMHOOK_WRITE);
 	#endif
 //	bprintf(PRINT_NORMAL, _T("write8 0x%08X\n"), a);
@@ -305,7 +315,7 @@ inline static void WriteByteROM(UINT32 a, UINT8 d)
 	UINT8* pr;
 
 	a &= nSekAddressMaskActive;
-	#if defined (BUILD_WIN32)
+	#if defined (BUILD_WIN32) || defined (BUILD_QT)
 		CallRegisteredLuaMemHook(a, 1, d, LUAMEMHOOK_WRITE);
 	#endif
 	// changed from FIND_R to allow for encrypted games (fd1094 etc) to work -dink apr. 23, 2021
@@ -326,7 +336,7 @@ inline static UINT16 ReadWord(UINT32 a)
 	a &= nSekAddressMaskActive;
 
 //	bprintf(PRINT_NORMAL, _T("read16 0x%08X\n"), a);
-	#if defined (BUILD_WIN32)
+	#if defined (BUILD_WIN32) || defined (BUILD_QT)
 		CallRegisteredLuaMemHook(a, 2, 0, LUAMEMHOOK_READ);
 	#endif
 	pr = FIND_R(a);
@@ -375,7 +385,7 @@ inline static void WriteWord(UINT32 a, UINT16 d)
 	a &= nSekAddressMaskActive;
 
 //	bprintf(PRINT_NORMAL, _T("write16 0x%08X\n"), a);
-	#if defined (BUILD_WIN32)
+	#if defined (BUILD_WIN32) || defined (BUILD_QT)
 		CallRegisteredLuaMemHook(a, 2, d, LUAMEMHOOK_WRITE);
 	#endif
 	pr = FIND_W(a);
@@ -405,7 +415,7 @@ inline static void WriteWordROM(UINT32 a, UINT16 d)
 	UINT8* pr;
 
 	a &= nSekAddressMaskActive;
-	#if defined (BUILD_WIN32)
+	#if defined (BUILD_WIN32) || defined (BUILD_QT)
 		CallRegisteredLuaMemHook(a, 2, d, LUAMEMHOOK_WRITE);
 	#endif
 	pr = FIND_R(a);
@@ -427,7 +437,7 @@ inline static UINT32 ReadLong(UINT32 a)
 	a &= nSekAddressMaskActive;
 
 //	bprintf(PRINT_NORMAL, _T("read32 0x%08X\n"), a);
-	#if defined (BUILD_WIN32)
+	#if defined (BUILD_WIN32) || defined (BUILD_QT)
 		CallRegisteredLuaMemHook(a, 4, 0, LUAMEMHOOK_READ);
 	#endif
 	pr = FIND_R(a);
@@ -497,7 +507,7 @@ inline static void WriteLong(UINT32 a, UINT32 d)
 	a &= nSekAddressMaskActive;
 
 //	bprintf(PRINT_NORMAL, _T("write32 0x%08X\n"), a);
-	#if defined (BUILD_WIN32)
+	#if defined (BUILD_WIN32) || defined (BUILD_QT)
 		CallRegisteredLuaMemHook(a, 4, d, LUAMEMHOOK_WRITE);
 	#endif
 	pr = FIND_W(a);
@@ -530,7 +540,7 @@ inline static void WriteLongROM(UINT32 a, UINT32 d)
 	UINT8* pr;
 
 	a &= nSekAddressMaskActive;
-	#if defined (BUILD_WIN32)
+	#if defined (BUILD_WIN32) || defined (BUILD_QT)
 		CallRegisteredLuaMemHook(a, 4, d, LUAMEMHOOK_WRITE);
 	#endif
 	pr = FIND_R(a);
@@ -1014,6 +1024,11 @@ static INT32 SekInitCPUM68K(INT32 nCount, INT32 nCPUType)
 			m68k_set_cpu_type(M68K_CPU_TYPE_68EC020);
 			nSekCPUOffsetAddress[nCount] = 3;
 			break;
+		case 0x68020: // 68ec020 core with the full 32-bit address bus
+			m68k_set_cpu_type(M68K_CPU_TYPE_68EC020);
+			m68k_set_address_mask(0xffffffff);
+			nSekCPUOffsetAddress[nCount] = 3;
+			break;
 		default:
 			return 1;
 	}
@@ -1070,7 +1085,7 @@ UINT8 SekCheatRead(UINT32 a)
 	return SekReadByte(a);
 }
 
-#if defined (BUILD_WIN32)
+#if defined (BUILD_WIN32) || defined (BUILD_QT)
 static void CallLuaExec(unsigned int newPC)
 {
 	CallRegisteredLuaMemHook(newPC, 1, 0, LUAMEMHOOK_EXEC);
@@ -1207,7 +1222,7 @@ INT32 SekInit(INT32 nCount, INT32 nCPUType)
 			SekExit();
 			return 1;
 		}
-		#if defined (BUILD_WIN32)
+		#if defined (BUILD_WIN32) || defined (BUILD_QT)
 			m68k_set_pc_changed_callback(CallLuaExec);
 		#endif
 #endif
@@ -1216,7 +1231,7 @@ INT32 SekInit(INT32 nCount, INT32 nCPUType)
 	}
 #endif
 
-	nSekAddressMask[nCount] = 0xffffff;
+	nSekAddressMask[nCount] = (nCPUType == 0x68020) ? 0xffffffff : 0xffffff;
 
 	nSekCycles[nCount] = 0;
 	nSekCyclesToDoCache[nCount] = 0;
@@ -1277,12 +1292,15 @@ void SekExit()
 
 #ifdef EMU_M68K
 		SekCPUExitM68K(i);
-		#if defined (BUILD_WIN32)
+		#if defined (BUILD_WIN32) || defined (BUILD_QT)
 			m68k_set_pc_changed_callback(NULL);
 		#endif
 #endif
 		// Deallocate other context data
 		if (SekExt[i]) {
+			for (INT32 j = 0; j < 0x100; j++) {
+				if (SekExt[i]->MemMap32[j]) free(SekExt[i]->MemMap32[j]);
+			}
 			free(SekExt[i]);
 			SekExt[i] = NULL;
 		}
@@ -2016,6 +2034,20 @@ void SekSetAddressMask(UINT32 nAddressMask)
 	nSekAddressMask[nSekActive] = nSekAddressMaskActive = nAddressMask;
 }
 
+// Returns the read slot for the page holding nAddress, the write and fetch slots
+// follow at + SEK_WADD and + SEK_WADD * 2. Allocates 68020 page tables as needed.
+static UINT8** SekGetMapSlot(UINT32 nAddress)
+{
+	if (nAddress < 0x1000000) return pSekExt->MemMap + (nAddress >> SEK_SHIFT);
+
+	UINT8** &pMap = pSekExt->MemMap32[nAddress >> 24];
+	if (pMap == NULL) {
+		pMap = (UINT8**)calloc(SEK_PAGE_COUNT * 3, sizeof(UINT8*));
+	}
+
+	return pMap + ((nAddress & 0xffffff) >> SEK_SHIFT);
+}
+
 // Note - each page is 1 << SEK_BITS.
 INT32 SekMapMemory(UINT8* pMemory, UINT32 nStart, UINT32 nEnd, INT32 nType)
 {
@@ -2023,23 +2055,19 @@ INT32 SekMapMemory(UINT8* pMemory, UINT32 nStart, UINT32 nEnd, INT32 nType)
 	if (!DebugCPU_SekInitted) bprintf(PRINT_ERROR, _T("SekMapMemory called without init\n"));
 	if (nSekActive == -1) bprintf(PRINT_ERROR, _T("SekMapMemory called when no CPU open\n"));
 	if (pMemory == NULL) bprintf(0, _T("SekMapMemory() mapped NULL block!  start, end, type:  %x - %x  0x%x\n"), nStart, nEnd, nType);
+	if (nEnd > nSekAddressMaskActive) bprintf(PRINT_ERROR, _T("SekMapMemory() range %x - %x is outside the cpu's address space\n"), nStart, nEnd);
 #endif
 
 	UINT8* Ptr = pMemory - nStart;
-	UINT8** pMemMap = pSekExt->MemMap + (nStart >> SEK_SHIFT);
 
-	// Special case for ROM banks
-	if (nType == MAP_ROM) {
-		for (UINT32 i = (nStart & ~SEK_PAGEM); i <= nEnd; i += SEK_PAGE_SIZE, pMemMap++) {
+	for (UINT64 i = (nStart & ~SEK_PAGEM); i <= nEnd; i += SEK_PAGE_SIZE) {
+		UINT8** pMemMap = SekGetMapSlot((UINT32)i);
+
+		if (nType == MAP_ROM) {					// Special case for ROM banks
 			pMemMap[0]			  = Ptr + i;
 			pMemMap[SEK_WADD * 2] = Ptr + i;
+			continue;
 		}
-
-		return 0;
-	}
-
-	for (UINT32 i = (nStart & ~SEK_PAGEM); i <= nEnd; i += SEK_PAGE_SIZE, pMemMap++) {
-
 		if (nType & MAP_READ) {					// Read
 			pMemMap[0]			  = Ptr + i;
 		}
@@ -2059,12 +2087,12 @@ INT32 SekMapHandler(uintptr_t nHandler, UINT32 nStart, UINT32 nEnd, INT32 nType)
 #if defined FBNEO_DEBUG
 	if (!DebugCPU_SekInitted) bprintf(PRINT_ERROR, _T("SekMapHander called without init\n"));
 	if (nSekActive == -1) bprintf(PRINT_ERROR, _T("SekMapHandler called when no CPU open\n"));
+	if (nEnd > nSekAddressMaskActive) bprintf(PRINT_ERROR, _T("SekMapHandler() range %x - %x is outside the cpu's address space\n"), nStart, nEnd);
 #endif
 
-	UINT8** pMemMap = pSekExt->MemMap + (nStart >> SEK_SHIFT);
-
 	// Add to memory map
-	for (UINT32 i = (nStart & ~SEK_PAGEM); i <= nEnd; i += SEK_PAGE_SIZE, pMemMap++) {
+	for (UINT64 i = (nStart & ~SEK_PAGEM); i <= nEnd; i += SEK_PAGE_SIZE) {
+		UINT8** pMemMap = SekGetMapSlot((UINT32)i);
 
 		if (nType & MAP_READ) {					// Read
 			pMemMap[0]			  = (UINT8*)nHandler;
@@ -2316,6 +2344,7 @@ INT32 SekDbgGetCPUType()
 		case 0x68010:
 			return M68K_CPU_TYPE_68010;
 		case 0x68EC020:
+		case 0x68020:
 			return M68K_CPU_TYPE_68EC020;
 	}
 
@@ -2481,8 +2510,6 @@ bool SekDbgSetRegister(SekRegister nRegister, UINT32 nValue)
 		case SEK_REG_D5:
 		case SEK_REG_D6:
 		case SEK_REG_D7:
-			break;
-
 		case SEK_REG_A0:
 		case SEK_REG_A1:
 		case SEK_REG_A2:
@@ -2491,7 +2518,13 @@ bool SekDbgSetRegister(SekRegister nRegister, UINT32 nValue)
 		case SEK_REG_A5:
 		case SEK_REG_A6:
 		case SEK_REG_A7:
+			if (nSekCPUType[nSekActive] == 0) break;
+#ifdef EMU_M68K
+			m68k_set_reg((m68k_register_t)(M68K_REG_D0 + (nRegister - SEK_REG_D0)), nValue);
+			return true;
+#else
 			break;
+#endif
 
 		case SEK_REG_PC:
 			if (nSekCPUType[nSekActive] == 0) {
@@ -2502,11 +2535,16 @@ bool SekDbgSetRegister(SekRegister nRegister, UINT32 nValue)
 			} else {
 				m68k_set_reg(M68K_REG_PC, nValue);
 			}
-			SekClose();
 			return true;
 
 		case SEK_REG_SR:
+			if (nSekCPUType[nSekActive] == 0) break;
+#ifdef EMU_M68K
+			m68k_set_reg(M68K_REG_SR, nValue);
+			return true;
+#else
 			break;
+#endif
 
 		case SEK_REG_SP:
 		case SEK_REG_USP:

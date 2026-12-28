@@ -21601,10 +21601,28 @@ STD_ROM_FN(sms_aliencat2)
 
 struct BurnDriver BurnDrvsms_aliencat2 = {
 	"sms_aliencat2", NULL, NULL, NULL, "2025",
-	"Alien Cat 2 (HB)\0", NULL, "PSCD Games", "Sega Master System",
+	"Alien Cat 2 (HB)\0", "Level 28 Fixed", "PSCD Games", "Sega Master System",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_ACTION | GBF_PUZZLE, 0,
 	SMSGetZipName, sms_aliencat2RomInfo, sms_aliencat2RomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
+	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
+	256, 192, 4, 3
+};
+
+// Alien Cat 2 (HB, Alt)
+static struct BurnRomInfo sms_aliencat2aRomDesc[] = {
+	{ "Alien Cat 2 (Alt)(2025)(PSCD Games).sms",	327680, 0x188ec6fa, BRF_PRG | BRF_ESS },
+};
+
+STD_ROM_PICK(sms_aliencat2a)
+STD_ROM_FN(sms_aliencat2a)
+
+struct BurnDriver BurnDrvsms_aliencat2a = {
+	"sms_aliencat2a", "sms_aliencat2", NULL, NULL, "2025",
+	"Alien Cat 2 (HB, Alt)\0", NULL, "PSCD Games", "Sega Master System",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_ACTION | GBF_PUZZLE, 0,
+	SMSGetZipName, sms_aliencat2aRomInfo, sms_aliencat2aRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
 	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
 	256, 192, 4, 3
 };
@@ -21754,6 +21772,24 @@ struct BurnDriver BurnDrvsms_astforce = {
 	256, 192, 4, 3
 };
 
+// Atic Atac (HB, v0.0.1)
+static struct BurnRomInfo sms_aticatacRomDesc[] = {
+	{ "Atic Atac v0.0.1 (2026)(haroldo-ok).sms",	2097152, 0x40eaffa1, BRF_PRG | BRF_ESS },
+};
+
+STD_ROM_PICK(sms_aticatac)
+STD_ROM_FN(sms_aticatac)
+
+struct BurnDriver BurnDrvsms_aticatac = {
+	"sms_aticatac", NULL, NULL, NULL, "2026",
+	"Atic Atac (HB, v0.0.1)\0", NULL, "haroldo-ok", "Sega Master System",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_ADV | GBF_MAZE, 0,
+	SMSGetZipName, sms_aticatacRomInfo, sms_aticatacRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
+	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
+	256, 192, 4, 3
+};
+
 // Atoms! (HB, v1.2)
 static struct BurnRomInfo sms_atomsRomDesc[] = {
 	{ "Atoms v1.2 (2026)(The Gould Fish).sms",	180224, 0xd6b7a3a2, BRF_PRG | BRF_ESS },
@@ -21840,6 +21876,24 @@ struct BurnDriver BurnDrvsms_baraburu10 = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_PLATFORM, 0,
 	SMSGetZipName, sms_baraburu10RomInfo, sms_baraburu10RomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
+	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
+	256, 192, 4, 3
+};
+
+// Batman (HB)
+static struct BurnRomInfo sms_batmanhbRomDesc[] = {
+	{ "Batman (2026)(MaGic GaMes).sms",	4194304, 0xa5d296e1, BRF_PRG | BRF_ESS },
+};
+
+STD_ROM_PICK(sms_batmanhb)
+STD_ROM_FN(sms_batmanhb)
+
+struct BurnDriver BurnDrvsms_batmanhb = {
+	"sms_batmanhb", NULL, NULL, NULL, "2026",
+	"Batman (HB)\0", NULL, "MaGic GaMes", "Sega Master System",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_ADV | GBF_PLATFORM, 0,
+	SMSGetZipName, sms_batmanhbRomInfo, sms_batmanhbRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
 	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
 	256, 192, 4, 3
 };
@@ -22260,9 +22314,9 @@ struct BurnDriver BurnDrvsms_crazypinball = {
 	256, 192, 4, 3
 };
 
-// Croco Pinball (HB, v0.5)
+// Croco Pinball (HB, v1.0)
 static struct BurnRomInfo sms_crocopinballRomDesc[] = {
-	{ "Croco Pinball v0.5 (2026)(Oldschool Is Beautiful).sms",	524288, 0xb8e36582, BRF_PRG | BRF_ESS },
+	{ "Croco Pinball v1.0 (2026)(Oldschool Is Beautiful).sms",	524288, 0xb24987b4, BRF_PRG | BRF_ESS },
 };
 
 STD_ROM_PICK(sms_crocopinball)
@@ -22270,10 +22324,28 @@ STD_ROM_FN(sms_crocopinball)
 
 struct BurnDriver BurnDrvsms_crocopinball = {
 	"sms_crocopinball", NULL, NULL, NULL, "2026",
-	"Croco Pinball (HB, v0.5)\0", NULL, "Oldschool Is Beautiful", "Sega Master System",
+	"Croco Pinball (HB, v1.0)\0", NULL, "Oldschool Is Beautiful", "Sega Master System",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HOMEBREW, 2, HARDWARE_SEGA_MASTER_SYSTEM, GBF_PINBALL, 0,
 	SMSGetZipName, sms_crocopinballRomInfo, sms_crocopinballRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
+	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
+	256, 192, 4, 3
+};
+
+// Dangerous Dave (HB, v0.0.2)
+static struct BurnRomInfo sms_dangdaveRomDesc[] = {
+	{ "Dangerous Dave v0.0.2 (2026)(haroldo-ok).sms",	32768, 0xe328ba4b, BRF_PRG | BRF_ESS },
+};
+
+STD_ROM_PICK(sms_dangdave)
+STD_ROM_FN(sms_dangdave)
+
+struct BurnDriver BurnDrvsms_dangdave = {
+	"sms_dangdave", NULL, NULL, NULL, "2026",
+	"Dangerous Dave (HB, v0.0.2)\0", NULL, "haroldo-ok", "Sega Master System",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_PLATFORM, 0,
+	SMSGetZipName, sms_dangdaveRomInfo, sms_dangdaveRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
 	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
 	256, 192, 4, 3
 };
@@ -22316,7 +22388,7 @@ struct BurnDriver BurnDrvsms_darc10 = {
 
 // Data Storm (HB)
 static struct BurnRomInfo sms_datastormRomDesc[] = {
-	{ "Data Storm (2016)(haroldoop).sms",	32768, 0x37b775d6, BRF_PRG | BRF_ESS },
+	{ "Data Storm (2016)(haroldo-ok).sms",	32768, 0x37b775d6, BRF_PRG | BRF_ESS },
 };
 
 STD_ROM_PICK(sms_datastorm)
@@ -22324,7 +22396,7 @@ STD_ROM_FN(sms_datastorm)
 
 struct BurnDriver BurnDrvsms_datastorm = {
 	"sms_datastorm", NULL, NULL, NULL, "2016",
-	"Data Storm (HB)\0", NULL, "haroldoop", "Sega Master System",
+	"Data Storm (HB)\0", NULL, "haroldo-ok", "Sega Master System",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_MULTISHOOT, 0,
 	SMSGetZipName, sms_datastormRomInfo, sms_datastormRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
@@ -22382,6 +22454,24 @@ struct BurnDriver BurnDrvsms_draconic = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM | HARDWARE_SMS_MAPPER_MSX, GBF_HORSHOOT, 0,
 	SMSGetZipName, sms_draconicRomInfo, sms_draconicRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
+	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
+	256, 192, 4, 3
+};
+
+// Dragon Blaster (HB)
+static struct BurnRomInfo sms_dragblasterRomDesc[] = {
+	{ "Dragon Blaster (2026)(haroldo-ok).sms",	147456, 0x6e44aa43, BRF_PRG | BRF_ESS },
+};
+
+STD_ROM_PICK(sms_dragblaster)
+STD_ROM_FN(sms_dragblaster)
+
+struct BurnDriver BurnDrvsms_dragblaster = {
+	"sms_dragblaster", NULL, NULL, NULL, "2026",
+	"Dragon Blaster (HB)\0", NULL, "haroldo-ok", "Sega Master System",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_VERSHOOT, 0,
+	SMSGetZipName, sms_dragblasterRomInfo, sms_dragblasterRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
 	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
 	256, 192, 4, 3
 };
@@ -22854,19 +22944,37 @@ struct BurnDriver BurnDrvsms_gotris = {
 	256, 192, 4, 3
 };
 
-// Grail of the Gods (HB, v0.99)
+// Grail Legacy (Raycast), The (HB, v0.50)
+static struct BurnRomInfo sms_grailegacyRomDesc[] = {
+	{ "Grail Legacy (Raycast), The v0.50 (2026)(GuyDeNaville).sms",	262144, 0x8c3e2d0e, BRF_PRG | BRF_ESS },
+};
+
+STD_ROM_PICK(sms_grailegacy)
+STD_ROM_FN(sms_grailegacy)
+
+struct BurnDriver BurnDrvsms_grailegacy = {
+	"sms_grailegacy", NULL, NULL, NULL, "2026",
+	"Grail Legacy (Raycast), The (HB, v0.50)\0", NULL, "GuyDeNaville", "Sega Master System",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_MAZE | GBF_RPG, 0,
+	SMSGetZipName, sms_grailegacyRomInfo, sms_grailegacyRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
+	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
+	256, 192, 4, 3
+};
+
+// Grail of the Gods (HB, v1.0)
 static struct BurnRomInfo sms_grailgodsRomDesc[] = {
-	{ "Grail of the Gods v0.99 (2023-25)(GuyDeNaville).sms",	131072, 0xfb3a8ab3, BRF_PRG | BRF_ESS },
+	{ "Grail of the Gods v1.0 (2023-26)(GuyDeNaville).sms",	131072, 0xf144fb31, BRF_PRG | BRF_ESS },
 };
 
 STD_ROM_PICK(sms_grailgods)
 STD_ROM_FN(sms_grailgods)
 
 struct BurnDriver BurnDrvsms_grailgods = {
-	"sms_grailgods", NULL, NULL, NULL, "2023-25",
-	"Grail of the Gods (HB, v0.99)\0", NULL, "GuyDeNaville", "Sega Master System",
+	"sms_grailgods", NULL, NULL, NULL, "2023-26",
+	"Grail of the Gods (HB, v1.0)\0", NULL, "GuyDeNaville", "Sega Master System",
 	NULL, NULL, NULL, NULL,
-	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_MAZE | GBF_STRATEGY, 0,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_MAZE | GBF_RPG, 0,
 	SMSGetZipName, sms_grailgodsRomInfo, sms_grailgodsRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
 	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
 	256, 192, 4, 3
@@ -23016,6 +23124,24 @@ struct BurnDriver BurnDrvsms_had = {
 	256, 192, 4, 3
 };
 
+// Hexapawn (HB, v1.1.1)
+static struct BurnRomInfo sms_hexapawnRomDesc[] = {
+	{ "Hexapawn v1.1.1 (2026)(Blue Gorilla).sms",	49152, 0xb19295fe, BRF_PRG | BRF_ESS },
+};
+
+STD_ROM_PICK(sms_hexapawn)
+STD_ROM_FN(sms_hexapawn)
+
+struct BurnDriver BurnDrvsms_hexapawn = {
+	"sms_hexapawn", NULL, NULL, NULL, "2026",
+	"Hexapawn (HB, v1.1.1)\0", NULL, "Blue Gorilla", "Sega Master System",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_PUZZLE, 0,
+	SMSGetZipName, sms_hexapawnRomInfo, sms_hexapawnRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
+	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
+	256, 192, 4, 3
+};
+
 // Hong Kong '97 (HB, v0.0.1)
 static struct BurnRomInfo sms_hongkong97RomDesc[] = {
 	{ "Hong Kong '97 v0.0.1 (2026)(SirVH).sms",	491520, 0xef93e8da, BRF_PRG | BRF_ESS },
@@ -23048,6 +23174,24 @@ struct BurnDriver BurnDrvsms_hopman = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_PLATFORM, 0,
 	SMSGetZipName, sms_hopmanRomInfo, sms_hopmanRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSFMDIPInfo,
+	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
+	256, 192, 4, 3
+};
+
+// Hyper Valley (HB, v4)
+static struct BurnRomInfo sms_hypervalleyRomDesc[] = {
+	{ "Hyper Valley v4 (2026)(Bad Computer).sms",	32768, 0xcaa7fdb5, BRF_PRG | BRF_ESS },
+};
+
+STD_ROM_PICK(sms_hypervalley)
+STD_ROM_FN(sms_hypervalley)
+
+struct BurnDriver BurnDrvsms_hypervalley = {
+	"sms_hypervalley", NULL, NULL, NULL, "2026",
+	"Hyper Valley (HB, v4)\0", NULL, "Bad Computer", "Sega Master System",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_VERSHOOT, 0,
+	SMSGetZipName, sms_hypervalleyRomInfo, sms_hypervalleyRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
 	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
 	256, 192, 4, 3
 };
@@ -23142,6 +23286,24 @@ struct BurnDriver BurnDrvsms_ironmanalt = {
 	256, 192, 4, 3
 };
 
+// Jetpac (HB, v0.0.1)
+static struct BurnRomInfo sms_jetpacRomDesc[] = {
+	{ "Jetpac v0.0.1 (2026)(haroldo-ok).sms",	65536, 0xc558c850, BRF_PRG | BRF_ESS },
+};
+
+STD_ROM_PICK(sms_jetpac)
+STD_ROM_FN(sms_jetpac)
+
+struct BurnDriver BurnDrvsms_jetpac = {
+	"sms_jetpac", NULL, NULL, NULL, "2026",
+	"Jetpac (HB, v0.0.1)\0", NULL, "haroldo-ok", "Sega Master System",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 2, HARDWARE_SEGA_MASTER_SYSTEM, GBF_ACTION, 0,
+	SMSGetZipName, sms_jetpacRomInfo, sms_jetpacRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
+	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
+	256, 192, 4, 3
+};
+
 // Jumping Jackson (HB, v0.5)
 static struct BurnRomInfo sms_jumpjackRomDesc[] = {
 	{ "Jumping Jackson v0.5 (2025)(slogra).sms",	212992, 0xe2f4ef89, BRF_PRG | BRF_ESS },
@@ -23156,6 +23318,24 @@ struct BurnDriver BurnDrvsms_jumpjack = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_ACTION | GBF_PUZZLE, 0,
 	SMSGetZipName, sms_jumpjackRomInfo, sms_jumpjackRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
+	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
+	256, 192, 4, 3
+};
+
+// Juno First (HB, v1.4.2)
+static struct BurnRomInfo sms_junofirstRomDesc[] = {
+	{ "Juno First v1.4.2 (2026)(haroldo-ok).sms",	65536, 0x376618f5, BRF_PRG | BRF_ESS },
+};
+
+STD_ROM_PICK(sms_junofirst)
+STD_ROM_FN(sms_junofirst)
+
+struct BurnDriver BurnDrvsms_junofirst = {
+	"sms_junofirst", NULL, NULL, NULL, "2026",
+	"Juno First (HB, v1.4.2)\0", NULL, "haroldo-ok", "Sega Master System",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_VERSHOOT, 0,
+	SMSGetZipName, sms_junofirstRomInfo, sms_junofirstRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
 	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
 	256, 192, 4, 3
 };
@@ -23413,6 +23593,24 @@ struct BurnDriver BurnDrvsms_lunarskirmish = {
 	256, 192, 4, 3
 };
 
+// Mad Mix Game R (HB)
+static struct BurnRomInfo sms_madmixgrRomDesc[] = {
+	{ "Mad Mix Game R (2026)(MaGic GaMes).sms",	4194304, 0x01fd018a, BRF_PRG | BRF_ESS },
+};
+
+STD_ROM_PICK(sms_madmixgr)
+STD_ROM_FN(sms_madmixgr)
+
+struct BurnDriver BurnDrvsms_madmixgr = {
+	"sms_madmixgr", NULL, NULL, NULL, "2026",
+	"Mad Mix Game R (HB)\0", NULL, "MaGic GaMes", "Sega Master System",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM | HARDWARE_SMS_DISPLAY_PAL, GBF_ACTION | GBF_MAZE, 0,
+	SMSGetZipName, sms_madmixgrRomInfo, sms_madmixgrRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
+	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
+	256, 192, 4, 3
+};
+	
 // Mahjong Solitaire (HB, v1.16)
 static struct BurnRomInfo sms_msolitaireRomDesc[] = {
 	{ "Mahjong Solitaire v1.16 (2023)(Under4Mhz).sms",	32768, 0xd4dc268e, BRF_PRG | BRF_ESS },
@@ -23535,6 +23733,24 @@ struct BurnDriver BurnDrvsms_mieyen = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_ACTION | GBF_MAZE, 0,
 	SMSGetZipName, sms_mieyenRomInfo, sms_mieyenRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSFMDIPInfo,
+	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
+	256, 192, 4, 3
+};
+
+// Mike Mech (HB)
+static struct BurnRomInfo sms_mikemechRomDesc[] = {
+	{ "Mike Mech (2026)(SiRioKD).sms",	131072, 0x968b908c, BRF_PRG | BRF_ESS },
+};
+
+STD_ROM_PICK(sms_mikemech)
+STD_ROM_FN(sms_mikemech)
+
+struct BurnDriver BurnDrvsms_mikemech = {
+	"sms_mikemech", NULL, NULL, NULL, "2026",
+	"Mike Mech (HB)\0", NULL, "SiRioKD", "Sega Master System",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_PLATFORM, 0,
+	SMSGetZipName, sms_mikemechRomInfo, sms_mikemechRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSFMDIPInfo,
 	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
 	256, 192, 4, 3
 };
@@ -23666,6 +23882,24 @@ struct BurnDriver BurnDrvsms_mk2pi = {
 	256, 192, 4, 3
 };
 
+// Ms. Nam-Pac (HB, v0.5)
+static struct BurnRomInfo sms_msnampacRomDesc[] = {
+	{ "Ms. Nam-Pac v0.5 (2026)(jordi).sms",	65536, 0xab01aac3, BRF_PRG | BRF_ESS },
+};
+
+STD_ROM_PICK(sms_msnampac)
+STD_ROM_FN(sms_msnampac)
+
+struct BurnDriver BurnDrvsms_msnampac = {
+	"sms_msnampac", NULL, NULL, NULL, "2026",
+	"Ms. Nam-Pac (HB, v0.5)\0", NULL, "jordi", "Sega Master System",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_ACTION | GBF_MAZE, 0,
+	SMSGetZipName, sms_msnampacRomInfo, sms_msnampacRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
+	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
+	256, 192, 4, 3
+};
+
 // Ms. Pac-Man Classic (HB, v1.02)
 static struct BurnRomInfo sms_mspacmanclRomDesc[] = {
 	{ "Ms. Pac-Man Classic v1.02 (2024)(xfixium).sms",	81920, 0xa70051a0, BRF_PRG | BRF_ESS },
@@ -23704,7 +23938,7 @@ struct BurnDriver BurnDrvsms_multimars = {
 
 // NanoWars 8k (HB, v0.7)
 static struct BurnRomInfo sms_nanowarsRomDesc[] = {
-	{ "NanoWars8k v0.7 (2006)(haroldoop).sms",	32768, 0xa06d065c, BRF_PRG | BRF_ESS },
+	{ "NanoWars8k v0.7 (2006)(haroldo-ok).sms",	32768, 0xa06d065c, BRF_PRG | BRF_ESS },
 };
 
 STD_ROM_PICK(sms_nanowars)
@@ -23712,10 +23946,28 @@ STD_ROM_FN(sms_nanowars)
 
 struct BurnDriver BurnDrvsms_nanowars = {
 	"sms_nanowars", NULL, NULL, NULL, "2006",
-	"NanoWars 8k (HB, v0.7)\0", NULL, "haroldoop", "Sega Master System",
+	"NanoWars 8k (HB, v0.7)\0", NULL, "haroldo-ok", "Sega Master System",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_ACTION | GBF_MAZE, 0,
 	SMSGetZipName, sms_nanowarsRomInfo, sms_nanowarsRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
+	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
+	256, 192, 4, 3
+};
+
+// Navy Seals (HB)
+static struct BurnRomInfo sms_navysealsRomDesc[] = {
+	{ "Navy Seals (2026)(MaGic GaMes).sms",	2097152, 0x054e0323, BRF_PRG | BRF_ESS },
+};
+
+STD_ROM_PICK(sms_navyseals)
+STD_ROM_FN(sms_navyseals)
+
+struct BurnDriver BurnDrvsms_navyseals = {
+	"sms_navyseals", NULL, NULL, NULL, "2026",
+	"Navy Seals (HB)\0", NULL, "MaGic GaMes", "Sega Master System",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_PLATFORM | GBF_RUNGUN, 0,
+	SMSGetZipName, sms_navysealsRomInfo, sms_navysealsRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
 	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
 	256, 192, 4, 3
 };
@@ -23829,6 +24081,42 @@ struct BurnDriver BurnDrvsms_osotos = {
 	256, 192, 4, 3
 };
 
+// Out of This World (HB, v0.0.4)
+static struct BurnRomInfo sms_outworldRomDesc[] = {
+	{ "Out of This World v0.0.4 (2026)(haroldo-ok).sms",	4194304, 0xb3b5300e, BRF_PRG | BRF_ESS },
+};
+
+STD_ROM_PICK(sms_outworld)
+STD_ROM_FN(sms_outworld)
+
+struct BurnDriver BurnDrvsms_outworld = {
+	"sms_outworld", NULL, NULL, NULL, "2026",
+	"Out of This World (HB, v0.0.4)\0", NULL, "haroldo-ok", "Sega Master System",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_ADV | GBF_PLATFORM, 0,
+	SMSGetZipName, sms_outworldRomInfo, sms_outworldRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
+	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
+	256, 192, 4, 3
+};
+
+// Out of This World - Cutscene Viewer (HB, v0.0.1)
+static struct BurnRomInfo sms_outworldcvRomDesc[] = {
+	{ "Out of This World - Cutscene Viewer v0.0.1 (2026)(haroldo-ok).sms",	4194304, 0x0d8d0504, BRF_PRG | BRF_ESS },
+};
+
+STD_ROM_PICK(sms_outworldcv)
+STD_ROM_FN(sms_outworldcv)
+
+struct BurnDriver BurnDrvsms_outworldcv = {
+	"sms_outworldcv", "sms_outworld", NULL, NULL, "2026",
+	"Out of This World - Cutscene Viewer (HB, v0.0.1)\0", NULL, "haroldo-ok", "Sega Master System",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_CLONE | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_MISC, 0,
+	SMSGetZipName, sms_outworldcvRomInfo, sms_outworldcvRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
+	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
+	256, 192, 4, 3
+};
+
 // Out Run - Color Hack (Hack)
 static struct BurnRomInfo sms_outrunchRomDesc[] = {
 	{ "OutRun - Color Hack (2023)(Slogra).sms",	262208, 0x0fc1cf7a, BRF_PRG | BRF_ESS },
@@ -23901,9 +24189,9 @@ struct BurnDriver BurnDrvsms_papicom = {
 	256, 192, 4, 3
 };
 
-// Pedrisco (HB, v1.1)
+// Pedrisco (HB, v1.2)
 static struct BurnRomInfo sms_pedriscoRomDesc[] = {
-	{ "Pedrisco v1.1 (2026)(vosges6128).sms",	131072, 0x271296bc, BRF_PRG | BRF_ESS },
+	{ "Pedrisco v1.2 (2026)(vosges6128).sms",	131072, 0x159f11a2, BRF_PRG | BRF_ESS },
 };
 
 STD_ROM_PICK(sms_pedrisco)
@@ -23911,7 +24199,7 @@ STD_ROM_FN(sms_pedrisco)
 
 struct BurnDriver BurnDrvsms_pedrisco = {
 	"sms_pedrisco", NULL, NULL, NULL, "2026",
-	"Pedrisco (HB, v1.1)\0", NULL, "vosges6128", "Sega Master System",
+	"Pedrisco (HB, v1.2)\0", NULL, "vosges6128", "Sega Master System",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_PUZZLE, 0,
 	SMSGetZipName, sms_pedriscoRomInfo, sms_pedriscoRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
@@ -23971,6 +24259,24 @@ struct BurnDriver BurnDrvsms_piracycod = {
     SMSGetZipName, sms_piracycodRomInfo, sms_piracycodRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
     SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
     256, 192, 4, 3
+};
+
+// Project Galaxy (HB, v0.0.1)
+static struct BurnRomInfo sms_prjgalaxyRomDesc[] = {
+	{ "Project Galaxy v0.0.1 (2026)(haroldo-ok).sms",	49152, 0x1baf5cb4, BRF_PRG | BRF_ESS },
+};
+
+STD_ROM_PICK(sms_prjgalaxy)
+STD_ROM_FN(sms_prjgalaxy)
+
+struct BurnDriver BurnDrvsms_prjgalaxy = {
+	"sms_prjgalaxy", NULL, NULL, NULL, "2026",
+	"Project Galaxy (HB, v0.0.1)\0", NULL, "haroldo-ok", "Sega Master System",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_VERSHOOT, 0,
+	SMSGetZipName, sms_prjgalaxyRomInfo, sms_prjgalaxyRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
+	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
+	256, 192, 4, 3
 };
 
 // Psychic World - Enhanced Colors (Hack, v1.2)
@@ -24208,6 +24514,24 @@ struct BurnDriver BurnDrvsms_rygarct = {
 	256, 192, 4, 3
 };
 
+// SCARF (English/Spanish) (HB)
+static struct BurnRomInfo sms_scarfRomDesc[] = {
+	{ "SCARF (2026)(Foko Games).sms",	524288, 0x7a8297f9, BRF_PRG | BRF_ESS },
+};
+
+STD_ROM_PICK(sms_scarf)
+STD_ROM_FN(sms_scarf)
+
+struct BurnDriver BurnDrvsms_scarf = {
+	"sms_scarf", NULL, NULL, NULL, "2026",
+	"SCARF (English/Spanish) (HB)\0", NULL, "Foko Games", "Sega Master System",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_PLATFORM, 0,
+	SMSGetZipName, sms_scarfRomInfo, sms_scarfRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
+	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
+	256, 192, 4, 3
+};
+
 // Scope (HB, v1.2)
 static struct BurnRomInfo sms_scopeRomDesc[] = {
 	{ "Scope v1.2 (2016)(dragonfeet).sms",	262144, 0xcafc5493, BRF_PRG | BRF_ESS },
@@ -24222,6 +24546,24 @@ struct BurnDriver BurnDrvsms_scope = {
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_ACTION, 0,
 	SMSGetZipName, sms_scopeRomInfo, sms_scopeRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
+	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
+	256, 192, 4, 3
+};
+
+// Sega Swirl (HB, v0.632)
+static struct BurnRomInfo sms_segaswirlRomDesc[] = {
+	{ "Sega Swirl v0.632 (2026)(Popixel Games).sms",	262144, 0xa5b4909c, BRF_PRG | BRF_ESS },
+};
+
+STD_ROM_PICK(sms_segaswirl)
+STD_ROM_FN(sms_segaswirl)
+
+struct BurnDriver BurnDrvsms_segaswirl = {
+	"sms_segaswirl", NULL, NULL, NULL, "2026",
+	"Sega Swirl (HB, v0.632)\0", NULL, "Popixel Games", "Sega Master System",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 4, HARDWARE_SEGA_MASTER_SYSTEM, GBF_PUZZLE, 0,
+	SMSGetZipName, sms_segaswirlRomInfo, sms_segaswirlRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
 	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
 	256, 192, 4, 3
 };
@@ -24628,7 +24970,7 @@ struct BurnDriver BurnDrvsms_sqrdoom = {
 
 // Stalactites (HB, v0.7)
 static struct BurnRomInfo sms_stalactitesRomDesc[] = {
-	{ "Stalactites v0.7 (2026)(haroldoop).sms",	32768, 0xf28cd77c, BRF_PRG | BRF_ESS },
+	{ "Stalactites v0.7 (2026)(haroldo-ok).sms",	32768, 0xf28cd77c, BRF_PRG | BRF_ESS },
 };
 
 STD_ROM_PICK(sms_stalactites)
@@ -24636,10 +24978,28 @@ STD_ROM_FN(sms_stalactites)
 
 struct BurnDriver BurnDrvsms_stalactites = {
 	"sms_stalactites", NULL, NULL, NULL, "2026",
-	"Stalactites (HB, v0.7)\0", NULL, "haroldoop", "Sega Master System",
+	"Stalactites (HB, v0.7)\0", NULL, "haroldo-ok", "Sega Master System",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_VERSHOOT, 0,
 	SMSGetZipName, sms_stalactitesRomInfo, sms_stalactitesRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
+	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
+	256, 192, 4, 3
+};
+
+// Stardust (HB, v0.0.1)
+static struct BurnRomInfo sms_stardustRomDesc[] = {
+	{ "Stardust v0.0.1 (2026)(haroldo-ok).sms",	524288, 0x2de87b06, BRF_PRG | BRF_ESS },
+};
+
+STD_ROM_PICK(sms_stardust)
+STD_ROM_FN(sms_stardust)
+
+struct BurnDriver BurnDrvsms_stardust = {
+	"sms_stardust", NULL, NULL, NULL, "2026",
+	"Stardust (HB, v0.0.1)\0", NULL, "haroldo-ok", "Sega Master System",
+	NULL, NULL, NULL, NULL,
+	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_SHOOT, 0,
+	SMSGetZipName, sms_stardustRomInfo, sms_stardustRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
 	SMSInit, SMSExit, SMSFrame, SMSDraw, SMSScan, &SMSPaletteRecalc, 0x1E00,
 	256, 192, 4, 3
 };
@@ -24718,7 +25078,7 @@ struct BurnDriver BurnDrvsms_subassault = {
 
 // Sub Rescue (HB, v0.3)
 static struct BurnRomInfo sms_subrescueRomDesc[] = {
-	{ "Sub Rescue v0.3 (2021)(haroldoop).sms",	32768, 0x06a41efd, BRF_PRG | BRF_ESS },
+	{ "Sub Rescue v0.3 (2021)(haroldo-ok).sms",	32768, 0x06a41efd, BRF_PRG | BRF_ESS },
 };
 
 STD_ROM_PICK(sms_subrescue)
@@ -24726,7 +25086,7 @@ STD_ROM_FN(sms_subrescue)
 
 struct BurnDriver BurnDrvsms_subrescue = {
 	"sms_subrescue", NULL, NULL, NULL, "2021",
-	"Sub Rescue (HB, v0.3)\0", NULL, "haroldoop", "Sega Master System",
+	"Sub Rescue (HB, v0.3)\0", NULL, "haroldo-ok", "Sega Master System",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_MASTER_SYSTEM, GBF_ACTION, 0,
 	SMSGetZipName, sms_subrescueRomInfo, sms_subrescueRomName, NULL, NULL, NULL, NULL, SMSInputInfo, SMSDIPInfo,
@@ -26182,9 +26542,9 @@ struct BurnDriver BurnDrvgg_osotosm = {
 	256, 192, 4, 3
 };
 
-// Pedrisco (HB, v1.1)
+// Pedrisco (HB, v1.2)
 static struct BurnRomInfo gg_pedriscoRomDesc[] = {
-	{ "Pedrisco v1.1 (2026)(vosges6128).gg",	131072, 0xbfe924cd, BRF_PRG | BRF_ESS },
+	{ "Pedrisco v1.2 (2026)(vosges6128).gg",	131072, 0x9534946e, BRF_PRG | BRF_ESS },
 };
 
 STD_ROM_PICK(gg_pedrisco)
@@ -26192,7 +26552,7 @@ STD_ROM_FN(gg_pedrisco)
 
 struct BurnDriver BurnDrvgg_pedrisco = {
 	"gg_pedrisco", NULL, NULL, NULL, "2026",
-	"Pedrisco (HB, v1.1)\0", NULL, "vosges6128", "Sega Game Gear",
+	"Pedrisco (HB, v1.2)\0", NULL, "vosges6128", "Sega Game Gear",
 	NULL, NULL, NULL, NULL,
 	BDF_GAME_WORKING | BDF_HOMEBREW, 1, HARDWARE_SEGA_GAME_GEAR, GBF_PUZZLE, 0,
 	GGGetZipName, gg_pedriscoRomInfo, gg_pedriscoRomName, NULL, NULL, NULL, NULL, SMSInputInfo, GGDIPInfo,

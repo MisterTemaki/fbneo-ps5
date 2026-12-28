@@ -1,5 +1,8 @@
 #include "cps.h"
+#include "burn_ost.h"
 // CPS - Read/Write
+
+CpsRwGetInpCallback CpsRwGetInpCallbackFunction = NULL;
 
 // Input bits
 #define INP(nnn) UINT8 CpsInp##nnn[8];
@@ -35,6 +38,12 @@ UINT8 fFakeDip = 0;
 
 static INT32 nRasterLine;
 
+// 0x4E: x counter (#3), 0x50/0x52: line counters #1/#2
+static inline INT32 RasterReg(UINT32 ia)
+{
+	return (ia < 0x150) ? 2 : ((ia - 0x150) >> 1);
+}
+
 INT32 PangEEP = 0;
 INT32 Forgottn = 0;
 INT32 Cps1QsHack = 0;
@@ -47,7 +56,6 @@ INT32 Ssf2tb = 0;
 INT32 Dinohunt = 0;
 INT32 Port6SoundWrite = 0;
 INT32 CpsBootlegEEPROM = 0;
-INT32 Cps2Turbo = 0;
 INT32 Jurassic99 = 0;
 INT32 Dinoh = 0;
 INT32 Wofhfh = 0;
@@ -59,6 +67,57 @@ INT32 Ecofght = 0;
 ClearOpposite<4, UINT8> clear_opposite;
 
 CpsRWSoundCommandCallback CpsRWSoundCommandCallbackFunction = NULL;
+
+// ---------------------------------------------------------------------------
+// OST packs (burn/snd/burn_ost.cpp): music commands -> external tracks
+
+static UINT8 nOstQsndTrigger = 0;
+
+static void CpsOstSendPsnd(UINT32 nCode)	// CPS1: sound latch
+{
+	PsndCode = nCode & 0xff;
+}
+
+static void CpsOstSendQsnd(UINT32 nCode)	// CPS2 / CPS1 QSound: mailbox in the shared ram
+{
+	CpsZRamC0[0x000] = (nCode >> 8) & 0xff;
+	CpsZRamC0[0x001] = nCode & 0xff;
+	CpsZRamC0[0x00f] = nOstQsndTrigger;
+}
+
+// 68k wrote the last byte of a QSound command (0x61801f / 0xf1801f)
+INT32 CpsOstQsndMailbox(UINT8 nTrigger)
+{
+	nOstQsndTrigger = nTrigger;
+
+	if (bBurnOstLog) {
+		bprintf(0, _T("OST: qsound mailbox"));
+		for (INT32 i = 0; i < 0x0f; i++) bprintf(0, _T(" %02x"), CpsZRamC0[i]);
+		bprintf(0, _T(" [%02x]\n"), nTrigger);
+	}
+
+	// command code: first two bytes of the mailbox
+	INT32 nOut = BurnOstCommand((CpsZRamC0[0x000] << 8) | CpsZRamC0[0x001]);
+	if (nOut == OST_DROP) return 0;
+
+	CpsZRamC0[0x000] = (nOut >> 8) & 0xff;
+	CpsZRamC0[0x001] = nOut & 0xff;
+
+	return 1;
+}
+
+void CpsOstInit()
+{
+	// BurnSample is shared, so not for drivers with samples of their own (d_cps2_custom.cpp)
+	if (BurnDrvGetTextA(DRV_SAMPLENAME) != NULL) return;
+
+	if (Cps == 2 || Cps1Qs == 1) {
+		if (Cps == 2 && Cps2DisableQSnd) return;
+		BurnOstInit(BurnDrvGetTextA(DRV_NAME), BurnDrvGetTextA(DRV_PARENT), OST_MAILBOX, CpsOstSendQsnd);
+	} else if ((Cps & 1) && !Cps1DisablePSnd) {
+		BurnOstInit(BurnDrvGetTextA(DRV_NAME), BurnDrvGetTextA(DRV_PARENT), OST_LATCH, CpsOstSendPsnd);
+	}
+}
 
 static INT32 nCalc[2] = {0, 0};
 
@@ -206,6 +265,15 @@ static UINT8 CpsReadPort(const UINT32 ia)
 		return d;
 	}
 
+	// Raster counters (CPS-B-21)
+	if (bCpsRasterCounters && ia >= 0x14E && ia < 0x154) {
+		if ((ia & 1) == 0) {
+			nRasterLine = CpsRasterRead(RasterReg(ia));
+			return nRasterLine >> 8;
+		}
+		return nRasterLine & 0xFF;
+	}
+
 	if (Cps == 2) {
 		// Used on CPS2 only I think
 		if (ia == 0x020) {
@@ -234,28 +302,6 @@ static UINT8 CpsReadPort(const UINT32 ia)
 			return d;
 		}
 
-		if (ia >= 0x0100 && ia < 0x0200) {
-//			bprintf(PRINT_NORMAL, _T("  - port 0x%02X (%3i)\n"), ia & 255, SekCurrentScanline());
-
-			// The linecounters seem to return the line at which the last IRQ triggered by this counter is scheduled minus the current line
-			if ((ia & 0x0FE) == 0x50) {
-				if ((ia & 1) == 0) {
-					nRasterLine = nIrqLine50 - SekCurrentScanline();
-					return nRasterLine >> 8;
-				} else {
-					return nRasterLine & 0xFF;
-				}
-			}
-			if ((ia & 0x0FE) == 0x52) {
-				if ((ia & 1) == 0) {
-					nRasterLine = nIrqLine52 - SekCurrentScanline();
-					return nRasterLine >> 8;
-				} else {
-					return nRasterLine & 0xFF;
-				}
-			}
-
-		}
 	} else {
 		// Board ID
 		if (ia == 0x100 + CpsBID[0]) {
@@ -381,6 +427,12 @@ void CpsWritePort(const UINT32 ia, UINT8 d)
 			if (ia == 0x181 || (Port6SoundWrite && (ia == 0x006 || ia == 0x007))) {
 				PsndSyncZ80((INT64)SekTotalCycles() * nCpsZ80Cycles / nCpsCycles);
 
+				if (BurnOstActive()) {
+					INT32 nOst = BurnOstCommand(d);
+					if (nOst == OST_DROP) return;
+					d = nOst & 0xff;
+				}
+
 				PsndCode = d;
 				return;
 			}
@@ -388,6 +440,8 @@ void CpsWritePort(const UINT32 ia, UINT8 d)
 			// CPS1 sound fade
 			if (ia == 0x189) {
 				PsndSyncZ80((INT64)SekTotalCycles() * nCpsZ80Cycles / nCpsCycles);
+
+				BurnOstFadeLatch(d);
 
 				PsndFade = d;
 				return;
@@ -423,6 +477,11 @@ void CpsWritePort(const UINT32 ia, UINT8 d)
 			return;
 		}
 		CpsReg[(ia ^ 1) & 0xFF] = d;
+
+		// Raster counters (CPS-B-21), the low byte of a word write comes last
+		if (bCpsRasterCounters && ia >= 0x14E && ia < 0x154 && (ia & 1)) {
+			CpsRasterWrite(RasterReg(ia), BURN_ENDIAN_SWAP_INT16(*((UINT16*)(CpsReg + (ia & 0xFE)))));
+		}
 		
 		if (ia == 0x10b) {
 			GetPalette(0, 6);
@@ -503,20 +562,9 @@ void __fastcall CpsWriteByte(UINT32 a,UINT8 d)
 	
 	if (Cps == 2) {
 		// 0x400000 registers
-		if (Cps2Turbo) {
-			if ((a & 0xFFFFF0) == 0x665000)	{
-				CpsFrg[a & 0x0F] = d;
-				return;
-			}
-			if ((a & 0xFFFFF0) == 0xfffff0)	{
-				CpsFrg[a & 0x0F] = d;
-				return;
-			}
-		} else {
-			if ((a & 0xFFFFF0) == 0x400000)	{
-				CpsFrg[a & 0x0F] = d;
-				return;
-			}
+		if ((a & 0xFFFFF0) == 0x400000) {
+			CpsFrg[a & 0x0F] = d;
+			return;
 		}
 		if ((a & 0xFF8000) == 0x660000) {
 			if (a == 0x664001) {
@@ -600,6 +648,7 @@ INT32 CpsRwInit()
 
 INT32 CpsRwExit()
 {
+	CpsRwGetInpCallbackFunction = NULL;
 	InpBlank();
 	CpsRWSoundCommandCallbackFunction = NULL;
 	return 0;
@@ -607,6 +656,8 @@ INT32 CpsRwExit()
 
 INT32 CpsRwGetInp()
 {
+	INT32 nPortPlayers = CpsRwGetInpCallbackFunction ? CpsRwGetInpCallbackFunction() : nMaxPlayers;
+
 	// Compile separate buttons into Inpxxx
 #define INP(nnn) \
   { INT32 i = 0; Inp##nnn = 0; \
@@ -716,20 +767,20 @@ INT32 CpsRwGetInp()
 		}
 	}
 
-	if (nMaxPlayers > 2) {
+	if (nPortPlayers > 2) {
 		if (Cps == 2) {
 			clear_opposite.check(2, Inp011, 0x08, 0x04, 0x02, 0x01, nSocd[2]);
-			if (nMaxPlayers == 4) {
+			if (nPortPlayers == 4) {
 				clear_opposite.check(3, Inp010, 0x08, 0x04, 0x02, 0x01, nSocd[3]);
 			}
 		} else {
 			clear_opposite.check(2, Inp177, 0x08, 0x04, 0x02, 0x01, nSocd[2]);
-			if (nMaxPlayers == 4) {
+			if (nPortPlayers == 4) {
 				clear_opposite.check(3, Inp179, 0x08, 0x04, 0x02, 0x01, nSocd[3]);
 			}
 			if (Cps1Qs) {
 				clear_opposite.check(2, Inpc001, 0x08, 0x04, 0x02, 0x01, nSocd[2]);
-				if (nMaxPlayers == 4) {
+				if (nPortPlayers == 4) {
 					clear_opposite.check(3, Inpc003, 0x08, 0x04, 0x02, 0x01, nSocd[3]);
 				}
 			}

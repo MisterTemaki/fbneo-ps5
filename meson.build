@@ -11,13 +11,24 @@ cpp = meson.get_compiler('cpp')
 
 if cc.get_id() in ['gcc', 'clang']
     add_project_arguments('-D_GNU_SOURCE', language: 'c')
+    add_project_arguments('-D_FILE_OFFSET_BITS=64', language: ['c', 'cpp'])
+    add_project_arguments('-D_LARGEFILE64_SOURCE=0', language: ['c', 'cpp'])
 endif
+
 if cpp.get_id() in ['gcc', 'clang']
     add_project_arguments('-D_GNU_SOURCE', language: 'cpp')
 endif
 
+if cc.get_id() in ['gcc', 'clang']
+    add_project_arguments(
+        cc.get_supported_arguments([
+            '-Wno-incompatible-pointer-types',
+        ]),
+        language: 'c',
+    )
+endif
 if cpp.get_id() in ['gcc', 'clang']
-    add_project_arguments('-Wno-write-strings', language: 'cpp')
+   add_project_arguments('-Wno-write-strings', language: 'cpp')
 elif cpp.get_id() == 'msvc'
     add_project_arguments('/Zc:strictStrings-', language: 'cpp')
 endif
@@ -51,6 +62,11 @@ frontend_dirs = {
 frontend_defs = ['-DBUILD_' + frontend.to_upper()]
 if frontend == 'win32'
     frontend_defs += ['-DUNICODE', '-D_UNICODE']
+endif
+if frontend == 'qt'
+    frontend_defs += ['-DINCLUDE_FLACMP3_SUPPORT']
+    frontend_defs += ['-DINCLUDE_RUNAHEAD_SUPPORT', '-DINCLUDE_REWIND_SUPPORT']
+    frontend_defs += ['-DINCLUDE_LUA_SUPPORT']
 endif
 
 # Warning flags shared by the cpu and burn_drv static libraries (identical set).
@@ -374,4 +390,7 @@ executable(
     cpp_args: defs + cpp_warning_args,
     link_args: link_args,
     win_subsystem: frontend == 'win32' ? 'windows' : 'console',
+    override_options: is_variable('frontend_override_options') ? frontend_override_options : [],
+    build_rpath: is_variable('frontend_rpath') ? frontend_rpath : '',
+    install_rpath: is_variable('frontend_rpath') ? frontend_rpath : '',
 )

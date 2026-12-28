@@ -55,6 +55,9 @@
     <ClCompile Include="..\..\src\burn\vector.cpp">
       <Filter>burn</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\src\burn\burn_hdd.cpp">
+      <Filter>burn</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\src\burn\devices\6821pia.cpp">
       <Filter>burn\devices</Filter>
     </ClCompile>
@@ -74,6 +77,9 @@
       <Filter>burn\devices</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burn\devices\alpha8201.cpp">
+      <Filter>burn\devices</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\devices\asic65.cpp">
       <Filter>burn\devices</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burn\devices\atariic.cpp">
@@ -160,6 +166,9 @@
     <ClCompile Include="..\..\src\burn\devices\mb87078.cpp">
       <Filter>burn\devices</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\src\burn\devices\mc68681.cpp">
+      <Filter>burn\devices</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\src\burn\devices\mc8123.cpp">
       <Filter>burn\devices</Filter>
     </ClCompile>
@@ -223,6 +232,9 @@
     <ClCompile Include="..\..\src\burn\devices\rtc9701.cpp">
       <Filter>burn\devices</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\src\burn\devices\s2636.cpp">
+      <Filter>burn\devices</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\src\burn\devices\seibucop.cpp">
       <Filter>burn\devices</Filter>
     </ClCompile>
@@ -265,6 +277,9 @@
     <ClCompile Include="..\..\src\burn\devices\vdc.cpp">
       <Filter>burn\devices</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\src\burn\devices\via6522.cpp">
+      <Filter>burn\devices</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\src\burn\devices\watchdog.cpp">
       <Filter>burn\devices</Filter>
     </ClCompile>
@@ -281,6 +296,15 @@
       <Filter>burn\drv\atari</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\atari\d_atarig1.cpp">
+      <Filter>burn\drv\atari</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\atari\d_atarig42.cpp">
+      <Filter>burn\drv\atari</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\atari\d_atarigt.cpp">
+      <Filter>burn\drv\atari</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\atari\d_atarigx2.cpp">
       <Filter>burn\drv\atari</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\atari\d_atarisy1.cpp">
@@ -305,6 +329,9 @@
       <Filter>burn\drv\atari</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\atari\d_klax.cpp">
+      <Filter>burn\drv\atari</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\atari\d_liberatr.cpp">
       <Filter>burn\drv\atari</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\atari\d_marblmd2.cpp">
@@ -386,6 +413,9 @@
       <Filter>burn\drv\capcom</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\capcom\d_cps2.cpp">
+      <Filter>burn\drv\capcom</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\capcom\d_cps2_custom.cpp">
       <Filter>burn\drv\capcom</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\capcom\d_mitchell.cpp">
@@ -645,6 +675,9 @@
     </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\gba\gba.cpp">
       <Filter>burn\drv\gba</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\irem\d_bkungfu.cpp">
+      <Filter>burn\drv\irem</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\irem\d_m107.cpp">
       <Filter>burn\drv\irem</Filter>
@@ -946,6 +979,9 @@
     <ClCompile Include="..\..\src\burn\drv\megadrive\megadrive.cpp">
       <Filter>burn\drv\megadrive</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\megadrive\segacd.cpp">
+      <Filter>burn\drv\megadrive</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\megadrive\stm95.cpp">
       <Filter>burn\drv\megadrive</Filter>
     </ClCompile>
@@ -983,9 +1019,6 @@
       <Filter>burn\drv\midway</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\midway\williams_adpcm.cpp">
-      <Filter>burn\drv\midway</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\burn\drv\midway\williams_cvsd.cpp">
       <Filter>burn\drv\midway</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\midway\yawdim_sound.cpp">
@@ -1105,6 +1138,9 @@
     <ClCompile Include="..\..\src\burn\drv\pre90s\d_amspdwy.cpp">
       <Filter>burn\drv\pre90s</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\pre90s\d_apache3.cpp">
+      <Filter>burn\drv\pre90s</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\pre90s\d_arabian.cpp">
       <Filter>burn\drv\pre90s</Filter>
     </ClCompile>
@@ -1198,6 +1234,9 @@
     <ClCompile Include="..\..\src\burn\drv\pre90s\d_ccastles.cpp">
       <Filter>burn\drv\pre90s</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\pre90s\d_cchasm.cpp">
+      <Filter>burn\drv\pre90s</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\pre90s\d_cclimber.cpp">
       <Filter>burn\drv\pre90s</Filter>
     </ClCompile>
@@ -1232,6 +1271,9 @@
       <Filter>burn\drv\pre90s</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\pre90s\d_copsnrob.cpp">
+      <Filter>burn\drv\pre90s</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\pre90s\d_cvs.cpp">
       <Filter>burn\drv\pre90s</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\pre90s\d_cybertnk.cpp">
@@ -1903,6 +1945,9 @@
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_cultures.cpp">
       <Filter>burn\drv\pst90s</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\pst90s\d_cyclwarr.cpp">
+      <Filter>burn\drv\pst90s</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_dcon.cpp">
       <Filter>burn\drv\pst90s</Filter>
     </ClCompile>
@@ -1949,6 +1994,9 @@
       <Filter>burn\drv\pst90s</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_f1gp.cpp">
+      <Filter>burn\drv\pst90s</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\pst90s\d_fearless.cpp">
       <Filter>burn\drv\pst90s</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_funybubl.cpp">
@@ -2080,6 +2128,15 @@
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_namcos2.cpp">
       <Filter>burn\drv\pst90s</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\pst90s\d_namcos10.cpp">
+      <Filter>burn\drv\pst90s</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\pst90s\d_namcos11.cpp">
+      <Filter>burn\drv\pst90s</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\pst90s\d_namcos12.cpp">
+      <Filter>burn\drv\pst90s</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_news.cpp">
       <Filter>burn\drv\pst90s</Filter>
     </ClCompile>
@@ -2130,6 +2187,12 @@
     </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_ppmast93.cpp">
       <Filter>burn\drv\pst90s</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\psx\d_psx.cpp">
+      <Filter>burn\drv\psx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\psx\psx_cdrom.cpp">
+      <Filter>burn\drv\psx</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_pushman.cpp">
       <Filter>burn\drv\pst90s</Filter>
@@ -2248,6 +2311,9 @@
     <ClCompile Include="..\..\src\burn\drv\pst90s\d_zerozone.cpp">
       <Filter>burn\drv\pst90s</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\pst90s\d_zn.cpp">
+      <Filter>burn\drv\pst90s</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\sega\d_angelkds.cpp">
       <Filter>burn\drv\sega</Filter>
     </ClCompile>
@@ -2261,6 +2327,12 @@
       <Filter>burn\drv\sega</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\sega\d_hangon.cpp">
+      <Filter>burn\drv\sega</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\sega\d_model1.cpp">
+      <Filter>burn\drv\sega</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\sega\d_model2.cpp">
       <Filter>burn\drv\sega</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\sega\d_outrun.cpp">
@@ -2305,6 +2377,9 @@
     <ClCompile Include="..\..\src\burn\drv\sega\d_xbrd.cpp">
       <Filter>burn\drv\sega</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\sega\d_y2.cpp">
+      <Filter>burn\drv\sega</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\sega\d_ybrd.cpp">
       <Filter>burn\drv\sega</Filter>
     </ClCompile>
@@ -2326,10 +2401,25 @@
     <ClCompile Include="..\..\src\burn\drv\sega\sega_315_5195.cpp">
       <Filter>burn\drv\sega</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\sega\sega_315_5292.cpp">
+      <Filter>burn\drv\sega</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\devices\sega_315_5881.cpp">
+      <Filter>burn\devices</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\sega\sega_dsb.cpp">
+      <Filter>burn\drv\sega</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\sega\sega_speech.cpp">
       <Filter>burn\drv\sega</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\sega\sys16_fd1094.cpp">
+      <Filter>burn\drv\sega</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\sega\model1_io.cpp">
+      <Filter>burn\drv\sega</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\sega\model1_snd.cpp">
       <Filter>burn\drv\sega</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burn\drv\sega\sys16_gfx.cpp">
@@ -2776,6 +2866,36 @@
     <ClCompile Include="..\..\src\burn\snd\burn_ymf278b.cpp">
       <Filter>burn\snd</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\src\burn\snd\burn_ymfm.cpp">
+      <Filter>burn\snd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\snd\ymfm_adpcm.cpp">
+      <Filter>burn\snd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\snd\ymfm_misc.cpp">
+      <Filter>burn\snd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\snd\ymfm_opl.cpp">
+      <Filter>burn\snd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\snd\ymfm_opm.cpp">
+      <Filter>burn\snd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\snd\ymfm_opn.cpp">
+      <Filter>burn\snd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\snd\ymfm_opq.cpp">
+      <Filter>burn\snd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\snd\ymfm_opz.cpp">
+      <Filter>burn\snd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\snd\ymfm_pcm.cpp">
+      <Filter>burn\snd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\snd\ymfm_ssg.cpp">
+      <Filter>burn\snd</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\src\burn\snd\bzone.cpp">
       <Filter>burn\snd</Filter>
     </ClCompile>
@@ -2786,6 +2906,9 @@
       <Filter>burn\snd</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burn\snd\c6280.cpp">
+      <Filter>burn\snd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\snd\cage.cpp">
       <Filter>burn\snd</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burn\snd\dac.cpp">
@@ -2861,6 +2984,9 @@
       <Filter>burn\snd</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burn\snd\multipcm.cpp">
+      <Filter>burn\snd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\snd\scsp.cpp">
       <Filter>burn\snd</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burn\snd\namco_snd.cpp">
@@ -2971,6 +3097,9 @@
     <ClCompile Include="..\..\src\burn\snd\ymz770.cpp">
       <Filter>burn\snd</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\src\burn\snd\rpp324.cpp">
+      <Filter>burn\snd</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\src\burner\conc.cpp">
       <Filter>burner</Filter>
     </ClCompile>
@@ -2978,9 +3107,6 @@
       <Filter>burner</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burner\dat.cpp">
-      <Filter>burner</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\burner\dynhuff.cpp">
       <Filter>burner</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burner\gamc.cpp">
@@ -2999,6 +3125,9 @@
       <Filter>burner</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burner\luaengine.cpp">
+      <Filter>burner</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burner\luagd.cpp">
       <Filter>burner</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burner\luasav.cpp">
@@ -3044,6 +3173,9 @@
       <Filter>burner\win32</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burner\win32\cona.cpp">
+      <Filter>burner\win32</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burner\win32\d3d11shaderparams.cpp">
       <Filter>burner\win32</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burner\win32\d3dkmt_sync.cpp">
@@ -3092,6 +3224,9 @@
       <Filter>burner\win32</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burner\win32\luaconsole.cpp">
+      <Filter>burner\win32</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burner\win32\macrorec.cpp">
       <Filter>burner\win32</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\burner\win32\main.cpp">
@@ -3298,17 +3433,68 @@
     <ClCompile Include="..\..\src\cpu\m68k\m68kdasm.c">
       <Filter>cpus\m68k</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\src\cpu\mb86233\mb86233.cpp">
+      <Filter>cpus\mb86233</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\mb86235\mb86235.cpp">
+      <Filter>cpus\mb86235</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\sharc\sharc.cpp">
+      <Filter>cpus\sharc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\i960\i960.cpp">
+      <Filter>cpus\i960</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\src\cpu\mb88xx\mb88xx.cpp">
       <Filter>cpus\mb88xx</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\src\cpu\mips3\cop0.cpp">
-      <Filter>cpus\mips</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\cpu\mips3\cop1.cpp">
-      <Filter>cpus\mips</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\src\cpu\mips3\mips3.cpp">
       <Filter>cpus\mips</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\drc\core\ir.cpp">
+      <Filter>cpus\drc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\drc\core\builder.cpp">
+      <Filter>cpus\drc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\drc\core\opt.cpp">
+      <Filter>cpus\drc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\drc\backend\irinterp\irinterp.cpp">
+      <Filter>cpus\drc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\drc\backend\backend.cpp">
+      <Filter>cpus\drc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\drc\backend\x64\x64.cpp">
+      <Filter>cpus\drc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\drc\runtime\code_cache.cpp">
+      <Filter>cpus\drc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\drc\runtime\fast_memory.cpp">
+      <Filter>cpus\drc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\drc\runtime\log.cpp">
+      <Filter>cpus\drc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\drc\runtime\mirror.cpp">
+      <Filter>cpus\drc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\drc\runtime\crash_report.cpp">
+      <Filter>cpus\drc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\drc\runtime\sampler.cpp">
+      <Filter>cpus\drc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\drc\test\drc_selftest.cpp">
+      <Filter>cpus\drc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\drc\frontends\mips3\mips3_jit.cpp">
+      <Filter>cpus\drc</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\drc\frontends\mips3\mips3_runtime.cpp">
+      <Filter>cpus\drc</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\cpu\nec\nec.cpp">
       <Filter>cpus\nec</Filter>
@@ -3319,6 +3505,21 @@
     <ClCompile Include="..\..\src\cpu\pic16c5x\pic16c5x.cpp">
       <Filter>cpus\pic16c5x</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\src\cpu\psx\psx.cpp">
+      <Filter>cpus\psx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\psx\psx_gte.cpp">
+      <Filter>cpus\psx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\psx\psx_gpu.cpp">
+      <Filter>cpus\psx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\psx\psx_mdec.cpp">
+      <Filter>cpus\psx</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\psx\psx_spu.cpp">
+      <Filter>cpus\psx</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\src\cpu\s2650\s2650.cpp">
       <Filter>cpus\s2650</Filter>
     </ClCompile>
@@ -3327,6 +3528,9 @@
     </ClCompile>
     <ClCompile Include="..\..\src\cpu\sh4\sh4.cpp">
       <Filter>cpus\sh4</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\rv32\rv32.cpp">
+      <Filter>cpus\rv32</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\cpu\tlcs90\tlcs90.cpp">
       <Filter>cpus\tlcs90</Filter>
@@ -3403,6 +3607,9 @@
     <ClCompile Include="..\..\src\intf\input\win32\inp_dinput.cpp">
       <Filter>interfaces\input\win32</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\src\intf\input\win32\inp_xinput.cpp">
+      <Filter>interfaces\input\win32</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\src\intf\perfcount\prf_interface.cpp">
       <Filter>interfaces\perf</Filter>
     </ClCompile>
@@ -3463,6 +3670,12 @@
     <ClCompile Include="..\..\src\intf\video\win32\vid_d3d.cpp">
       <Filter>interfaces\video\win32</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\src\intf\video\win32\vid_d3d11.cpp">
+      <Filter>interfaces\video\win32</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\intf\video\win32\vid_d3d11_shader.cpp">
+      <Filter>interfaces\video\win32</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\src\intf\video\win32\vid_ddraw.cpp">
       <Filter>interfaces\video\win32</Filter>
     </ClCompile>
@@ -3477,9 +3690,6 @@
     </ClCompile>
     <ClCompile Include="..\..\src\intf\video\win32\vid_effect.cpp">
       <Filter>interfaces\video\win32</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\7zAlloc.c">
-      <Filter>libs\7z</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\dep\libs\lib7z\7zArcIn.c">
       <Filter>libs\7z</Filter>
@@ -3505,22 +3715,10 @@
     <ClCompile Include="..\..\src\dep\libs\lib7z\7zStream.c">
       <Filter>libs\7z</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Aes.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\AesOpt.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\src\dep\libs\lib7z\Alloc.c">
       <Filter>libs\7z</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\dep\libs\lib7z\Bcj2.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Bcj2Enc.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Blake2s.c">
       <Filter>libs\7z</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\dep\libs\lib7z\Bra.c">
@@ -3532,25 +3730,10 @@
     <ClCompile Include="..\..\src\dep\libs\lib7z\BraIA64.c">
       <Filter>libs\7z</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\BwtSort.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\src\dep\libs\lib7z\CpuArch.c">
       <Filter>libs\7z</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\dep\libs\lib7z\Delta.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\DllSecur.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\HuffEnc.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\LzFind.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\LzFindMt.c">
       <Filter>libs\7z</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\dep\libs\lib7z\LzFindOpt.c">
@@ -3559,31 +3742,7 @@
     <ClCompile Include="..\..\src\dep\libs\lib7z\Lzma2Dec.c">
       <Filter>libs\7z</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Lzma2DecMt.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Lzma2Enc.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Lzma86Dec.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Lzma86Enc.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\src\dep\libs\lib7z\LzmaDec.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\LzmaEnc.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\LzmaLib.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Md5.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\MtCoder.c">
       <Filter>libs\7z</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\dep\libs\lib7z\MtDec.c">
@@ -3598,21 +3757,6 @@
     <ClCompile Include="..\..\src\dep\libs\lib7z\Ppmd7Dec.c">
       <Filter>libs\7z</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Ppmd7Enc.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Ppmd8.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Ppmd8Dec.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Ppmd8Enc.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Sha1.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\src\dep\libs\lib7z\Sha1Opt.c">
       <Filter>libs\7z</Filter>
     </ClCompile>
@@ -3620,21 +3764,6 @@
       <Filter>libs\7z</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\dep\libs\lib7z\Sha256Opt.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Sha3.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Sha512.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Sha512Opt.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\Sort.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\SwapBytes.c">
       <Filter>libs\7z</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\dep\libs\lib7z\Threads.c">
@@ -3653,12 +3782,6 @@
       <Filter>libs\7z</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\dep\libs\lib7z\XzDec.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\XzEnc.c">
-      <Filter>libs\7z</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lib7z\XzIn.c">
       <Filter>libs\7z</Filter>
     </ClCompile>
     <ClCompile Include="..\..\src\dep\libs\lib7z\ZstdDec.c">
@@ -3787,9 +3910,6 @@
     <ClCompile Include="..\..\src\dep\libs\lua\ltm.c">
       <Filter>libs\lua</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\src\dep\libs\lua\luac.c">
-      <Filter>libs\lua</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\src\dep\libs\lua\lundump.c">
       <Filter>libs\lua</Filter>
     </ClCompile>
@@ -3864,6 +3984,132 @@
     </ClCompile>
     <ClCompile Include="..\..\src\cpu\t11_intf.cpp">
       <Filter>cpus</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\burn_artwork.cpp">
+      <Filter>burn</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\atari\d_atari2600.cpp">
+      <Filter>burn\drv\atari</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\atari\d_tunhunt.cpp">
+      <Filter>burn\drv\atari</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\atari\d_videopin.cpp">
+      <Filter>burn\drv\atari</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\konami\d_konamigx.cpp">
+      <Filter>burn\drv\konami</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\megadrive\d_sega32x.cpp">
+      <Filter>burn\drv\megadrive</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\megadrive\s32x.cpp">
+      <Filter>burn\drv\megadrive</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\megadrive\svp.cpp">
+      <Filter>burn\drv\megadrive</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\pre90s\d_cinemat.cpp">
+      <Filter>burn\drv\pre90s</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\pre90s\d_cosmic.cpp">
+      <Filter>burn\drv\pre90s</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\pre90s\d_leland.cpp">
+      <Filter>burn\drv\pre90s</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\pre90s\d_polepos.cpp">
+      <Filter>burn\drv\pre90s</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\pre90s\d_shougi.cpp">
+      <Filter>burn\drv\pre90s</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\pre90s\d_tx1.cpp">
+      <Filter>burn\drv\pre90s</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\drv\pst90s\d_namcos22.cpp">
+      <Filter>burn\drv\pst90s</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\snd\burn_ost.cpp">
+      <Filter>burn\snd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\snd\cem3394.cpp">
+      <Filter>burn\snd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\snd\rax.cpp">
+      <Filter>burn\snd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\snd\taito_zoom.cpp">
+      <Filter>burn\snd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burn\snd\zsg2.cpp">
+      <Filter>burn\snd</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\burner\win32\hotkeys.cpp">
+      <Filter>burner\win32</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\ccpu\ccpu.cpp">
+      <Filter>cpus\ccpu</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\h8\h83002.cpp">
+      <Filter>cpus\h8</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\mn10200\mn10200.cpp">
+      <Filter>cpus\mn10200</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\tms32025\tms32025.cpp">
+      <Filter>cpus\tms32025</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\tms32031\tms32031.cpp">
+      <Filter>cpus\tms32031</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\tms57002\tms57002.cpp">
+      <Filter>cpus\tms57002</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\tms57002\tms57kdec.cpp">
+      <Filter>cpus\tms57002</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\tms9900\tms9900.cpp">
+      <Filter>cpus\tms9900</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\xa\xa.cpp">
+      <Filter>cpus\xa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\xa\xa_ops.cpp">
+      <Filter>cpus\xa</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\xa_intf.cpp">
+      <Filter>cpus</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\cpu\z8000\z8000.cpp">
+      <Filter>cpus\z8000</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\dep\libs\plutosvg\plutosvg_all.c">
+      <Filter>libs\plutosvg</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\intf\audio\win32\aud_wasapi.cpp">
+      <Filter>interfaces\audio\win32</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\intf\video\scalers\2xsai16.cpp">
+      <Filter>interfaces\video\scalers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\intf\video\scalers\eagle.cpp">
+      <Filter>interfaces\video\scalers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\intf\video\scalers\hq2x.cpp">
+      <Filter>interfaces\video\scalers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\intf\video\scalers\hq3x.cpp">
+      <Filter>interfaces\video\scalers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\intf\video\scalers\hq4x.cpp">
+      <Filter>interfaces\video\scalers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\intf\video\scalers\hqx.cpp">
+      <Filter>interfaces\video\scalers</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\src\intf\video\scalers\superscale.cpp">
+      <Filter>interfaces\video\scalers</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -4050,6 +4296,9 @@
     <Filter Include="burn\drv\pst90s">
       <UniqueIdentifier>{ea0abb96-fbd6-4b68-b495-ffdc0d9b007e}</UniqueIdentifier>
     </Filter>
+    <Filter Include="burn\drv\psx">
+      <UniqueIdentifier>{D8931580-871E-4A7A-ABA0-6897B67ADD5F}</UniqueIdentifier>
+    </Filter>
     <Filter Include="burn\drv\spectrum">
       <UniqueIdentifier>{9cb4e356-9aa0-474e-b506-7d1faff4220d}</UniqueIdentifier>
     </Filter>
@@ -4065,8 +4314,14 @@
     <Filter Include="cpus\mips">
       <UniqueIdentifier>{cd93108e-19a3-4794-bddb-317aead10ec6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="cpus\drc">
+      <UniqueIdentifier>{5b3f0c2e-8d4a-4f6b-9e21-7c1d3a9b0e54}</UniqueIdentifier>
+    </Filter>
     <Filter Include="cpus\pic16c5x">
       <UniqueIdentifier>{bcd16517-b127-4cc0-ab6b-bf9837a90e47}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="cpus\psx">
+      <UniqueIdentifier>{5BDA13BA-EE57-41D3-B36E-55E44E34C73A}</UniqueIdentifier>
     </Filter>
     <Filter Include="cpus\tlcs90">
       <UniqueIdentifier>{ccd35fd5-5be9-4c3b-a68d-9b3a8d31f32b}</UniqueIdentifier>
@@ -4113,6 +4368,18 @@
     <Filter Include="cpus\i386">
       <UniqueIdentifier>{008dfd61-894d-4efe-b43d-a6d7db1d9bb6}</UniqueIdentifier>
     </Filter>
+    <Filter Include="cpus\i960">
+      <UniqueIdentifier>{92c1b8b1-dcd4-46b8-8912-cfb53f7b896e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="cpus\mb86233">
+      <UniqueIdentifier>{6b1f4a2e-93c8-4d57-a0e1-5c2d8f7b3e91}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="cpus\mb86235">
+      <UniqueIdentifier>{d3700ceb-2a3f-4715-8a82-6534d225434a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="cpus\sharc">
+      <UniqueIdentifier>{3c7e2b91-5d4a-4f86-b2e0-9a1d6c8f4e27}</UniqueIdentifier>
+    </Filter>
     <Filter Include="cpus\mb88xx">
       <UniqueIdentifier>{0a56ddcb-1397-4ddb-aa78-0188e61a0da9}</UniqueIdentifier>
     </Filter>
@@ -4121,6 +4388,9 @@
     </Filter>
     <Filter Include="cpus\sh4">
       <UniqueIdentifier>{1eeb3491-c4c0-441d-a899-df353583a3f3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="cpus\rv32">
+      <UniqueIdentifier>{7c2e9a51-3b4d-4f8e-9a1c-2d5b6e8f0a14}</UniqueIdentifier>
     </Filter>
     <Filter Include="burn\drv\channelf">
       <UniqueIdentifier>{7b328658-4b49-4476-845a-5f20346da25f}</UniqueIdentifier>
@@ -4158,32 +4428,44 @@
     <Filter Include="cpus\t11">
       <UniqueIdentifier>{2052bdad-8829-4317-854f-037d938e8428}</UniqueIdentifier>
     </Filter>
+    <Filter Include="cpus\ccpu">
+      <UniqueIdentifier>{304D5FF1-50BC-5939-2EFA-8285CFAF446A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="cpus\h8">
+      <UniqueIdentifier>{19987409-FBE3-A15E-6550-5F1C5B91AD45}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="cpus\mn10200">
+      <UniqueIdentifier>{EB53EA8A-0247-0F2E-1410-40CCA9246BAA}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="cpus\tms32025">
+      <UniqueIdentifier>{345BF823-1A34-F8D5-7C98-58CF21DDFE48}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="cpus\tms32031">
+      <UniqueIdentifier>{D505C439-8E52-3A79-A1DB-BFB320EC42AA}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="cpus\tms57002">
+      <UniqueIdentifier>{F5BABFB3-53E2-F8C1-4770-3CDBDA137211}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="cpus\tms9900">
+      <UniqueIdentifier>{8F2A1C47-3D6B-4E5A-9B7C-2D4E6F8A1B3C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="cpus\xa">
+      <UniqueIdentifier>{2EC71733-3E16-B48F-5240-9F52B122EAC9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="cpus\z8000">
+      <UniqueIdentifier>{7B3392B6-A5E3-BD19-66A1-AEF8F6658AA7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="libs\plutosvg">
+      <UniqueIdentifier>{1ADDB36B-4168-6772-A261-68FFDCA93CDF}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="scripts">
+      <UniqueIdentifier>{D99E2AC3-E1C5-5961-07C4-8393BA88AC94}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <NASM Include="..\..\src\burn\burn_sound_a.asm">
-      <Filter>burn</Filter>
-    </NASM>
     <None Include="..\..\src\intf\video\win32\resource\bicubic.fx">
       <Filter>interfaces\video\win32\resource</Filter>
     </None>
-    <NASM Include="..\..\src\intf\video\scalers\2xsaimmx.asm">
-      <Filter>interfaces\video\scalers</Filter>
-    </NASM>
-    <NASM Include="..\..\src\intf\video\scalers\eagle_fm.asm">
-      <Filter>interfaces\video\scalers</Filter>
-    </NASM>
-    <NASM Include="..\..\src\intf\video\scalers\hq2x32.asm">
-      <Filter>interfaces\video\scalers</Filter>
-    </NASM>
-    <NASM Include="..\..\src\intf\video\scalers\hq3x32.asm">
-      <Filter>interfaces\video\scalers</Filter>
-    </NASM>
-    <NASM Include="..\..\src\intf\video\scalers\hq4x32.asm">
-      <Filter>interfaces\video\scalers</Filter>
-    </NASM>
-    <NASM Include="..\..\src\intf\video\scalers\superscale.asm">
-      <Filter>interfaces\video\scalers</Filter>
-    </NASM>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="..\..\src\dep\libs\lib7z\7zVersion.rc">
@@ -4197,7 +4479,9 @@
     <CustomBuild Include="..\..\src\cpu\m68k\m68kmake.c">
       <Filter>cpus\m68k</Filter>
     </CustomBuild>
-    <CustomBuild Include="..\..\src\dep\scripts\build_details.cpp" />
+    <CustomBuild Include="..\..\src\dep\scripts\build_details.cpp">
+      <Filter>scripts</Filter>
+    </CustomBuild>
     <CustomBuild Include="..\..\src\burn\drv\pgm\pgm_sprite_create.cpp">
       <Filter>burn\drv\pgm</Filter>
     </CustomBuild>

@@ -118,6 +118,13 @@ static INT32 use_v25 = 0;
 static INT32 screen_vflip = 0;
 static INT32 is_multi32 = 0;
 static INT32 is_scross = 0;
+
+#define MAX_SINGLE_SCREEN_PATCHES	8
+static INT32 single_screen_patch_count = 0;
+static INT32 single_screen_patch_offs[MAX_SINGLE_SCREEN_PATCHES];
+static INT32 single_screen_patch_len[MAX_SINGLE_SCREEN_PATCHES];
+static UINT8 single_screen_patch_data[MAX_SINGLE_SCREEN_PATCHES][2][12]; // [dual, single][bytes]
+static INT32 single_screen_mix_sides = 0;
 static INT32 is_radm = 0;
 static INT32 is_radr = 0;
 static INT32 is_sonic = 0;
@@ -179,7 +186,6 @@ static INT32 SingleScreenModeChangeCheck();
 
 static INT32 has_gun = 0;
 static INT32 clr_opposites = 0;
-static INT32 opaquey_hack = 0;
 
 static struct BurnInputInfo ArabfgtInputList[] = {
 	{"P1 Coin",			BIT_DIGITAL,	DrvJoy5 + 2,	"p1 coin"	},
@@ -671,7 +677,7 @@ static struct BurnInputInfo F1enInputList[] = {
 	{"P1 Shift Up",		BIT_DIGITAL,	DrvJoy1 + 0,	"p1 fire 1"	},
 	{"P1 Shift Down",	BIT_DIGITAL,	DrvJoy1 + 1,	"p1 fire 2"	},
 	A("P1 Steering",	BIT_ANALOG_REL, &Analog[0],		"p1 x-axis"	),
-	A("P1 Accelerate",	BIT_ANALOG_REL, &Analog[1],		"p1 y-axis"	),
+	A("P1 Accelerator",	BIT_ANALOG_REL, &Analog[1],		"p1 y-axis"	),
 	A("P1 Brake",		BIT_ANALOG_REL, &Analog[2],		"p1 z-axis"	),
 
 	{"Reset",			BIT_DIGITAL,	&DrvReset,		"reset"		},
@@ -692,7 +698,7 @@ static struct BurnInputInfo F1lapInputList[] = {
 	{"P1 Shift Down",	BIT_DIGITAL,	DrvJoy1 + 1,	"p1 fire 2"	},
 	{"P1 Overtake",		BIT_DIGITAL,	DrvJoy1 + 2,	"p1 fire 3"	},
 	A("P1 Steering",	BIT_ANALOG_REL, &Analog[0],		"p1 x-axis"	),
-	A("P1 Accelerate",	BIT_ANALOG_REL, &Analog[1],		"p1 y-axis"	),
+	A("P1 Accelerator",	BIT_ANALOG_REL, &Analog[1],		"p1 y-axis"	),
 	A("P1 Brake",		BIT_ANALOG_REL, &Analog[2],		"p1 z-axis"	),
 
 	{"Reset",			BIT_DIGITAL,	&DrvReset,		"reset"		},
@@ -747,7 +753,7 @@ static struct BurnInputInfo RadmInputList[] = {
 	{"P1 Headlights",	BIT_DIGITAL,	DrvJoy1 + 1,	"p1 fire 1"	},
 	{"P1 Wipers",		BIT_DIGITAL,	DrvJoy1 + 2,	"p1 fire 2"	},
 	A("P1 Steering",	BIT_ANALOG_REL, &Analog[0],		"p1 x-axis"	),
-	A("P1 Accelerate",	BIT_ANALOG_REL, &Analog[1],		"p1 y-axis"	),
+	A("P1 Accelerator",	BIT_ANALOG_REL, &Analog[1],		"p1 y-axis"	),
 	A("P1 Brake",		BIT_ANALOG_REL, &Analog[2],		"p1 z-axis"	),
 
 	{"Reset",			BIT_DIGITAL,	&DrvReset,		"reset"		},
@@ -764,9 +770,9 @@ STDINPUTINFO(Radm)
 static struct BurnInputInfo RadrInputList[] = {
 	{"P1 Coin",			BIT_DIGITAL,	DrvJoy5 + 2,	"p1 coin"	},
 	{"P1 Start",		BIT_DIGITAL,	DrvJoy5 + 4,	"p1 start"	},
-	{"P1 Shift",		BIT_DIGITAL,	DrvJoy1 + 0,	"p1 fire 1"	},
+	{"P1 Gear Shift",	BIT_DIGITAL,	DrvJoy1 + 0,	"p1 fire 1"	},
 	A("P1 Steering",	BIT_ANALOG_REL, &Analog[0],		"p1 x-axis"	),
-	A("P1 Accelerate",	BIT_ANALOG_REL, &Analog[1],		"p1 y-axis"	),
+	A("P1 Accelerator",	BIT_ANALOG_REL, &Analog[1],		"p1 y-axis"	),
 	A("P1 Brake",		BIT_ANALOG_REL, &Analog[2],		"p1 z-axis"	),
 
 	{"Reset",			BIT_DIGITAL,	&DrvReset,		"reset"		},
@@ -783,9 +789,9 @@ STDINPUTINFO(Radr)
 static struct BurnInputInfo SlipstrmInputList[] = {
 	{"P1 Coin",			BIT_DIGITAL,	DrvJoy5 + 2,	"p1 coin"	},
 	{"P1 Start",		BIT_DIGITAL,	DrvJoy5 + 4,	"p1 start"	},
-	{"P1 Shift",		BIT_DIGITAL,	DrvJoy1 + 0,	"p1 fire 1"	},
+	{"P1 Gear Shift",	BIT_DIGITAL,	DrvJoy1 + 0,	"p1 fire 1"	},
 	A("P1 Steering",	BIT_ANALOG_REL, &Analog[0],		"p1 x-axis"	),
-	A("P1 Accelerate",	BIT_ANALOG_REL, &Analog[1],		"p1 y-axis"	),
+	A("P1 Accelerator",	BIT_ANALOG_REL, &Analog[1],		"p1 y-axis"	),
 	A("P1 Brake",		BIT_ANALOG_REL, &Analog[2],		"p1 z-axis"	),
 
 	{"Reset",			BIT_DIGITAL,	&DrvReset,		"reset"		},
@@ -906,24 +912,24 @@ STDINPUTINFO(Harddunk)
 static struct BurnInputInfo OrunnersInputList[] = {
 	{"P1 Coin",			BIT_DIGITAL,	DrvJoy5 + 2,	"p1 coin"	},
 	{"P1 Start",		BIT_DIGITAL,	DrvJoy5 + 4,	"p1 start"	},
-	{"P1 Gear Up",		BIT_DIGITAL,	DrvJoy1 + 0,	"p1 fire 1"	},
-	{"P1 Gear Down",	BIT_DIGITAL,	DrvJoy1 + 1,	"p1 fire 2"	},
+	{"P1 Shift Up",		BIT_DIGITAL,	DrvJoy1 + 0,	"p1 fire 1"	},
+	{"P1 Shift Down",	BIT_DIGITAL,	DrvJoy1 + 1,	"p1 fire 2"	},
 	{"P1 Music",		BIT_DIGITAL,	DrvJoy2 + 0,	"p1 fire 3"	},
 	{"P1 Music -",		BIT_DIGITAL,	DrvJoy2 + 1,	"p1 fire 4"	},
 	{"P1 Music +",		BIT_DIGITAL,	DrvJoy2 + 2,	"p1 fire 5"	},
 	A("P1 Steering",	BIT_ANALOG_REL, &Analog[0],		"p1 x-axis"	),
-	A("P1 Accelerate",	BIT_ANALOG_REL, &Analog[1],		"p1 y-axis"	),
+	A("P1 Accelerator",	BIT_ANALOG_REL, &Analog[1],		"p1 y-axis"	),
 	A("P1 Brake",		BIT_ANALOG_REL, &Analog[2],		"p1 z-axis"	),
 
 	{"P2 Coin",			BIT_DIGITAL,	DrvJoy13 + 2,	"p2 coin"	},
 	{"P2 Start",		BIT_DIGITAL,	DrvJoy13 + 4,	"p2 start"	},
-	{"P2 Gear Up",		BIT_DIGITAL,	DrvJoy9 + 0,	"p2 fire 1"	},
-	{"P2 Gear Down",	BIT_DIGITAL,	DrvJoy9 + 1,	"p2 fire 2"	},
+	{"P2 Shift Up",		BIT_DIGITAL,	DrvJoy9 + 0,	"p2 fire 1"	},
+	{"P2 Shift Down",	BIT_DIGITAL,	DrvJoy9 + 1,	"p2 fire 2"	},
 	{"P2 Music",		BIT_DIGITAL,	DrvJoy10 + 0,	"p2 fire 3"	},
 	{"P2 Music -",		BIT_DIGITAL,	DrvJoy10 + 1,	"p2 fire 4"	},
 	{"P2 Music +",		BIT_DIGITAL,	DrvJoy10 + 2,	"p2 fire 5"	},
 	A("P2 Steering",	BIT_ANALOG_REL, &Analog[3],		"p2 x-axis"	),
-	A("P2 Accelerate",	BIT_ANALOG_REL, &Analog[4],		"p2 y-axis"	),
+	A("P2 Accelerator",	BIT_ANALOG_REL, &Analog[4],		"p2 y-axis"	),
 	A("P2 Brake",		BIT_ANALOG_REL, &Analog[5],		"p2 z-axis"	),
 
 	{"Reset",			BIT_DIGITAL,	&DrvReset,		"reset"		},
@@ -944,7 +950,7 @@ static struct BurnInputInfo ScrossInputList[] = {
 	{"P1 Wheelie",		BIT_DIGITAL,	DrvJoy1 + 1,	"p1 fire 2"	},
 	{"P1 Brake",		BIT_DIGITAL,	DrvJoy1 + 2,	"p1 fire 3"	},
 	A("P1 Steering",	BIT_ANALOG_REL, &Analog[0],		"p1 x-axis"	),
-	A("P1 Accelerate",	BIT_ANALOG_REL, &Analog[1],		"p1 y-axis"	),
+	A("P1 Accelerator",	BIT_ANALOG_REL, &Analog[1],		"p1 y-axis"	),
 
 	{"P2 Coin",			BIT_DIGITAL,	DrvJoy13 + 2,	"p2 coin"	},
 	{"P2 Start",		BIT_DIGITAL,	DrvJoy13 + 4,	"p2 start"	},
@@ -952,7 +958,7 @@ static struct BurnInputInfo ScrossInputList[] = {
 	{"P2 Wheelie",		BIT_DIGITAL,	DrvJoy9 + 1,	"p2 fire 2"	},
 	{"P2 Brake",		BIT_DIGITAL,	DrvJoy9 + 2,	"p2 fire 3"	},
 	A("P2 Steering",	BIT_ANALOG_REL, &Analog[2],		"p2 x-axis"	),
-	A("P2 Accelerate",	BIT_ANALOG_REL, &Analog[3],		"p2 y-axis"	),
+	A("P2 Accelerator",	BIT_ANALOG_REL, &Analog[3],		"p2 y-axis"	),
 
 	{"Reset",			BIT_DIGITAL,	&DrvReset,		"reset"		},
 	{"Service Mode",	BIT_DIGITAL,	DrvJoy5 + 1,	"diag"		},
@@ -1047,48 +1053,38 @@ static struct BurnDIPInfo SlipstrmDIPList[]=
 
 STDDIPINFO(Slipstrm)
 
-#define DEFAULT_UNUSED_DIPS_MS(setname, offs)			\
+#define DEFAULT_UNUSED_DIPS_MS(setname, offs, single, dual)			\
 static struct BurnDIPInfo setname##DIPList[]=			\
 {														\
 	DIP_OFFSET(offs)									\
 	{0x00, 0xff, 0xff, 0x0f, NULL					},	\
-	{0x01, 0xff, 0xff, 0x00, NULL					},	\
+	{0x01, 0xff, 0xff, 0x01, NULL					},	\
 														\
 	{0   , 0xfe, 0   ,    2, "Unused"				},	\
 	{0x00, 0x01, 0x0f, 0x0f, "Off"					},	\
 	{0x00, 0x01, 0x0f, 0x00, "On"					},	\
 														\
-	{0   , 0xfe, 0   ,    2, "Multi-Screen Mode"	},	\
-	{0x01, 0x01, 0x01, 0x01, "Disabled"				},	\
-	{0x01, 0x01, 0x01, 0x00, "Enabled"				},	\
-														\
-	{0   , 0xfe, 0   ,    3, "Speaker Mode"			},	\
-	{0x01, 0x01, 0x0c, 0x00, "Stereo"				},	\
-	{0x01, 0x01, 0x0c, 0x04, "Mono"					},	\
-	{0x01, 0x01, 0x0c, 0x08, "Left Side Only"		},	\
+	{0   , 0xfe, 0   ,    2, "Cabinet Mode"			},	\
+	{0x01, 0x01, 0x01, 0x01, single					},	\
+	{0x01, 0x01, 0x01, 0x00, dual					},	\
 };														\
 														\
 STDDIPINFO(setname)
 
-#define DEFAULT_UNUSED_DIPS_MS_WHEEL(setname, offs)		\
+#define DEFAULT_UNUSED_DIPS_MS_WHEEL(setname, offs, single, dual)		\
 static struct BurnDIPInfo setname##DIPList[]=			\
 {														\
 	DIP_OFFSET(offs)									\
 	{0x00, 0xff, 0xff, 0x0f, NULL					},	\
-	{0x01, 0xff, 0xff, 0x00, NULL					},	\
+	{0x01, 0xff, 0xff, 0x01, NULL					},	\
 														\
 	{0   , 0xfe, 0   ,    2, "Unused"				},	\
 	{0x00, 0x01, 0x0f, 0x0f, "Off"					},	\
 	{0x00, 0x01, 0x0f, 0x00, "On"					},	\
 														\
-	{0   , 0xfe, 0   ,    2, "Multi-Screen Mode"	},	\
-	{0x01, 0x01, 0x01, 0x01, "Disabled"				},	\
-	{0x01, 0x01, 0x01, 0x00, "Enabled"				},	\
-														\
-	{0   , 0xfe, 0   ,    3, "Speaker Mode"			},	\
-	{0x01, 0x01, 0x0c, 0x00, "Stereo"				},	\
-	{0x01, 0x01, 0x0c, 0x04, "Mono"					},	\
-	{0x01, 0x01, 0x0c, 0x08, "Left Side Only"		},	\
+	{0   , 0xfe, 0   ,    2, "Cabinet Mode"			},	\
+	{0x01, 0x01, 0x01, 0x01, single					},	\
+	{0x01, 0x01, 0x01, 0x00, dual					},	\
 														\
 	{0   , 0xfe, 0   ,    2, "Steering Response"	},  \
 	{0x01, 0x01, 0x10, 0x10, "Linear"				},  \
@@ -1145,10 +1141,10 @@ DEFAULT_UNUSED_DIPS(Sonic, 0x14)
 DEFAULT_UNUSED_DIPS_WHEEL(Radm, 0x0c)
 DEFAULT_UNUSED_DIPS_WHEEL(F1en, 0x0c)
 DEFAULT_UNUSED_DIPS_WHEEL(F1lap, 0x0d)
-DEFAULT_UNUSED_DIPS_MS_WHEEL(Orunners, 0x19)
-DEFAULT_UNUSED_DIPS_MS(Harddunk, 0x3d)
-DEFAULT_UNUSED_DIPS_MS(Scross, 0x13)
-DEFAULT_UNUSED_DIPS_MS(Titlef, 0x1b)
+DEFAULT_UNUSED_DIPS_MS_WHEEL(Orunners, 0x19, "1 Player, 1 Screen", "2 Players, 2 Screens")
+DEFAULT_UNUSED_DIPS_MS(Harddunk, 0x3d, "3 Players, 1 Screen", "6 Players, 2 Screens")
+DEFAULT_UNUSED_DIPS_MS(Scross, 0x13, "1 Player, 1 Screen", "2 Players, 2 Screens")
+DEFAULT_UNUSED_DIPS_MS(Titlef, 0x1b, "1 Player, 1 Screen", "2 Players, 2 Screens")
 
 static INT32 irq_callback(INT32 /*state*/)
 {
@@ -1959,7 +1955,8 @@ static tilemap_callback( layer )
 	UINT16 *ram = (UINT16*)DrvVidRAM;
 	UINT16 data = BURN_ENDIAN_SWAP_INT16(ram[((tilemap_cache->page & 0x7f) << 9) | offs]);
 
-	TILE_SET_INFO(0, (tilemap_cache->bank << 13) | (data & 0x1fff), (data >> 4) & 0x1ff, (data >> 14) & 3);
+	// name word bit 13 goes to color bit 9 (pixel bit 13): it allows an opaque pen 0
+	TILE_SET_INFO(0, (tilemap_cache->bank << 13) | (data & 0x1fff), ((data >> 4) & 0x1ff) | ((data >> 4) & 0x200), (data >> 14) & 3);
 }
 
 static void tilemap_configure_allocate()
@@ -2001,7 +1998,7 @@ static void tilemap_configure_allocate()
 		bitmaps[bitmap] = BurnBitmapGetBitmap(1+bitmap);
 	}
 
-	if (nScreenWidth >= 640) BurnBitmapAllocate(31, 512, 512, false); // extra bitmap for multi32
+	if (is_multi32) BurnBitmapAllocate(31, 512, 512, false); // extra bitmap for multi32
 
 	BurnShiftInit(SHIFT_POSITION_BOTTOM_RIGHT, SHIFT_COLOR_GREEN, 80); // slipstrm
 }
@@ -2013,6 +2010,34 @@ inline static void DrvFMIRQHandler(INT32 chip, INT32 state)
 		signal_sound_irq(SOUND_IRQ_YM3438);
 	else
 		clear_sound_irq(SOUND_IRQ_YM3438);
+}
+
+static void single_screen_patch_add_at(INT32 offs, const UINT8 *data, INT32 len)
+{
+	if (single_screen_patch_count >= MAX_SINGLE_SCREEN_PATCHES) return;
+
+	INT32 n = single_screen_patch_count++;
+	single_screen_patch_offs[n] = offs;
+	single_screen_patch_len[n] = len;
+	memcpy(single_screen_patch_data[n][0], DrvV60ROM + offs, len);
+	memcpy(single_screen_patch_data[n][1], data, len);
+}
+
+// The program rom is mirrored, patch every copy
+static void single_screen_patch_add(const UINT8 *pattern, INT32 pattern_len, INT32 offs, const UINT8 *data, INT32 len)
+{
+	for (INT32 i = 0; i <= 0x100000 - pattern_len; i++) {
+		if (memcmp(DrvV60ROM + i, pattern, pattern_len) == 0) {
+			single_screen_patch_add_at(i + offs, data, len);
+		}
+	}
+}
+
+static void single_screen_patch_apply()
+{
+	for (INT32 i = 0; i < single_screen_patch_count; i++) {
+		memcpy(DrvV60ROM + single_screen_patch_offs[i], single_screen_patch_data[i][DrvDips[1] & 1], single_screen_patch_len[i]);
+	}
 }
 
 static INT32 DrvDoReset()
@@ -2047,6 +2072,8 @@ static INT32 DrvDoReset()
 	if (EEPROMAvailable() == 0) {
 		EEPROMFill(DrvEEPROM, 0, 0x80);
 	}
+
+	single_screen_patch_apply();
 
 	BurnShiftReset();
 
@@ -2665,6 +2692,8 @@ static INT32 DrvExit()
 	is_radm = 0;
 	is_radr = 0;
 	is_scross = 0;
+	single_screen_patch_count = 0;
+	single_screen_mix_sides = 0;
 	is_sonic = 0;
 	is_slipstrm = 0;
 	is_ga2_spidman = 0;
@@ -2672,8 +2701,6 @@ static INT32 DrvExit()
 	fake_wide_screen = 0;
 	can_modechange = 0;
 	clr_opposites = 0;
-
-	opaquey_hack = 0;
 
 	CURVE = NULL;
 
@@ -2691,6 +2718,13 @@ static INT32 DrvExit()
 #define MIXER_LAYER_SPRITES_2   8   /* semi-kludge to have a frame buffer for sprite backlayer */
 #define MIXER_LAYER_MULTISPR    9
 #define MIXER_LAYER_MULTISPR_2  10
+
+/* set on an NBG layer pixel for an opaque pen 0 ($31FF8E bits 8-11)
+   pen 0 is opaque only in tiles with name bit 13 set (sonic's island map and darkedge's
+   night stage have none; the PCB shows the background there), and it's an ordinary pixel
+   at the layer's priority (radm's wiper sweep in the rain: the PCB shows the scenery hazy
+   through it) */
+#define OPAQUE_PEN0_FLAG        0x8000
 
 static void secty(clip_struct &a, clip_struct &b)
 {
@@ -3028,7 +3062,7 @@ static void update_tilemap_zoom(clip_struct cliprect, UINT16 *ram, INT32 destbmp
 		}
 	}
 
-	INT32 opaque = 0;
+	INT32 opaque = BIT(BURN_ENDIAN_SWAP_INT16(ram[0x1ff8e/2]), 8 + bgnum);
 	INT32 flipx, flipy;
 
 	// todo determine flipping
@@ -3106,8 +3140,16 @@ static void update_tilemap_zoom(clip_struct cliprect, UINT16 *ram, INT32 destbmp
 					{
 						UINT16 pix = src[(srcx >> 29) & 1][(srcx >> 20) & 0x1ff];
 						srcx += srcxstep;
-						if ((pix & 0x0f) == 0 && !opaque)
-							pix = 0, transparent++;
+						const INT32 opaquetile = BIT(pix, 13);
+						pix &= 0x1fff;
+						if ((pix & 0x0f) == 0)
+						{
+							/* only tiles with name bit 13 have an opaque pen 0 */
+							if (opaque && opaquetile)
+								pix |= OPAQUE_PEN0_FLAG;
+							else
+								pix = 0, transparent++;
+						}
 						dst[x] = BURN_ENDIAN_SWAP_INT16(pix);
 					}
 				}
@@ -3148,7 +3190,7 @@ static void update_tilemap_rowscroll(clip_struct cliprect, UINT16 *m_videoram, I
 		}
 	}
 
-	INT32 opaque = (opaquey_hack) ? ((BURN_ENDIAN_SWAP_INT16(m_videoram[0x1ff8e/2]) >> (8 + bgnum)) & 1) : 0;
+	INT32 opaque = BIT(BURN_ENDIAN_SWAP_INT16(m_videoram[0x1ff8e/2]), 8 + bgnum);
 	INT32 flipx, flipy;
 
 	compute_tilemap_flips(bgnum, flipx, flipy);
@@ -3227,8 +3269,16 @@ static void update_tilemap_rowscroll(clip_struct cliprect, UINT16 *m_videoram, I
 					for (INT32 x = extents[0]; x < extents[1]; x++, srcx += srcxstep)
 					{
 						UINT16 pix = src[(srcx >> 9) & 1][srcx & 0x1ff];
-						if ((pix & 0x0f) == 0 && !opaque)
-							pix = 0, transparent++;
+						const INT32 opaquetile = BIT(pix, 13);
+						pix &= 0x1fff;
+						if ((pix & 0x0f) == 0)
+						{
+							/* only tiles with name bit 13 have an opaque pen 0 */
+							if (opaque && opaquetile)
+								pix |= OPAQUE_PEN0_FLAG;
+							else
+								pix = 0, transparent++;
+						}
 						dst[x] = BURN_ENDIAN_SWAP_INT16(pix);
 					}
 				}
@@ -3454,7 +3504,7 @@ static void update_bitmap(clip_struct cliprect, UINT16 *ram, INT32 destbmp)
 	/* determine x/y scroll */
 	INT32 xscroll = BURN_ENDIAN_SWAP_INT16(ram[0x1ff88/2]) & 0x1ff;
 	INT32 yscroll = BURN_ENDIAN_SWAP_INT16(ram[0x1ff8a/2]) & 0x1ff;
-	INT32 color = (BURN_ENDIAN_SWAP_INT16(ram[0x1ff8c/2]) << 4) & 0x1fff0 & ~((1 << bpp) - 1);
+	INT32 color = (BURN_ENDIAN_SWAP_INT16(ram[0x1ff8c/2]) << 4) & 0x1ff0 & ~((1 << bpp) - 1);
 
 	/* loop over target rows */
 	for (INT32 y = cliprect.nMiny; y <= cliprect.nMaxy; y++)
@@ -3682,7 +3732,7 @@ static INT32 draw_one_sprite(UINT16 const *data, INT32 xoffs, INT32 yoffs, const
 	INT32 ypos     = (INT16)(BURN_ENDIAN_SWAP_INT16(data[4]) << 4) >> 4;
 	INT32 xpos     = (INT16)(BURN_ENDIAN_SWAP_INT16(data[5]) << 4) >> 4;
 	UINT32 addr  = BURN_ENDIAN_SWAP_INT16(data[6]) | ((BURN_ENDIAN_SWAP_INT16(data[2]) & 0xf000) << 4);
-	INT32 color    = 0x8000 | (BURN_ENDIAN_SWAP_INT16(data[7]) & (bpp8 ? 0x7f00 : 0x7ff0));
+	INT32 color    = BURN_ENDIAN_SWAP_INT16(data[7]) & (bpp8 ? 0x7f00 : 0x7ff0);
 	INT32 hzoom, vzoom;
 	INT32 xdelta = 1, ydelta = 1;
 	INT32 xtarget, ytarget, yacc = 0, pix, transmask;
@@ -3693,6 +3743,12 @@ static INT32 draw_one_sprite(UINT16 const *data, INT32 xoffs, INT32 yoffs, const
 	/* if hidden, or top greater than/equal to bottom, or invalid bank, punt */
 	if (srcw == 0 || srch == 0 || dstw == 0 || dsth == 0)
 		goto bail;
+
+	// sprite group modes 0-3 take the top group bit from palette bit 15, the other modes use pixel bit 15 for shadows
+	if ((mixer_control[(is_multi32 && BIT(BURN_ENDIAN_SWAP_INT16(data[3]), 11))][0x4c/2] & 0x0c) == 0)
+		color |= BURN_ENDIAN_SWAP_INT16(data[7]) & 0x8000;
+	else
+		color |= 0x8000;
 
 	/* determine the transparency mask for pixels */
 	transmask = transparency_masks[sprite_control_latched[0x08/2] & 3][sprite_control_latched[0x0a/2] & 3];
@@ -4035,29 +4091,29 @@ static void mix_all_layers(INT32 which, INT32 xoffs, const clip_struct cliprect,
 	rgboffs[2][2] = 0;
 
 	/* determine the sprite grouping parameters first */
-	UINT8 sprgroup_shift, sprgroup_mask, sprgroup_or;
+	UINT8 sprgroup_shift, sprgroup_mask;
 	switch (mixer_control[which][0x4c/2] & 0x0f)
 	{
 		default:
-		case 0x0:   sprgroup_shift = 14;    sprgroup_mask = 0x00;   sprgroup_or = 0x01; break;
-		case 0x1:   sprgroup_shift = 14;    sprgroup_mask = 0x01;   sprgroup_or = 0x02; break;
-		case 0x2:   sprgroup_shift = 13;    sprgroup_mask = 0x03;   sprgroup_or = 0x04; break;
-		case 0x3:   sprgroup_shift = 12;    sprgroup_mask = 0x07;   sprgroup_or = 0x08; break;
+		case 0x0:   sprgroup_shift = 15;    sprgroup_mask = 0x01;   break;
+		case 0x1:   sprgroup_shift = 14;    sprgroup_mask = 0x03;   break;
+		case 0x2:   sprgroup_shift = 13;    sprgroup_mask = 0x07;   break;
+		case 0x3:   sprgroup_shift = 12;    sprgroup_mask = 0x0f;   break;
 
-		case 0x4:   sprgroup_shift = 14;    sprgroup_mask = 0x01;   sprgroup_or = 0x00; break;
-		case 0x5:   sprgroup_shift = 13;    sprgroup_mask = 0x03;   sprgroup_or = 0x00; break;
-		case 0x6:   sprgroup_shift = 12;    sprgroup_mask = 0x07;   sprgroup_or = 0x00; break;
-		case 0x7:   sprgroup_shift = 11;    sprgroup_mask = 0x0f;   sprgroup_or = 0x00; break;
+		case 0x4:   sprgroup_shift = 14;    sprgroup_mask = 0x01;   break;
+		case 0x5:   sprgroup_shift = 13;    sprgroup_mask = 0x03;   break;
+		case 0x6:   sprgroup_shift = 12;    sprgroup_mask = 0x07;   break;
+		case 0x7:   sprgroup_shift = 11;    sprgroup_mask = 0x0f;   break;
 
-		case 0x8:   sprgroup_shift = 14;    sprgroup_mask = 0x01;   sprgroup_or = 0x00; break;
-		case 0x9:   sprgroup_shift = 13;    sprgroup_mask = 0x03;   sprgroup_or = 0x00; break;
-		case 0xa:   sprgroup_shift = 12;    sprgroup_mask = 0x07;   sprgroup_or = 0x00; break;
-		case 0xb:   sprgroup_shift = 11;    sprgroup_mask = 0x0f;   sprgroup_or = 0x00; break;
+		case 0x8:   sprgroup_shift = 14;    sprgroup_mask = 0x01;   break;
+		case 0x9:   sprgroup_shift = 13;    sprgroup_mask = 0x03;   break;
+		case 0xa:   sprgroup_shift = 12;    sprgroup_mask = 0x07;   break;
+		case 0xb:   sprgroup_shift = 11;    sprgroup_mask = 0x0f;   break;
 
-		case 0xc:   sprgroup_shift = 13;    sprgroup_mask = 0x01;   sprgroup_or = 0x00; break;
-		case 0xd:   sprgroup_shift = 12;    sprgroup_mask = 0x03;   sprgroup_or = 0x00; break;
-		case 0xe:   sprgroup_shift = 11;    sprgroup_mask = 0x07;   sprgroup_or = 0x00; break;
-		case 0xf:   sprgroup_shift = 10;    sprgroup_mask = 0x0f;   sprgroup_or = 0x00; break;
+		case 0xc:   sprgroup_shift = 13;    sprgroup_mask = 0x01;   break;
+		case 0xd:   sprgroup_shift = 12;    sprgroup_mask = 0x03;   break;
+		case 0xe:   sprgroup_shift = 11;    sprgroup_mask = 0x07;   break;
+		case 0xf:   sprgroup_shift = 10;    sprgroup_mask = 0x0f;   break;
 	}
 	INT32 sprshadowmask = (mixer_control[which][0x4c/2] & 0x04) ? 0x8000 : 0x0000;
 	INT32 sprpixmask = ((1 << sprgroup_shift) - 1) & 0x3fff;
@@ -4104,8 +4160,7 @@ static void mix_all_layers(INT32 which, INT32 xoffs, const clip_struct cliprect,
 	/* for each possible sprite group, insert the sprites into the list at the appropriate point */
 	for (INT32 groupnum = 0; groupnum <= sprgroup_mask; groupnum++)
 	{
-		INT32 effgroup = sprgroup_or | groupnum;
-		INT32 priority = mixer_control[which][0x00/2 + effgroup] & 0x0f;
+		INT32 priority = mixer_control[which][0x00/2 + groupnum] & 0x0f;
 		INT32 effpri = (priority << 3) | 7;
 		INT32 sprindex = numlayers;
 		INT32 dstnum = 0;
@@ -4122,10 +4177,10 @@ static void mix_all_layers(INT32 which, INT32 xoffs, const clip_struct cliprect,
 		layerorder[groupnum][sprindex].index = MIXER_LAYER_SPRITES;
 		layerorder[groupnum][sprindex].effpri = effpri;
 		if ((mixer_control[which][0x4c/2] & 3) != 3)
-			layerorder[groupnum][sprindex].palbase = (mixer_control[which][0x00/2 + effgroup] & 0x00f0) << 6;
+			layerorder[groupnum][sprindex].palbase = (mixer_control[which][0x00/2 + groupnum] & 0x00f0) << 6;
 		else
 			layerorder[groupnum][sprindex].palbase = (mixer_control[which][0x4c/2] & 0x00f0) << 6;
-		layerorder[groupnum][sprindex].mixshift = (mixer_control[which][0x00/2 + effgroup] >> 8) & 3;
+		layerorder[groupnum][sprindex].mixshift = (mixer_control[which][0x00/2 + groupnum] >> 8) & 3;
 		layerorder[groupnum][sprindex].blendmask = 0;
 		layerorder[groupnum][sprindex].sprblendmask = 0;
 		layerorder[groupnum][sprindex].coloroffs = compute_color_offsets(which, (mixer_control[which][0x3e/2] >> 6) & 1, (mixer_control[which][0x4c/2] >> 15) & 1);
@@ -4192,9 +4247,12 @@ static void mix_all_layers(INT32 which, INT32 xoffs, const clip_struct cliprect,
 				/* non-sprite layers are treated similarly */
 				if (laynum != MIXER_LAYER_SPRITES)
 				{
-					firstpix = BURN_ENDIAN_SWAP_INT16(layerbase[laynum][x]) & 0x1fff;
-					if (firstpix != 0 || laynum == MIXER_LAYER_BACKGROUND)
+					firstpix = BURN_ENDIAN_SWAP_INT16(layerbase[laynum][x]);
+					if ((firstpix & 0x1fff) != 0 || laynum == MIXER_LAYER_BACKGROUND || (firstpix & OPAQUE_PEN0_FLAG))
+					{
+						firstpix &= 0x1fff;
 						break;
+					}
 				}
 
 				/* sprite layers are special */
@@ -4235,9 +4293,12 @@ static void mix_all_layers(INT32 which, INT32 xoffs, const clip_struct cliprect,
 					/* non-sprite layers are treated similarly */
 					if (laynum != MIXER_LAYER_SPRITES)
 					{
-						secondpix = BURN_ENDIAN_SWAP_INT16(layerbase[laynum][x]) & 0x1fff;
-						if (secondpix != 0 || laynum == MIXER_LAYER_BACKGROUND)
+						secondpix = BURN_ENDIAN_SWAP_INT16(layerbase[laynum][x]);
+						if ((secondpix & 0x1fff) != 0 || laynum == MIXER_LAYER_BACKGROUND || (secondpix & OPAQUE_PEN0_FLAG))
+						{
+							secondpix &= 0x1fff;
 							break;
+						}
 					}
 
 					/* sprite layers are special */
@@ -4396,12 +4457,11 @@ static INT32 DrvDraw()
 
 static INT32 MultiScreenCheck()
 {
-	// audio check :)
-	MultiPCMSetMonoMode((DrvDips[1] & 0xc) >> 2);
-
 	INT32 screensize = (DrvDips[1] & 1) ? 320 : 640;
 	if (screensize != nScreenWidth)
 	{
+		single_screen_patch_apply();
+
 		BurnTransferSetDimensions(screensize, 224);
 		GenericTilesSetClipRaw(0, screensize, 0, 224);
 		BurnDrvSetVisibleSize(screensize, 224);
@@ -4642,6 +4702,16 @@ static INT32 DrvFrame()
 		BurnYM3438Update(pBurnSoundOut, nBurnSoundLen);
 		if (is_multi32) {
 			MultiPCMUpdate(pBurnSoundOut, nBurnSoundLen);
+
+			if (DrvDips[1] & 1) {
+				// each cabinet side has its own mono speaker (left = side A, right = side B),
+				// on a single screen cabinet only side A is heard, unless side B still has something to say
+				for (INT32 i = 0; i < nBurnSoundLen; i++) {
+					INT32 sample = pBurnSoundOut[i * 2 + 0];
+					if (single_screen_mix_sides) sample += pBurnSoundOut[i * 2 + 1];
+					pBurnSoundOut[i * 2 + 0] = pBurnSoundOut[i * 2 + 1] = BURN_SND_CLIP(sample);
+				}
+			}
 		} else {
 			RF5C68PCMUpdate(pBurnSoundOut, nBurnSoundLen);
 		}
@@ -5394,8 +5464,6 @@ static INT32 DarkedgeInit()
 	system32_prot_vblank = darkedge_fd1149_vblank;
 
 	clr_opposites = 2;
-
-	opaquey_hack = 1;
 
 	DrvDoReset();
 
@@ -6965,8 +7033,6 @@ static INT32 RadrInit()
 	custom_io_write_0  = f1en_custom_io_write;
 	custom_io_read_0 = analog_custom_io_read;
 
-	opaquey_hack = 1;
-
 	DrvDoReset();
 
 	return 0;
@@ -7626,7 +7692,7 @@ struct BurnDriver BurnDrvHarddunk = {
 	BDF_GAME_WORKING, 6, HARDWARE_SEGA_SYSTEM32, GBF_SPORTSMISC, 0,
 	NULL, harddunkRomInfo, harddunkRomName, NULL, NULL, NULL, NULL, HarddunkInputInfo, HarddunkDIPInfo,
 	HarddunkInit, DrvExit, DrvFrame, MultiDraw, DrvScan, &DrvRecalc, 0x8000,
-	640, 224, 8, 3
+	320, 224, 4, 3
 };
 
 
@@ -7664,7 +7730,7 @@ struct BurnDriver BurnDrvHarddunkj = {
 	BDF_GAME_WORKING | BDF_CLONE, 6, HARDWARE_SEGA_SYSTEM32, GBF_SPORTSMISC, 0,
 	NULL, harddunkjRomInfo, harddunkjRomName, NULL, NULL, NULL, NULL, HarddunkInputInfo, HarddunkDIPInfo,
 	HarddunkInit, DrvExit, DrvFrame, MultiDraw, DrvScan, &DrvRecalc, 0x8000,
-	640, 224, 8, 3
+	320, 224, 4, 3
 };
 
 
@@ -7739,6 +7805,35 @@ static INT32 OrunnersInit()
 	custom_io_write_0  = orunners_custom_io_write;
 	custom_io_read_0 = analog_custom_io_read;
 
+	{
+		// Stand-alone mode registers 2 stations (side A + side B), side A then waits for the
+		// end of side B's entry countdown. Register only side A: mov.b #2 -> #1, 41[R24]
+		static const UINT8 pattern[9] = { 0x09, 0x80, 0xe2, 0x18, 0x41, 0x09, 0x00, 0x18, 0x40 };
+		static const UINT8 patch[1] = { 0xe1 };
+		single_screen_patch_add(pattern, 9, 2, patch, 1);
+	}
+
+	{
+		// Side B and side A commentators speak in turn while side B waits for its entry countdown,
+		// side B then stops its sound. Wait for side A to leave the car selection instead:
+		//   test.h 1C1A[R24] / bne +28 / jsr sound_stop
+		//   -> cmp.b #6, -5800[R24] (side A game phase) / bl +26 / bsr sound_stop / nop
+		static const UINT8 pattern[8] = { 0xf2, 0x38, 0x1a, 0x1c, 0x65, 0x28, 0xe8, 0xf3 };
+		INT32 first = -1;
+		for (INT32 i = 0; i <= 0x100000 - 12; i++) {
+			if (memcmp(DrvV60ROM + i, pattern, 8) == 0) {
+				if (first < 0) first = i;
+				UINT32 target = DrvV60ROM[first + 8] | (DrvV60ROM[first + 9] << 8) | (DrvV60ROM[first + 10] << 16) | (DrvV60ROM[first + 11] << 24);
+				INT32 disp = (INT32)target - (first + 8);
+				if (disp < -0x8000 || disp > 0x7fff) break;
+				UINT8 patch[12] = { 0xb8, 0x80, 0xe6, 0x38, 0x00, 0xa8, 0x62, 0x26, 0x48, (UINT8)(disp & 0xff), (UINT8)((disp >> 8) & 0xff), 0xcd };
+				single_screen_patch_add_at(i, patch, 12);
+			}
+		}
+
+		single_screen_mix_sides = 1;
+	}
+
 	DrvDoReset();
 
 	return 0;
@@ -7751,7 +7846,7 @@ struct BurnDriver BurnDrvOrunners = {
 	BDF_GAME_WORKING | BDF_HISCORE_SUPPORTED, 2, HARDWARE_SEGA_SYSTEM32, GBF_RACING, 0,
 	NULL, orunnersRomInfo, orunnersRomName, NULL, NULL, NULL, NULL, OrunnersInputInfo, OrunnersDIPInfo,
 	OrunnersInit, DrvExit, DrvFrame, MultiDraw, DrvScan, &DrvRecalc, 0x8000,
-	640, 224, 8, 3
+	320, 224, 4, 3
 };
 
 
@@ -7791,7 +7886,7 @@ struct BurnDriver BurnDrvOrunnersu = {
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HISCORE_SUPPORTED, 2, HARDWARE_SEGA_SYSTEM32, GBF_RACING, 0,
 	NULL, orunnersuRomInfo, orunnersuRomName, NULL, NULL, NULL, NULL, OrunnersInputInfo, OrunnersDIPInfo,
 	OrunnersInit, DrvExit, DrvFrame, MultiDraw, DrvScan, &DrvRecalc, 0x8000,
-	640, 224, 8, 3
+	320, 224, 4, 3
 };
 
 
@@ -7831,7 +7926,7 @@ struct BurnDriver BurnDrvOrunnersj = {
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HISCORE_SUPPORTED, 2, HARDWARE_SEGA_SYSTEM32, GBF_RACING, 0,
 	NULL, orunnersjRomInfo, orunnersjRomName, NULL, NULL, NULL, NULL, OrunnersInputInfo, OrunnersDIPInfo,
 	OrunnersInit, DrvExit, DrvFrame, MultiDraw, DrvScan, &DrvRecalc, 0x8000,
-	640, 224, 8, 3
+	320, 224, 4, 3
 };
 
 
@@ -7883,6 +7978,21 @@ static INT32 ScrossInit()
 	custom_io_write_0  = scross_custom_io_write;
 	custom_io_read_0 = analog_custom_io_read;
 
+	{
+		// scross, scrossu: side A always waits 9 seconds for competitors before the race.
+		// Wait 1 tick instead: mov.h #10E -> #1, A[R25]
+		static const UINT8 pattern[15] = { 0x1b, 0x80, 0xe0, 0x41, 0x32, 0xff, 0x31, 0x00, 0x1b, 0x80, 0xf4, 0x0e, 0x01, 0x19, 0x0a };
+		static const UINT8 patch[2] = { 0x01, 0x00 };
+		single_screen_patch_add(pattern, 15, 11, patch, 2);
+	}
+
+	{
+		// scrossa: same as orunners, register only side A: mov.b #2 -> #1, F008[R24]
+		static const UINT8 pattern[8] = { 0x09, 0x80, 0xe2, 0x58, 0x08, 0xf0, 0x00, 0x00 };
+		static const UINT8 patch[1] = { 0xe1 };
+		single_screen_patch_add(pattern, 8, 2, patch, 1);
+	}
+
 	DrvDoReset();
 
 	return 0;
@@ -7895,7 +8005,7 @@ struct BurnDriver BurnDrvScross = {
 	BDF_GAME_WORKING | BDF_HISCORE_SUPPORTED, 2, HARDWARE_SEGA_SYSTEM32, GBF_RACING, 0,
 	NULL, scrossRomInfo, scrossRomName, NULL, NULL, NULL, NULL, ScrossInputInfo, ScrossDIPInfo,
 	ScrossInit, DrvExit, DrvFrame, MultiDraw, DrvScan, &DrvRecalc, 0x8000,
-	640, 224, 8, 3
+	320, 224, 4, 3
 };
 
 
@@ -7937,7 +8047,7 @@ struct BurnDriver BurnDrvScrossa = {
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HISCORE_SUPPORTED, 2, HARDWARE_SEGA_SYSTEM32, GBF_RACING, 0,
 	NULL, scrossaRomInfo, scrossaRomName, NULL, NULL, NULL, NULL, ScrossInputInfo, ScrossDIPInfo,
 	ScrossInit, DrvExit, DrvFrame, MultiDraw, DrvScan, &DrvRecalc, 0x8000,
-	640, 224, 8, 3
+	320, 224, 4, 3
 };
 
 
@@ -7979,7 +8089,7 @@ struct BurnDriver BurnDrvScrossu = {
 	BDF_GAME_WORKING | BDF_CLONE | BDF_HISCORE_SUPPORTED, 2, HARDWARE_SEGA_SYSTEM32, GBF_RACING, 0,
 	NULL, scrossuRomInfo, scrossuRomName, NULL, NULL, NULL, NULL, ScrossInputInfo, ScrossDIPInfo,
 	ScrossInit, DrvExit, DrvFrame, MultiDraw, DrvScan, &DrvRecalc, 0x8000,
-	640, 224, 8, 3
+	320, 224, 4, 3
 };
 
 
@@ -8036,7 +8146,7 @@ struct BurnDriver BurnDrvTitlef = {
 	BDF_GAME_WORKING, 4, HARDWARE_SEGA_SYSTEM32, GBF_VSFIGHT, 0,
 	NULL, titlefRomInfo, titlefRomName, NULL, NULL, NULL, NULL, TitlefInputInfo, TitlefDIPInfo,
 	TitlefInit, DrvExit, DrvFrame, MultiDraw, DrvScan, &DrvRecalc, 0x8000,
-	640, 224, 8, 3
+	320, 224, 4, 3
 };
 
 
@@ -8073,7 +8183,7 @@ struct BurnDriver BurnDrvTitlefu = {
 	BDF_GAME_WORKING | BDF_CLONE, 4, HARDWARE_SEGA_SYSTEM32, GBF_VSFIGHT, 0,
 	NULL, titlefuRomInfo, titlefuRomName, NULL, NULL, NULL, NULL, TitlefInputInfo, TitlefDIPInfo,
 	TitlefInit, DrvExit, DrvFrame, MultiDraw, DrvScan, &DrvRecalc, 0x8000,
-	640, 224, 8, 3
+	320, 224, 4, 3
 };
 
 
@@ -8110,7 +8220,7 @@ struct BurnDriver BurnDrvTitlefj = {
 	BDF_GAME_WORKING | BDF_CLONE, 4, HARDWARE_SEGA_SYSTEM32, GBF_VSFIGHT, 0,
 	NULL, titlefjRomInfo, titlefjRomName, NULL, NULL, NULL, NULL, TitlefInputInfo, TitlefDIPInfo,
 	TitlefInit, DrvExit, DrvFrame, MultiDraw, DrvScan, &DrvRecalc, 0x8000,
-	640, 224, 8, 3
+	320, 224, 4, 3
 };
 
 
