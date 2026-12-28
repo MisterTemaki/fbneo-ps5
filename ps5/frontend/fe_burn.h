@@ -42,6 +42,7 @@ struct Driver
 struct Paths
 {
 	std::string saves, samples, hiscore, blend, config;
+	std::string cheats; // 2.7 (fbneo-ps5#11): FBNeo's cheat files (<set>.ini, cheat.dat, <set>.xml...)
 };
 bool Init(const Paths& paths);
 void Exit();
@@ -199,6 +200,33 @@ void ResetDips(); // the driver's defaults
 bool SaveDips(const std::string& path);
 bool LoadDips(const std::string& path);
 
+// 2.7 (fbneo-ps5#11): the loaded game's cheats, from FBNeo's cheat files in Paths::cheats (read by FBNeo's own loader,
+// src/burner/conc.cpp, as the game starts: <set>.ini or its parent's, cheat.dat, MAME's <set>.xml or its parent's).
+// A cheat with no options is a line of text (a heading). The cheats switched on are kept per game in
+// config/<set>.cheats and switched on again the next time it starts (not during netplay; a one-shot cheat isn't kept).
+struct Cheat
+{
+	std::string name;
+	std::vector<std::string> options; // "Disabled", "Enabled"... (empty: a heading)
+	int current = 0; // index into options
+	std::string comment; // a MAME .xml cheat's comment (its lines joined), else ""
+};
+std::vector<Cheat> Cheats();
+// The game's cheat files were left unread: the app stopped while it read or ran the same files last time (a damaged
+// one). ReadCheatsAgain reads them anyway (the Cheats page's "Read them again").
+bool CheatsBlocked();
+void ReadCheatsAgain();
+// A cheat was switched on since the game started: it may have patched the game's ROM, which no state holds, so netplay
+// (both consoles running the same game) needs the game started again without cheats.
+bool CheatsUsed();
+// The guard's watch over the game's first frames with cheats switched back on ends early (the pause menu opens: no
+// cheat runs while it is open, and the app may be closed from the PS5's home screen there)
+void CheatsGuardEnd();
+// Switches cheat `index` (into Cheats()) to option `option` (0: the first, usually off); saved for the game.
+bool SetCheat(int index, int option);
+// Every cheat off (netplay starts); the game's saved ones are kept.
+void CheatsOff();
+
 // ---- running ------------------------------------------------------------------------------------------------------
 // One frame. draw = false skips the picture (fast forward). Sound: 48 kHz stereo, *frames of it.
 void RunFrame(const Input& in, bool draw);
@@ -238,11 +266,8 @@ void SetHiscores(bool on);
 
 // The core's log lines go here (OrbisLog on the PS5).
 void SetLog(void (*log)(const char* line));
-// 2.3: worker threads for a driver's work that splits into parts (Sega Model 2's 3D, by bands of lines; the core's
-// burn_parallel.h). run(job, ctx, parts) calls job(ctx, i) for each i < parts, on the caller and the workers, and
-// returns when all are done; threads counts the caller too. Without it (or threads 1) the parts run in turn.
-typedef void (*ParallelJob)(void* ctx, int part);
-void SetParallel(void (*run)(ParallelJob job, void* ctx, int parts), int threads);
+// (2.3 to 2.6 had SetParallel here, for the port's own Sega Model 2; since 2.7 FinalBurn Neo's Model 1 and Model 2
+// drivers start their own render threads: src/burn/devices/thready.h)
 // The texts Load's *error shows on the screen go through this (fe::T in the app: the interface's language).
 void SetTranslate(const char* (*tr)(const char* english));
 } // namespace burn

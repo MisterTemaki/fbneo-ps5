@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-# FBNeo PS5 2.3 tests: two tiny programs for Daytona USA's stand-in sets (no real ROM: make_fake_set.py --put puts
-# them in place of the game's), so that a test can follow the controls from the pad to the picture:
+# FBNeo PS5 2.3 tests (2.7: on FinalBurn Neo's own Model 2 driver): two tiny programs for Daytona USA's stand-in sets
+# (no real ROM: make_fake_set.py --put puts them in place of the game's), so that a test can follow the controls from
+# the pad to the picture:
 #
 #   - the Model 1 I/O board's Z80 (epr-14869c.25): over and over, reads the MSM6253's channels 0 (steering) and 1
 #     (accelerator) bit by bit and the 315-5338A's port 1 (IN0: coin, start...), and writes them into the dual port
@@ -18,7 +19,7 @@ import struct
 import sys
 
 
-# ---- i960 (the same encodings as tests/test_cpus.cpp's, which run on MAME's core too) ----------------------------
+# ---- i960 (2.3's encodings; 2.7: the same programs run on FinalBurn Neo's own Model 2 driver) --------------------
 def g(n):
     return 16 + n
 

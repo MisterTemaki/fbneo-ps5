@@ -26,7 +26,7 @@ PS5_HOST ?= ps5
 PS5_PORT ?= 9021
 GPU ?= 1
 APP_CORE_ARCHIVE = $(PS5_CORE_OUT)/libfbneo.a
-VERSION ?= 2.6
+VERSION ?= 2.7
 TITLE_ID ?= PPSA99924
 # where the app looks for its updates (Settings, SYSTEM, Updates): this repository's GitHub releases
 UPDATE_REPO ?= MisterTemaki/FBNeo-PS5
@@ -675,53 +675,7 @@ test-kinst-hdd: $(KINST_HDD_TEST)
 
 test: test-mips3 test-kinst-hdd
 
-# 2.3: Sega Model 2's i960KB and MB86234 cores (src/cpu/i960, src/cpu/mb86233) on their own, against MAME's own
-# i960.cpp and mb86233.cpp (tests/mame_ref, unmodified, on a stand-in emu.h): known answers and random programs that must
-# end the same on both (tests/test_cpus.cpp). The port's cores are built as the core is (with UBSan here too); MAME's
-# need C++20, and -fwrapv: their signed arithmetic overflows (muli, addi...), which the port's do on unsigned values.
-CPUS_PORT_SRC := $(ROOT)/src/cpu/i960/i960.cpp $(ROOT)/src/cpu/i960_intf.cpp $(ROOT)/src/cpu/mb86233/mb86233.cpp \
-	$(ROOT)/src/cpu/mb86233_intf.cpp
-CPUS_PORT_DEPS := $(ROOT)/src/cpu/i960/i960.h $(ROOT)/src/cpu/i960/i960_ops.inc $(ROOT)/src/cpu/i960_intf.h \
-	$(ROOT)/src/cpu/mb86233/mb86233.h $(ROOT)/src/cpu/mb86233/mb86233_ops.inc $(ROOT)/src/cpu/mb86233_intf.h
-CPUS_REF_SRC := tests/mame_ref/ref_i960.cpp tests/mame_ref/ref_mb86233.cpp
-CPUS_TEST := $(HOST_OUT)/test-cpus
-CPUS_TEST_FLAGS = -O1 -g1 $(HOST_CORE_SAN) -fsanitize=undefined -fno-sanitize-recover=undefined $(CORE_DEFS) $(CORE_INCS) \
-	-fno-strict-aliasing -fsigned-char
-$(HOST_OUT)/cpus/port/%.o: $(ROOT)/src/cpu/%.cpp $(CPUS_PORT_DEPS) | $(GEN_STAMP)
-	@mkdir -p $(dir $@)
-	$(HOST_CXX) $(CPUS_TEST_FLAGS) $(CORE_CXXFLAGS) -c -o $@ $<
-$(HOST_OUT)/cpus/ref/%.o: tests/mame_ref/%.cpp tests/mame_ref/emu.h tests/mame_ref/i960.cpp tests/mame_ref/i960.h \
-		tests/mame_ref/mb86233.cpp tests/mame_ref/mb86233.h
-	@mkdir -p $(dir $@)
-	$(HOST_CXX) -std=c++20 -O1 -g1 $(HOST_CORE_SAN) -fwrapv -fno-strict-aliasing -Itests/mame_ref -w -c -o $@ $<
-$(HOST_OUT)/cpus/test_cpus.o: tests/test_cpus.cpp $(CPUS_PORT_DEPS) tests/mame_ref/emu.h tests/mame_ref/i960.h \
-		tests/mame_ref/mb86233.h | $(GEN_STAMP)
-	@mkdir -p $(dir $@)
-	$(HOST_CXX) -std=gnu++20 $(CPUS_TEST_FLAGS) -Wno-write-strings -c -o $@ $<
-CPUS_TEST_OBJ := $(patsubst $(ROOT)/src/cpu/%.cpp,$(HOST_OUT)/cpus/port/%.o,$(CPUS_PORT_SRC)) \
-	$(patsubst tests/mame_ref/%.cpp,$(HOST_OUT)/cpus/ref/%.o,$(CPUS_REF_SRC)) $(HOST_OUT)/cpus/test_cpus.o
-$(CPUS_TEST): $(CPUS_TEST_OBJ)
-	$(HOST_CXX) $(HOST_CORE_SAN) -fsanitize=undefined -o $@ $^ -lm
-
-test-cpus: $(CPUS_TEST)
-	ASAN_OPTIONS=detect_leaks=1 $(CPUS_TEST)
-
-test: test-cpus
-
-# 2.3: Model 2's renderer on its own: MAME's rasterizer (model2_v.cpp, model2rd.ipp) and the port's poly manager on
-# synthetic polygons, drawn in one part, by bands, by bands on threads (tests/test_model2_video.cpp)
-M2VIDEO_TEST := $(HOST_OUT)/test-model2-video
-M2VIDEO_SRC := $(ROOT)/src/burn/drv/sega/model2_v.cpp $(ROOT)/src/burn/drv/sega/model2_vport.cpp $(ROOT)/src/burn/burn_parallel.cpp \
-	tests/test_model2_video.cpp
-$(M2VIDEO_TEST): $(M2VIDEO_SRC) $(MODEL2_HDRS) | $(GEN_STAMP)
-	@mkdir -p $(dir $@)
-	$(HOST_CXX) -O1 -g1 $(HOST_CORE_SAN) -fsanitize=undefined -fno-sanitize-recover=undefined $(CORE_CXXFLAGS) $(CORE_DEFS) \
-		$(CORE_INCS) -o $@ $(M2VIDEO_SRC) -lpthread
-
-test-model2-video: $(M2VIDEO_TEST)
-	ASAN_OPTIONS=detect_leaks=1 $(M2VIDEO_TEST)
-
-test: test-model2-video
+# (2.7: test-cpus and test-model2-video tested the port's own Sega Model 2, replaced by upstream FBNeo's)
 
 clean:
 	rm -rf build
@@ -729,7 +683,7 @@ clean:
 # the SMB backend against a real Samba (adds `smb-test`, run before the other tests; skipped without smbd)
 include tests/smb/smb.mk
 
-.PHONY: ps5 core-ps5 core-host host headless dat test test-nfs test-nfs-server test-tabs test-crt-pool test-pacing test-7z test-mips3 test-kinst-hdd test-cpus test-model2-video send app dist clean
+.PHONY: ps5 core-ps5 core-host host headless dat test test-nfs test-nfs-server test-tabs test-crt-pool test-pacing test-7z test-mips3 test-kinst-hdd send app dist clean
 .SECONDARY:
 
 .PHONY: test-netplay
@@ -745,7 +699,7 @@ test-netplay-frontend: build/host/fbneo-ps5-host build/host/fbneo_headless
 
 # Safety regressions: allocation failures, concurrent file growth and malformed update/configuration data.
 AUDIT_TEST_FLAGS := -std=c++17 -O1 -g $(HOST_SAN) -fno-omit-frame-pointer $(PORT_WARN) $(INCS)
-$(HOST_OUT)/test-pool-failures: tests/test_pool_failures.cpp frontend/fe_pool.h coreorbis/orbis-shims/ProsperoCrt.cpp coreorbis/orbis-shims/ProsperoThread.h
+$(HOST_OUT)/test-pool-failures: tests/test_pool_failures.cpp coreorbis/orbis-shims/ProsperoCrt.cpp coreorbis/orbis-shims/ProsperoThread.h
 	@mkdir -p $(@D)
 	$(HOST_CXX) $(AUDIT_TEST_FLAGS) $< -Wl,--wrap=_Znwm -lpthread -o $@
 $(HOST_OUT)/test-update-safety: tests/test_update_safety.cpp coreorbis/orbis-shims/ProsperoInstall.cpp coreorbis/orbis-shims/ProsperoUpdate.cpp
@@ -762,7 +716,6 @@ $(HOST_OUT)/test-image-resize: tests/test_image_resize.cpp frontend/third_party/
 	$(HOST_CXX) -std=c++17 -O1 -g -mavx2 $(HOST_SAN) -fno-sanitize-recover=undefined $< -o $@
 .PHONY: test-audit
 test-audit: $(HOST_OUT)/test-pool-failures $(HOST_OUT)/test-update-safety $(HOST_OUT)/test-config-io $(HOST_OUT)/test-audio-push $(HOST_OUT)/test-image-resize
-	@set -e; for n in 1 2 3 4 5 6 7 8; do ASAN_OPTIONS=detect_leaks=1 timeout 10 $(HOST_OUT)/test-pool-failures $$n; done
 	@set -e; for n in 2 3 4 5 6 7 8 9; do ASAN_OPTIONS=detect_leaks=0 timeout 10 $(HOST_OUT)/test-pool-failures $$n --crt; done
 	ASAN_OPTIONS=detect_leaks=1 $(HOST_OUT)/test-update-safety
 	ASAN_OPTIONS=detect_leaks=1 $(HOST_OUT)/test-update-safety --growth

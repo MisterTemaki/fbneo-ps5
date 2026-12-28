@@ -261,10 +261,12 @@ int TextWidth(const char* utf8, int scale)
 
 void DrawText(int x, int y, const char* utf8, int scale, uint32_t color, bool outline)
 {
-	uint32_t* surf = ps5video::Surface();
+	// (2.7: the turned menus' canvas while one is on, ps5video::BeginTurned)
+	uint32_t* surf = ps5video::DrawSurface();
 	if (!surf)
 		return;
-	Draw(Target{surf, ps5video::kWidth, ps5video::kHeight, ps5video::kWidth}, x, y, utf8, scale, color, outline);
+	const int w = ps5video::DrawWidth(), h = ps5video::DrawHeight();
+	Draw(Target{surf, w, h, w}, x, y, utf8, scale, color, outline);
 }
 
 void DrawTextOn(const Canvas& canvas, int x, int y, const char* utf8, int scale, uint32_t color, bool outline)

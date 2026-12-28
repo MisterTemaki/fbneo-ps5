@@ -28,9 +28,13 @@
 #define MIPS3_IDLE_SKIP 1
 #endif
 
-// what mips3_intf.cpp and the core take from the rest of FBNeo
+// what mips3_intf.cpp and the core take from the rest of FBNeo (2.7, upstream since: its RAM through BurnMalloc, the
+// cheat engine's physical view)
 INT32(__cdecl* BurnAcb)(struct BurnArea* pba) = NULL;
 void CpuCheatRegister(INT32, cpu_core_config*) {}
+void CpuCheatSetPhysical(INT32, UINT8 (*)(UINT32), void (*)(UINT32, UINT8)) {}
+UINT8* _BurnMalloc(INT32 size, char*, INT32) { return static_cast<UINT8*>(calloc(size_t(size), 1)); }
+void _BurnFree(void* ptr) { free(ptr); }
 
 namespace
 {

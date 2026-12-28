@@ -16,6 +16,9 @@ struct Settings
 	// 2.5 (fbneo-ps5#7): TATE mode, for a screen turned on its side (emu::kTate: off; the vertical games or every game,
 	// the screen turned right or left; burn::SetTate)
 	int tate = 0;
+	// 2.7 (fbneo-ps5#10): the menus over a game TATE mode turns are turned with its picture (Triangle in the pause menu
+	// switches; false: upright, as before 2.7)
+	bool menu_tate = true;
 	// 2.6 (fbneo-ps5#8): art around the picture (fe_border.h): 0 Off, 1 Auto (the game's own, else a default), 2 Default
 	// frame; and whether Auto downloads the game's border from The Bezel Project (border_download=0 turns it off)
 	int border = 0;

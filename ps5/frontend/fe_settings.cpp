@@ -122,6 +122,8 @@ void Settings::Load()
 			aspect = Clamp(n, 0, 2);
 		else if (key == "tate")
 			tate = Clamp(n, 0, 4);
+		else if (key == "menu_tate")
+			menu_tate = n != 0;
 		else if (key == "border")
 			border = Clamp(n, 0, 2);
 		else if (key == "border_download")
@@ -201,6 +203,7 @@ void Settings::Save() const
 	fprintf(f, "shader=%d\n", shader);
 	fprintf(f, "aspect=%d\n", aspect);
 	fprintf(f, "tate=%d\n", tate);
+	fprintf(f, "menu_tate=%d\n", menu_tate ? 1 : 0);
 	fprintf(f, "border=%d\n", border);
 	fprintf(f, "border_download=%d\n", border_download ? 1 : 0);
 	fprintf(f, "smooth=%d\n", smooth ? 1 : 0);

@@ -31,9 +31,22 @@ inline uint32_t Rgb(uint8_t r, uint8_t g, uint8_t b)
 	return 0xff000000u | (uint32_t(b) << 16) | (uint32_t(g) << 8) | r;
 }
 
-// Fills / darkens part of the surface (clipped).
+// Fills / darkens part of the surface (clipped); while a turned canvas is on (BeginTurned), part of the canvas.
 void FillRect(int x, int y, int w, int h, uint32_t color);
 void DarkenRect(int x, int y, int w, int h); // halves every channel
+
+// 2.7 (fbneo-ps5#10): the menus over a game that TATE mode turns are drawn upright on a portrait canvas (kHeight wide,
+// kWidth tall), then turned onto the surface as the picture is. BeginTurned(turns): quarter turns counter-clockwise, 1
+// or 3 (as burn::TateTurnsNow); the canvas is cleared (transparent) and FillRect, DarkenRect and fe_text's DrawText draw
+// on it from then on; turns 0 drops it (drawing goes to the surface again). EndTurned: the canvas laid over the surface,
+// turned (its transparent pixels leave the surface as it is), and drawing goes to the surface again. The drawing thread.
+void BeginTurned(int turns);
+void EndTurned();
+bool Turned();
+// Where FillRect, DarkenRect and DrawText draw: the canvas while one is on, else the surface (pitch DrawWidth()).
+uint32_t* DrawSurface();
+int DrawWidth();
+int DrawHeight();
 
 // The game picture: the core's frame converted to 0xAARRGGBB (w x h, pitch w), scaled into the surface.
 enum class Scale : int

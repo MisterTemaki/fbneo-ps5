@@ -26,6 +26,7 @@
 
 static CheatInfo* pCurrentCheat = NULL;
 static CheatInfo* pPreviousCheat = NULL;
+static INT32 nIncludeDepth = 0, nIncludeTotal = 0;	// FBNeo PS5: the .ini files' includes (ConfigParseFile)
 
 static bool SkipComma(TCHAR** s)
 {
@@ -119,6 +120,7 @@ static void CheatLinkNewNode(TCHAR *szDerp)
 	pCurrentCheat->bWatchMode = 0;							// Set default option (off)
 
 	_tcsncpy (pCurrentCheat->szCheatName, szDerp, QUOTE_MAX);
+	pCurrentCheat->szCheatName[CHEAT_MAX_NAME - 1] = 0;	// FBNeo PS5: a name as long as the buffer is cut, not left open
 }
 
 static INT32 ConfigParseFile(TCHAR* pszFilename)
@@ -187,6 +189,15 @@ static INT32 ConfigParseFile(TCHAR* pszFilename)
 			TCHAR* szQuote = NULL;
 			QuoteRead(&szQuote, NULL, s);
 
+			// FBNeo PS5: files that include each other stop at 8 levels and 16 includes in all (ConfigCheatLoad counts
+			// them), and a name too long for the path is skipped
+			if (nIncludeDepth >= 8 || nIncludeTotal >= 16 || _tcslen(szAppCheatsPath) + _tcslen(szQuote) + 5 > MAX_PATH - 1) {
+				CheatError(pszFilename, nLine, NULL, _T("included file nested too deep, too many, or its name too long"), szLine);
+				continue;
+			}
+			nIncludeDepth++;
+			nIncludeTotal++;
+
 			_stprintf(szFilename, _T("%s%s.dat"), szAppCheatsPath, szQuote);
 
 			if (ConfigParseFile(szFilename)) {
@@ -196,6 +207,7 @@ static INT32 ConfigParseFile(TCHAR* pszFilename)
 				}
 			}
 
+			nIncludeDepth--;
 			continue;
 		}
 
@@ -281,7 +293,7 @@ static INT32 ConfigParseFile(TCHAR* pszFilename)
 			}
 
 			// Link a new Option structure to the cheat
-			if (n < CHEAT_MAX_OPTIONS) {
+			if (n >= 0 && n < CHEAT_MAX_OPTIONS) {	// FBNeo PS5: (a negative number too is no option)
 				s = t;
 
 				// Read option name
@@ -326,6 +338,11 @@ static INT32 ConfigParseFile(TCHAR* pszFilename)
 							nCPU = _tcstol(s, &t, 0);		// CPU number
 							if (t == s) {
 								CheatError(pszFilename, nLine, pCurrentCheat, _T("CPU number omitted"), szLine);
+								bOK = false;
+								break;
+							}
+							if (nCPU < 0 || nCPU >= 8) {	// FBNeo PS5: the cheat engine's CPUs (CHEAT_MAXCPU in cheat.cpp)
+								CheatError(pszFilename, nLine, pCurrentCheat, _T("CPU number out of range"), szLine);
 								bOK = false;
 								break;
 							}
@@ -550,7 +567,7 @@ static INT32 ConfigParseMAMEFile_internal(FILE *fz, const TCHAR *pszFileHeading,
 	INT32 cpu = (flags >> 24) & 0x1f; \
 	if ((flags & 0xf0000000) == 0x80000000) cpu = (flags >> 26) & 3; \
 	if (cpu > 3) cpu = 0; \
-	for (INT32 i = 0; i < k+1; i++) {	\
+	for (INT32 i = 0; i < k+1 && nCurrentAddress < CHEAT_MAX_ADDRESS; i++) {	/* FBNeo PS5: (the list's end) */ \
 		pCurrentCheat->pOption[n]->AddressInfo[nCurrentAddress].nCPU = cpu;	\
 		if ((flags & 0xf0000000) == 0x80000000) { \
 			pCurrentCheat->pOption[n]->AddressInfo[nCurrentAddress].bRelAddress = 1; \
@@ -581,8 +598,9 @@ static INT32 ConfigParseMAMEFile_internal(FILE *fz, const TCHAR *pszFileHeading,
 	_tcsncpy (pCurrentCheat->pOption[n]->szOptionName, a, CHEAT_MAX_NAME);	\
 
 #define tmpcpy(a)	\
-	_tcsncpy (tmp, szLine + c0[a] + 1, c0[a+1] - (c0[a]+1));	\
-	tmp[c0[a+1] - (c0[a]+1)] = '\0';				\
+	{ INT32 nCopy = c0[a+1] - (c0[a]+1); if (nCopy < 0) nCopy = 0; if (nCopy > 255) nCopy = 255;	/* FBNeo PS5 */ \
+	_tcsncpy (tmp, szLine + c0[a] + 1, nCopy);	\
+	tmp[nCopy] = '\0'; }				\
 
 	TCHAR tmp[256];
 	TCHAR tmp2[256];
@@ -642,9 +660,11 @@ static INT32 ConfigParseMAMEFile_internal(FILE *fz, const TCHAR *pszFileHeading,
 		nFound = 1;
 
 		INT32 c0[16], c1 = 0;					// find colons / break
-		for (INT32 i = 0; i < nLen; i++)
+		for (INT32 i = 0; i < nLen && c1 < 16; i++)	// FBNeo PS5: 16 at most
 			if (szLine[i] == ':' || szLine[i] == '\r' || szLine[i] == '\n')
 				c0[c1++] = i;
+		if (c1 < 16 && (nLen == 0 || szLine[nLen - 1] != '\n')) c0[c1++] = nLen;	// FBNeo PS5: (the file's last line, no newline)
+		if (c1 < 7) continue;					// FBNeo PS5: a line without its six fields (and its end)
 
 		tmpcpy(1);						// control flags
 #if defined(BUILD_WIN32)
@@ -687,6 +707,7 @@ static INT32 ConfigParseMAMEFile_internal(FILE *fz, const TCHAR *pszFileHeading,
 		}
 
 		if ( flags & 0x00008000 || (flags & 0x00010000 && !menu)) { // Linked cheat "(2/2) etc.."
+			if (pCurrentCheat == NULL || pCurrentCheat->pOption[n] == NULL) continue;	// FBNeo PS5: (no cheat to link to)
 			if (nCurrentAddress < CHEAT_MAX_ADDRESS) {
 				if (HW_GGENIE) {
 					AddressInfoGameGenie();
@@ -758,7 +779,7 @@ static INT32 ConfigParseMAMEFile_internal(FILE *fz, const TCHAR *pszFileHeading,
 
 					//bprintf(0, _T("adding .. %X. options\n"), nTotal);
 					if (nTotal > 0xff) continue; // bad entry (roughrac has this)
-					for (nValue = nStartValue; nValue < nTotal; nValue++) {
+					for (nValue = nStartValue; nValue < nTotal && n < CHEAT_MAX_OPTIONS - 1; nValue++) {	// FBNeo PS5: (the options' end)
 #if defined(UNICODE)
 						swprintf(tmp2, L"# %d.", nValue + nPlus1);
 #else
@@ -790,6 +811,7 @@ static INT32 ConfigParseMAMEFile_internal(FILE *fz, const TCHAR *pszFileHeading,
 		}
 
 		if ( flags & 0x00010000 && menu) {
+			if (pCurrentCheat == NULL || n >= CHEAT_MAX_OPTIONS - 1) continue;	// FBNeo PS5: (the options' end)
 			n++;
 			nCurrentAddress = 0;
 
@@ -944,8 +966,9 @@ static INT32 ConfigParseVCT(TCHAR* pszFilename)
 	_tcsncpy (pCurrentCheat->pOption[n]->szOptionName, a, CHEAT_MAX_NAME);	\
 
 #define tmpcpy(a)	\
-	_tcsncpy (tmp, szLine + c0[a] + 1, c0[a+1] - (c0[a]+1));	\
-	tmp[c0[a+1] - (c0[a]+1)] = '\0';				\
+	{ INT32 nCopy = c0[a+1] - (c0[a]+1); if (nCopy < 0) nCopy = 0; if (nCopy > 255) nCopy = 255;	/* FBNeo PS5 */ \
+	_tcsncpy (tmp, szLine + c0[a] + 1, nCopy);	\
+	tmp[nCopy] = '\0'; }				\
 
 	TCHAR tmp[256];
 	TCHAR szLine[1024];
@@ -2160,6 +2183,7 @@ INT32 ConfigCheatLoad()
 
 	pCurrentCheat = NULL;
 	pPreviousCheat = NULL;
+	nIncludeDepth = nIncludeTotal = 0;
 
 	if (HW_NES) { // only for NES/FC!
 		_stprintf(szFilename, _T("%s%s.vct"), szAppCheatsPath, szDrvName);
@@ -2177,9 +2201,24 @@ INT32 ConfigCheatLoad()
 	_stprintf(szFilename, _T("%s%s.ini"), szAppCheatsPath, szDrvName);
 	ConfigParseFile(szFilename);
 
+#ifndef BUILD_PS5
 	// nebula-format .dat file
 	_stprintf(szFilename, _T("%s%s.dat"), szAppCheatsPath, szDrvName);
 	ConfigParseNebulaFile(szFilename);
+#endif
+
+	// FBNeo PS5: a cheat with options but no option 0 gets one, "Disabled" (CheatEnable turns a cheat off through its
+	// option 0, and reads it), and a default the cheat has no option for is 0
+	for (CheatInfo* pCheat = pCheatInfo; pCheat; pCheat = pCheat->pNext) {
+		INT32 nOptions = 0;
+		for (INT32 i = 0; i < CHEAT_MAX_OPTIONS; i++) nOptions += pCheat->pOption[i] != NULL;
+		if (nOptions && pCheat->pOption[0] == NULL && (pCheat->pOption[0] = (CheatOption*)calloc(1, sizeof(CheatOption))) != NULL) {
+			_tcscpy(pCheat->pOption[0]->szOptionName, _T("Disabled"));
+		}
+		if (pCheat->nDefault < 0 || pCheat->nDefault >= CHEAT_MAX_OPTIONS || pCheat->pOption[pCheat->nDefault] == NULL) {
+			pCheat->nDefault = 0;
+		}
+	}
 
 	if (pCheatInfo) {
 		INT32 nCurrentCheat = 0;

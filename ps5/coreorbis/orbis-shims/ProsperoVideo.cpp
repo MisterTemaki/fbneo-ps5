@@ -29,6 +29,7 @@
 #include <cerrno>
 #include <cstdlib>
 #include <exception>
+#include <new>
 #include <cmath>
 #include <cstring>
 #include <ctime>
@@ -117,6 +118,10 @@ struct State
 	int flips_in_flight = 0;
 	std::vector<uint32_t> gpu_frame; // retained for recovery after a GPU submission failure
 	int gpu_w = 0, gpu_h = 0;
+	// 2.7 (fbneo-ps5#10): the portrait canvas of the turned menus (kHeight x kWidth, kept once made), and its turns while
+	// it is on (0: off)
+	std::vector<uint32_t> turned;
+	int turns = 0;
 };
 State g;
 
@@ -510,23 +515,109 @@ void Present(int x, int y, int w, int h, bool wait_vsync)
 		WaitOneFlip();
 }
 
+uint32_t* DrawSurface()
+{
+	return g.turns ? g.turned.data() : g.surface;
+}
+
+int DrawWidth()
+{
+	return g.turns ? kHeight : kWidth;
+}
+
+int DrawHeight()
+{
+	return g.turns ? kWidth : kHeight;
+}
+
+bool Turned()
+{
+	return g.turns != 0;
+}
+
+void BeginTurned(int turns)
+{
+	turns &= 3;
+	if (turns != 1 && turns != 3)
+	{
+		g.turns = 0;
+		return;
+	}
+	if (g.turned.size() != size_t(kWidth) * kHeight)
+	{
+		try
+		{
+			g.turned.assign(size_t(kWidth) * kHeight, 0);
+		}
+		catch (const std::bad_alloc&)
+		{
+			g.turned.clear();
+			g.turns = 0; // no memory for the canvas: the menus are drawn upright, as before 2.7
+			return;
+		}
+	}
+	else
+		std::fill(g.turned.begin(), g.turned.end(), 0u);
+	g.turns = turns;
+}
+
+void EndTurned()
+{
+	const int turns = g.turns;
+	g.turns = 0;
+	if (!turns || !g.surface)
+		return;
+	// the canvas (cw x ch, upright) turned a quarter counter-clockwise (turns 1): its top edge on the left, so the
+	// surface's pixel (x, y) is the canvas's (cw - 1 - y, x); clockwise (turns 3): (y, ch - 1 - x). The canvas is
+	// premultiplied (the panels opaque, the text blended onto them or onto clear pixels), so "over" is c + d * (1 - a).
+	const int cw = kHeight, ch = kWidth;
+	const uint32_t* src = g.turned.data();
+	for (int y = 0; y < kHeight; y++)
+	{
+		uint32_t* d = g.surface + size_t(y) * kWidth;
+		for (int x = 0; x < kWidth; x++)
+		{
+			const int sx = turns == 1 ? cw - 1 - y : y;
+			const int sy = turns == 1 ? x : ch - 1 - x;
+			const uint32_t c = src[size_t(sy) * cw + sx];
+			const uint32_t a = c >> 24;
+			if (a == 0)
+				continue;
+			if (a == 255)
+			{
+				d[x] = c;
+				continue;
+			}
+			const uint32_t ia = 255 - a, o = d[x];
+			const uint32_t rb = (c & 0xff00ffu) + ((((o & 0xff00ffu) * ia + 0x800080u) >> 8) & 0xff00ffu);
+			const uint32_t gg = (c & 0x00ff00u) + ((((o & 0x00ff00u) * ia + 0x008000u) >> 8) & 0x00ff00u);
+			const uint32_t aa = a + (((o >> 24) * ia + 127) / 255);
+			d[x] = (std::min(aa, 255u) << 24) | (rb & 0xff00ffu) | (gg & 0x00ff00u);
+		}
+	}
+}
+
 void FillRect(int x, int y, int w, int h, uint32_t color)
 {
 	R r{x, y, w, h};
-	if (!g.surface || !Intersect(r, R{0, 0, kWidth, kHeight}))
+	uint32_t* const surf = DrawSurface();
+	const int sw = DrawWidth(), sh = DrawHeight();
+	if (!surf || !Intersect(r, R{0, 0, sw, sh}))
 		return;
 	for (int j = r.y; j < r.y + r.h; j++)
-		std::fill(g.surface + size_t(j) * kWidth + r.x, g.surface + size_t(j) * kWidth + r.x + r.w, color);
+		std::fill(surf + size_t(j) * sw + r.x, surf + size_t(j) * sw + r.x + r.w, color);
 }
 
 void DarkenRect(int x, int y, int w, int h)
 {
 	R r{x, y, w, h};
-	if (!g.surface || !Intersect(r, R{0, 0, kWidth, kHeight}))
+	uint32_t* const surf = DrawSurface();
+	const int sw = DrawWidth(), sh = DrawHeight();
+	if (!surf || !Intersect(r, R{0, 0, sw, sh}))
 		return;
 	for (int j = r.y; j < r.y + r.h; j++)
 	{
-		uint32_t* p = g.surface + size_t(j) * kWidth + r.x;
+		uint32_t* p = surf + size_t(j) * sw + r.x;
 		for (int i = 0; i < r.w; i++)
 		{
 			const uint32_t alpha = ps5gpufront::Active() ? 255u - ((255u - (p[i] >> 24)) >> 1) : 255u;

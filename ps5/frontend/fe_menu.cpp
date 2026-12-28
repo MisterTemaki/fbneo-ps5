@@ -40,8 +40,21 @@ namespace fe
 namespace
 {
 using ps5video::Rgb;
-constexpr int W = ps5video::kWidth;
-constexpr int H = ps5video::kHeight;
+// The size the menus are laid out in: the screen's, or (2.7, fbneo-ps5#10) the portrait canvas's while the menus over a
+// game turn with its TATE picture (ps5video::BeginTurned)
+int W()
+{
+	return ps5video::DrawWidth();
+}
+int H()
+{
+	return ps5video::DrawHeight();
+}
+// the option boxes' width: 1180, or what a portrait canvas leaves
+int BoxWidth()
+{
+	return std::min(1180, W() - 40);
+}
 
 const uint32_t kBg = Rgb(14, 14, 28);
 const uint32_t kPanel = Rgb(26, 24, 48);
@@ -74,6 +87,7 @@ struct Nav
 {
 	bool up = false, down = false, left = false, right = false;
 	bool ok = false, back = false, options = false, menu = false;
+	bool triangle = false; // 2.7 (fbneo-ps5#10): the pause menu's menus turned / upright
 };
 
 class NavReader
@@ -99,6 +113,7 @@ public:
 		n.ok = down & SCE_PAD_BUTTON_CROSS;
 		n.back = down & SCE_PAD_BUTTON_CIRCLE;
 		n.options = down & SCE_PAD_BUTTON_OPTIONS;
+		n.triangle = down & SCE_PAD_BUTTON_TRIANGLE;
 		const uint32_t combo = SCE_PAD_BUTTON_L3 | SCE_PAD_BUTTON_R3;
 		n.menu = (cur & combo) == combo && (down & combo);
 		return n;
@@ -125,26 +140,29 @@ private:
 
 void Present()
 {
+	// 2.7 (fbneo-ps5#10): the menu drawn on the portrait canvas (Background) is turned onto the screen first
+	if (ps5video::Turned())
+		ps5video::EndTurned();
 	emu::NetplayPoll();
 	ps5video::Present(0, 0, 0, 0, true);
 }
 
 void Header(const char* subtitle)
 {
-	ps5video::FillRect(0, 0, W, H, kBg);
-	ps5video::FillRect(0, 0, W, 150, kPanel);
-	ps5video::FillRect(0, 150, W, 4, kAccent);
+	ps5video::FillRect(0, 0, W(), H(), kBg);
+	ps5video::FillRect(0, 0, W(), 150, kPanel);
+	ps5video::FillRect(0, 150, W(), 4, kAccent);
 	DrawText(80, 34, "FBNeo PS5", 6, kAccent);
 	const char* ver = "FBNeo " FBNEO_CORE_VERSION " - PS5 " FBNEO_PS5_VERSION;
-	DrawText(W - 80 - TextWidth(ver, 2), 40, ver, 2, kDim);
+	DrawText(W() - 80 - TextWidth(ver, 2), 40, ver, 2, kDim);
 	if (subtitle && *subtitle)
-		DrawText(84, 104, FitText(T(subtitle), 3, W - 168).c_str(), 3, kDim);
+		DrawText(84, 104, FitText(T(subtitle), 3, W() - 168).c_str(), 3, kDim);
 }
 
 void Footer(const std::string& help)
 {
-	ps5video::FillRect(0, H - 80, W, 80, kPanel);
-	DrawText(80, H - 60, help.c_str(), 3, kDim);
+	ps5video::FillRect(0, H() - 80, W(), 80, kPanel);
+	DrawText(80, H() - 60, help.c_str(), 3, kDim);
 }
 
 // A box of label/value rows (pause menu, settings); a row with header=true is a section title.
@@ -157,6 +175,7 @@ struct Row
 	bool action = false; // a value shown without "< >": Cross opens something, Left / Right change nothing
 	uint32_t value_color = 0; // the value's colour (0: the usual)
 	bool note = false; // with header: a line of text under a section's title (already translated), not a title
+	bool raw = false; // 2.7: the label and the value shown as they are, not translated (a cheat file's texts)
 };
 
 // Returns the box's bottom edge.
@@ -164,11 +183,12 @@ int DrawOptionBox(const std::string& title, const std::vector<Row>& rows, int se
 {
 	const int scale = 3;
 	const int row_h = 46;
-	const int visible = std::min(int(rows.size()), max_rows);
-	const int bw = 1180;
+	// (2.7: a portrait canvas, fbneo-ps5#10, has room for more rows: as many more as it is taller)
+	const int visible = std::min(int(rows.size()), max_rows * H() / ps5video::kHeight);
+	const int bw = BoxWidth();
 	const int bh = 120 + visible * row_h + 30;
-	const int bx = (W - bw) / 2;
-	const int by = std::max(20, (H - bh) / 2);
+	const int bx = (W() - bw) / 2;
+	const int by = std::max(20, (H() - bh) / 2);
 	int top = 0;
 	if (int(rows.size()) > visible)
 		top = std::max(0, std::min(int(rows.size()) - visible, sel - visible / 2));
@@ -195,12 +215,15 @@ int DrawOptionBox(const std::string& title, const std::vector<Row>& rows, int se
 		if (top + i == sel)
 			ps5video::FillRect(bx + 16, y - 6, bw - 32, row_h, kSel);
 		const uint32_t col = row.enabled ? kText : kDim;
-		const std::string tv = T(row.value.c_str());
+		// (2.7: a cheat file's option, as long as the file has it, gets half the row at most)
+		const std::string tv = row.raw ? FitText(row.value, scale, (bw - 80) / 2) : std::string(T(row.value.c_str()));
 		const std::string v = row.value.empty() ? "" : (top + i == sel && !row.action ? "< " + tv + " >" : tv);
-		// a translated label is fitted to the room the value leaves (an English one is drawn as it is)
-		const char* tl = T(row.label.c_str());
+		// a translated label is fitted to the room the value leaves (an English one is drawn as it is, but on the narrower
+		// portrait canvas of 2.7's turned menus, and a cheat file's)
+		const char* tl = row.raw ? row.label.c_str() : T(row.label.c_str());
 		const int room = bw - 80 - (v.empty() ? 0 : TextWidth(v.c_str(), scale) + 30);
-		DrawText(bx + 40, y, tl == row.label.c_str() ? tl : FitText(tl, scale, room).c_str(), scale, col);
+		DrawText(bx + 40, y, tl == row.label.c_str() && bw >= 1180 && !row.raw ? tl : FitText(tl, scale, room).c_str(), scale,
+			col);
 		if (!v.empty())
 		{
 			const uint32_t vcol = top + i == sel ? kText : row.value_color ? row.value_color : kAccent;
@@ -617,15 +640,25 @@ std::vector<Row> SettingRows()
 	return rows;
 }
 
+// 2.7 (fbneo-ps5#10): the menus over a game turn with its picture when TATE mode turns it (unless Triangle in the
+// pause menu made them upright: menu_tate)
+int MenuTurns()
+{
+	return Config().menu_tate ? emu::TateTurns() : 0;
+}
+
 void Background(bool over_game)
 {
+	ps5video::BeginTurned(0); // (a canvas a screen left without Present is dropped: the background goes on the screen)
 	if (over_game)
 	{
 		// the paused game, darkened, under the box
-		ps5video::FillRect(0, 0, W, H, Rgb(0, 0, 0));
+		ps5video::FillRect(0, 0, W(), H(), Rgb(0, 0, 0));
 		emu::RedrawLastFrame();
-		ps5video::DarkenRect(0, 0, W, H);
-		ps5video::DarkenRect(0, 0, W, H);
+		ps5video::DarkenRect(0, 0, W(), H());
+		ps5video::DarkenRect(0, 0, W(), H());
+		// the box and its texts upright on the portrait canvas, turned onto the screen by Present
+		ps5video::BeginTurned(MenuTurns());
 	}
 	else
 		Header("Settings");
@@ -693,6 +726,18 @@ std::vector<std::string> WrapText(const std::string& text, int scale, int max_px
 	}
 	return out;
 }
+
+// A note under the settings box: two lines at the bottom of the screen (2.7, fbneo-ps5#10: four on the narrower portrait
+// canvas of the turned menus, which has the room below the box)
+void BottomNote(const std::string& text, uint32_t color)
+{
+	const int max_lines = W() < ps5video::kWidth ? 4 : 2;
+	const std::vector<std::string> lines = WrapText(text, 2, W() - 160, max_lines);
+	const int top = H() - 148 - (max_lines - 2) * 30;
+	ps5video::FillRect(0, top, W(), 68 + (max_lines - 2) * 30, kBg); // over the box's bottom edge, which two lines would cross
+	for (size_t i = 0; i < lines.size(); i++)
+		DrawText(80, top + 6 + int(i) * 30, lines[i].c_str(), 2, color);
+}
 } // namespace
 
 void SettingsScreen(bool over_game)
@@ -710,33 +755,30 @@ void SettingsScreen(bool over_game)
 		{
 			// two lines (2.2, Snes9x PS5 2.10's: the folder-place reasons are about 1950 px at this size; the advice at
 			// their end was cut off on one line)
-			const std::vector<std::string> lines = WrapText(UpdateErrorText(g_upd.st.error), 2, W - 160, 2);
-			ps5video::FillRect(0, H - 148, W, 68, kBg); // over the box's bottom edge, which the two lines would cross
-			for (size_t i = 0; i < lines.size(); i++)
-				DrawText(80, H - 142 + int(i) * 30, lines[i].c_str(), 2, kAccent);
+			BottomNote(UpdateErrorText(g_upd.st.error), kAccent);
 		}
 		else if (sel == S_UPDATES && !g_upd.helper)
-			DrawText(80, H - 130, T("Updates are downloaded by the helper: send the payload, then open Settings again."), 2, kDim);
+		{
+			const char* note = T("Updates are downloaded by the helper: send the payload, then open Settings again.");
+			if (W() < ps5video::kWidth)
+				BottomNote(note, kDim); // (2.7: the turned menus' narrower canvas)
+			else
+				DrawText(80, H() - 130, note, 2, kDim);
+		}
 		else if (sel == S_BORDER || sel == S_BORDERS_ALL)
 		{
 			// 2.6: where the borders come from (two lines at most, as the TATE note below)
-			const std::vector<std::string> lines = WrapText(T(sel == S_BORDER
+			BottomNote(T(sel == S_BORDER
 				? "Auto: the game's own border in /data/fbneo/borders, else The Bezel Project's, downloaded the first time you "
 				  "play it; until then, or for a game it has none for, the default frame. Off while TATE mode turns the picture."
 				: "The Bezel Project's borders for every game in the library, downloaded by the helper in the background."),
-				2, W - 160, 2);
-			ps5video::FillRect(0, H - 148, W, 68, kBg);
-			for (size_t i = 0; i < lines.size(); i++)
-				DrawText(80, H - 142 + int(i) * 30, lines[i].c_str(), 2, kDim);
+				kDim);
 		}
 		else if (sel == S_TATE)
 		{
-			// 2.5: what the choices mean (two lines at most, as the update's reason above)
-			const std::vector<std::string> lines = WrapText(T("For a TV or monitor turned on its side: right is clockwise (its "
-				"top edge on the right). The menus stay as they are."), 2, W - 160, 2);
-			ps5video::FillRect(0, H - 148, W, 68, kBg);
-			for (size_t i = 0; i < lines.size(); i++)
-				DrawText(80, H - 142 + int(i) * 30, lines[i].c_str(), 2, kDim);
+			// 2.5: what the choices mean (two lines at most, as the update's reason above); 2.7 (fbneo-ps5#10): the menus
+			BottomNote(T("For a TV or monitor turned on its side: right is clockwise (its top edge on the right). Over a "
+				"game the menus turn with the picture (Triangle in the pause menu keeps them upright)."), kDim);
 		}
 		if (!over_game)
 			Footer(std::string(icon::Cross) + " " + T("Change") + "     " + icon::DpadLeftRight + " " + T("Adjust") + "     " + icon::Circle + " " + T("Back"));
@@ -934,7 +976,7 @@ bool ChoosePlayersScreen(bool over_game)
 		const int bottom = DrawOptionBox("Choose players", rows, 0, over_game);
 		const std::string help = Fmt(T("Controller 1:  %s Done     %s Start again     %s Cancel"), icon::Options, icon::Square,
 			icon::Circle);
-		DrawText((W - TextWidth(help.c_str(), 3)) / 2, std::min(H - 60, bottom + 20), help.c_str(), 3, kText);
+		DrawText((W() - TextWidth(help.c_str(), 3)) / 2, std::min(H() - 60, bottom + 20), help.c_str(), 3, kText);
 		Present();
 	}
 	// each connected controller: the player its user joined as, or none; the others: the players left over, in order
@@ -1113,9 +1155,9 @@ void BiosScreen(bool over_game)
 		else
 			detail = T("The list is from the last time the game list was read (the shelf reads it each time it opens).");
 		int y = bottom + 14;
-		for (const std::string& line : Wrap(detail, 2, W - 200))
+		for (const std::string& line : Wrap(detail, 2, W() - 200))
 		{
-			if (y > H - (over_game ? 40 : 110))
+			if (y > H() - (over_game ? 40 : 110))
 				break;
 			DrawText(100, y, line.c_str(), 2, kText);
 			y += 34;
@@ -1129,6 +1171,73 @@ void BiosScreen(bool over_game)
 		if (n.down)
 			sel = Step(sel, 1, rows);
 		if (n.back || n.options || n.menu || (n.ok && sel == int(rows.size()) - 1))
+			return;
+	}
+}
+// 2.7 (fbneo-ps5#11): the game's cheats, from FBNeo's cheat files in /data/fbneo/cheats (<set>.ini or its parent's,
+// cheat.dat, MAME's <set>.xml): Left / Right (or Cross) change one, kept per game; a cheat with no options is a heading.
+void CheatsScreen()
+{
+	NavReader nav;
+	int sel = -1;
+	for (;;)
+	{
+		const std::vector<burn::Cheat> cheats = emu::Cheats();
+		std::vector<Row> rows;
+		for (const burn::Cheat& c : cheats)
+		{
+			Row r{c.name, c.options.empty() ? "" : c.options[size_t(c.current)]};
+			r.raw = true;
+			if (c.options.empty())
+			{
+				r.header = true;
+				r.note = true; // a heading: the file's text as it is
+			}
+			rows.push_back(r);
+		}
+		const bool blocked = emu::CheatsBlocked();
+		if (cheats.empty())
+		{
+			Row r{T(blocked ? "This game's cheat files were not read." : "No cheats found for this game."), "", true, true};
+			r.note = true;
+			rows.push_back(r);
+		}
+		const int again = blocked ? int(rows.size()) : -1; // "Read them again"
+		if (blocked)
+			rows.push_back({"Read them again", ""});
+		rows.push_back({"Back", ""});
+		const int back = int(rows.size()) - 1;
+		if (sel < 0 || sel > back || rows[size_t(sel)].header)
+			sel = Step(sel < 0 ? back : sel, 1, rows); // the first row that isn't a heading
+		Background(true);
+		DrawOptionBox("Cheats", rows, sel, true);
+		if (cheats.empty() && blocked)
+			BottomNote(T("FBNeo PS5 stopped while it read or ran them last time, so they are left unread until they change: "
+				"fix or remove the game's files in /data/fbneo/cheats, or read them again."), kAccent);
+		else if (cheats.empty())
+			BottomNote(T("FBNeo's cheat files go in /data/fbneo/cheats: the game's own <set>.ini (or its parent's), MAME's "
+				"cheat.dat, or <set>.xml from MAME's cheat.7z."), kDim);
+		else if (sel < int(cheats.size()) && !cheats[size_t(sel)].comment.empty())
+			BottomNote(cheats[size_t(sel)].comment, kDim);
+		Present();
+		const Nav n = nav.Read();
+		if (n.up)
+			sel = Step(sel, -1, rows);
+		if (n.down)
+			sel = Step(sel, 1, rows);
+		if (sel < int(cheats.size()) && (n.left || n.right || n.ok))
+		{
+			const burn::Cheat& c = cheats[size_t(sel)];
+			const int count = int(c.options.size());
+			if (count > 0)
+				emu::SetCheat(sel, ((c.current + (n.left ? -1 : 1)) % count + count) % count);
+		}
+		if (n.ok && sel == again)
+		{
+			emu::ReadCheatsAgain();
+			sel = -1;
+		}
+		if (n.back || n.options || n.menu || (n.ok && sel == back))
 			return;
 	}
 }
@@ -1171,9 +1280,9 @@ void NetplayMenu()
 		DrawOptionBox("Netplay", rows, selection, emu::GameLoaded());
 		std::string message = !status.error.empty() ? status.error : notice;
 		if (message.empty()) message = "Load the same game on both consoles. Both players must resume to play.";
-		auto lines = Wrap(message, 2, W - 180);
-		int y = H - 110;
-		for (const auto& line : lines) { if (y < H - 35) DrawText(90, y, line.c_str(), 2, kAccent); y += 30; }
+		auto lines = Wrap(T(message.c_str()), 2, W() - 180);
+		int y = H() - 110;
+		for (const auto& line : lines) { if (y < H() - 35) DrawText(90, y, line.c_str(), 2, kAccent); y += 30; }
 		Present();
 		const auto input = nav.Read();
 		if (input.up || input.down) selection = Step(selection, input.up ? -1 : 1, rows);
@@ -1196,7 +1305,8 @@ void NetplayMenu()
 			const bool ok = selection == 3 ? emu::NetplayHost(uint16_t(cfg.netplay_port)) :
 				emu::NetplayJoin(cfg.netplay_address, uint16_t(cfg.netplay_port));
 			notice = ok ? "Resume on both consoles after connecting. Controller 1 is your online controller." :
-				"Could not start. Use the same build and a game with reversible states (no hard disk).";
+				!emu::NetplayStartError().empty() ? emu::NetplayStartError() // (2.7: the reason, as the message over the game)
+				: "Could not start. Use the same build and a game with reversible states (no hard disk).";
 			cfg.Save();
 		}
 		else if (selection == 5) { emu::NetplayStop(); notice = "Disconnected. Your offline game state was restored."; }
@@ -1219,6 +1329,7 @@ PauseAction PauseMenu()
 		I_TEST,
 		I_NETPLAY,
 		I_SETTINGS,
+		I_CHEATS, // 2.7 (fbneo-ps5#11)
 		I_RESET,
 		I_POWER,
 		I_LIST,
@@ -1246,24 +1357,44 @@ PauseAction PauseMenu()
 		rows[I_TEST] = {"Test switch (the machine's own menu)", ""};
 		rows[I_NETPLAY] = {"Netplay", emu::NetplayActive() ? "Session / Disconnect" : "Host / Join"};
 		rows[I_SETTINGS] = {"Settings", ""};
+		{
+			int cheats = 0, on = 0;
+			for (const burn::Cheat& c : emu::Cheats())
+				if (!c.options.empty())
+				{
+					cheats++;
+					on += c.current > 0;
+				}
+			rows[I_CHEATS] = {"Cheats", emu::CheatsBlocked() ? "Not read" : cheats == 0 ? "No cheat file" : on ? Fmt(T("%d on"), on) : ""};
+			rows[I_CHEATS].action = true;
+			rows[I_CHEATS].value_color = on ? Rgb(120, 220, 140) : 0;
+		}
 		rows[I_RESET] = {"Reset", ""};
 		rows[I_POWER] = {"Power cycle", ""};
 		rows[I_LIST] = {"Back to the game list", ""};
 		rows[I_QUIT] = {"Quit FBNeo PS5", ""};
 		if (emu::NetplayActive())
-			for (int item : {I_SAVE, I_LOAD, I_SLOT, I_DIPS, I_PLAYERS, I_SERVICE, I_TEST, I_SETTINGS, I_RESET, I_POWER}) rows[size_t(item)].enabled = false;
+			for (int item : {I_SAVE, I_LOAD, I_SLOT, I_DIPS, I_PLAYERS, I_SERVICE, I_TEST, I_SETTINGS, I_CHEATS, I_RESET, I_POWER}) rows[size_t(item)].enabled = false;
 
 		Background(true);
 		const std::string sys = emu::SystemName();
-		DrawOptionBox(emu::GameTitle(), rows, sel, true);
+		const int bottom = DrawOptionBox(emu::GameTitle(), rows, sel, true);
 		if (!sys.empty())
-			DrawText(W / 2 + 560 - TextWidth(sys.c_str(), 2) - 40, (H - (120 + I_COUNT * 46 + 30)) / 2 + 40, sys.c_str(), 2, kDim);
+			DrawText((W() + BoxWidth()) / 2 - 30 - TextWidth(sys.c_str(), 2) - 40, (H() - (120 + I_COUNT * 46 + 30)) / 2 + 40,
+				sys.c_str(), 2, kDim);
+		// 2.7 (fbneo-ps5#10): while TATE mode turns the picture, Triangle turns the menus with it or keeps them upright
+		if (emu::TateTurns())
+		{
+			const std::string hint = Fmt(T(cfg.menu_tate ? "%s Menus upright" : "%s Menus turned with the picture"),
+				icon::Triangle);
+			DrawText((W() - TextWidth(hint.c_str(), 2)) / 2, std::min(H() - 50, bottom + 16), hint.c_str(), 2, kDim);
+		}
 		if (!toast.empty() && Now() < toast_until)
 		{
 			const char* tt = T(toast.c_str());
 			const int tw = TextWidth(tt, 3);
-			ps5video::FillRect((W - tw) / 2 - 30, H - 110, tw + 60, 70, kSel);
-			DrawText((W - tw) / 2, H - 90, tt, 3, kText);
+			ps5video::FillRect((W() - tw) / 2 - 30, H() - 110, tw + 60, 70, kSel);
+			DrawText((W() - tw) / 2, H() - 90, tt, 3, kText);
 		}
 		Present();
 
@@ -1274,6 +1405,12 @@ PauseAction PauseMenu()
 			sel = Step(sel, 1, rows);
 		if (n.back || n.options || n.menu)
 			return PauseAction::Resume;
+		if (n.triangle && emu::TateTurns())
+		{
+			cfg.menu_tate = !cfg.menu_tate;
+			cfg.Save();
+			OrbisLog("[menu] the menus over a TATE picture: %s", cfg.menu_tate ? "turned with it" : "upright");
+		}
 
 		if (sel == I_SLOT && rows[I_SLOT].enabled && (n.left || n.right || n.ok))
 		{
@@ -1320,6 +1457,10 @@ PauseAction PauseMenu()
 					SettingsScreen(true);
 					nav = NavReader();
 					break;
+				case I_CHEATS:
+					CheatsScreen();
+					nav = NavReader();
+					break;
 				case I_RESET:
 					emu::Reset();
 					return PauseAction::Resume;
@@ -1343,7 +1484,7 @@ void MessageBox(const std::string& title, const std::string& text)
 	for (;;)
 	{
 		Header("");
-		const int bx = (W - bw) / 2, by = (H - bh) / 2;
+		const int bx = (W() - bw) / 2, by = (H() - bh) / 2;
 		ps5video::FillRect(bx - 4, by - 4, bw + 8, bh + 8, kAccent);
 		ps5video::FillRect(bx, by, bw, bh, kPanel);
 		DrawText(bx + 40, by + 30, FitText(T(title.c_str()), 5, bw - 80).c_str(), 5, kAccent);

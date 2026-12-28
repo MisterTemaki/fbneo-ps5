@@ -22,7 +22,8 @@
 #include "windows.h"
 #endif
 
-#if !defined(WIN32) && ( defined(__linux__) || defined(__ANDROID__) || defined(__APPLE__) )
+// FBNeo PS5 (2.7): the console's libkernel has the pthreads and semaphores (BUILD_PS5: the port's core build)
+#if !defined(WIN32) && ( defined(__linux__) || defined(__ANDROID__) || defined(__APPLE__) || defined(BUILD_PS5) )
   #if defined(__APPLE__)
   #define THREADY THREADY_PTHREADAPL
   #else
@@ -50,6 +51,10 @@ static inline INT32 thready_cpu_count()
 	return (info.dwNumberOfProcessors > 0) ? (INT32)info.dwNumberOfProcessors : 1;
 #elif (THREADY == THREADY_PTHREAD) || (THREADY == THREADY_PTHREADAPL)
 	long n = sysconf(_SC_NPROCESSORS_ONLN);
+#ifdef BUILD_PS5
+	// FBNeo PS5: the app shares the console's cores with the system, the sound and the picture threads: 4 at most
+	if (n > 4) n = 4;
+#endif
 	return (n > 0) ? (INT32)n : 1;
 #else
 	return 1;
@@ -476,7 +481,18 @@ struct threadystruct
 
 		INT32 our_event_rv = sem_init(&our_event, 0, 0);
 		INT32 wait_event_rv = sem_init(&wait_event, 0, 0);
+#ifdef BUILD_PS5
+		// FBNeo PS5: a console thread's default stack is small (the port's own threads ask for theirs too); 2 MB here
+		pthread_attr_t attr;
+		INT32 our_thread_rv = -1;
+		if (our_event_rv == 0 && wait_event_rv == 0 && pthread_attr_init(&attr) == 0) {
+			pthread_attr_setstacksize(&attr, 2 << 20);
+			our_thread_rv = pthread_create(&our_thread, &attr, ThreadyProc, this);
+			pthread_attr_destroy(&attr);
+		}
+#else
 		INT32 our_thread_rv = (our_event_rv == 0 && wait_event_rv == 0) ? pthread_create(&our_thread, NULL, ThreadyProc, this) : -1;
+#endif
 
 		if (our_thread_rv == 0 && wait_event_rv == 0 && our_event_rv == 0) {
 			bprintf(0, _T("Thready: we're gonna git 'r dun!\n"));
@@ -484,6 +500,11 @@ struct threadystruct
 			ok_to_thread = 1;
 		} else {
 			bprintf(0, _T("Thready: failure to create thread - falling back to single-thread mode!\n"));
+#ifdef BUILD_PS5
+			// FBNeo PS5: what was made is undone (the console's semaphores are kernel objects)
+			if (our_event_rv == 0) sem_destroy(&our_event);
+			if (wait_event_rv == 0) sem_destroy(&wait_event);
+#endif
 		}
 	}
 

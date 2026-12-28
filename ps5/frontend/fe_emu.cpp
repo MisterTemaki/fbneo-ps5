@@ -14,7 +14,6 @@
 
 #include "fe_emu.h"
 #include "fe_pacing.h"
-#include "fe_pool.h"
 
 #include "ProsperoNotify.h"
 #include "fe_border.h"
@@ -1398,29 +1397,6 @@ ps5video::Rect DrawLast()
 		cfg.scanlines, cfg.shader);
 }
 
-// 2.3: the core's worker threads (Sega Model 2's 3D), started the first time a driver asks for them (its init), stopped
-// with the core: three workers and the emulation thread; the core is told how many really started
-constexpr int kPartWorkers = 3;
-fe::PartPool* g_parts = nullptr;
-void RunParts(burn::ParallelJob job, void* ctx, int parts)
-{
-	if (!g_parts)
-	{
-		g_parts = new (std::nothrow) fe::PartPool(kPartWorkers);
-		if (g_parts)
-			OrbisLog("[emu] %d worker thread(s) for the core", g_parts->Threads() - 1);
-		// the threads that really started (none: the core then makes one part, not bands for threads it hasn't)
-		burn::SetParallel(RunParts, g_parts ? g_parts->Threads() : 1);
-	}
-	if (!g_parts)
-	{
-		for (int i = 0; i < parts; i++)
-			job(ctx, i);
-		return;
-	}
-	g_parts->Run(job, ctx, parts);
-}
-
 void SetTiming()
 {
 	g.fps = burn::Fps();
@@ -1444,11 +1420,11 @@ bool InitCore()
 	paths.hiscore = OrbisDir("hiscore");
 	paths.blend = OrbisDir("blend");
 	paths.config = OrbisDir("config");
+	paths.cheats = OrbisDir("cheats"); // 2.7 (fbneo-ps5#11)
 	fe::PrepareFolders();
 	burn::SetRomFolders([] { return fe::RomRoots(); }); // 2.2: where else a hard disk image may be
 	if (!burn::Init(paths))
 		return false;
-	burn::SetParallel(RunParts, 1 + kPartWorkers);
 	g.inited = true;
 	return true;
 }
@@ -1459,9 +1435,6 @@ void DeinitCore()
 		return;
 	CloseGame();
 	burn::Exit();
-	burn::SetParallel(nullptr, 1);
-	delete g_parts;
-	g_parts = nullptr;
 	g.inited = false;
 }
 
@@ -1629,6 +1602,11 @@ bool GameLoaded()
 	return g.loaded;
 }
 
+int TateTurns()
+{
+	return g.loaded ? burn::TateTurnsNow() : 0;
+}
+
 std::string GameName()
 {
 	return g.set;
@@ -1646,6 +1624,7 @@ std::string SystemName()
 
 void Pause()
 {
+	burn::CheatsGuardEnd(); // 2.7: (the cheats' guard: no cheat runs while the menu is open)
 	g_netplay.Pause(true);
 	PictureIdle();
 	HddFlushNow("pause menu", true); // the hard disk's changes, at once
@@ -1670,6 +1649,7 @@ void Resume()
 
 bool NetplayActive() { return g_netplay_armed; }
 const netplay::Status& NetplayStatus() { return g_netplay.GetStatus(); }
+const std::string& NetplayStartError() { return g_netplay_error; }
 void NetplayStop()
 {
 	g_netplay.Stop(); // free the rollback ring before restoring the offline state
@@ -1715,6 +1695,15 @@ static bool StartNetplay(bool host, const std::string& address, uint16_t port)
 	g_netplay_error.clear();
 	if (burn::HasDisk() || burn::Current().players < 2)
 	{ g_netplay_error = "Netplay needs a multiplayer game without a hard disk."; Osd(g_netplay_error); return false; }
+	// 2.7 (fbneo-ps5#11): a cheat may have patched the game's ROM, which no state holds: the consoles would run different
+	// games
+	if (burn::CheatsUsed())
+	{
+		g_netplay_error = "Netplay needs the game started without cheats: switch them off, then start it again.";
+		OrbisLog("[netplay] not started: a cheat was switched on in this game");
+		Osd(g_netplay_error);
+		return false;
+	}
 	PictureIdle(); NvCollect(true);
 	try
 	{
@@ -1734,6 +1723,7 @@ static bool StartNetplay(bool host, const std::string& address, uint16_t port)
 		const std::string identity = update::Sha256Hex(reinterpret_cast<const uint8_t*>(raw.data()), raw.size());
 		ok = host ? g_netplay.Host(port, identity) : g_netplay.Join(address, port, identity);
 		if (!ok) { g_netplay_error = g_netplay.GetStatus().error; NetplayStop(); Osd(g_netplay_error); return false; }
+		burn::CheatsOff(); // 2.7 (fbneo-ps5#11): none is on (refused above), none can be while it lasts (the page is shut)
 		g_netplay.Pause(true);
 		g.audio_fresh = true;
 		OrbisLog("[netplay] %s on TCP %u, same-build PS5 peers", host ? "hosting" : "joining", unsigned(port));
@@ -1864,6 +1854,29 @@ void ResetDips()
 	burn::ResetDips();
 	burn::SaveDips(DipPath());
 	OrbisLog("[emu] DIP switches back to the game's defaults");
+}
+
+std::vector<burn::Cheat> Cheats()
+{
+	return g.loaded ? burn::Cheats() : std::vector<burn::Cheat>();
+}
+
+bool CheatsBlocked()
+{
+	return g.loaded && burn::CheatsBlocked();
+}
+
+void ReadCheatsAgain()
+{
+	if (g.loaded && !g_netplay_armed)
+		burn::ReadCheatsAgain();
+}
+
+bool SetCheat(int index, int option)
+{
+	if (g_netplay_armed || !g.loaded)
+		return false;
+	return burn::SetCheat(index, option);
 }
 
 LayoutOwner ControlsOwner()

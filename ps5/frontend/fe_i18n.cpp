@@ -172,15 +172,104 @@ const Entry kTable[] = {
 	{"Every game, screen turned left", "Todos los juegos, pantalla girada a la izquierda",
 		"Todos os jogos, tela virada para a esquerda", "Tous les jeux, écran tourné vers la gauche",
 		"Alle Spiele, Bildschirm nach links gedreht"},
-	{"For a TV or monitor turned on its side: right is clockwise (its top edge on the right). The menus stay as they are.",
+	// (2.7, fbneo-ps5#10: the menus over a game turn with the picture)
+	{"For a TV or monitor turned on its side: right is clockwise (its top edge on the right). Over a game the menus turn "
+	 "with the picture (Triangle in the pause menu keeps them upright).",
 		"Para una TV o un monitor puesto de lado: derecha es en el sentido de las agujas del reloj (su borde superior a la "
-		"derecha). Los menús no cambian.",
-		"Para uma TV ou monitor virado de lado: direita é no sentido horário (a borda de cima fica à direita). Os menus "
-		"continuam como estão.",
-		"Pour une TV ou un écran posé sur le côté : droite, c'est le sens horaire (son bord supérieur à droite). Les menus "
-		"restent comme ils sont.",
-		"Für einen Fernseher oder Monitor hochkant: rechts heißt im Uhrzeigersinn (die Oberkante rechts). Die Menüs "
-		"bleiben, wie sie sind."},
+		"derecha). Durante un juego, los menús giran con la imagen (Triángulo en el menú de pausa los deja derechos).",
+		"Para uma TV ou monitor virado de lado: direita é no sentido horário (a borda de cima fica à direita). Durante um "
+		"jogo, os menus giram com a imagem (Triângulo no menu de pausa os deixa na posição normal).",
+		"Pour une TV ou un écran posé sur le côté : droite, c'est le sens horaire (son bord supérieur à droite). Pendant "
+		"un jeu, les menus tournent avec l'image (Triangle dans le menu de pause les garde droits).",
+		"Für einen Fernseher oder Monitor hochkant: rechts heißt im Uhrzeigersinn (die Oberkante rechts). Im Spiel drehen "
+		"sich die Menüs mit dem Bild (Dreieck im Pausenmenü lässt sie aufrecht)."},
+	// 2.7 (fbneo-ps5#11): cheats
+	{"Cheats", "Trucos", "Trapaças", "Codes de triche", "Cheats"},
+	{"No cheat file", "Sin archivo de trucos", "Sem arquivo de trapaças", "Aucun fichier de triche", "Keine Cheat-Datei"},
+	{"%d on", "%d activados", "%d ativadas", "%d activés", "%d aktiv"},
+	{"No cheats found for this game.", "No se encontraron trucos para este juego.",
+		"Nenhuma trapaça encontrada para este jogo.", "Aucun code de triche trouvé pour ce jeu.",
+		"Keine Cheats für dieses Spiel gefunden."},
+	{"FBNeo's cheat files go in /data/fbneo/cheats: the game's own <set>.ini (or its parent's), MAME's cheat.dat, or "
+	 "<set>.xml from MAME's cheat.7z.",
+		"Los archivos de trucos de FBNeo van en /data/fbneo/cheats: el <set>.ini del juego (o el de su juego padre), el "
+		"cheat.dat de MAME, o el <set>.xml del cheat.7z de MAME.",
+		"Os arquivos de trapaças do FBNeo ficam em /data/fbneo/cheats: o <set>.ini do jogo (ou o do jogo principal), o "
+		"cheat.dat do MAME, ou o <set>.xml do cheat.7z do MAME.",
+		"Les fichiers de triche de FBNeo vont dans /data/fbneo/cheats : le <set>.ini du jeu (ou celui de son jeu parent), "
+		"le cheat.dat de MAME, ou le <set>.xml du cheat.7z de MAME.",
+		"FBNeos Cheat-Dateien gehören nach /data/fbneo/cheats: die <set>.ini des Spiels (oder die seines Hauptspiels), "
+		"MAMEs cheat.dat oder die <set>.xml aus MAMEs cheat.7z."},
+	{"Not read", "Sin leer", "Não lidos", "Non lus", "Nicht gelesen"},
+	{"This game's cheat files were not read.", "Los archivos de trucos de este juego no se leyeron.",
+		"Os arquivos de trapaças deste jogo não foram lidos.", "Les fichiers de triche de ce jeu n'ont pas été lus.",
+		"Die Cheat-Dateien dieses Spiels wurden nicht gelesen."},
+	{"FBNeo PS5 stopped while it read or ran them last time, so they are left unread until they change: fix or remove the "
+	 "game's files in /data/fbneo/cheats, or read them again.",
+		"FBNeo PS5 se detuvo al leerlos o usarlos la última vez, así que no se leen hasta que cambien: corrige o quita los "
+		"archivos del juego en /data/fbneo/cheats, o vuelve a leerlos.",
+		"O FBNeo PS5 parou ao lê-los ou usá-los da última vez, então eles ficam sem leitura até mudarem: corrija ou remova "
+		"os arquivos do jogo em /data/fbneo/cheats, ou leia-os de novo.",
+		"FBNeo PS5 s'est arrêté en les lisant ou en les utilisant la dernière fois : ils ne sont pas lus tant qu'ils ne "
+		"changent pas. Corrigez ou retirez les fichiers du jeu dans /data/fbneo/cheats, ou relisez-les.",
+		"FBNeo PS5 hat beim letzten Lesen oder Verwenden angehalten, daher bleiben sie ungelesen, bis sie sich ändern: "
+		"korrigiere oder entferne die Dateien des Spiels in /data/fbneo/cheats oder lies sie erneut."},
+	{"Read them again", "Volver a leerlos", "Ler de novo", "Les relire", "Erneut lesen"},
+	// 2.7: the Netplay page's notices
+	{"Netplay needs the game started without cheats: switch them off, then start it again.",
+		"El netplay necesita el juego iniciado sin trucos: desactívalos y vuelve a iniciarlo.",
+		"O netplay precisa do jogo iniciado sem trapaças: desligue-as e inicie-o de novo.",
+		"Le netplay demande un jeu lancé sans codes de triche : désactivez-les, puis relancez-le.",
+		"Netplay braucht ein ohne Cheats gestartetes Spiel: Schalte sie aus und starte es neu."},
+	{"Netplay needs a multiplayer game without a hard disk.",
+		"El netplay necesita un juego multijugador sin disco duro.",
+		"O netplay precisa de um jogo multijogador sem disco rígido.",
+		"Le netplay demande un jeu multijoueur sans disque dur.",
+		"Netplay braucht ein Mehrspielerspiel ohne Festplatte."},
+	{"Resume on both consoles after connecting. Controller 1 is your online controller.",
+		"Elige Continuar en las dos consolas tras conectar. El mando 1 es tu mando en línea.",
+		"Escolha Continuar nos dois consoles depois de conectar. O controle 1 é o seu controle online.",
+		"Choisissez Reprendre sur les deux consoles après la connexion. La manette 1 est votre manette en ligne.",
+		"Wähle nach dem Verbinden auf beiden Konsolen Fortsetzen. Controller 1 ist dein Online-Controller."},
+	{"Could not start. Use the same build and a game with reversible states (no hard disk).",
+		"No se pudo iniciar. Usa la misma versión y un juego con estados reversibles (sin disco duro).",
+		"Não foi possível iniciar. Use a mesma versão e um jogo com estados reversíveis (sem disco rígido).",
+		"Impossible de démarrer. Utilisez la même version et un jeu aux états réversibles (sans disque dur).",
+		"Start nicht möglich. Nutze dieselbe Version und ein Spiel mit umkehrbaren Zuständen (ohne Festplatte)."},
+	{"Disconnected. Your offline game state was restored.",
+		"Desconectado. Se restauró el estado de tu partida sin conexión.",
+		"Desconectado. O estado do seu jogo offline foi restaurado.",
+		"Déconnecté. L'état de votre partie hors ligne a été restauré.",
+		"Getrennt. Dein Offline-Spielstand wurde wiederhergestellt."},
+	{"This game does not restore its state deterministically.",
+		"Este juego no restaura su estado de forma determinista.",
+		"Este jogo não restaura o estado de forma determinística.",
+		"Ce jeu ne restaure pas son état de façon déterministe.",
+		"Dieses Spiel stellt seinen Zustand nicht deterministisch wieder her."},
+	{"This game's state is unavailable or too large for netplay.",
+		"El estado de este juego no está disponible o es demasiado grande para el netplay.",
+		"O estado deste jogo não está disponível ou é grande demais para o netplay.",
+		"L'état de ce jeu est indisponible ou trop volumineux pour le netplay.",
+		"Der Zustand dieses Spiels ist nicht verfügbar oder zu groß für Netplay."},
+	{"Offline state restore failed. Close and reopen the game.",
+		"No se pudo restaurar el estado sin conexión. Cierra el juego y vuelve a abrirlo.",
+		"Não foi possível restaurar o estado offline. Feche o jogo e abra-o de novo.",
+		"Échec de la restauration de l'état hors ligne. Fermez le jeu, puis rouvrez-le.",
+		"Der Offline-Zustand konnte nicht wiederhergestellt werden. Schließe das Spiel und öffne es erneut."},
+	{"Not enough memory for netplay.",
+		"No hay memoria suficiente para el netplay.",
+		"Memória insuficiente para o netplay.",
+		"Mémoire insuffisante pour le netplay.",
+		"Nicht genug Speicher für Netplay."},
+	{"Load the same game on both consoles. Both players must resume to play.",
+		"Carga el mismo juego en las dos consolas. Los dos jugadores deben elegir Continuar para jugar.",
+		"Carregue o mesmo jogo nos dois consoles. Os dois jogadores precisam escolher Continuar para jogar.",
+		"Chargez le même jeu sur les deux consoles. Les deux joueurs doivent choisir Reprendre pour jouer.",
+		"Lade auf beiden Konsolen dasselbe Spiel. Beide Spieler müssen Fortsetzen wählen, um zu spielen."},
+	// 2.7 (fbneo-ps5#10): the pause menu's Triangle while TATE mode turns the picture
+	{"%s Menus upright", "%s Menús derechos", "%s Menus na posição normal", "%s Menus droits", "%s Menüs aufrecht"},
+	{"%s Menus turned with the picture", "%s Menús girados con la imagen", "%s Menus girados com a imagem",
+		"%s Menus tournés avec l'image", "%s Menüs mit dem Bild gedreht"},
 	{"Auto", "Auto", "Auto", "Auto", "Auto"},
 	{"Classic", "Clásica", "Clássico", "Classique", "Klassisch"},
 	{"Fighting (6 buttons)", "Lucha (6 botones)", "Luta (6 botões)", "Combat (6 boutons)", "Kampf (6 Tasten)"},

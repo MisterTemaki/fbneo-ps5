@@ -27,6 +27,9 @@ extern const int kAspectCount;
 // screen turned right (clockwise) or left
 extern const Choice kTate[];
 extern const int kTateCount;
+// 2.7 (fbneo-ps5#10): the quarter turns (counter-clockwise) TATE mode gives the loaded game's picture: 0 (none, or no
+// game), 1 (the screen turned right) or 3 (turned left)
+int TateTurns();
 extern const Choice kLayouts[]; // auto, classic, fighting (6 buttons), custom, fighting with R1 R2, driving (2.3)
 extern const int kLayoutCount;
 constexpr int kCustomLayout = 3;
@@ -144,8 +147,10 @@ void NetplayStop();
 void NetplayPoll();
 bool NetplayActive();
 const netplay::Status& NetplayStatus();
+// 2.7: why the last NetplayHost / NetplayJoin didn't start ("" when it did, or before any)
+const std::string& NetplayStartError();
 
-void Pause(); // nothing runs between frames; kept for the menus' symmetry
+void Pause(); // the pause menu opens (netplay paused, the hard disk flushed, the cheats' guard ended)
 void Resume();
 
 bool SaveState(int slot); // 1..10, /data/fbneo/states/<set>.state<slot>
@@ -162,6 +167,12 @@ void Osd(const std::string& text); // a message over the game for a few seconds
 std::vector<burn::DipGroup> Dips();
 void SetDip(int group, int option);
 void ResetDips();
+// 2.7 (fbneo-ps5#11): the game's cheats (the pause menu's Cheats page; FBNeo's cheat files in /data/fbneo/cheats): the
+// ones switched on are kept per game in /data/fbneo/config/<set>.cheats. Not during netplay (it switches them off).
+std::vector<burn::Cheat> Cheats();
+bool SetCheat(int index, int option);
+bool CheatsBlocked(); // the game's cheat files left unread (the app stopped while it read or ran them last time)
+void ReadCheatsAgain();
 // The names the driver gives player 1's buttons ("Weak Punch"), "" past its last button.
 std::string GameButtonName(int i);
 int GameButtonCount();

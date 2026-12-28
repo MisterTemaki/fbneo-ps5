@@ -10,11 +10,14 @@
 
 #include "burnint.h"
 #include "burn_hdd.h"
-#include "burn_parallel.h"
+#include "burn_ost.h"
+#include "eeprom.h"
 #include "unzip.h"
 #include "version.h"
 
 extern int bDrvOkay; // core/burn_frontend.cpp (cheat.cpp reads it)
+INT32 ConfigCheatLoad(); // 2.7 (fbneo-ps5#11): FBNeo's cheat file loader (src/burner/conc.cpp)
+extern TCHAR szAppCheatsPath[MAX_PATH]; // its folder (core/burn_frontend.cpp)
 
 #include <sys/stat.h>
 #include <unistd.h>
@@ -28,6 +31,7 @@ extern int bDrvOkay; // core/burn_frontend.cpp (cheat.cpp reads it)
 #include <cstdio>
 #include <cstring>
 #include <atomic>
+#include <map>
 #include <memory>
 #include <mutex>
 #include <new>
@@ -129,9 +133,21 @@ struct G
 	int buttons = 0;
 	bool analog = false;
 	// 2.3: the driver's analog buttons take a trigger's pressure (Sega Model 2's pedals only; every other game's
-	// analog button inputs get the digital values they had in 2.2, wherever the layout puts them)
+	// analog button inputs get the digital values they had in 2.2, wherever the layout puts them). 2.7: FinalBurn
+	// Neo's own Model 1 and Model 2 drivers (their pedals: ProcessAnalog's linear inputs, as the port's Daytona had)
 	bool pressure = false;
 	int reset_frames = 0;
+	// 2.7: Daytona USA started with a blank EEPROM: the frames since (0: not watched), until the game has written its
+	// factory settings (DaytonaUsaFrame)
+	int daytona_watch = 0;
+	// 2.7 (fbneo-ps5#11): frames until config/<set>.cheats is written again after a cheat was switched on (a MAME one-shot
+	// is off by then, and isn't kept); frames until the guard's mark goes (LoadCheats); the game's cheat files left unread
+	// (the app stopped while it read or ran them last time); a cheat switched on since the game started (it may have
+	// patched the game's ROM, which no state holds: no netplay then)
+	int cheats_recheck = 0;
+	int cheats_mark_frames = 0;
+	bool cheats_blocked = false;
+	bool cheats_used = false;
 	// what each player's inputs got while the game ran (InputReport): bit Kind of the digital ones that were on,
 	// and the fire buttons
 	uint32_t seen[burn::kMaxPlayers] = {};
@@ -701,8 +717,12 @@ void ScanInputs()
 	g.inputs.clear();
 	g.buttons = 0;
 	g.analog = false;
-	// Sega Model 2: Daytona USA's pedals
-	g.pressure = (BurnDrvGetHardwareCode() & HARDWARE_PUBLIC_MASK) == HARDWARE_SEGA_MODEL2;
+	// Sega Model 1 and Model 2: the pedals (FinalBurn Neo files them as Sega's other hardware, the system named)
+	{
+		const char* sys = BurnDrvGetTextA(DRV_SYSTEM);
+		g.pressure = (BurnDrvGetHardwareCode() & HARDWARE_PUBLIC_MASK) == HARDWARE_SEGA_MISC && sys &&
+			(strncmp(sys, "Model 1", 7) == 0 || strncmp(sys, "Model 2", 7) == 0);
+	}
 	for (int p = 0; p < burn::kMaxPlayers; p++)
 		g.seen[p] = g.seen_fire[p] = 0;
 	for (UINT32 i = 0; i < 1024; i++)
@@ -1533,19 +1553,6 @@ void SetLog(void (*log)(const char* line))
 	g.log = log;
 }
 
-static void (*g_parallel_run)(ParallelJob job, void* ctx, int parts) = nullptr;
-static void ParallelHook(BurnParallelJob job, void* ctx, INT32 parts)
-{
-	g_parallel_run(job, ctx, parts);
-}
-
-void SetParallel(void (*run)(ParallelJob job, void* ctx, int parts), int threads)
-{
-	g_parallel_run = run;
-	BurnParallelRunHook = run && threads > 1 ? ParallelHook : NULL;
-	nBurnParallelThreads = run && threads > 1 ? threads : 1;
-}
-
 void SetTranslate(const char* (*tr)(const char* english))
 {
 	g.tr = tr;
@@ -1581,6 +1588,15 @@ bool Init(const Paths& paths)
 	SetPath(szAppEEPROMPath, paths.saves);
 	SetPath(szAppBlendPath, paths.blend);
 	SetPath(szAppHDDPath, paths.saves);
+	// 2.7 (fbneo-ps5#11): the cheat files (none read without the folder)
+	szAppCheatsPath[0] = 0;
+	if (!paths.cheats.empty())
+		SetPath(szAppCheatsPath, paths.cheats);
+	bCheatsAllowed = !paths.cheats.empty();
+	// 2.7: FinalBurn Neo's soundtrack packs and MAME-style artwork (both on by default upstream) stay off: the games
+	// sound and look as they did in 2.6 (the picture keeps the game's own size, the port's borders go round it)
+	bBurnOstEnable = 0;
+	bBurnArtworkEnable = 0;
 	bprintf = CoreLog;
 	BurnExtLoadRom = LoadRom;
 	BurnHDDFindImageHook = FindImageHook; // 2.2: the hard disk image beside the ROM sets (fe_hdd.h)
@@ -1720,6 +1736,11 @@ RomCheck CheckRoms(int driver, const ZipFinder& find, const std::atomic<bool>* c
 	CloseArchives(zips);
 	return check;
 }
+
+static void LoadCheats(bool force = false); // 2.7 (fbneo-ps5#11)
+static void SaveCheats();
+static std::string CheatsMarkPath();
+static void DaytonaUsaStart(); // 2.7: Daytona USA in English, as since 2.3
 
 bool Load(int driver, const ZipFinder& find, std::string* error, const std::string& dips)
 {
@@ -1873,6 +1894,8 @@ bool Load(int driver, const ZipFinder& find, std::string* error, const std::stri
 	SizeSound();
 	SizeDrawBuffer();
 	LoadNvram();
+	LoadCheats();
+	DaytonaUsaStart();
 	Log("[burn] running %s \"%s\" (%s, %s %s), %dx%d, %.2f fps, %d buttons%s%s", g.cur.name.c_str(), g.cur.title.c_str(),
 		g.cur.system.c_str(), g.cur.maker.c_str(), g.cur.year.c_str(), g.draw_w, g.draw_h, Fps(), g.buttons,
 		g.analog ? ", analog" : "", g.cur.vertical ? ", vertical" : "");
@@ -1883,6 +1906,10 @@ void Unload()
 {
 	if (!g.loaded)
 		return;
+	g.daytona_watch = 0;
+	if (g.cheats_mark_frames)
+		unlink(CheatsMarkPath().c_str()); // (closed before the guard's frames were over: the files were fine)
+	g.cheats_mark_frames = g.cheats_recheck = 0;
 	SaveNvram(false);
 	BurnDrvExit(); // a driver with a hard disk closes it (its changes written)
 	BurnHDDCloseAll(); // (any it left open)
@@ -2066,6 +2093,382 @@ void ResetDips()
 	DefaultDips();
 }
 
+// ---- 2.7: Daytona USA in English ----------------------------------------------------------------------------------
+// Since 2.3 the port has started Daytona USA in USA (English): the ROM is the Japanese one, whose factory setting is
+// COUNTRY JPN. 2.3 to 2.6 did it in their own Model 2 driver; 2.7 runs FinalBurn Neo's, so it is done here, on the I/O
+// board's EEPROM (FinalBurn Neo's 93C46, as both drivers wire it): "SEGA", a version, a CRC-16 (XMODEM: polynomial
+// 0x1021, from 0) of bytes 0x0a-0x7f at 0x08 (little endian), then the settings; byte 0x1b is the country (0 USA, 1 JPN,
+// 2 EXPORT) and 0x7c follows it when the test menu writes them. A saved EEPROM is made USA as the game starts; on the
+// very first start (a blank EEPROM) the game is reset once, right after it has written its factory settings. A country
+// chosen in the test menu lasts until the game is closed. (The Link ID is left as it is: FinalBurn Neo's driver
+// answers for the link board, a ring of one cabinet, where 2.3's set it to Single.)
+static uint16_t DaytonaCrc(const uint8_t* b)
+{
+	uint16_t c = 0;
+	for (int i = 0x0a; i < 0x80; i++)
+	{
+		c ^= uint16_t(b[i] << 8);
+		for (int k = 0; k < 8; k++)
+			c = (c & 0x8000) ? uint16_t((c << 1) ^ 0x1021) : uint16_t(c << 1);
+	}
+	return c;
+}
+
+// the EEPROM's settings (false: blank, or not this layout)
+static bool DaytonaSettings(uint8_t* b)
+{
+	for (int i = 0; i < 0x80; i++)
+		b[i] = EEPROMReadByte(UINT32(i));
+	return memcmp(b, "SEGA", 4) == 0 && (b[8] | (b[9] << 8)) == DaytonaCrc(b);
+}
+
+// true when the country was changed to USA
+static bool DaytonaToUsa()
+{
+	uint8_t b[0x80];
+	if (!DaytonaSettings(b) || b[0x1b] == 0)
+		return false;
+	const uint8_t country = b[0x1b];
+	if (b[0x7c] == country)
+		b[0x7c] = 0;
+	b[0x1b] = 0;
+	const uint16_t c = DaytonaCrc(b);
+	b[8] = uint8_t(c & 0xff);
+	b[9] = uint8_t(c >> 8);
+	for (int i = 0; i < 0x80; i++)
+		EEPROMWriteByte(UINT32(i), b[i]);
+	Log("[burn] %s: the I/O board's settings say country %s: set to USA (English)", g.cur.name.c_str(),
+		country == 1 ? "JPN" : country == 2 ? "EXPORT" : "(other)");
+	return true;
+}
+
+static void DaytonaUsaStart()
+{
+	g.daytona_watch = 0;
+	if (g.cur.name.compare(0, 6, "dayton") != 0 || g.cur.system.compare(0, 7, "Model 2") != 0)
+		return;
+	uint8_t b[0x80];
+	if (DaytonaSettings(b))
+		DaytonaToUsa();
+	else
+		g.daytona_watch = 1; // a blank EEPROM: the first start
+}
+
+static void DaytonaUsaFrame()
+{
+#ifndef __PROSPERO__
+	// (host tests only: FBNEO_HOST_M2_FACTORY=<a file of 128 bytes> writes them to the blank EEPROM at frame 8, as the game
+	// writes its factory settings at its first start)
+	if (g.daytona_watch == 8)
+		if (const char* path = getenv("FBNEO_HOST_M2_FACTORY"))
+			if (FILE* f = fopen(path, "rb"))
+			{
+				uint8_t b[0x80];
+				if (fread(b, 1, sizeof(b), f) == sizeof(b))
+					for (int i = 0; i < 0x80; i++)
+						EEPROMWriteByte(UINT32(i), b[i]);
+				fclose(f);
+			}
+#endif
+	uint8_t b[0x80];
+	if ((g.daytona_watch++ & 31) != 0 || !DaytonaSettings(b))
+	{
+		if (g.daytona_watch > 60 * 600)
+			g.daytona_watch = 0; // ten minutes without settings: not this game's EEPROM after all
+		return;
+	}
+	g.daytona_watch = 0;
+	Log("[burn] %s: the factory settings written: country %d, byte 0x7c %d", g.cur.name.c_str(), b[0x1b], b[0x7c]);
+	if (DaytonaToUsa())
+	{
+		Log("[burn] %s: the first start's settings changed: reset", g.cur.name.c_str());
+		g.reset_frames = 2; // the driver's reset input, as the pause menu's Reset (the game has read them already)
+	}
+}
+
+// ---- 2.7 (fbneo-ps5#11): cheats ---------------------------------------------------------------------------------
+// The options of a cheat (the core's slots may skip numbers) as the slots they are; slot 0 is "off" (CheatEnable turns
+// a cheat off through it, and FBNeo's loader gives every cheat with options one, conc.cpp). None: a heading.
+static std::vector<int> CheatSlots(const CheatInfo* c)
+{
+	std::vector<int> slots;
+	if (!c->pOption[0])
+		return slots;
+	for (int i = 0; i < CHEAT_MAX_OPTIONS; i++)
+		if (c->pOption[i])
+			slots.push_back(i);
+	return slots;
+}
+
+// a name as config/<set>.cheats keeps it: its tabs and line ends made spaces (a line is "<key><tab><option>")
+static std::string CheatText(const char* s)
+{
+	std::string t = s ? s : "";
+	for (char& ch : t)
+		if (ch == '\t' || ch == '\n' || ch == '\r')
+			ch = ' ';
+	return t;
+}
+
+// A cheat's key in config/<set>.cheats: its name, "#2", "#3"... for the next ones of the same name (cheat.dat and the
+// game's .ini may both have one)
+static std::vector<std::string> CheatKeys()
+{
+	std::vector<std::string> keys;
+	std::map<std::string, int> seen;
+	for (const CheatInfo* c = pCheatInfo; c; c = c->pNext)
+	{
+		const std::string name = CheatText(c->szCheatName);
+		const int n = ++seen[name];
+		keys.push_back(n == 1 ? name : name + "#" + std::to_string(n));
+	}
+	return keys;
+}
+
+static std::string CheatsPath()
+{
+	return g.paths.config + "/" + g.cur.name + ".cheats";
+}
+
+// the cheats on, as "<key><tab><option>" lines; no file when none is. A one-shot cheat (cheat.dat's: it puts its
+// values in once and goes off by itself) isn't kept, nor a MAME one once it has run (its option back to 0).
+static void SaveCheats()
+{
+	if (g.paths.config.empty())
+		return;
+	const std::vector<std::string> keys = CheatKeys();
+	std::vector<uint8_t> text;
+	size_t i = 0;
+	for (const CheatInfo* c = pCheatInfo; c; c = c->pNext, i++)
+		if (c->nCurrent > 0 && c->nCurrent < CHEAT_MAX_OPTIONS && c->pOption[c->nCurrent] && !c->bOneShot)
+		{
+			const std::string line = keys[i] + "\t" + CheatText(c->pOption[c->nCurrent]->szOptionName) + "\n";
+			text.insert(text.end(), line.begin(), line.end());
+		}
+	if (text.empty())
+		unlink(CheatsPath().c_str());
+	else if (!WriteAtomic(CheatsPath(), text))
+		Log("[cheats] %s could not be written", CheatsPath().c_str());
+}
+
+// After FBNeo's loader: option 0 is always "off" here (a file's "default n" would otherwise keep CheatEnable from
+// turning the cheat off)
+static void CheatsLoaded()
+{
+	for (CheatInfo* c = pCheatInfo; c; c = c->pNext)
+		c->nDefault = 0;
+}
+
+// The cheat files this game could read (their sizes and times): what the guard below compares. "" when there is none.
+static std::string CheatFilesStamp()
+{
+	std::vector<std::string> names = {"cheat.dat", "wayder_cheat.dat", g.cur.name + ".ini", g.cur.name + ".xml"};
+	if (!g.cur.parent.empty())
+	{
+		names.push_back(g.cur.parent + ".ini");
+		names.push_back(g.cur.parent + ".xml");
+	}
+	std::string stamp;
+	for (const std::string& n : names)
+	{
+		struct stat st = {};
+		if (stat((std::string(szAppCheatsPath) + n).c_str(), &st) == 0 && S_ISREG(st.st_mode))
+			stamp += n + " " + std::to_string(st.st_size) + " " + std::to_string(st.st_mtime) + "\n";
+	}
+	return stamp;
+}
+
+static std::string CheatsMarkPath()
+{
+	return g.paths.config + "/" + g.cur.name + ".cheats-reading";
+}
+
+// Reads the game's cheat files (FBNeo's loader) and switches on the ones config/<set>.cheats keeps. A guard against a
+// damaged file the loader or the cheat engine would stop on: config/<set>.cheats-reading holds the files' stamp while
+// they are read, the kept cheats switched on and the game's first two seconds run (or until it is closed); if the app
+// stopped then, the next start finds it and leaves the same files unread (the Cheats page says so, and can read them
+// again) until they change. force: read them anyway (the page's "Read them again").
+static void LoadCheats(bool force)
+{
+	g.cheats_blocked = false;
+	g.cheats_used = false;
+	g.cheats_recheck = g.cheats_mark_frames = 0;
+	if (!bCheatsAllowed)
+		return;
+	const std::string stamp = CheatFilesStamp();
+	if (stamp.empty())
+		return; // no cheat file for this game
+	const std::string mark = CheatsMarkPath();
+	std::vector<uint8_t> was;
+	if (!force && ReadAll(mark, &was) && std::string(was.begin(), was.end()) == stamp)
+	{
+		g.cheats_blocked = true;
+		Log("[cheats] %s: not read: the app stopped while it read or ran these cheat files last time (%s)",
+			g.cur.name.c_str(), mark.c_str());
+		return;
+	}
+	if (!WriteAtomic(mark, std::vector<uint8_t>(stamp.begin(), stamp.end())))
+		Log("[cheats] %s could not be written", mark.c_str());
+#ifndef __PROSPERO__
+	// (host tests only: FBNEO_HOST_CHEATS_STOP stands for a file the loader stops the app on)
+	if (getenv("FBNEO_HOST_CHEATS_STOP"))
+		_exit(3);
+#endif
+	ConfigCheatLoad();
+	g.cheats_mark_frames = 120;
+	CheatsLoaded();
+	int count = 0, on = 0;
+	for (const CheatInfo* c = pCheatInfo; c; c = c->pNext)
+		count += !CheatSlots(c).empty();
+	FILE* f = count ? fopen(CheatsPath().c_str(), "r") : nullptr;
+	if (f)
+	{
+		const std::vector<std::string> keys = CheatKeys();
+		char line[1024];
+		while (fgets(line, sizeof(line), f))
+		{
+			std::string s = line;
+			while (!s.empty() && (s.back() == '\n' || s.back() == '\r'))
+				s.pop_back();
+			const size_t tab = s.find('\t');
+			if (tab == std::string::npos)
+				continue;
+			const std::string key = s.substr(0, tab), value = s.substr(tab + 1);
+			int i = 0;
+			for (CheatInfo* c = pCheatInfo; c; c = c->pNext, i++)
+			{
+				if (keys[size_t(i)] != key)
+					continue;
+				for (int slot : CheatSlots(c))
+					if (slot > 0 && value == CheatText(c->pOption[slot]->szOptionName) && CheatEnable(i, slot) == 0)
+					{
+						on++;
+						g.cheats_used = true;
+						break;
+					}
+				break;
+			}
+		}
+		fclose(f);
+		CheatUpdate();
+	}
+	if (count)
+		Log("[cheats] %s: %d cheat(s) in %s, %d switched on (config/%s.cheats)", g.cur.name.c_str(), count,
+			szAppCheatsPath, on, g.cur.name.c_str());
+	if (!on)
+	{
+		// (read, and nothing switched on that could stop the game: a stop in its first seconds isn't the files')
+		g.cheats_mark_frames = 0;
+		unlink(mark.c_str());
+	}
+}
+
+std::vector<Cheat> Cheats()
+{
+	std::vector<Cheat> out;
+	if (!g.loaded)
+		return out;
+	for (const CheatInfo* c = pCheatInfo; c; c = c->pNext)
+	{
+		Cheat ch;
+		ch.name = c->szCheatName;
+		const std::vector<int> slots = CheatSlots(c);
+		for (size_t k = 0; k < slots.size(); k++)
+		{
+			ch.options.push_back(c->pOption[slots[k]]->szOptionName);
+			if (slots[k] == c->nCurrent)
+				ch.current = int(k);
+		}
+		if (c->pszComment)
+		{
+			ch.comment = c->pszComment;
+			std::replace(ch.comment.begin(), ch.comment.end(), '\n', ' ');
+		}
+		out.push_back(ch);
+	}
+	return out;
+}
+
+bool CheatsBlocked()
+{
+	return g.loaded && g.cheats_blocked;
+}
+
+void ReadCheatsAgain()
+{
+	if (!g.loaded || !g.cheats_blocked)
+		return;
+	Log("[cheats] %s: the cheat files read again (asked for)", g.cur.name.c_str());
+	LoadCheats(true);
+}
+
+bool CheatsUsed()
+{
+	return g.loaded && g.cheats_used;
+}
+
+void CheatsGuardEnd()
+{
+	if (!g.cheats_mark_frames)
+		return;
+	g.cheats_mark_frames = 0;
+	unlink(CheatsMarkPath().c_str());
+}
+
+bool SetCheat(int index, int option)
+{
+	if (!g.loaded || !bCheatsAllowed || index < 0 || option < 0)
+		return false;
+	const CheatInfo* c = pCheatInfo;
+	for (int i = 0; c && i < index; i++)
+		c = c->pNext;
+	if (!c)
+		return false;
+	const std::vector<int> slots = CheatSlots(c);
+	if (size_t(option) >= slots.size())
+		return false;
+	if (CheatEnable(index, slots[size_t(option)]) != 0)
+		return false;
+	CheatUpdate();
+	Log("[cheats] %s: \"%s\" %s", g.cur.name.c_str(), c->szCheatName, c->pOption[slots[size_t(option)]]->szOptionName);
+	SaveCheats();
+	if (option > 0)
+	{
+		g.cheats_used = true;
+		g.cheats_recheck = 4;
+	}
+	return true;
+}
+
+void CheatsOff()
+{
+	g.cheats_recheck = 0;
+	if (!g.loaded || g.cheats_blocked)
+		return;
+	int i = 0, off = 0;
+	bool scripts = false;
+	// the classic cheats first (their old values put back where the file says so); a MAME cheat's "off" script would
+	// only run in the next frame (on this console alone), so the files are read again instead: the loader runs the
+	// scripts' "off" now (CheatListExit) and every cheat comes back off
+	for (const CheatInfo* c = pCheatInfo; c; c = c->pNext, i++)
+		if (c->nCurrent > 0)
+		{
+			off++;
+			if (c->pScript)
+				scripts = true;
+			else
+				CheatEnable(i, 0);
+		}
+	if (scripts)
+	{
+		ConfigCheatLoad();
+		CheatsLoaded();
+	}
+	CheatUpdate();
+	if (off)
+		Log("[cheats] %d cheat(s) switched off (netplay)", off);
+}
+
 // A group's key in the .dip file: its name, and "#2", "#3"... for the next groups of the same name (884 drivers repeat
 // one: "Unused", "Unknown"...), so that each one keeps its own setting.
 static std::vector<std::string> DipKeys()
@@ -2146,6 +2549,14 @@ void RunFrame(const Input& in, bool draw)
 	g.drawing = draw;
 	SizeDrawBuffer();
 	BurnDrvFrame();
+	if (g.daytona_watch)
+		DaytonaUsaFrame();
+	// 2.7 (fbneo-ps5#11): the cheats' guard lifted once the game has run a while with them; the cheats kept again a few
+	// frames after one was switched on (a MAME one-shot is off by then)
+	if (g.cheats_mark_frames && --g.cheats_mark_frames == 0)
+		unlink(CheatsMarkPath().c_str());
+	if (g.cheats_recheck && --g.cheats_recheck == 0)
+		SaveCheats();
 	g.snd_frames = nBurnSoundLen;
 	if (draw && pBurnDraw)
 		MakePicture();

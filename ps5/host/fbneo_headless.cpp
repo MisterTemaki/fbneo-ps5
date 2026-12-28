@@ -20,7 +20,7 @@
 //       flag already set (NetCheck stopping), which must end as a read error, not as ROMs missing
 //   fbneo_headless bench <rom dir> <set> <frames> the time a frame takes (drawn), and a save state's: its time and size
 //   fbneo_headless run <rom dir> <set> <frames> [out.ppm] [--state] [--dips] [--drive] [--wav out.wav]
-//           [--shots <prefix> <every>] [--input k=v,...] [--inputs]   (FBNEO_HEADLESS_THREADS=N: the core's worker threads, N in all)
+//           [--shots <prefix> <every>] [--input k=v,...] [--inputs]
 //       runs the set for N frames (no input but coin+start pressed at frames 60 and 90 and fire 1 every 8 frames
 //       after 120), writes the last picture as a PPM, prints the picture size, the sound's level and a picture
 //       checksum; --state also saves a state halfway, runs on, loads it back and checks that the same frames
@@ -31,6 +31,13 @@
 //       frame to the last instead (keys stick_x, stick_y, pressure1..8, fire1..8, coin, start, test, service, and
 //       from=N, until=M: held only from frame N to M; --input again for another one; e.g. stick_x=-128,pressure1=255);
 //       --inputs prints the analog inputs' values after the last frame.
+//   fbneo_headless cheats <rom dir> <set> [<cheat>=<option>...] [--peek <hex address>]... [--off]   (2.7,
+//       fbneo-ps5#11) the set's cheats from the folder in FBNEO_HEADLESS_CHEATS: switches the ones given on
+//       (burn::SetCheat; saved in <scratch>/<set>.cheats), runs 10 frames (--off: then every cheat off, as netplay does,
+//       burn::CheatsOff) and prints each cheat ("cheat <n> <name> | <option> | <options>"), each --peek's byte of the
+//       main CPU, read as the cheat engine reads it ("peek <address> <value>"), and "cheats used" when one was switched
+//       on in this run (netplay is refused then); first "mark kept" when the guard's mark stays for the game's first
+//       frames (a kept cheat was switched back on)
 //
 // SPDX-License-Identifier: MIT
 
@@ -43,14 +50,11 @@
 #include <algorithm>
 #include <atomic>
 #include <unistd.h>
-#include <condition_variable>
-#include <mutex>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <ctime>
 #include <string>
-#include <thread>
 #include <vector>
 
 #include "burnint.h"
@@ -119,88 +123,6 @@ burn::Input DriveInputFor(uint64_t frame)
 	return in;
 }
 
-// 2.3: the core's worker threads (burn::SetParallel), FBNEO_HEADLESS_THREADS of them in all (the caller included; 1, the
-// default: none): the parts handed out one at a time, as the app's fe::PartPool does
-struct HostPool
-{
-	std::vector<std::thread> threads;
-	std::mutex lock;
-	std::condition_variable cv, done;
-	uint64_t gen = 0;
-	bool quit = false;
-	burn::ParallelJob job = nullptr;
-	void* ctx = nullptr;
-	int parts = 0, busy = 0;
-	std::atomic<int> next{0};
-
-	explicit HostPool(int workers)
-	{
-		for (int i = 0; i < workers; i++)
-			threads.emplace_back([this] { Worker(); });
-	}
-	~HostPool()
-	{
-		{
-			std::lock_guard<std::mutex> l(lock);
-			quit = true;
-			gen++;
-		}
-		cv.notify_all();
-		for (auto& t : threads)
-			t.join();
-	}
-	void Work(burn::ParallelJob j, void* c, int n)
-	{
-		for (int i; (i = next.fetch_add(1)) < n;)
-			j(c, i);
-	}
-	void Worker()
-	{
-		uint64_t seen = 0;
-		for (;;)
-		{
-			burn::ParallelJob j;
-			void* c;
-			int n;
-			{
-				std::unique_lock<std::mutex> l(lock);
-				cv.wait(l, [&] { return gen != seen; });
-				seen = gen;
-				if (quit)
-					return;
-				j = job;
-				c = ctx;
-				n = parts;
-			}
-			Work(j, c, n);
-			std::lock_guard<std::mutex> l(lock);
-			if (--busy == 0)
-				done.notify_one();
-		}
-	}
-	void Run(burn::ParallelJob j, void* c, int n)
-	{
-		{
-			std::lock_guard<std::mutex> l(lock);
-			job = j;
-			ctx = c;
-			parts = n;
-			next.store(0);
-			busy = int(threads.size());
-			gen++;
-		}
-		cv.notify_all();
-		Work(j, c, n);
-		std::unique_lock<std::mutex> l(lock);
-		done.wait(l, [this] { return busy == 0; });
-	}
-};
-HostPool* g_pool = nullptr;
-void PoolRun(burn::ParallelJob job, void* ctx, int parts)
-{
-	g_pool->Run(job, ctx, parts);
-}
-
 long g_hold_from = 0, g_hold_until = -1; // --input's from= / until= (frames), for the one being read
 bool ParseInput(const std::string& spec, burn::Input* out)
 {
@@ -263,6 +185,9 @@ bool WriteWav(const char* path, const std::vector<int16_t>& pcm)
 }
 } // namespace
 
+// the cheat engine's read of the running game's memory (src/burn/cheat.cpp), for the cheats command
+unsigned int ReadValueAtHardwareAddress(uint32_t address, unsigned int size, int isLittleEndian);
+
 int main(int argc, char** argv)
 {
 	if (argc < 2)
@@ -271,18 +196,13 @@ int main(int argc, char** argv)
 		return 2;
 	}
 	burn::SetLog(Log);
-	const char* th = getenv("FBNEO_HEADLESS_THREADS");
-	const int threads = th ? atoi(th) : 1;
-	if (threads > 1)
-	{
-		g_pool = new HostPool(threads - 1);
-		burn::SetParallel(PoolRun, threads);
-	}
 	const char* tmp = getenv("TMPDIR");
 	const std::string scratch = std::string(tmp && *tmp ? tmp : "/tmp") + "/fbneo-headless";
 	mkdir(scratch.c_str(), 0755);
 	burn::Paths paths;
 	paths.saves = paths.samples = paths.hiscore = paths.blend = paths.config = scratch;
+	const char* cheats = getenv("FBNEO_HEADLESS_CHEATS"); // 2.7: the cheat files' folder (none: no cheats)
+	paths.cheats = cheats ? cheats : "";
 	if (!burn::Init(paths))
 		return 1;
 	const std::string cmd = argv[1];
@@ -546,6 +466,66 @@ int main(int argc, char** argv)
 			raw_kb);
 		burn::Unload();
 		burn::Exit();
+		return 0;
+	}
+	if (cmd == "cheats" && argc > 3)
+	{
+		const std::string dir = argv[2];
+		const int drv = burn::FindDriver(argv[3]);
+		auto find = [&](const std::string& set) {
+			const std::string p = dir + "/" + set + ".zip";
+			struct stat st = {};
+			return stat(p.c_str(), &st) == 0 ? p : std::string();
+		};
+		std::string error;
+		if (drv < 0 || !burn::Load(drv, find, &error))
+			return 3;
+		const char* tmp = getenv("TMPDIR");
+		const std::string mark = std::string(tmp && *tmp ? tmp : "/tmp") + "/fbneo-headless/" + argv[3] + ".cheats-reading";
+		struct stat ms = {};
+		if (stat(mark.c_str(), &ms) == 0)
+			printf("mark kept\n");
+		std::vector<uint32_t> peeks;
+		bool off = false;
+		for (int i = 4; i < argc; i++)
+		{
+			const std::string a = argv[i];
+			if (a == "--off")
+			{
+				off = true;
+				continue;
+			}
+			if (a == "--peek" && i + 1 < argc)
+			{
+				peeks.push_back(uint32_t(strtoul(argv[++i], nullptr, 16)));
+				continue;
+			}
+			const size_t eq = a.find('=');
+			if (eq == std::string::npos)
+				return 2;
+			const int n = atoi(a.substr(0, eq).c_str()), o = atoi(a.substr(eq + 1).c_str());
+			printf("set %d %d %s\n", n, o, burn::SetCheat(n, o) ? "ok" : "FAILED");
+		}
+		for (int f = 0; f < 10; f++)
+			burn::RunFrame(burn::Input(), false);
+		if (off)
+			burn::CheatsOff();
+		int n = 0;
+		for (const burn::Cheat& c : burn::Cheats())
+		{
+			std::string opts;
+			for (const std::string& o : c.options)
+				opts += (opts.empty() ? "" : ",") + o;
+			printf("cheat %d %s | %s | %s\n", n++, c.name.c_str(), c.options.empty() ? "-" : c.options[size_t(c.current)].c_str(),
+				opts.c_str());
+		}
+		for (uint32_t a : peeks)
+			printf("peek %04x %02x\n", a, ReadValueAtHardwareAddress(a, 1, 1));
+		if (burn::CheatsBlocked())
+			printf("cheat files not read\n");
+		if (burn::CheatsUsed())
+			printf("cheats used\n");
+		burn::Unload();
 		return 0;
 	}
 	if (cmd == "dips" && argc > 3)

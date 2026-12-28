@@ -2,6 +2,8 @@
 # (2.7; up to 2.6 the base was 658540d 2026-10-08 with the Killer Instinct commits and the port's own Sega Model 2
 # cherry-picked or added: upstream has both now, with its own Model 2 of 83 sets). The port's own changes to the core:
 # src/burn/burn_hdd.cpp (2.2: the frontend's lookup, the .diff with the disk's id, set-asides, atomic writes; upstream's
-# raw CHDs, folder search, GetPath / GetSize / ReadBytes / GetMetadata merged in) and d_kinst.cpp's DrvExit clearing
-# DrvDisk. tools/make_dat.sh names the base in the ROM DAT's header.
+# raw CHDs, folder search, GetPath / GetSize / ReadBytes / GetMetadata merged in), d_kinst.cpp's DrvExit clearing
+# DrvDisk, src/burn/devices/thready.h (its pthreads on the PS5: BUILD_PS5, at most 4 cores, 2 MB stacks) and
+# src/burner/conc.cpp (the cheat loader: bounds on what it reads, option 0 for every cheat with options, no Nebula files).
+# tools/make_dat.sh names the base in the ROM DAT's header.
 base 31979b66d737da69089171fbef5e94797f177b60 2026-12-28

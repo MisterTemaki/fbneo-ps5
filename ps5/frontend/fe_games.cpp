@@ -370,6 +370,7 @@ void PrepareFolders()
 	OrbisMkdirs(OrbisDir("config"));
 	OrbisMkdirs(OrbisDir("samples"));
 	OrbisMkdirs(OrbisDir("hiscore"));
+	OrbisMkdirs(OrbisDir("cheats")); // 2.7 (fbneo-ps5#11): FBNeo's cheat files go here
 }
 
 std::vector<BiosStatus> BiosReport()

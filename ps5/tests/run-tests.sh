@@ -1166,7 +1166,8 @@ for L in 1 2 3 4; do
 	pad="$pad;$f:$CIRCLE;$((f + 2)):0"; f=$((f + 10))
 	for i in $(seq 1 3); do pad="$pad;$f:$UP;$((f + 2)):0"; f=$((f + 6)); done
 	pad="$pad;$f:$CROSS;$((f + 2)):0"; f=$((f + 20))
-	for i in $(seq 1 15); do pad="$pad;$f:$DOWN;$((f + 2)):0"; f=$((f + 6)); done
+	# every row back to Load state (2.7: 15 rows, Cheats added)
+	for i in $(seq 1 16); do pad="$pad;$f:$DOWN;$((f + 2)):0"; f=$((f + 6)); done
 	pad="$pad;$f:$CROSS;$((f + 2)):0"; f=$((f + 60))
 	pad="$pad;$f:$L3R3;$((f + 2)):0"; f=$((f + 10)) # (2.1) Choose players: shown, cancelled (Circle), resume (Circle)
 	for i in $(seq 1 5); do pad="$pad;$f:$DOWN;$((f + 2)):0"; f=$((f + 6)); done
@@ -2210,24 +2211,25 @@ chd8() { python3 -c "import sys; print(open(sys.argv[1],'rb').read()[84:88].hex(
 
 if want 42; then
 echo "== 42. Killer Instinct 1 and 2 (2.2): the CHD in MAME's layout, the shelf, the game's changes in kinst.diff, out of memory"
+# (2.7: FinalBurn Neo's titles, "Killer Instinct" and "Killer Instinct 2", the versions picked with the BIOS DIP switch)
 mkset kinst
-mkset kinst14
+mkset kinst2uk # (2.7: FinalBurn Neo's KI versions are BIOS choices inside kinst.zip; its clone is KI2's upgrade kit)
 mkset kinst2
 [ -f "$WORK/ki-A.chd" ] || { KICHD "$WORK/ki-A.chd" 5; KICHD "$WORK/ki-B.chd" 6; KICHD "$WORK/ki2.chd" 7; }
 # a. the shelf without the CHD: listed, "needs kinst/kinst.chd next to the ROM zip"; Cross: the message, the folder; the
 #    CHD copied while the shelf is open; Cross again: the game starts
 T=$(newroot t42a)
 cp "$SETS/kinst/kinst.zip" "$T/root/roms/"
-( waitlong "$T/root/logs/boot.log" '\[shelf\] kinst: Killer Instinct (ROM ver. 1.5d) needs its hard disk image' && mkdir -p "$T/root/roms/kinst" &&
+( waitlong "$T/root/logs/boot.log" '\[shelf\] kinst: Killer Instinct needs its hard disk image' && mkdir -p "$T/root/roms/kinst" &&
 	cp "$WORK/ki-A.chd" "$T/root/roms/kinst/kinst.chd" ) &
 cp_pid=$!
 rc=$(MAXFLIPS=1500 FBNEO_HOST_FRAME_LOG=120 run "$T" "0:0;40:$CROSS;42:0;100:$CROSS;102:0;160:$CROSS;162:0;$(QUITAT 450)" "30,70")
 wait $cp_pid
 B=$T/root/logs/boot.log
 expect "[ $rc = 0 ] && grep -q '\[games\] kinst: hard disk kinst: missing, kinst/kinst.chd expected in $T/root/roms/kinst' $B" "the shelf lists Killer Instinct without its CHD: missing, kinst/kinst.chd expected beside kinst.zip"
-expect "grep -qF '[shelf] kinst: Killer Instinct (ROM ver. 1.5d) needs its hard disk image: copy MAME'\\''s kinst.chd into $T/root/roms/kinst and press Cross again.' $B" "Cross: \"Hard disk image missing\": the game as the shelf names it, MAME's file name, the whole folder"
-expect "grep -q 'hard disk 0 (kinst): $T/root/roms/kinst/kinst.chd\$' $B && grep -q 'running kinst \"Killer Instinct (ROM ver. 1.5d)\"' $B" "the CHD copied while the shelf is open: Cross looks again and starts the game"
-expect "grep -q 'running kinst \"Killer Instinct (ROM ver. 1.5d)\" (MIDWAY), 58.980 fps (at 60 Hz, vsync)' $B" "the board's 58.98 Hz (6.25 MHz / 406 x 261), paced by the 60 Hz vsync"
+expect "grep -qF '[shelf] kinst: Killer Instinct needs its hard disk image: copy MAME'\\''s kinst.chd into $T/root/roms/kinst and press Cross again.' $B" "Cross: \"Hard disk image missing\": the game as the shelf names it, MAME's file name, the whole folder"
+expect "grep -q 'hard disk 0 (kinst): $T/root/roms/kinst/kinst.chd\$' $B && grep -q 'running kinst \"Killer Instinct\"' $B" "the CHD copied while the shelf is open: Cross looks again and starts the game"
+expect "grep -q 'running kinst \"Killer Instinct\" (MIDWAY), 58.980 fps (at 60 Hz, vsync)' $B" "the board's 58.98 Hz (6.25 MHz / 406 x 261), paced by the 60 Hz vsync"
 n=$(grep -c '\[emu\] frame [0-9]*: core' $B)
 avg=$(sed -n 's/.*\[emu\] frame [0-9]*: core \([0-9.]*\) ms/\1/p' $B | awk '{s+=$1; if ($1>m) m=$1} END {if (NR) printf "%.1f ms average, %.1f ms at most", s/NR, m}')
 expect "[ $n = 120 ]" "the core's time per frame, logged for 120 frames (host, ASan: $avg)"
@@ -2240,7 +2242,7 @@ T=$(newroot t42a-de)
 cp "$SETS/kinst/kinst.zip" "$T/root/roms/"
 echo "language=4" >>"$T/root/fbneo-ps5.ini"
 rc=$(MAXFLIPS=600 run "$T" "0:0;40:$CROSS;42:0;100:$CROSS;102:0;$(SHELFQUIT_AT 140)" "30,70")
-expect "[ $rc = 0 ] && grep -qF '[shelf] kinst: Killer Instinct (ROM ver. 1.5d) braucht sein Festplatten-Image: kopiere MAMEs kinst.chd nach $T/root/roms/kinst und drücke noch einmal Kreuz.' $T/root/logs/boot.log" "the message in German"
+expect "[ $rc = 0 ] && grep -qF '[shelf] kinst: Killer Instinct braucht sein Festplatten-Image: kopiere MAMEs kinst.chd nach $T/root/roms/kinst und drücke noch einmal Kreuz.' $T/root/logs/boot.log" "the message in German"
 nosan "$T"
 shot "$T/dump/flip00030.ppm" 22-shelf-ki-missing-chd-de.png
 shot "$T/dump/flip00070.ppm" 22-missing-message-de.png
@@ -2248,7 +2250,7 @@ shot "$T/dump/flip00070.ppm" 22-missing-message-de.png
 T=$(newroot t42a-cl)
 cp "$SETS/kinst/kinst.zip" "$T/root/roms/"
 rc=$(MAXFLIPS=300 run "$T" "0:0" "" "$T/root/roms/kinst.zip")
-expect "grep -qF 'could not start kinst.zip: Hard disk image missing: Killer Instinct (ROM ver. 1.5d) needs MAME'\\''s kinst.chd in $T/root/roms/kinst.' $T/root/logs/boot.log && ! grep -q 'running kinst' $T/root/logs/boot.log" "started without its CHD: refused, the game's name, MAME's file name, the folder"
+expect "grep -qF 'could not start kinst.zip: Hard disk image missing: Killer Instinct needs MAME'\\''s kinst.chd in $T/root/roms/kinst.' $T/root/logs/boot.log && ! grep -q 'running kinst' $T/root/logs/boot.log" "started without its CHD: refused, the game's name, MAME's file name, the folder"
 # an image found that FBNeo can't use (not a hard disk CHD): its own message, not "the ROMs may be from another version"
 mkdir -p "$T/root/roms/kinst" && { printf 'MComprHD'; head -c 4096 /dev/zero; } >"$T/root/roms/kinst/kinst.chd"
 rc=$(MAXFLIPS=300 run "$T" "0:0" "" "$T/root/roms/kinst.zip")
@@ -2270,19 +2272,19 @@ expect "grep -q 'save state 1: ok' $T/root/logs/boot.log && grep -q 'load state 
 expect "[ \"\$(sha256sum <$T/root/roms/kinst/kinst.chd)\" = \"$sum\" ]" "the CHD's sha256 unchanged"
 nosan "$T"
 shot "$T/dump/flip00030.ppm" 22-shelf-ki-ready.png
-# c. on a share: the shelf's hint, a clone (kinst14) with its parent's CHD on the share
+# c. on a share: the shelf's hint, a clone (kinst2uk) with its parent's CHD on the share
 T=$(newroot t42c)
-mkdir -p "$T/share/kinst"
-cp "$SETS/kinst14/"*.zip "$T/share/"
-cp "$WORK/ki-A.chd" "$T/share/kinst/kinst.chd"
+mkdir -p "$T/share/kinst2"
+cp "$SETS/kinst2uk/"*.zip "$T/share/"
+cp "$WORK/ki2.chd" "$T/share/kinst2/kinst2.chd"
 echo "smb://10.0.0.5/games" >"$T/root/shares.txt"
 before=$(find "$T/share" -type f -exec sha256sum {} + | sort)
 rc=$(FBNEO_HOST_REALTIME=1 MAXFLIPS=1500 FBNEO_HOST_NETFS_DIR="$T/share" run "$T" "0:0;300:$RIGHT;302:0;330:$CROSS;332:0;$(QUITAT 600)" "290,320")
 B=$T/root/logs/boot.log
-expect "[ $rc = 0 ] && grep -q '\[games\] kinst14: hard disk kinst: /smb/10.0.0.5/games/kinst/kinst.chd (on a network share)' $B" "kinst14 on a share: its parent's kinst/kinst.chd on the share, said to be there"
-expect "grep -q 'loading /smb/10.0.0.5/games/kinst14.zip' $B && grep -q 'hard disk 0 (kinst): /smb/10.0.0.5/games/kinst/kinst.chd (on a network share)' $B && grep -q 'running kinst14' $B" "the clone starts with the parent's CHD from the share"
+expect "[ $rc = 0 ] && grep -q '\[games\] kinst2uk: hard disk kinst2: /smb/10.0.0.5/games/kinst2/kinst2.chd (on a network share)' $B" "kinst2uk on a share: its parent's kinst2/kinst2.chd on the share, said to be there"
+expect "grep -q 'loading /smb/10.0.0.5/games/kinst2uk.zip' $B && grep -q 'hard disk 0 (kinst2): /smb/10.0.0.5/games/kinst2/kinst2.chd (on a network share)' $B && grep -q 'running kinst2uk' $B" "the clone starts with the parent's CHD from the share"
 expect "[ \"\$(find $T/share -type f -exec sha256sum {} + | sort)\" = \"$before\" ]" "nothing written to the share (the .diff stays on the console)"
-expect "[ \"\$(awk '/\[games\] kinst14: hard disk/ {g=NR} /\[shelf\] tab/ {t=NR} /loading .*kinst14.zip/ {print (g < t) ? \"kept\" : \"again\"; exit}' $B)\" = kept ]" "Cross on a set whose CHD the scan found: not looked for again on the shelf (no share access on the UI thread)"
+expect "[ \"\$(awk '/\[games\] kinst2uk: hard disk/ {g=NR} /\[shelf\] tab/ {t=NR} /loading .*kinst2uk.zip/ {print (g < t) ? \"kept\" : \"again\"; exit}' $B)\" = kept ]" "Cross on a set whose CHD the scan found: not looked for again on the shelf (no share access on the UI thread)"
 nosan "$T"
 shot "$T/dump/flip00290.ppm" 22-share-hint.png
 # d. an unreadable part of the CHD (cut short while the game runs): counted, said once
@@ -2300,7 +2302,7 @@ T=$(newroot t42e)
 cp "$SETS/kinst2/kinst2.zip" "$T/root/roms/"
 mkdir -p "$T/root/roms/kinst2" && cp "$WORK/ki2.chd" "$T/root/roms/kinst2/kinst2.chd"
 rc=$(MAXFLIPS=400 run "$T" "0:0;$(QUITAT 150)" "" "$T/root/roms/kinst2.zip")
-expect "[ $rc = 0 ] && grep -q 'hard disk 0 (kinst2): $T/root/roms/kinst2/kinst2.chd' $T/root/logs/boot.log && grep -q 'running kinst2 \"Killer Instinct II (ROM ver. 1.4)\"' $T/root/logs/boot.log" "Killer Instinct 2 starts with kinst2/kinst2.chd"
+expect "[ $rc = 0 ] && grep -q 'hard disk 0 (kinst2): $T/root/roms/kinst2/kinst2.chd' $T/root/logs/boot.log && grep -q 'running kinst2 \"Killer Instinct 2\"' $T/root/logs/boot.log" "Killer Instinct 2 starts with kinst2/kinst2.chd"
 nosan "$T"
 # f. the game's changes end to end (a host hook stands for the game's IDE writes): the periodic save on a thread of its
 #    own while the game runs on (the write held 1.5 s); then (no periodic save) the pause menu, a save state and the end
@@ -2637,38 +2639,52 @@ PY
 expect "[ '$version_ok' = 1 ]" "declared version $VER and contentVersion $CVER have the same release family"
 fi
 
-# ---------------------------------------------------------------- 2.3 ----------------------------------------------------
+# ---------------------------------------------------------------- 2.7 ----------------------------------------------------
 if want 45; then
-echo "== 45. Sega Model 2's CPUs and renderer on their own (make test-cpus, make test-model2-video): against MAME's cores, golden pictures"
-for b in test-cpus test-model2-video; do
-	if [ -x build/host/$b ]; then
-		while IFS= read -r l; do
-			case "$l" in
-				*"  ok: "*) ok "${l#*ok: }" ;;
-				*"  FAIL: "*) bad "${l#*FAIL: }" ;;
-				*" checks ok, "*) expect "echo '$l' | grep -q ' 0 failed'" "$b: $l" ;;
-			esac
-		done <<EOF
-$(ASAN_OPTIONS=detect_leaks=1 build/host/$b 2>&1)
-EOF
-	else
-		echo "  (skipped: make $b first)"
-	fi
-done
+echo "== 45. FinalBurn Neo 31979b6 (2.7, fbneo-ps5#12): the core merged, its Sega Model 1 and 2 and PlayStation boards, its threads"
+H45=$WORK/h45 && rm -rf "$H45" && mkdir -p "$H45"
+ASAN_OPTIONS=detect_leaks=0 TMPDIR=$H45 "$HEADLESS" list all >"$H45/list.txt" 2>"$H45/list.err"
+expect "grep -q 'FBNeo 1.0.0.3, 9673 drivers' $H45/list.err && grep -q '^base 31979b66d737da69089171fbef5e94797f177b60 2026-12-28$' core-base.txt" "the core: FinalBurn Neo 1.0.0.3 at 31979b6 (2026-12-28), 9673 drivers, core-base.txt naming it"
+o=$(awk -F'\t' '$6 ~ /^Model 2/' "$H45/list.txt" | wc -l); o1=$(awk -F'\t' '$6 ~ /^Model 1/' "$H45/list.txt" | wc -l)
+o2=$(awk -F'\t' '$6 == "ZN-1" || $6 == "ZN-2" || $6 ~ /^System 1[012]$/' "$H45/list.txt" | wc -l)
+expect "[ $o = 83 ] && [ $o1 = 14 ] && [ $o2 = 193 ]" "FinalBurn Neo's own Sega Model 2 ($o sets) and Model 1 ($o1), the ZN-1, ZN-2 and Namco System 10 to 12 boards ($o2)"
+expect "[ ! -e ../src/burn/burn_parallel.cpp ] && [ ! -e ../src/burn/drv/sega/model2_vport.cpp ] && [ ! -e tests/test_cpus.cpp ] && [ ! -e frontend/fe_pool.h ]" "the port's own Model 2 (2.3 to 2.6: its driver, CPUs, renderer, worker threads and their tests) is gone"
+# the only differences from upstream: burn_hdd (2.2 and upstream's), d_kinst.cpp's exit, thready.h's threads on the PS5,
+# conc.cpp's bounds (the cheat files)
+if git -C .. rev-parse -q --verify 31979b66d737da69089171fbef5e94797f177b60^{commit} >/dev/null 2>&1; then
+	o=$(git -C .. diff --name-only 31979b66d737da69089171fbef5e94797f177b60 -- src makefile.burn_rules | LC_ALL=C sort | tr '\n' ' ')
+	expect "[ '$o' = 'src/burn/burn_hdd.cpp src/burn/burn_hdd.h src/burn/devices/thready.h src/burn/drv/midway/d_kinst.cpp src/burner/conc.cpp ' ]" "FinalBurn Neo's sources as upstream has them but five files ($o)"
+else
+	echo "  (skipped: the git history doesn't have upstream's commit)"
+fi
+# thready.h: pthreads on the PS5 (BUILD_PS5, which the host's core build has too), at most four cores, 2 MB stacks
+expect "grep -q 'defined(__APPLE__) || defined(BUILD_PS5) )' ../src/burn/devices/thready.h && grep -q 'if (n > 4) n = 4;' ../src/burn/devices/thready.h && grep -q 'pthread_attr_setstacksize(&attr, 2 << 20)' ../src/burn/devices/thready.h" "thready.h: FinalBurn Neo's worker threads on the PS5's pthreads (four cores at most, 2 MB stacks)"
+if [ -f build/app/fbneo-pie.elf ] && command -v llvm-nm-18 >/dev/null; then
+	expect "llvm-nm-18 -u build/app/fbneo-pie.elf 2>/dev/null | grep -qw sem_init" "  the PS5 app imports sem_init: thready.h built with its threads, not its single-thread fallback"
+fi
+# the PlayStation CPU's recompiler (memory written and run) left out: the interpreter
+expect "[ -s build/host/core/src/cpu/psx/psx.o ] && nm build/host/core/src/cpu/psx/psx.o | grep -q ' T ' && ! nm build/host/core/src/cpu/psx/psx.o | grep -qw mmap && grep -q -- '-DPSX_NO_DRC' core.mk" "the PlayStation CPU without its recompiler (no executable memory asked for: PSX_NO_DRC)"
+mkset ts2
+o=$(ASAN_OPTIONS=detect_leaks=0 TMPDIR=$H45 "$HEADLESS" run "$SETS/ts2" ts2 30 --state 2>"$H45/ts2.err"); rc=$?
+expect "[ $rc = 0 ] && echo '$o' | grep -q 'state replay same' && ! grep -q 'AddressSanitizer\|runtime error' $H45/ts2.err" "a ZN-1 board on a stand-in set (Battle Arena Toshinden 2): starts, runs, replays a state ($(echo "$o" | head -1 | cut -c1-60))"
+# Namco System 10's MP3 decoder: dr_mp3, built in by samples.cpp (INCLUDE_FLACMP3_SUPPORT) without its file functions
+expect "nm build/host/core/src/burn/snd/samples.o | grep -q ' T drmp3dec_decode_frame' && ! nm build/host/core/src/burn/snd/samples.o | grep -q 'drmp3_init_file'" "dr_mp3 in the core (Namco System 10's MP3 decoder), without its file functions"
+# the soundtrack packs and the artwork of FinalBurn Neo stay off: the picture keeps the game's own size
+expect "grep -q 'bBurnOstEnable = 0;' frontend/fe_burn.cpp && grep -q 'bBurnArtworkEnable = 0;' frontend/fe_burn.cpp" "FinalBurn Neo's soundtrack packs and artwork stay off (the games as in 2.6)"
 fi
 
 if want 46; then
-echo "== 46. Daytona USA (2.3) on stand-in sets: the four sets and the I/O board's, states, the controls to the picture, the board ROM, Link ID, the first start's settings"
+echo "== 46. Daytona USA (2.3; FinalBurn Neo's own driver since 2.7) on stand-in sets: the sets and the I/O board's, states, the controls to the picture, the board ROM, the country"
 H46=$WORK/h46 && rm -rf "$H46" && mkdir -p "$H46"
 # a. each set starts, runs and replays a state under ASan and UBSan (stand-in ROMs: the CPUs run what the pattern
-#    decodes to)
+#    decodes to; 2.7: FinalBurn Neo's Model 2, 40 frames, its interpreters being slow under the sanitizers)
 for g in daytona daytonase daytona93 daytonas; do
 	mkset $g
-	o=$(TMPDIR=$H46 "$HEADLESS" run "$SETS/$g" $g 120 --state 2>"$WORK/h46-$g.err"); rc=$?
+	o=$(TMPDIR=$H46 "$HEADLESS" run "$SETS/$g" $g 40 --state 2>"$WORK/h46-$g.err"); rc=$?
 	expect "[ $rc = 0 ] && echo '$o' | grep -q 'picture 496x384 .* fps 57.52 aspect 1.3333 buttons 8' && echo '$o' | grep -q 'state replay same' && ! grep -q 'AddressSanitizer\|runtime error' $WORK/h46-$g.err" "$g: $(echo "$o" | head -1 | cut -c1-80)"
 done
 o=$("$HEADLESS" list all 2>/dev/null | awk -F'\t' '$1 ~ /^dayton|^model1io$/ {print $1 "=" $2 "=" $3}' | LC_ALL=C sort | tr '\n' ' ')
-expect "[ '$o' = 'daytona93=daytona=model1io daytona==model1io daytonas=daytona=model1io daytonase=daytona=model1io model1io== ' ]" "daytona the parent, three clones, the Model 1 I/O board set beside them ($o)"
+expect "[ '$o' = 'daytona93=daytona=model1io daytona==model1io daytonagtx=daytona=model1io daytonam=daytona=model1io daytonas=daytona=model1io daytonase=daytona=model1io model1io== ' ]" "daytona the parent, five clones (2.7: the GTX 2004 and To The MAXX hacks too), the Model 1 I/O board set beside them ($o)"
 # b. the controls reach the game through the I/O board: stand-in programs (tests/make_model2_standin.py) for the I/O
 #    board's Z80 (the A/D converter's channels 0 and 1, IN0 -> the dual port RAM) and the i960 (those bytes -> the
 #    background colour: red the steering, green IN0's low bits, blue the accelerator)
@@ -2690,27 +2706,31 @@ k=$(px46 stick_x=0,coin=1); s=$(px46 stick_x=0,start=1)
 expect "[ '$k' = 85,234,0 ] && [ '$s' = 85,74,0 ]" "coin and start (IN0's bits 0 and 4, active low) reach the game ($k / $s)"
 expect "! grep -q 'AddressSanitizer\|runtime error' $H46/err.txt" "no sanitizer reports"
 # (2.3 review) a trigger's pressure reaches Sega Model 2's pedals only: Out Run's accelerator (an analog fire 1 too)
-# keeps 2.2's digital values (0001 up, ffff pressed) wherever the trigger is
+# keeps 2.2's digital values (0001 up, ffff pressed) wherever the trigger is (2.7: FinalBurn Neo's Model 1 and Model 2,
+# Sega's "other" hardware named by their system)
 mkset outrun
 inp46() { TMPDIR=$H46 "$HEADLESS" run "$SETS/$1" $2 5 --input "$3" --inputs 2>/dev/null | awk -F'\t' -v n="$4" '$1 == "input" && $2 == n {print $4}'; }
-o1=$(inp46 outrun outrun pressure1=128 Accelerate); o2=$(inp46 outrun outrun pressure1=128,fire1=1 Accelerate)
+o1=$(inp46 outrun outrun pressure1=128 Accelerator); o2=$(inp46 outrun outrun pressure1=128,fire1=1 Accelerator)
 d1=$(inp46 daytona-prog daytona pressure1=128 "P1 Accelerator")
 expect "[ '$o1' = 0001 ] && [ '$o2' = ffff ] && [ '$d1' = 0201 ]" "the trigger's pressure: Daytona USA's accelerator half way ($d1), Out Run's accelerator digital as in 2.2 ($o1 / $o2)"
-# c. the I/O board's ROM: missing (no model1io.zip, not in the game's zip) -> said so; in the game's zip -> found
+# c. the I/O board's ROMs: missing (no model1io.zip, not in the game's zip) -> said so; in the game's zip -> found (2.7:
+#    FinalBurn Neo's model1io set: epr-14869.25, Virtua Racing's, is the one it needs, Daytona USA's epr-14869c.25 an
+#    option of it that the game loads)
 mkdir -p "$H46/noio" "$H46/inzip"
 cp "$SETS/daytona-prog/daytona.zip" "$H46/noio/"
 TMPDIR=$H46 "$HEADLESS" run "$H46/noio" daytona 10 >"$H46/noio.txt" 2>/dev/null
-expect "grep -q 'LOAD FAILED: Missing ROMs for daytona: epr-14869c.25. FBNeo PS5 looked in daytona.zip, model1io.zip' $H46/noio.txt" "no I/O board ROM: the message names epr-14869c.25 and where it was looked for"
+expect "grep -q 'LOAD FAILED: Missing ROMs for daytona: epr-14869.25. FBNeo PS5 looked in daytona.zip, model1io.zip' $H46/noio.txt" "no I/O board ROMs: the message names epr-14869.25 (FinalBurn Neo's set needs it) and where it was looked for"
 cp "$SETS/daytona-prog/daytona.zip" "$H46/inzip/"
 python3 - "$SETS/daytona-prog/model1io.zip" "$H46/inzip/daytona.zip" <<'PY'
 import sys, zipfile
 with zipfile.ZipFile(sys.argv[1]) as board, zipfile.ZipFile(sys.argv[2], 'a', compression=zipfile.ZIP_DEFLATED) as game:
-    game.writestr('epr-14869c.25', board.read('epr-14869c.25'))
+    for name in ('epr-14869.25', 'epr-14869c.25'):
+        game.writestr(name, board.read(name))
 PY
 o=$(TMPDIR=$H46 "$HEADLESS" run "$H46/inzip" daytona 30 "$H46/inzip.ppm" 2>/dev/null)
-expect "echo '$o' | grep -q 'picture 496x384' && $CHECK $H46/inzip.ppm 248 192 85 245 0 >/dev/null" "the I/O board ROM in daytona.zip (no model1io.zip): found by its CRC, and it runs"
-# d. Link ID and country: a saved I/O board EEPROM that says Master (a linked cabinet: the game would wait at NETWORK
-#    CHECKING, the link board not being emulated) and JPN is made Single and USA (0x7c, following the country, too), its
+expect "echo '$o' | grep -q 'picture 496x384' && $CHECK $H46/inzip.ppm 248 192 85 245 0 >/dev/null" "the I/O board's ROMs in daytona.zip (no model1io.zip): found by their CRCs, and it runs"
+# d. the country (2.7: done by fe_burn.cpp for FinalBurn Neo's driver, which answers for the link board itself: the Link
+#    ID is left as it is): a saved I/O board EEPROM that says JPN is made USA (0x7c, following the country, too), its
 #    CRC made again; the rest of it is kept
 mkdir -p "$H46/fbneo-headless"
 python3 - "$H46/fbneo-headless/daytona.nv" <<'PY'
@@ -2742,10 +2762,10 @@ same = all(b[i] == (i * 7) & 0xff for i in range(10, 128) if i not in (0x0b, 0x1
 print('link %d country %d 7c %d crc %s rest %s' % (b[0x0b], b[0x1b], b[0x7c], 'ok' if c == b[8] | (b[9] << 8) else 'BAD', 'kept' if same else 'CHANGED'))
 PY
 )
-expect "[ '$o' = 'link 0 country 0 7c 0 crc ok rest kept' ] && grep -q 'Link ID Master: set to Single' $H46/link.txt && grep -q 'country JPN: set to USA' $H46/link.txt && ! grep -q 'reset' $H46/link.txt" "Link ID Master and JPN in the saved EEPROM: Single and USA as the game starts (no reset), the CRC made again, the rest kept ($o)"
+expect "[ '$o' = 'link 1 country 0 7c 0 crc ok rest kept' ] && grep -q 'country JPN: set to USA' $H46/link.txt && ! grep -q 'reset' $H46/link.txt" "JPN in the saved EEPROM: USA as the game starts (no reset), the CRC made again, the Link ID and the rest kept ($o)"
 # d2. the first start (a blank EEPROM): the game writes its factory settings (here a synthetic block through the
-#    host-only FBNEO_HOST_M2_FACTORY, at frame 8), the driver makes them Single and USA (byte 0x7c with the country
-#    when it follows it), the CRC made again, and resets once; a block with nothing to change is kept, no reset
+#    host-only FBNEO_HOST_M2_FACTORY, at frame 8), fe_burn.cpp makes them USA (byte 0x7c with the country when it
+#    follows it), the CRC made again, and resets once; a block with nothing to change is kept, no reset
 fact46() { # <link> <country> <0x7c> <out>
 python3 - "$@" <<'PY'
 import sys
@@ -2782,17 +2802,15 @@ print('link %d country %d 7c %d crc %s rest %s resets %s' % (b[0x0b], b[0x1b], b
 PY
 }
 o=$(first46 1 1 1)
-expect "[ '$o' = 'link 0 country 0 7c 0 crc ok rest kept resets 1' ] && grep -q 'factory settings written: Link ID 1, country 1, byte 0x7c 1' $H46/first.txt && grep -q 'Link ID Master: set to Single' $H46/first.txt" "the first start, factory settings Link ID Master and JPN: Single, USA, the CRC made again, the rest kept, one reset ($o)"
-o=$(first46 0 1 1)
-expect "[ '$o' = 'link 0 country 0 7c 0 crc ok rest kept resets 1' ]" "the first start, factory settings already Single, JPN: USA, the CRC made again, one reset ($o)"
+expect "[ '$o' = 'link 1 country 0 7c 0 crc ok rest kept resets 1' ] && grep -q 'the factory settings written: country 1, byte 0x7c 1' $H46/first.txt" "the first start, factory settings JPN (Link ID Master): USA, the CRC made again, the rest kept, one reset ($o)"
 o=$(first46 0 2 2)
-expect "[ '$o' = 'link 0 country 0 7c 0 crc ok rest kept resets 1' ] && grep -q 'country EXPORT: set to USA' $H46/first.txt" "the first start, factory settings Single and EXPORT: USA, one reset ($o)"
+expect "[ '$o' = 'link 0 country 0 7c 0 crc ok rest kept resets 1' ] && grep -q 'country EXPORT: set to USA' $H46/first.txt" "the first start, factory settings EXPORT: USA, one reset ($o)"
 o=$(first46 0 1 5)
 expect "[ '$o' = 'link 0 country 0 7c 5 crc ok rest kept resets 1' ]" "the first start, JPN with byte 0x7c not following it: USA, byte 0x7c kept, one reset ($o)"
-o=$(first46 0 0 0)
-expect "[ '$o' = 'link 0 country 0 7c 0 crc ok rest kept resets 0' ]" "the first start, factory settings Single and USA: kept as they are, no reset ($o)"
-# d3. a saved EEPROM that says EXPORT (a test menu choice) is USA again at the next start; one that says Single and
-#     USA is left as it is, byte for byte
+o=$(first46 1 0 0)
+expect "[ '$o' = 'link 1 country 0 7c 0 crc ok rest kept resets 0' ]" "the first start, factory settings Master and USA: kept as they are, no reset (the Link ID is FinalBurn Neo's driver's) ($o)"
+# d3. a saved EEPROM that says EXPORT (a test menu choice) is USA again at the next start; one that says USA is left as
+#     it is, byte for byte
 for c in 2 0; do
 	fact46 0 $c $c "$H46/fbneo-headless/daytona.nv"
 	cp "$H46/fbneo-headless/daytona.nv" "$H46/saved.bin"
@@ -2801,24 +2819,23 @@ for c in 2 0; do
 	if [ $c = 2 ]; then
 		expect "[ '$o' = 'country 0 7c 0' ] && grep -q 'country EXPORT: set to USA' $H46/saved.txt" "a saved EXPORT: USA at the next start ($o)"
 	else
-		expect "cmp -s $H46/saved.bin $H46/fbneo-headless/daytona.nv && ! grep -q 'set to' $H46/saved.txt" "a saved Single and USA: kept byte for byte ($o)"
+		expect "cmp -s $H46/saved.bin $H46/fbneo-headless/daytona.nv && ! grep -q 'set to' $H46/saved.txt" "a saved USA: kept byte for byte ($o)"
 	fi
 done
-# e. the DAT has the four sets and the board set, the device ROM in it
+# e. the DAT has the sets and the board set, the device ROM in it
 D46=dat/fbneo-ps5-arcade.dat
 expect "grep -q '<game name=\"daytona\" romof=\"model1io\" ' $D46 && grep -q '<game name=\"daytonase\" cloneof=\"daytona\" romof=\"daytona\" ' $D46 && grep -q '<game name=\"daytona93\" cloneof=\"daytona\"' $D46 && grep -q '<game name=\"daytonas\" cloneof=\"daytona\"' $D46 && grep -q '<game isbios=\"yes\" name=\"model1io\" ' $D46 && grep -q '<rom name=\"epr-14869c.25\" size=\"65536\" crc=\"24b68e64\"/>' $D46" "the DAT: daytona (romof model1io), its clones, the model1io board set with epr-14869c.25"
 fi
 
 if want 47; then
-echo "== 47. Daytona USA in the app (2.3): the Driving layout, the pedals' trigger pressure, buttons 7 and 8, the worker threads"
+echo "== 47. Daytona USA in the app (2.3; FinalBurn Neo's driver since 2.7): the Driving layout, the pedals' trigger pressure, buttons 7 and 8, no threads"
 T=$(newroot t47)
 cp "$SETS/daytona-prog/"*.zip "$T/root/roms/"
 # Auto on a game with pedals: Driving. R2 half pressed (the trigger at 128): the accelerator half way (blue 85)
 rc=$(FBNEO_HOST_TRIGGERS=128 run "$T" "0:0;150:$R2;$(QUITAT 250)" "100,200" "$T/root/roms/daytona.zip")
 expect "[ $rc = 0 ] && grep -q 'buttons (general layout) Auto = Driving: 1=R2 2=L2 3=R1 4=L1 5=Square 6=Triangle 7=Circle 8=Cross coin=Touchpad start=OPTIONS' $T/root/logs/boot.log" "Auto on Daytona USA: the Driving layout (pedals on R2 L2, gears on R1 L1, the four views, buttons 7 and 8)"
-expect "grep -q 'running daytona \"Daytona USA (Revision A)\" (Sega Model 2), 57.520 fps (paced by the sound), aspect 1.3333, 8 button(s)' $T/root/logs/boot.log" "57.52 fps (paced by the sound), 4:3, 8 buttons"
+expect "grep -q 'running daytona \"Daytona USA (Revision A)\" (Model 2), 57.520 fps (paced by the sound), aspect 1.3333, 8 button(s)' $T/root/logs/boot.log" "57.52 fps (paced by the sound), 4:3, 8 buttons"
 expect "$CHECK $T/dump/flip00100.ppm 960 540 85 245 0 >/dev/null && $CHECK $T/dump/flip00200.ppm 960 540 85 245 85 >/dev/null" "R2 half pressed: the accelerator half way (the trigger's pressure, not a button)"
-expect "grep -q '\[emu\] 3 worker thread(s) for the core' $T/root/logs/boot.log && grep -q 'model2: the 3D drawn on 4 thread(s)' $T/root/logs/boot.log" "the core's three worker threads, started for the game's 3D (4 threads with the game's)"
 nosan "$T"
 # a custom layout: buttons 7 and 8 from fbneo-ps5.ini; the accelerator on Cross (a digital button on the pedal: all
 # the way)
@@ -2829,11 +2846,12 @@ rc=$(run "$T" "0:0;150:$CROSS;$(QUITAT 250)" "100,200" "$T/root/roms/daytona.zip
 expect "[ $rc = 0 ] && grep -q 'buttons (general layout) Custom: 1=Cross .* 7=L1 8=R1 coin=Touchpad start=OPTIONS' $T/root/logs/boot.log && $CHECK $T/dump/flip00200.ppm 960 540 85 245 213 >/dev/null" "Custom: buttons 7 and 8 from fbneo-ps5.ini (btn_7, btn_8); Cross on the accelerator: all the way"
 expect "grep -q '^btn_7=4$' $T/root/fbneo-ps5.ini && grep -q '^btn_8=5$' $T/root/fbneo-ps5.ini" "fbneo-ps5.ini keeps btn_7 and btn_8"
 nosan "$T"
-# a system that refuses every thread: no workers, the 3D drawn by the game's thread (the same picture)
+# a system that refuses the app's threads (FBNEO_HOST_NO_THREADS): the game still runs, the same picture (2.7: the 3D's
+# worker threads are FinalBurn Neo's own, thready.h)
 T=$(newroot t47c)
 cp "$SETS/daytona-prog/"*.zip "$T/root/roms/"
 rc=$(FBNEO_HOST_NO_THREADS=1 run "$T" "0:0;$(QUITAT 150)" "100" "$T/root/roms/daytona.zip")
-expect "[ $rc = 0 ] && grep -q '\[emu\] 0 worker thread(s) for the core' $T/root/logs/boot.log && grep -q 'model2: the 3D drawn on 1 thread(s)' $T/root/logs/boot.log && $CHECK $T/dump/flip00100.ppm 960 540 85 245 0 >/dev/null" "no threads allowed: the game runs without workers, its 3D in one part (not bands for threads it hasn't)"
+expect "[ $rc = 0 ] && grep -q 'running daytona' $T/root/logs/boot.log && $CHECK $T/dump/flip00100.ppm 960 540 85 245 0 >/dev/null" "no threads allowed for the app: the game runs, the same picture"
 fi
 
 if want 48; then
@@ -2896,6 +2914,7 @@ nosan "$T"
 # menu; the game goes on turned; kept in fbneo-ps5.ini
 T=$(newroot t48g)
 cp "$SETS/tate-pacman/"*.zip "$T/root/roms/"
+echo "menu_tate=0" >>"$T/root/fbneo-ps5.ini" # (2.7: the menus upright, the picture seen beside them; group 52 turns them)
 P=$(PAUSE_SETTINGS 60 3 $RIGHT)
 RT=$(echo "$P" | tr ';' '\n' | grep ":$RIGHT\$" | cut -d: -f1)
 rc=$(run "$T" "0:0;$P;$(QUITAT 300)" "$((RT + 6)),280" "$T/root/roms/pacman.zip")
@@ -3064,6 +3083,240 @@ rc=$(run "$T" "0:0;$(QUITAT 100)" "60" "$T/root/roms/pacman.zip")
 B=$T/root/logs/boot.log
 expect "[ $rc = 0 ] && grep -q '\[border\] pacman -> FBNeo/puckman.png (parent): .* 288 lines' $B && ! grep -q 'refitted' $B" "Integer scale: the border fitted to Pac-Man's 288 lines at once, no refit at the first frame"
 expect "$CHECK $T/dump/flip00060.ppm 50 1000 0 0 127 12 >/dev/null && $CHECK $T/dump/flip00060.ppm 50 900 0 0 255 8 >/dev/null" "  the message box over the border: the art darkened (not black), the art around it as it is"
+nosan "$T"
+fi
+
+TATE_PAC52="--put pacman.6e=tests/data/tate-test.6e --put 82s123.7f=tests/data/tate-test.7f --put 82s126.4a=tests/data/tate-test.4a --put pacman.5e= --put pacman.5f="
+TATE_PON52="--put ppokoj1.bin=tests/data/tate-test.6e --put 82s123.7f=tests/data/tate-test.7f --put 82s126.4a=tests/data/tate-test.4a --put ppoko9.bin= --put ppoko10.bin="
+if want 52; then
+echo "== 52. the menus turned with a TATE picture (2.7, fbneo-ps5#10): the pause menu and its pages, Triangle, menu_tate"
+# the pause menu (15 rows, Resume selected): upright it is 1180 x 840 at 370,120, Resume's bar at y 224-270; turned it is
+# drawn on a 1080 x 1920 canvas (1040 x 840 at 20,540, Resume's bar at y 644-690) and turned with the picture
+# (the sets of group 48's test program: red, a blue band along the top of the upright screen)
+for g in pacman ponpoko; do
+	if [ ! -d "$SETS/tate-$g" ]; then
+		mkdir -p "$SETS/tate-$g"
+		case $g in pacman) P=$TATE_PAC52 ;; *) P=$TATE_PON52 ;; esac
+		ASAN_OPTIONS=detect_leaks=0 $FAKE $g "$SETS/tate-$g" $P >/dev/null 2>&1 || echo "  (could not make the set tate-$g)"
+	fi
+done
+P52="0:0;60:$L3R3;62:0" # (Circle at 100 leaves the pause menu: QUITAT opens it again)
+P52C="100:$CIRCLE;102:0"
+# a. vertical games, screen turned right (a quarter turn counter-clockwise): the canvas's top on the left, its left edge
+#    at the bottom; Triangle: upright, kept in fbneo-ps5.ini; Triangle again: turned again
+T=$(newroot t52a)
+cp "$SETS/tate-pacman/"*.zip "$T/root/roms/"
+echo "tate=1" >>"$T/root/fbneo-ps5.ini"
+rc=$(run "$T" "$P52;90:$TRIANGLE;92:0;120:$TRIANGLE;122:0;150:$TRIANGLE;152:0;180:$CIRCLE;182:0;$(QUITAT 200)" "85,110,140,170" "$T/root/roms/pacman.zip")
+D=$T/dump
+expect "[ $rc = 0 ] && $CHECK $D/flip00085.ppm 667 540 78 62 170 >/dev/null && $CHECK $D/flip00085.ppm 960 1040 26 24 48 >/dev/null && ! $CHECK $D/flip00085.ppm 960 247 78 62 170 >/dev/null" "screen turned right: the pause menu turned with the picture (Resume's bar across the left, the box down to the bottom)"
+expect "$CHECK $D/flip00110.ppm 960 247 78 62 170 >/dev/null && $CHECK $D/flip00110.ppm 450 540 26 24 48 >/dev/null && ! $CHECK $D/flip00110.ppm 667 540 78 62 170 >/dev/null" "  Triangle: upright, as before 2.7"
+expect "$CHECK $D/flip00140.ppm 667 540 78 62 170 >/dev/null && $CHECK $D/flip00170.ppm 960 247 78 62 170 >/dev/null" "  Triangle again: turned, and upright once more"
+expect "grep -q '^menu_tate=0$' $T/root/fbneo-ps5.ini && [ \$(grep -c '\[menu\] the menus over a TATE picture:' $T/root/logs/boot.log) = 3 ]" "  the choice kept in fbneo-ps5.ini (menu_tate)"
+nosan "$T"
+# b. screen turned left: the canvas turned clockwise (its top on the right)
+T=$(newroot t52b)
+cp "$SETS/tate-pacman/"*.zip "$T/root/roms/"
+echo "tate=2" >>"$T/root/fbneo-ps5.ini"
+rc=$(run "$T" "$P52;$P52C;$(QUITAT 120)" "85" "$T/root/roms/pacman.zip")
+expect "[ $rc = 0 ] && $CHECK $T/dump/flip00085.ppm 1252 540 78 62 170 >/dev/null && $CHECK $T/dump/flip00085.ppm 960 40 26 24 48 >/dev/null" "screen turned left: the pause menu turned clockwise (Resume's bar across the right)"
+nosan "$T"
+# c. menu_tate=0 in fbneo-ps5.ini: upright with TATE on; a horizontal game in "vertical games" mode isn't turned: no
+#    turning, and Triangle changes nothing
+T=$(newroot t52c)
+cp "$SETS/tate-pacman/"*.zip "$T/root/roms/"
+printf 'tate=1\nmenu_tate=0\n' >>"$T/root/fbneo-ps5.ini"
+rc=$(run "$T" "$P52;$P52C;$(QUITAT 120)" "85" "$T/root/roms/pacman.zip")
+expect "[ $rc = 0 ] && $CHECK $T/dump/flip00085.ppm 960 247 78 62 170 >/dev/null" "menu_tate=0: the menus upright with TATE on"
+nosan "$T"
+T=$(newroot t52d)
+cp "$SETS/tate-ponpoko/"*.zip "$T/root/roms/"
+echo "tate=1" >>"$T/root/fbneo-ps5.ini"
+rc=$(run "$T" "$P52;90:$TRIANGLE;92:0;$P52C;$(QUITAT 120)" "85" "$T/root/roms/ponpoko.zip")
+expect "[ $rc = 0 ] && $CHECK $T/dump/flip00085.ppm 960 247 78 62 170 >/dev/null && grep -q '^menu_tate=1$' $T/root/fbneo-ps5.ini && ! grep -q 'the menus over a TATE picture' $T/root/logs/boot.log" "a horizontal game, TATE for the vertical ones: upright, Triangle changes nothing"
+nosan "$T"
+# d. the pause menu's Settings turned too: 28 rows on the canvas (1040 x 1438 at 20,241), Shader's bar at y 391-437
+T=$(newroot t52e)
+cp "$SETS/tate-pacman/"*.zip "$T/root/roms/"
+echo "tate=1" >>"$T/root/fbneo-ps5.ini"
+P=$(PAUSE_SETTINGS 60 3 0)
+DT=$(echo "$P" | tr ';' '\n' | grep -c ":$DOWN\$")
+FT=$(( $(echo "$P" | tr ';' '\n' | grep ":$DOWN\$" | tail -1 | cut -d: -f1) + 4 ))
+rc=$(run "$T" "0:0;$P;$(QUITAT 300)" "$FT" "$T/root/roms/pacman.zip")
+expect "[ $rc = 0 ] && $CHECK $T/dump/flip$(printf %05d $FT).ppm 552 1035 78 62 170 >/dev/null && $CHECK $T/dump/flip$(printf %05d $FT).ppm 400 1035 26 24 48 >/dev/null" "the Settings page turned with the picture (TATE mode's row selected, its note below)"
+nosan "$T"
+fi
+
+if want 53; then
+echo "== 53. cheats (2.7, fbneo-ps5#11): FBNeo's cheat files (the game's .ini, MAME's .xml and cheat.dat), the pause menu's Cheats, kept per game"
+H53=$WORK/h53 && rm -rf "$H53" && mkdir -p "$H53/cheats" "$H53/xml"
+cat >"$H53/cheats/pacman.ini" <<'EOF'
+// two cheats in FBNeo's own format
+cheat "Write 99"
+default 0
+0 "Disabled"
+1 "Enabled", 0, 0x4c10, 0x99
+
+cheat "Lives"
+default 0
+0 "Disabled"
+1 "Three", 0, 0x4c11, 0x03
+2 "Nine", 0, 0x4c11, 0x09
+EOF
+cat >"$H53/xml/pacman.xml" <<'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<mamecheat version="1">
+  <cheat desc="Infinite Lives">
+    <comment>Sets the lives counter every frame</comment>
+    <script state="run">
+      <action>maincpu.pb@4C12=05</action>
+    </script>
+  </cheat>
+  <cheat desc="Select Level">
+    <parameter min="1" max="3" step="1"/>
+    <script state="run">
+      <action>maincpu.pb@4C13=param</action>
+    </script>
+  </cheat>
+  <cheat desc="A line of text"/>
+</mamecheat>
+EOF
+printf ':pacman:00000000:4C14:00000042:000000FF:Set 42 at 4C14\n' >"$H53/xml/cheat.dat"
+c53() { ASAN_OPTIONS=detect_leaks=0 TMPDIR=$H53 FBNEO_HEADLESS_CHEATS=$1 "$HEADLESS" cheats "$SETS/pacman" pacman "${@:2}" 2>>"$H53/err.txt"; }
+# a. FBNeo's .ini: listed (the file's heading first), off until switched on; on: the bytes written every frame
+o=$(c53 "$H53/cheats" --peek 4c10 --peek 4c11 | tr '\n' ';')
+expect "[ '$o' = 'cheat 0 [ Cheats \"pacman.ini\" ] | - | ;cheat 1 Write 99 | Disabled | Disabled,Enabled;cheat 2 Lives | Disabled | Disabled,Three,Nine;peek 4c10 00;peek 4c11 00;' ]" "pacman.ini: a heading and two cheats, off, none used, the guard's mark gone once read ($o)"
+o=$(c53 "$H53/cheats" 1=1 2=2 --peek 4c10 --peek 4c11 | tr '\n' ';')
+expect "echo '$o' | grep -q 'set 1 1 ok;set 2 2 ok;.*cheat 2 Lives | Nine |.*peek 4c10 99;peek 4c11 09;cheats used;' && [ \"\$(cat $H53/fbneo-headless/pacman.cheats)\" = \"\$(printf 'Write 99\tEnabled\nLives\tNine')\" ]" "switched on: 0x99 and Nine written into the game's RAM, kept in config/pacman.cheats"
+o=$(c53 "$H53/cheats" --peek 4c10 --peek 4c11 | tr '\n' ';')
+expect "echo '$o' | grep -q '^mark kept;.*cheat 1 Write 99 | Enabled |.*cheat 2 Lives | Nine |.*peek 4c10 99;peek 4c11 09;cheats used;' && grep -q '2 switched on (config/pacman.cheats)' $H53/err.txt" "the next start: both switched on again from config/pacman.cheats (used: no netplay in this game; the guard's mark kept for the first frames)"
+c53 "$H53/cheats" 1=0 >/dev/null; o=$(cat "$H53/fbneo-headless/pacman.cheats"); c53 "$H53/cheats" 2=0 >/dev/null
+expect "[ \"\$o\" = \"\$(printf 'Lives\tNine')\" ] && [ ! -e $H53/fbneo-headless/pacman.cheats ]" "switched off: dropped from the file, which goes when none is on"
+# b. MAME's formats: cheat.dat's line, the .xml's scripts (a parameter's values, a comment, a line of text)
+o=$(c53 "$H53/xml" 1=1 3=1 4=2 --peek 4c12 --peek 4c13 --peek 4c14 | tr '\n' ';')
+expect "echo '$o' | grep -q 'cheat 1 Set 42 at 4C14 | Set 42 at 4C14 |.*cheat 3 Infinite Lives | Enabled | Disabled,Enabled;cheat 4 Select Level | 2 | Disabled,1,2,3;cheat 5 A line of text | - | ;peek 4c12 05;peek 4c13 02;peek 4c14 42;'" "MAME's cheat.dat and .xml (scripts, a parameter, a heading): read and run ($o)"
+rm -f "$H53/fbneo-headless/pacman.cheats"
+# c. no cheat folder (FBNEO_HEADLESS_CHEATS unset): none read, none can be switched on
+o=$(ASAN_OPTIONS=detect_leaks=0 TMPDIR=$H53 "$HEADLESS" cheats "$SETS/pacman" pacman 1=1 2>/dev/null | tr '\n' ';')
+expect "[ '$o' = 'set 1 1 FAILED;' ]" "without the cheats folder: nothing read"
+expect "! grep -q 'AddressSanitizer\|runtime error' $H53/err.txt" "no sanitizer reports"
+# c2. options from 1 (no option 0): given a "Disabled" one, switched on and off (no crash); "default 1": off is off
+mkdir -p "$H53/odd"
+cat >"$H53/odd/pacman.ini" <<'EOF'
+cheat "From one"
+1 "On", 0, 0x4c16, 0x16
+
+cheat "Default one"
+default 1
+0 "Off"
+1 "On", 0, 0x4c17, 0x17
+EOF
+o=$(c53 "$H53/odd" 1=1 2=1 --peek 4c16 --peek 4c17 | tr '\n' ';')
+o2=$(c53 "$H53/odd" 1=0 2=0 | tr '\n' ';')
+expect "echo '$o' | grep -q 'cheat 1 From one | On | Disabled,On;cheat 2 Default one | On | Off,On;peek 4c16 16;peek 4c17 17;' && echo '$o2' | grep -q 'set 1 0 ok;set 2 0 ok;.*cheat 1 From one | Disabled |.*cheat 2 Default one | Off |' && [ ! -e $H53/fbneo-headless/pacman.cheats ]" "a cheat without option 0 (one made: Disabled) and one whose default is 1: both on, then off"
+# c3. damaged files the loader takes in its stride: a negative option, CPU 9, a file that includes itself twice (16
+#     includes at most: 17 copies, cheat.dat's one more), cheat.dat lines
+#     with too many colons, too few, a linked line with no cheat before it, a name of 300 characters
+mkdir -p "$H53/bad"
+long=$(printf 'x%.0s' $(seq 1 300))
+cat >"$H53/bad/pacman.ini" <<EOF
+include "pacman"
+include "pacman"
+cheat "$long"
+0 "Disabled"
+-100000 "Negative", 0, 0x4c18, 0x18
+1 "CPU nine", 9, 0x4c18, 0x18
+2 "Fine", 0, 0x4c18, 0x18
+EOF
+{
+	printf ':pacman:00008000:4C19:00000001:000000FF:linked, with no cheat before\n'
+	printf ':pacman:00000000:4C19:00000019:000000FF:%s\n' "$long"
+	printf ':pacman:0:1:2:3:4:5:6:7:8:9:10:11:12:13:14:15:16:17:18:19:20\n'
+	printf ':pacman:0:1\n'
+} >"$H53/bad/cheat.dat"
+o=$(c53 "$H53/bad" | tr '\n' ';')
+cut=$(printf 'x%.0s' $(seq 1 255))
+expect "echo '$o' | grep -q 'cheat [0-9]* $cut | Disabled |' && ! echo '$o' | grep -q Negative && [ \$(echo '$o' | grep -o 'cheat [0-9]* $cut ' | wc -l) -le 18 ] && ! grep -q 'AddressSanitizer\|runtime error' $H53/err.txt" "damaged files (negative option, CPU 9, two includes of itself, odd cheat.dat lines, a 300-character name): read safely, the name cut"
+rm -f "$H53/fbneo-headless/pacman.cheats"
+# c4. a file the loader would stop the app on (FBNEO_HOST_CHEATS_STOP stands for it): the next start leaves the same
+#     files unread and says so; changed, they are read again
+mkdir -p "$H53/stop" && cp "$H53/cheats/pacman.ini" "$H53/stop/"
+ASAN_OPTIONS=detect_leaks=0 TMPDIR=$H53 FBNEO_HEADLESS_CHEATS=$H53/stop FBNEO_HOST_CHEATS_STOP=1 "$HEADLESS" cheats "$SETS/pacman" pacman >/dev/null 2>&1; rcs=$?
+o=$(c53 "$H53/stop" | tr '\n' ';')
+echo "// changed" >>"$H53/stop/pacman.ini"
+o2=$(c53 "$H53/stop" | tr '\n' ';')
+expect "[ $rcs = 3 ] && [ '$o' = 'mark kept;cheat files not read;' ] && grep -q 'not read: the app stopped while it read or ran these cheat files last time' $H53/err.txt && echo '$o2' | grep -q 'cheat 1 Write 99' && [ ! -e $H53/fbneo-headless/pacman.cheats-reading ]" "the app stopped while reading: the same files left unread at the next start, read again once changed"
+# c5. a one-shot cheat (cheat.dat's flag 1) isn't kept; Nebula's <set>.dat isn't read on the PS5
+mkdir -p "$H53/once"
+printf ':pacman:00000001:4C1A:0000001A:000000FF:Once' >"$H53/once/cheat.dat" # (no newline at its end)
+printf 'Name=Nebula\n0=Off\n1=On,4c1b,1b\n' >"$H53/once/pacman.dat"
+o=$(c53 "$H53/once" 1=1 --peek 4c1a | tr '\n' ';')
+expect "echo '$o' | grep -q 'set 1 1 ok;.*peek 4c1a 1a;' && ! echo '$o' | grep -q Nebula && [ ! -e $H53/fbneo-headless/pacman.cheats ]" "a one-shot cheat (cheat.dat's last line, no newline): applied, not kept; no Nebula file read"
+rm -f "$H53/once/cheat.dat" "$H53/once/pacman.dat"
+cat >"$H53/once/pacman.xml" <<'EOF'
+<mamecheat version="1">
+  <cheat desc="Set once">
+    <script state="on"><action>maincpu.pb@4C1D=1D</action></script>
+  </cheat>
+</mamecheat>
+EOF
+o=$(c53 "$H53/once" 1=1 --peek 4c1d | tr '\n' ';')
+expect "echo '$o' | grep -q 'cheat 1 Set once | Disabled | Disabled,Set;peek 4c1d 1d;' && echo '$o' | grep -q '^set 1 1 ok;' && [ ! -e $H53/fbneo-headless/pacman.cheats ]" "a MAME one-shot (Set): run, off by itself, not kept"
+# c6. netplay's "all off": a MAME cheat's off script runs at once (not in the next frame, on one console only)
+mkdir -p "$H53/net"
+cat >"$H53/net/pacman.xml" <<'EOF'
+<mamecheat version="1">
+  <cheat desc="On Off">
+    <script state="on"><action>maincpu.pb@4C1C=11</action></script>
+    <script state="run"><action>maincpu.pb@4C1C=22</action></script>
+    <script state="off"><action>maincpu.pb@4C1C=77</action></script>
+  </cheat>
+</mamecheat>
+EOF
+o=$(c53 "$H53/net" 1=1 --off --peek 4c1c | tr '\n' ';')
+expect "echo '$o' | grep -q 'cheat 1 On Off | Disabled |.*peek 4c1c 77;' && [ \"\$(cat $H53/fbneo-headless/pacman.cheats)\" = \"\$(printf 'On Off\tEnabled')\" ]" "netplay's all off: the off script run at once, the cheat off; the game's saved choice kept"
+rm -f "$H53/fbneo-headless/pacman.cheats"
+expect "! grep -q 'AddressSanitizer\|runtime error' $H53/err.txt" "  no sanitizer reports"
+# d. in the app: the pause menu's Cheats (after Settings: Down x10), Right on the first cheat (Infinite Lives, the .xml's:
+#    cheat.dat, the .xml, then the game's .ini), Down, Right twice (Select Level 2), kept; the next start switches them on
+T=$(newroot t53)
+cp "$SETS/pacman/"*.zip "$T/root/roms/"
+mkdir -p "$T/root/cheats" && cp "$H53/cheats/pacman.ini" "$H53/xml/pacman.xml" "$T/root/cheats/"
+P="0:0;60:$L3R3;62:0"; t=70
+for i in $(seq 1 10); do P="$P;$t:$DOWN;$((t + 2)):0"; t=$((t + 6)); done
+P="$P;$t:$CROSS;$((t + 2)):0;$((t + 12)):$RIGHT;$((t + 14)):0;$((t + 20)):$DOWN;$((t + 22)):0;$((t + 28)):$RIGHT;$((t + 30)):0"
+P="$P;$((t + 36)):$RIGHT;$((t + 38)):0"; D53=$((t + 44)); P="$P;$((t + 50)):$CIRCLE;$((t + 52)):0"; D53b=$((t + 60))
+rc=$(run "$T" "$P;$((t + 70)):$CIRCLE;$((t + 72)):0;$(QUITAT $((t + 100)))" "$D53,$D53b" "$T/root/roms/pacman.zip")
+B=$T/root/logs/boot.log
+expect "[ $rc = 0 ] && grep -q '\[cheats\] pacman: 4 cheat(s) in .*/cheats/, 0 switched on' $B && grep -q '\[cheats\] pacman: \"Infinite Lives\" Enabled' $B && grep -q '\[cheats\] pacman: \"Select Level\" 2' $B" "the Cheats page: Infinite Lives on, Select Level 2"
+expect "[ \"\$(cat $T/root/config/pacman.cheats)\" = \"\$(printf 'Infinite Lives\tEnabled\nSelect Level\t2')\" ]" "  kept in /data/fbneo/config/pacman.cheats"
+# the page: 8 rows (the .xml's heading, its three entries, the .ini's heading and two cheats, Back): 1180 x 518 at
+# 370,281, Select Level's bar (its third row) at y 477-523; the pause menu again, Cheats selected (its eleventh row:
+# y 684-730), "2 on"
+expect "$CHECK $T/dump/flip$(printf %05d $D53).ppm 960 500 78 62 170 >/dev/null && $CHECK $T/dump/flip$(printf %05d $D53b).ppm 960 707 78 62 170 >/dev/null" "  the page and the pause menu's row (Cheats selected)"
+nosan "$T"
+# (and Netplay, Host a game: refused, a cheat being on: Down x8 to Netplay, Down x3 to Host)
+P="0:0;60:$L3R3;62:0"; t=70
+for i in $(seq 1 8); do P="$P;$t:$DOWN;$((t + 2)):0"; t=$((t + 6)); done
+P="$P;$t:$CROSS;$((t + 2)):0"; t=$((t + 12))
+for i in $(seq 1 3); do P="$P;$t:$DOWN;$((t + 2)):0"; t=$((t + 6)); done
+P="$P;$t:$CROSS;$((t + 2)):0;$((t + 20)):$CIRCLE;$((t + 22)):0;$((t + 30)):$CIRCLE;$((t + 32)):0"
+rc=$(run "$T" "$P;$(QUITAT $((t + 60)))" "" "$T/root/roms/pacman.zip")
+expect "[ $rc = 0 ] && grep -q '\[cheats\] pacman: 4 cheat(s) in .*, 2 switched on (config/pacman.cheats)' $T/root/logs/boot.log" "the next start: both switched on again"
+expect "grep -q '\[netplay\] not started: a cheat was switched on in this game' $T/root/logs/boot.log && ! grep -q '\[netplay\] hosting' $T/root/logs/boot.log" "  netplay refused (a cheat may have patched the game's ROM): the game must start without cheats"
+nosan "$T"
+# (the guard's mark while the kept cheats first run: the app stopped then (the flip limit stands for it) keeps it; the
+# pause menu opened then ends the watch (no cheat runs there, and the app may be closed from the home screen))
+rc=$(MAXFLIPS=60 run "$T" "0:0" "" "$T/root/roms/pacman.zip")
+expect "[ $rc = 3 ] && [ -e $T/root/config/pacman.cheats-reading ]" "the app stopped in the game's first frames with the kept cheats: the guard's mark stays"
+rm -f "$T/root/config/pacman.cheats-reading"
+rc=$(MAXFLIPS=90 run "$T" "0:0;30:$L3R3;32:0" "" "$T/root/roms/pacman.zip")
+expect "[ $rc = 3 ] && [ ! -e $T/root/config/pacman.cheats-reading ] && grep -q '2 switched on (config/pacman.cheats)' $T/root/logs/boot.log" "  the pause menu opened then, the app stopped there: the mark gone (the files not blamed)"
+# e. the folder made at the start, for the files to go in; a game with none says nothing about cheats
+T=$(newroot t53b)
+cp "$SETS/pacman/"*.zip "$T/root/roms/"
+rc=$(run "$T" "0:0;$(QUITAT 60)" "" "$T/root/roms/pacman.zip")
+expect "[ $rc = 0 ] && [ -d $T/root/cheats ] && ! grep -q '\[cheats\]' $T/root/logs/boot.log" "the cheats folder made at the start (/data/fbneo/cheats); no cheat file: nothing logged"
 nosan "$T"
 fi
 

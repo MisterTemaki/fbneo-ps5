@@ -348,9 +348,12 @@ int main(int argc, char** argv)
 		Check(l.result == Find::Found && l.path == roms + "/kinst/kinst.chd" && looked == 2, "a folder skipped (a share that isn't connected): not looked in, the next one is");
 		l = fe::hdd::FindImage("kinst2", "", "kinst2", {usb, roms}, [&](const std::string& f) { return f == usb; });
 		Check(l.result == Find::Missing && l.folder == usb + "/kinst2" && l.file == "kinst2.chd", "... still where it is expected when it is the first folder; the file: kinst2.chd");
-		const int drv = burn::FindDriver("kinst14");
-		l = burn::FindDisk(drv, [&](const std::string& set) { return set == "kinst" ? roms + "/kinst.zip" : std::string(); });
-		Check(drv >= 0 && l.result == Find::Found && l.path == roms + "/kinst/kinst.chd" && l.need == "kinst/kinst.chd", "burn::FindDisk: the driver's disk (kinst) through the archives found");
+		// (2.7: FinalBurn Neo's Killer Instinct versions are BIOS choices inside kinst.zip; its clone is KI2's upgrade kit)
+		Mkdirs(roms + "/kinst2");
+		Touch(roms + "/kinst2/kinst2.chd");
+		const int drv = burn::FindDriver("kinst2uk");
+		l = burn::FindDisk(drv, [&](const std::string& set) { return set == "kinst2" ? roms + "/kinst2.zip" : std::string(); });
+		Check(drv >= 0 && l.result == Find::Found && l.path == roms + "/kinst2/kinst2.chd" && l.need == "kinst2/kinst2.chd", "burn::FindDisk: a clone's disk (kinst2uk: its parent's kinst2) through the archives found");
 	}
 
 	BurnHDDFindImageHook = TestFind;
