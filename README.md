@@ -1,5 +1,13 @@
 # FBNeo PS5
 
+> **New in 2.7 — the latest FinalBurn Neo, cheats, and menus that turn in TATE mode** (thanks to ciberspaciogdl,
+> fbneo-ps5#12, bloodrosso, fbneo-ps5#11, and chanksworld, fbneo-ps5#10): the core is **FinalBurn Neo `31979b6`
+> (2026-12-28)**, so the ROM sets match FBNeo's current DAT (**9,304 sets**, with FinalBurn Neo's own Sega Model 1 and
+> Model 2, the ZN boards and Namco System 10 to 12); **Pause menu, Cheats** switches the game's cheats from FBNeo's and
+> MAME's cheat files in `/data/fbneo/cheats`, kept per game; and when TATE mode turns a game, **the pause menu and its
+> pages turn with it** (**Triangle** keeps them upright). See [Cheats](#cheats), [TATE mode](#tate-mode-a-screen-on-its-side)
+> and the [2.7 release notes](ps5/RELEASE-2.7.md).
+
 > **New in 2.6 — borders, a list view and other covers** (thanks to Retroid84, fbneo-ps5#8, and chanksworld,
 > fbneo-ps5#9): **art around the picture** as in Snes9x PS5 and Genesis Plus GX PS5, with each game's arcade bezel from
 > The Bezel Project downloaded the first time you play it (**Settings, VIDEO, Border**); the library as a **list** with
@@ -16,7 +24,7 @@
 
 > **New in 2.4 — GPU output:** Vulkan/RADV now handles game texture scaling, 11 CRT filters and final presentation. The FBNeo core still generates the source frame on the CPU. Software output remains available. Initial PS5 logs confirm 3840x2160 output and the Easymode style GPU filter in four games; see [validation and limits](ps5/VALIDATION-2.4.md) and [GPU build and settings](ps5/GPU.md).
 
-The installer for 2.6 is **`FBNeoPS5-v2.6.elf`**, produced by `make dist` in `ps5/`. It embeds the complete app and updates an existing installation (2.5 or earlier) under the same title ID. `fbneo-pie.elf` and `fbneo-gpu-pie.elf` are intermediate development files; they do not install the app. The supplied PS5 logs confirm the update from 2.3 to 2.4 and initial GPU operation. See the [2.6 release notes](ps5/RELEASE-2.6.md).
+The installer for 2.7 is **`FBNeoPS5-v2.7.elf`**, produced by `make dist` in `ps5/`. It embeds the complete app and updates an existing installation (2.6 or earlier) under the same title ID. `fbneo-pie.elf` and `fbneo-gpu-pie.elf` are intermediate development files; they do not install the app. The supplied PS5 logs confirm the update from 2.3 to 2.4 and initial GPU operation. See the [2.7 release notes](ps5/RELEASE-2.7.md).
 
 > **The title ID is now PPSA99924** (it was PPSA99012 up to 1.8, which another app in the homebrew catalog uses). From 1.9 on the app installs in `/data/homebrew/PPSA99924/`; our old version under `/data/homebrew/PPSA99012/` stays as a separate icon until you delete it (check that the folder is ours first), and your games, saves and settings are kept. Replace the old ELF in your autoload. See [New title ID](#new-title-id-ppsa99924).
 
@@ -24,8 +32,9 @@ The installer for 2.6 is **`FBNeoPS5-v2.6.elf`**, produced by `make dist` in `ps
 
 [FinalBurn Neo](https://github.com/finalburnneo/FBNeo) (FBNeo) 1.0.0.3, the arcade emulator, running on a jailbroken
 PS5 as a **native home-screen app** with its own icon and background. It plays the arcade games FBNeo emulates --
-8,394 drivers: Capcom CPS-1, CPS-2 and CPS-3, **Neo Geo MVS/AES**, IGS PGM and PGM2, Cave, Toaplan, Psikyo, Sega
-System 1/16/18/24/32, X and Y boards, and since 2.3 **Sega Model 2's Daytona USA**, Konami, Taito, Irem, Data East,
+9,305 drivers (2.7): Capcom CPS-1, CPS-2 and CPS-3, **Neo Geo MVS/AES**, IGS PGM and PGM2, Cave, Toaplan, Psikyo, Sega
+System 1/16/18/24/32, X and Y boards, **Sega Model 1 and Model 2** (Daytona USA since 2.3, FinalBurn Neo's whole Model 2
+since 2.7), the ZN-1 and ZN-2 boards and Namco System 10 to 12 (2.7), Konami, Taito, Irem, Data East,
 Midway, Kaneko, Seta, the classics of the 70s and 80s, and many more -- from their ROM sets (`.zip` or `.7z`), named as FBNeo names them, on the console, a USB
 drive or a network share (SMB or NFS).
 
@@ -44,16 +53,18 @@ the ports it comes from:
 - `ps5/proto/native` builds and signs `eboot.bin`;
 - `ps5/installer` is the installer and helper payload.
 
-Everything outside `ps5/` is FBNeo's source: finalburnneo/FBNeo at commit `658540d` plus, since 2.2, the ten upstream
-commits that bring Killer Instinct 1 and 2 and (2.3) upstream's MultiPCM state fix (taken as they are, their authors
-kept: [`ps5/core-base.txt`](ps5/core-base.txt)), apart from this README (the original one is
-[README-FBNeo.md](README-FBNeo.md)) and the port's own changes: `src/burn/burn_hdd.cpp` (2.2: where a game's hard disk
-image is found, and how the game's writes to it are saved: see [Killer Instinct](#killer-instinct-hard-disk-images)),
-with `d_kinst.cpp`'s exit clearing its disk pointer; and (2.3) **Sega Model 2**, ported from MAME (commit `b7f483f`):
-the i960KB and MB86234 cores (`src/cpu/i960`, `src/cpu/mb86233`), the Daytona USA driver and the Model 2 video
-(`src/burn/drv/sega/d_model2.cpp`, `model2*`), MultiPCM with two chips (`src/burn/snd/multipcm.cpp`) and
-`src/burn/burn_parallel.cpp` (see [Daytona USA](#daytona-usa-sega-model-2)). The core -- `src/burn` (the drivers), `src/cpu` and the libraries it uses -- is
-compiled as it is, with the object lists of FBNeo's `makefile.burn_rules` and the generated sources its makefiles
+Everything outside `ps5/` is FBNeo's source: since 2.7, **finalburnneo/FBNeo at commit `31979b6` (2026-12-28)**,
+merged into the port with its history ([`ps5/core-base.txt`](ps5/core-base.txt); 2.2 to 2.6 were built on `658540d`
+plus a few upstream commits), apart from this README (the original one is [README-FBNeo.md](README-FBNeo.md)) and the
+port's own changes, five files: `src/burn/burn_hdd.cpp` and `.h` (2.2: where a game's hard disk image is found, and how
+the game's writes to it are saved, see [Killer Instinct](#killer-instinct-hard-disk-images); upstream's own additions
+merged in), `d_kinst.cpp`'s exit clearing its disk pointer, `src/burn/devices/thready.h` (2.7: FinalBurn Neo's
+worker threads on the PS5's pthreads, at most four cores, with 2 MB stacks) and `src/burner/conc.cpp` (2.7: bounds on
+what FBNeo's cheat loader reads, a "Disabled" option for a cheat with none, Nebula's files left out; see
+[Cheats](#cheats)). 2.3 to 2.6 had their own Sega Model 2,
+ported from MAME; 2.7 runs FinalBurn Neo's (see [Daytona USA](#daytona-usa-sega-model-2)). The core -- `src/burn` (the
+drivers), `src/cpu` and the libraries it uses, and since 2.7 FBNeo's cheat file loader `src/burner/conc.cpp` (with the
+changes above) -- is compiled as it is, with the object lists of FBNeo's `makefile.burn_rules` and the generated sources its makefiles
 make (the driver list, Musashi's 68000 core, the CPS, Neo Geo, Cave, Psikyo, Toaplan and PGM render functions).
 `ps5/frontend/fe_burn.cpp` is the frontend FBNeo's core needs, written again for this port the way FBNeo's own
 frontends (`src/burner`) and its libretro port host the core: ROM loading from the sets' zips and 7z archives, inputs, DIP
@@ -79,10 +90,8 @@ switches, states, NVRAM, the picture turned the right way up and the sound.
 > AddressSanitizer; the new MIPS III core passes its own tests in four builds. **Killer Instinct 1 and 2 (new in 2.2)
 > run on a PS5** (tested with MAME's CHDs): both found their CHDs in MAME's layout, a clone (`kinst15ai`) used its
 > parent's, full matches at 60 fps with the sound right, the game's disk writes kept in the `.diff` from one session to
-> the next, a state saved and loaded, and the CHD's sha256 unchanged. The network shares and the `.7z`
-> sets have run only in those tests (a local folder standing in for the share), not yet on a PS5; 2.1's choice of
-> player per controller has run with up to four simulated pads, not yet with several real controllers. If something
-> fails, the logs in `/data/fbneo/logs/` say where.
+> the next, a state saved and loaded, and the CHD's sha256 unchanged. If something fails, the logs in
+> `/data/fbneo/logs/` say where.
 
 ## How it works
 
@@ -114,9 +123,26 @@ next to Snes9x PS5 (PPSA99922, helper port 9089), Mesen2 PS5 (PPSA99923, port 90
 
 ## Versions
 
-Every release carries its version in the file name: `FBNeoPS5-v2.6.elf` (`make dist`). When updating, replace the
+Every release carries its version in the file name: `FBNeoPS5-v2.7.elf` (`make dist`). When updating, replace the
 old ELF with the new one in your autoload or Payload Manager. In this README, "`FBNeoPS5.elf`" always means the
 current release's ELF.
+
+**2.7:** three requests from the issues.
+
+- **The latest FinalBurn Neo** (thanks to ciberspaciogdl, fbneo-ps5#12, whose sets didn't match the port's older ROM
+  list): the core is FinalBurn Neo at commit `31979b6` (2026-12-28), merged into the port, and the arcade DAT made
+  from it again: 9,304 sets (2.6: 8,393), 930 of them new, 97 whose ROMs changed, 19 removed or merged by FBNeo (the
+  Killer Instinct versions are now picked with the BIOS DIP switch inside `kinst.zip` and `kinst2.zip`). New boards
+  come with it: FinalBurn Neo's Sega **Model 1** and **Model 2** (83 sets; Daytona USA runs on its driver now, in
+  English as before), the **ZN-1 / ZN-2** boards and Namco **System 10 to 12**. Save states of a driver FBNeo changed
+  since October (Daytona USA's included) don't load: the app says so.
+- **Cheats** (thanks to bloodrosso, fbneo-ps5#11): **Pause menu, Cheats** lists the game's cheats from FBNeo's own
+  `.ini` files, MAME's `cheat.dat` and MAME's XML cheats in `/data/fbneo/cheats`, read by FBNeo's own cheat loader;
+  Left / Right change one. The ones switched on are kept per game and switched on again at the next start; netplay
+  needs the game started without them. See [Cheats](#cheats).
+- **The menus turn with a TATE picture** (thanks to chanksworld, fbneo-ps5#10): while TATE mode turns a game, the pause
+  menu and its pages are turned with it; **Triangle** in the pause menu keeps them upright instead (kept as `menu_tate`
+  in `fbneo-ps5.ini`). See [TATE mode](#tate-mode-a-screen-on-its-side).
 
 **2.6:** three requests from the issues.
 
@@ -526,7 +552,10 @@ Killer Instinct and Killer Instinct 2 boot from a hard disk. FBNeo PS5 2.2 reads
 
 - **Where:** a folder named after the set, next to the ROM zip: **`kinst/kinst.chd`** beside `kinst.zip`,
   **`kinst2/kinst2.chd`** beside `kinst2.zip`. A clone looks in its own folder first, then in its parent's
-  (`kinst14/kinst.chd`, then `kinst/kinst.chd`), so one CHD in `kinst/` serves every Killer Instinct set. The folders
+  (`kinst2uk/kinst2.chd`, then `kinst2/kinst2.chd`), so one CHD serves the game and its clone. **Since 2.7**
+  (FinalBurn Neo `31979b6`) the program versions are no longer sets of their own: `kinst.zip` holds v1.5d and, as
+  optional ROMs, v1.4, v1.3, the v4.7 prototype and v1.5d AnyIDE; `kinst2.zip` v1.4 and v1.3, v1.1, v1.0, v1.4 AnyIDE;
+  `kinst2uk` (the KI2 upgrade kit) its own; the **BIOS** DIP switch (pause menu, DIP switches) picks one. The folders
   looked in, in order: the one the set's zip is in, the one its parent's zip is in, then every ROM folder (the console,
   USB drives, extended storage, network shares). Folder and file names may be in any case. `kinst.chd` is looked for
   first, then an old raw `kinst.img`.
@@ -538,8 +567,8 @@ Killer Instinct and Killer Instinct 2 boot from a hard disk. FBNeo PS5 2.2 reads
 - **Missing:** the shelf lists the set and says "needs kinst/kinst.chd next to the ROM zip". Cross looks again (copy the
   CHD while the shelf is open, then press Cross; the console's folders first, then only the shares that are connected,
   so a share that is down never holds the shelf up) and starts it, or shows "Hard disk image missing": "Killer
-  Instinct (ROM ver. 1.5d) needs its hard disk image: copy MAME's kinst.chd into /data/fbneo/roms/kinst and press
-  Cross again." An image that is there but can't be opened, or isn't a hard disk CHD, has its own message with its
+  Instinct needs its hard disk image: copy MAME's kinst.chd into /data/fbneo/roms/kinst and press Cross again." (the
+  game's name as FinalBurn Neo gives it; up to 2.6 "Killer Instinct (ROM ver. 1.5d)") An image that is there but can't be opened, or isn't a hard disk CHD, has its own message with its
   path.
 - **The game's changes:** the game writes its audits, high scores and settings to the disk. The image is never changed:
   the sectors written are kept in `/data/fbneo/saves/<set>.diff` (`kinst.diff`), saved at the pause menu, after a save
@@ -568,56 +597,38 @@ Killer Instinct and Killer Instinct 2 boot from a hard disk. FBNeo PS5 2.2 reads
 
 ## Daytona USA (Sega Model 2)
 
-Daytona USA (2.3) is the original Model 2 board's game, as MAME emulates it (`model2o`, MAME commit `b7f483f`):
+Daytona USA came in 2.3 with the port's own Model 2, ported from MAME. **Since 2.7 it runs on FinalBurn Neo's own Sega
+Model 2 driver** (`src/burn/drv/sega/d_model2.cpp`, based on MAME's, with the rest of the Model 2 games: 83 sets), and
+the port's is gone. What the port adds is the same as before:
 
 - **Sets:** `daytona` (Revision A, the parent), `daytonase` (Special Edition), `daytona93` (the first version, 1993),
-  `daytonas` (with Saturn advertisements), each MAME's ROMs with the same names and CRCs. **The Model 1 I/O board's
-  ROM** `epr-14869c.25` (64 KB) goes in **`model1io.zip`** next to the game (MAME's name for it; FBNeo PS5's DAT lists
-  `model1io` as a board set, like `neogeo`), or in the game's own zip: it is found by its CRC either way. Missing, the
-  game doesn't start and says which ROM and where it was looked for. The drive board's and the link board's ROMs are
-  listed as optional (those boards are not emulated).
+  `daytonas` (with Saturn advertisements), and since 2.7 FinalBurn Neo's `daytonam` (To The MAXX) and `daytonagtx`
+  (GTX 2004 Edition), named and checked as in FinalBurn Neo's DAT. **The Model 1 I/O board's ROMs** go in
+  **`model1io.zip`** next to the game (the DAT lists `model1io` as a board set, like `neogeo`), or in the game's own
+  zip: they are found by their CRCs either way. Since 2.7 that is FinalBurn Neo's set: **`epr-14869.25`** (Virtua
+  Racing's, which the set needs) and Daytona USA's **`epr-14869c.25`**, which the game loads too (FinalBurn Neo lists
+  it, with `epr-14869b.25`, as an option of the set; up to 2.6 the port asked for this one alone). Without
+  `epr-14869.25` the game doesn't start and says which ROM and where it was looked for; without `epr-14869c.25` it
+  doesn't start either ("FBNeo could not start daytona").
 - **Controls (the Driving layout):** steering on the **left stick**; **R2 accelerator, L2 brake**, as far as the
-  trigger is pressed; **R1 shift up, L1 shift down** (the 4-speed gearbox: neutral, then 1 to 4); **Square, Triangle,
-  Circle, Cross the four view buttons** (VR1 red, VR2 blue, VR3 yellow, VR4 green); touchpad Coin, OPTIONS Start. The
-  pause menu's **Test** opens the game's own test menu (its settings: difficulty, the cabinet, the country...;
-  Cross (the green view button) moves up, Square (red) down, OPTIONS selects; its TGP TEST and MEMORY TEST say GOOD on
-  the test machine). The layout can be changed as for any game (Custom: any of the eight buttons anywhere; a pedal on a
-  digital button is all or nothing).
-- **One cabinet:** the link board is not emulated, so the game's **Link ID** is kept at **Single**: a set whose saved
-  settings say Master or Slave (a linked cabinet, which waits for the others at NETWORK CHECKING) has it set back to
-  Single as it starts, the settings' checksum made again; on the very first start (no saved settings yet) the game
-  starts once more right after it has written its factory settings, which say Master. MAME stops at NETWORK CHECKING
-  instead, until the test menu says Single.
-- **English:** the ROM is the Japanese one (MAME: "Japan, Revision A"; the clones too), whose factory setting is
-  COUNTRY JPN: the game in Japanese. FBNeo PS5 sets it to **USA** (English) at every start, along with the Link ID
-  (saved settings that say JPN or EXPORT included). The test menu's GAME SYSTEM can still change it (USA, JPN,
-  EXPORT), but the choice lasts only until the game is closed: the next start is in USA again.
-- **Not emulated:** the drive board (the wheel's force feedback: the game writes to it and reads nothing back), the
-  link board, the lamps and coin counters.
-- **Saves:** the game's settings and records are in the I/O board's EEPROM (`/data/fbneo/saves/daytona.nv`) and the
-  main board's backup RAM (`daytona.nvram`); save states have everything. The save states of the earlier 2.3 test
-  builds don't load in this one (the sound's state grew): the app says so and leaves the game as it was.
+  trigger is pressed (2.7: the pedals of every FinalBurn Neo Model 1 and Model 2 game take the triggers' pressure);
+  **R1 shift up, L1 shift down**; **Square, Triangle, Circle, Cross the four view buttons** (VR1 red, VR2 blue, VR3
+  yellow, VR4 green); touchpad Coin, OPTIONS Start. The pause menu's **Test** opens the game's own test menu. The layout
+  can be changed as for any game (Custom: any of the eight buttons anywhere; a pedal on a digital button is all or
+  nothing).
+- **English:** the ROM is the Japanese one, whose factory setting is COUNTRY JPN: the game in Japanese. FBNeo PS5 sets
+  it to **USA** (English) at every start, in the I/O board's EEPROM (saved settings that say JPN or EXPORT included,
+  their checksum made again); on the very first start (no saved settings yet) the game starts once more right after it
+  has written its factory settings. The test menu's GAME SYSTEM can still change it, until the game is closed.
+- **One cabinet:** FinalBurn Neo's driver answers for the link board as a ring of one cabinet, so a game set up as
+  linked (its factory setting) starts. (2.3 to 2.6 set the Link ID to Single instead; 2.7 leaves it as it is.)
+- **Saves:** the game's settings are in the I/O board's EEPROM (`/data/fbneo/saves/daytona.nv`, kept from 2.6) and its
+  records in the main board's backup RAM (`daytona.nvram`); a save state has the game, not the EEPROM's settings
+  (FinalBurn Neo's EEPROM keeps its own file). The save states of 2.3 to 2.6
+  don't load in 2.7 (another driver): the app says so and leaves the game as it was.
 - **The picture:** 496 x 384 at 57.52 Hz (the sound sets the pace, as for the other games that don't run at 60 Hz).
-- **Sound:** the music, the voices ("Gentlemen, start your engines!") and the effects, all on the two MultiPCM chips
-  (the YM3438 is not used by the game), in stereo. The sound board's 68000 takes each byte the main board sends once
-  and at once, as MAME's UART does (2.3's first test build let it read a byte again after an interrupt: the music was
-  missing and a voice repeated). Each write of the 68000 to a MultiPCM takes effect where it happens in the frame, as
-  MAME's stream update makes it (the car's engine is a pair of slots whose pitch the game changes about 30 times a
-  frame: 2.3's first test builds applied only the frame's last value, a step 57.5 times a second), and the chips'
-  44.6 kHz is resampled to 48 kHz linearly (FBNeo's MultiPCM repeats the nearest sample; Sega System 32 keeps that).
-  Compared with MAME (the same commit, the same set and inputs, 53 s from the boot to a race): 999,258 MultiPCM writes
-  against MAME's 999,126, 2,327 key-ons against 2,329, the engine's pitch track the same (median 257.8 Hz in both),
-  the race's level and stereo within 0.1 %; above 10 kHz about 1 dB quieter (the linear resampler). Not compared
-  with a real cabinet.
-- **Speed:** full speed on a PS5 with the default CRT Easymode style shader: the game's frame takes about 9.5 to
-  12 ms in a race and its picture about 11 ms on a thread of its own, drawn while the next frame runs (the shader on 4
-  threads there); a frame whose picture would make the sound run low goes undrawn instead (never two in a row;
-  `boot.log` counts them: none in the PS5 test). Before (the earlier 2.3 test builds) the shader ran after the frame
-  on the same thread, and the race fell to about 54 frames a second with gaps in the sound. The 60 Hz games draw as
-  before. On the test machine (2 cores at 2.1 GHz) a race frame takes about 1.5 ms for
-  the i960, 0.7 to 1.4 for the TGP, 0.5 for the sound board, 0.3 for the I/O board, 0.5 for the geometrizer, 7 to 9 ms
-  for the 3D on one thread (4.5 on two), 1.7 for the tilemaps -- about 11 ms of a 17.4 ms frame with two threads. With
-  the debug logs on, `boot.log` has these numbers once a second (`model2: ms a frame ...`).
+- **Threads:** FinalBurn Neo's Model 2 draws its 3D with worker threads of its own (`thready.h`): on the PS5, as many
+  as four cores give it, the game's thread included (2.3 to 2.6 had three workers of the port's).
 
 ## The game shelf and covers
 
@@ -1079,9 +1090,39 @@ with Screen size: Fit to screen; Aspect ratio: 16:9 (stretched) fills all of it)
   picture behind the menu turns at once.
 - The shaders, scanlines, screen size and aspect ratio work on the turned picture: for a vertical game the CRT shaders'
   lines then run along the screen's long side, as on a vertical arcade monitor.
-- The menus, the shelf and the messages stay as they are (sideways on a turned screen).
+- **The menus turn too (2.7, fbneo-ps5#10):** while TATE mode turns a game's picture, the pause menu and its pages
+  (Settings, DIP switches, Cheats, Choose players, Netplay, BIOS sets) are drawn upright for the turned screen, a
+  1080-wide column with more rows; the D-pad moves through them as you see them. **Triangle** in the pause menu
+  switches them between turned and upright (the line under the box says which Triangle gives); the choice is kept in
+  `fbneo-ps5.ini` as `menu_tate=` 1 (turned, the default) or 0 (upright, as up to 2.6). The shelf, the on-screen keyboard
+  and the messages over the game stay as they are.
 - Kept in `fbneo-ps5.ini` as `tate=` 0 (off), 1 / 2 (vertical games, screen turned right / left), 3 / 4 (every game,
   right / left).
+
+## Cheats
+
+2.7 (fbneo-ps5#11): **Pause menu, Cheats** lists the running game's cheats, read by FBNeo's own cheat loader and run by
+its cheat engine, as FBNeo's Windows and libretro builds do.
+
+- **The files** go in **`/data/fbneo/cheats/`** (made at the first start): FBNeo's own **`<set>.ini`** (a clone uses
+  its parent's when it has none of its own; FBNeo's are at
+  [finalburnneo/FBNeo-cheats](https://github.com/finalburnneo/FBNeo-cheats)), MAME's **`cheat.dat`**, MAME's XML cheats
+  as **`<set>.xml`** (from [mamecheat.co.uk](https://www.mamecheat.co.uk/)'s `cheat.7z`: unpack it into the folder, the
+  archive itself isn't read). Each file's cheats come under a heading with its name. (Nebula's `<set>.dat`, which
+  FBNeo's Windows build reads too, isn't: its reader has no bounds.)
+- **On the page:** Up / Down a cheat, **Left / Right** (or **Cross**) its option (Disabled, Enabled, or the values the
+  file gives); it takes effect at once. A MAME cheat's comment shows under the box. A game with no cheat file says so,
+  and where the files go.
+- **Kept per game:** the cheats switched on are written to `/data/fbneo/config/<set>.cheats` (the cheat's name and its
+  option) and switched on again the next time the game starts; a one-shot cheat (one that puts its values in once:
+  `cheat.dat`'s, MAME's "Set") is not kept. The pause menu's Cheats row says how many are on.
+- **A damaged file:** FBNeo PS5 bounds what FBNeo's loader reads (option and CPU numbers, includes, `cheat.dat`'s
+  fields). Should a file still stop the app while it is read, or while the cheats kept for the game are switched on
+  and its first two seconds run, the next start leaves the game's cheat files unread (the Cheats row says "Not read",
+  the page why) until they change; **Read them again** on the page tries anyway.
+- **Netplay:** a cheat can change the game's program, which a save state doesn't hold, so Host and Join are refused in a
+  game in which a cheat was switched on (the netplay page says why): switch the cheats off, start the game again, then
+  host or join. The Cheats page is greyed out while a session lasts.
 
 ## Picture and sound
 
@@ -1132,22 +1173,21 @@ covers, emu, menu), and the return addresses, which map into `ps5/build/app/fbne
 - Arcade games only: no console drivers, no Neo Geo CD.
 - The PS and Create buttons are not reported by `scePadReadState`, so Coin is on the touchpad.
 - No light-gun aiming beyond the left stick, no mouse, no keyboard games (mahjong panels, typing games).
-- No cheats, no IPS patches, no FBNeo "romdata" files, no netplay, no input recording.
+- No IPS patches, no FBNeo "romdata" files, no input recording. Netplay needs a game started without cheats (2.7).
 - The cover choice (2.6, Square) is made on the Internal and USB tabs: on the Network tab Square scans the shares again
   (the choice is per set, so a game on a share shows the picture chosen for the same set elsewhere, or set in
   `covers/art.txt`). No game icon of its own on the PS5 home screen yet (fbneo-ps5#9's third request).
 - `.7z` sets packed with BZip2, Deflate or Zstandard, encrypted, or in a solid block over 512 MiB are refused; sample
   sets (`samples/`) must be zips.
 - Network shares: SMB 2/3 and NFS 3/4, read only, up to 8; names of servers often don't resolve on the console (use
-  the IP address). Tested here with a folder of the test machine standing in for the share, and the NFS backend
-  against a mock and loopback sockets; **not yet on a PS5**, nor against a real NAS in this port (Beetle PCE PS5,
-  NES FCEUmm PS5, Genesis Plus GX PS5 and Snes9x PS5 run the same network code).
-- The heaviest boards (CPS-3, PGM2, Konami GX, Midway's 3D ones) depend on the PS5's CPU running FBNeo's
-  interpreters; not measured on a console yet. Killer Instinct's MIPS R4600 (2.2) runs at full speed on a PS5.
+  the IP address). Beetle PCE PS5, NES FCEUmm PS5, Genesis Plus GX PS5 and Snes9x PS5 run the same network code.
+- The heaviest boards (CPS-3, PGM2, Konami GX, Midway's 3D ones, and since 2.7 FinalBurn Neo's Sega Model 1 and
+  Model 2 and the PlayStation-based ZN and Namco boards) depend on the PS5's CPU running FBNeo's interpreters.
+  Killer Instinct's MIPS R4600 (2.2) runs at full speed on a PS5.
 - Killer Instinct 1 and 2 (2.2): run on a PS5 from the console's drive; a raw KI2 `.img` is unverified (use the CHD); a
   CHD on a network share may stutter.
-- Daytona USA (2.3): runs at full speed on a PS5, the default shader on; one cabinet (no link play), no force feedback, no lamps. MAME's i960 is kept
-  as it is, quirks included (its `addc` never sets the carry out of the top bit).
+- Daytona USA: 2.3 to 2.6 ran it at full speed on a PS5 (the default shader on) with the port's own Model 2; 2.7 runs
+  FinalBurn Neo's. One cabinet (no link play), no force feedback, no lamps.
 
 ## Building
 
@@ -1165,8 +1205,6 @@ make app                         # only build/app/PPSA99924/, to copy by hand
 make test                        # Linux builds (app, installer, helper, headless core) + 848 host tests (ASan/UBSan)
 make test-mips3                  # the MIPS III core alone, four builds (in make test)
 make test-kinst-hdd              # Killer Instinct's hard disk alone, on synthetic CHDs (in make test)
-make test-cpus                   # 2.3: the i960KB and MB86234 cores against MAME's own (in make test)
-make test-model2-video           # 2.3: Model 2's renderer on synthetic polygons, golden picture (in make test)
 ```
 
 The first build compiles FBNeo's 1,039 core files (about 15 minutes on 2 cores; `make core-ps5` builds just those).
@@ -1240,19 +1278,12 @@ The build has three stages:
   `make test-nfs-server` (a real unfsd), `smb-test` (a real Samba, skipped without `smbd`), `make test-tabs`, and the
   7z reader's `make test-7z` (the archives in `ps5/tests/7z/`, made by `tests/make_7z_fixtures.py`). 2.2:
   `make test-mips3` (the MIPS III core in four builds, `tests/test_mips3.cpp`) and `make test-kinst-hdd` (the hard disk
-  module and the IDE controller on CHDs `tests/make_chd.py` makes, `tests/test_kinst_hdd.cpp`). 2.3: `make test-cpus`
-  (`tests/test_cpus.cpp`: the i960KB and the MB86234 on known-answer programs, and random programs that must end the
-  same on the port's cores and on MAME's own `i960.cpp` and `mb86233.cpp`, kept unmodified in `tests/mame_ref/` on a
-  stand-in `emu.h`) and `make test-model2-video` (`tests/test_model2_video.cpp`: MAME's rasterizer and the port's poly
-  manager on synthetic polygons, in one part, by bands and on threads, against a golden checksum; the geometrizer's
-  commands with counts and indexes that run past its memories, where each stops, under ASan).
-- **Sega Model 2** (2.3): `src/cpu/i960/` and `src/cpu/mb86233/` are MAME's interpreters (their instruction code made
-  from MAME's sources by `ps5/tools/mame_port/port_i960.py` and `port_mb86233.py`, which stop if MAME's code is not as
-  they expect), behind FBNeo-style interfaces (`src/cpu/i960_intf.cpp`, `mb86233_intf.cpp`: paged memory with MAME's
-  BURST flag per page, the FIFO stall, the halt line); `src/burn/drv/sega/model2_v.cpp` and `model2rd.ipp` are MAME's
-  geometrizer and rasterizer (`port_model2_video.py`), `model2_poly.h` what MAME's `poly.h` gives them (the primitives
-  drawn by bands of lines on the frontend's worker threads, `src/burn/burn_parallel.cpp`, `ps5/frontend/fe_pool.h`),
-  `model2_vport.cpp` their setup; `d_model2.cpp` is the board, the I/O and sound boards and the four sets.
+  module and the IDE controller on CHDs `tests/make_chd.py` makes, `tests/test_kinst_hdd.cpp`). (2.3 to 2.6 also had
+  `make test-cpus` and `make test-model2-video` for the port's own Sega Model 2, gone in 2.7 with it.)
+- **Since 2.7** (FinalBurn Neo `31979b6`): FBNeo's cheat file loader `src/burner/conc.cpp` is built with the burner
+  headers of FBNeo's headless frontend (`src/burner/headless`), what it takes from a frontend written in
+  `ps5/core/burn_frontend.cpp`; FinalBurn Neo's `thready.h` runs its worker threads on the PS5's pthreads; the
+  PlayStation CPU is built without its recompiler (`PSX_NO_DRC`) and the MIPS III one stays off.
 - **`ps5/proto/native/`**: ps5-native-app-boilerplate's tools (BlackBearReloaded, GPL-3.0), taken from PS5SX2 and
   PS5_Vulkan (mihawk-99): `ps5-native-tool`, `app_crt.cpp`, `ps5-pie.ld`, `libc_builder.cpp` and its manifests.
 - **`ps5/app/sce_sys/`**: param.json, icon and backgrounds; `ps5/tools/make_art.py` encodes the background.
@@ -1282,13 +1313,15 @@ The build has three stages:
   Killer Instinct (the CHD's lookup, the shelf's notes and messages in English and German, a CHD copied while the shelf
   is open, a clone with its parent's CHD on a share, states, the `.diff` written by the periodic save, the pause menu, a
   save state and the end, set aside and put back, saving off, no thread, out of memory), 15 Midway sets under ASan,
-  the app's imports and C++ runtime, the version stamp, ShadowMount+'s folder and the helper's HTTP limits; 2.3: the
-  Model 2 CPUs against MAME's and the renderer's golden picture, Daytona USA's four stand-in sets under ASan and UBSan
-  with a state round trip, the controls followed from the pad to the picture through stand-in programs for the I/O
-  board's Z80 and the i960 (`tests/make_model2_standin.py`: the steering, a pedal half and fully pressed, coin and
-  start), the I/O board's ROM missing or in the game's zip, the Link ID set back to Single, the first start's factory
-  settings (a synthetic block) made Single and USA with one reset, the DAT, and in the app the
-  Driving layout, a trigger's pressure on the accelerator, buttons 7 and 8, no worker threads allowed.
+  the app's imports and C++ runtime, the version stamp, ShadowMount+'s folder and the helper's HTTP limits; 2.3 (on
+  FinalBurn Neo's driver since 2.7): Daytona USA's four stand-in sets under ASan and UBSan with a state round trip, the
+  controls followed from the pad to the picture through stand-in programs for the I/O board's Z80 and the i960
+  (`tests/make_model2_standin.py`: the steering, a pedal half and fully pressed, coin and start), the I/O board's ROM
+  missing or in the game's zip, the country made USA in a saved EEPROM and on the first start (a synthetic block, one
+  reset), the DAT, and in the app the Driving layout, a trigger's pressure on the accelerator, buttons 7 and 8; 2.7:
+  the merged core (its drivers, a ZN-1 board, the sources as upstream has them but four files), the menus turned with
+  a TATE picture both ways with Triangle and `menu_tate`, and the cheats in FBNeo's and MAME's formats (written into
+  the game's memory, kept per game, switched on again, the Cheats page and its pause menu row).
 
 ## License and credits
 
@@ -1310,12 +1343,10 @@ The build has three stages:
   MAME MIPS III core by Aaron Giles"), the ADSP-2100 core and the Midway sound and IDE code come from MAME, whose parts
   by Aaron Giles are **BSD-3-Clause** (as their headers say); libchdr (Romain Tisserand, BSD-3-Clause,
   `src/dep/libs/libchdr/LICENSE.txt`) reads MAME's CHD format. They are part of FBNeo and used under its licence.
-- **Sega Model 2 from MAME** (2.3, mamedev/mame commit `b7f483f`, all **BSD-3-Clause** as their headers say): the
-  i960 core (Farfetch'd, R. Belmont), the MB86233/MB86234 core (Olivier Galibert), the Model 2 driver, geometrizer and
-  rasterizer (R. Belmont, Olivier Galibert, ElSemi, Angelo Salese, Matthew Daniels), the System 24 tilemaps (Olivier
-  Galibert), the Model 1 I/O board (Dirk Best) with the 315-5338A and the MSM6253 (AJR), the Model 1 sound board
-  (R. Belmont), the i8251 (Wilbert Pol, Miodrag Milanovic), the FIFOs (Olivier Galibert) and `poly.h` (Ville Linde,
-  Aaron Giles). The port keeps their notices in each file; it is part of FBNeo PS5 under FBNeo's licence as well.
+- **Sega Model 1 and Model 2** (2.7): FinalBurn Neo's own drivers, based on MAME's (R. Belmont, Olivier Galibert,
+  ElSemi, Angelo Salese and others, as their headers say), part of FBNeo under its licence. (2.3 to 2.6 carried the
+  port's own port of MAME's Model 2, commit `b7f483f`, BSD-3-Clause, now gone.)
+- **Cheats** (2.7): FBNeo's cheat loader (`src/burner/conc.cpp`) and cheat engine (`src/burn/cheat.cpp`), part of FBNeo.
 - **minizip** (Gilles Vollant) and **zlib** (FBNeo's copy, for the installer's unpacking too): zlib license.
 - **LZMA SDK** (Igor Pavlov, [7-zip.org/sdk.html](https://www.7-zip.org/sdk.html)), FBNeo's copy in `src/dep/libs/lib7z`
   (25.01): public domain; only its C 7z decoder is built in.
